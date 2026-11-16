@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="two-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="two-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="two-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="76" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 2 -->
+  <path d="M 88 68 C 88 38, 168 36, 168 76 C 168 112, 86 128, 86 156 L 170 156" fill="none" stroke="#085A9B" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 68 C 88 38, 168 36, 168 76 C 168 112, 86 128, 86 156 L 170 156" fill="none" stroke="url(#two-g1)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 96 64 C 104 46, 152 46, 160 64" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+  <line x1="94" y1="152" x2="160" y2="152" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 2 Balls -->
+  <circle cx="98" cy="202" r="14" fill="url(#two-b1)" stroke="#B71540" stroke-width="3.5"/>
+  <circle cx="94" cy="198" r="4.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="158" cy="202" r="14" fill="url(#two-b2)" stroke="#D35400" stroke-width="3.5"/>
+  <circle cx="154" cy="198" r="4.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

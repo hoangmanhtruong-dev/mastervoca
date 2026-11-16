@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="window-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="window-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+    <linearGradient id="window-curtain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A80"/>
+      <stop offset="100%" stop-color="#E53935"/>
+    </linearGradient>
+    <linearGradient id="window-pot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAB91"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow below sill -->
+  <ellipse cx="128" cy="226" rx="84" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Curtain Rod & Finials -->
+  <line x1="42" y1="38" x2="214" y2="38" stroke="#8D6E63" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="42" cy="38" r="8" fill="#FFB300" stroke="#8D6E63" stroke-width="3"/>
+  <circle cx="214" cy="38" r="8" fill="#FFB300" stroke="#8D6E63" stroke-width="3"/>
+
+  <!-- Window Frame Outer -->
+  <rect x="56" y="50" width="144" height="138" rx="10" fill="url(#window-frame)" stroke="#C67D0A" stroke-width="7"/>
+
+  <!-- 4 Glass Panes -->
+  <rect x="66" y="60" width="58" height="58" rx="6" fill="url(#window-glass)" stroke="#81D4FA" stroke-width="2"/>
+  <rect x="132" y="60" width="58" height="58" rx="6" fill="url(#window-glass)" stroke="#81D4FA" stroke-width="2"/>
+  <rect x="66" y="124" width="58" height="56" rx="6" fill="url(#window-glass)" stroke="#81D4FA" stroke-width="2"/>
+  <rect x="132" y="124" width="58" height="56" rx="6" fill="url(#window-glass)" stroke="#81D4FA" stroke-width="2"/>
+
+  <!-- Glass Light Reflections -->
+  <polygon points="74,64 88,64 74,100" fill="#FFF" opacity="0.45"/>
+  <polygon points="140,64 154,64 140,100" fill="#FFF" opacity="0.45"/>
+  <polygon points="74,128 88,128 74,162" fill="#FFF" opacity="0.45"/>
+  <polygon points="140,128 154,128 140,162" fill="#FFF" opacity="0.45"/>
+
+  <!-- Inner Frame Crossbar / Mullions -->
+  <line x1="128" y1="52" x2="128" y2="186" stroke="#C67D0A" stroke-width="8"/>
+  <line x1="58" y1="121" x2="198" y2="121" stroke="#C67D0A" stroke-width="8"/>
+
+  <!-- Curtains: Left & Right tied back -->
+  <!-- Left Curtain -->
+  <path d="M 52 38 Q 62 100 48 116 Q 44 140 50 178 L 74 178 Q 78 130 68 116 Q 84 90 76 38 Z" fill="url(#window-curtain)" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Tieback -->
+  <rect x="44" y="112" width="16" height="8" rx="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+
+  <!-- Right Curtain -->
+  <path d="M 204 38 Q 194 100 208 116 Q 212 140 206 178 L 182 178 Q 178 130 188 116 Q 172 90 180 38 Z" fill="url(#window-curtain)" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Tieback -->
+  <rect x="196" y="112" width="16" height="8" rx="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+
+  <!-- Window Sill -->
+  <rect x="46" y="186" width="164" height="18" rx="7" fill="#FFE082" stroke="#C67D0A" stroke-width="6"/>
+
+  <!-- Small Plant Pot on the sill -->
+  <path d="M 118 186 L 122 166 L 138 166 L 142 186 Z" fill="url(#window-pot)" stroke="#BF360C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Plant Leaves & Flower -->
+  <path d="M 130 166 C 122 154 116 160 125 162 Z" fill="#66BB6A" stroke="#2E7D32" stroke-width="2"/>
+  <path d="M 130 166 C 138 154 144 160 135 162 Z" fill="#66BB6A" stroke="#2E7D32" stroke-width="2"/>
+  <circle cx="130" cy="154" r="5" fill="#FF4081"/>
+  <circle cx="130" cy="154" r="2" fill="#FFEE58"/>
+</svg>

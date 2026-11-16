@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="diamond-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1BEE7"/>
+      <stop offset="35%" stop-color="#BA68C8"/>
+      <stop offset="100%" stop-color="#7B1FA2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="52" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles around diamond -->
+  <path d="M 46 64 Q 46 72 52 72 Q 46 72 46 80 Q 46 72 40 72 Q 46 72 46 64 Z" fill="#E1BEE7"/>
+  <circle cx="210" cy="68" r="3.5" fill="#E1BEE7"/>
+  <path d="M 212 184 Q 212 190 218 190 Q 212 190 212 196 Q 212 190 206 190 Q 212 190 212 184 Z" fill="#E1BEE7"/>
+  <circle cx="44" cy="180" r="3" fill="#E1BEE7"/>
+
+  <!-- Main Rounded Chubby Diamond (Rhombus) Body -->
+  <path d="M 128 36 
+           C 134 36, 144 46, 150 56 
+           L 214 120 
+           C 222 128, 222 134, 214 142 
+           L 150 206 
+           C 144 216, 134 220, 128 220 
+           C 122 220, 112 216, 106 206 
+           L 42 142 
+           C 34 134, 34 128, 42 120 
+           L 106 56 
+           C 112 46, 122 36, 128 36 Z" 
+        fill="url(#diamond-body)" stroke="#4A148C" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlight on Upper Left Facet -->
+  <path d="M 124 50 L 58 116" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="126" cy="46" r="3" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Big Sparkling Black Eyes -->
+  <circle cx="106" cy="122" r="8" fill="#212121"/>
+  <circle cx="103" cy="119" r="3" fill="#FFFFFF"/>
+  <circle cx="108" cy="124" r="1.3" fill="#FFFFFF"/>
+
+  <circle cx="150" cy="122" r="8" fill="#212121"/>
+  <circle cx="147" cy="119" r="3" fill="#FFFFFF"/>
+  <circle cx="152" cy="124" r="1.3" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="90" cy="136" rx="9" ry="6" fill="#FF8A80" opacity="0.65"/>
+  <ellipse cx="166" cy="136" rx="9" ry="6" fill="#FF8A80" opacity="0.65"/>
+
+  <!-- Cheerful Open Smile with Tongue -->
+  <path d="M 116 138 Q 128 156 140 138 Z" fill="#D81B60" stroke="#880E4F" stroke-width="2"/>
+  <circle cx="128" cy="147" r="3.5" fill="#FF80AB"/>
+</svg>

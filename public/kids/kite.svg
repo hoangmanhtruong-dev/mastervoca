@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="kite-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="kite-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="kite-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="kite-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wind Swirls -->
+  <path d="M 32 60 Q 48 50 64 62" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 200 48 Q 216 40 228 50" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Kite Curvy Tail String -->
+  <path d="M 108 142 C 90 170 120 186 100 210 C 90 222 110 236 130 238 C 146 240 162 230 174 236" fill="none" stroke="#546E7A" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Tail Bow Ties -->
+  <!-- Bow 1 -->
+  <g transform="translate(100, 164) rotate(20)">
+    <polygon points="0,0 -8,-7 -8,7" fill="#FF4081" stroke="#C2185B" stroke-width="2"/>
+    <polygon points="0,0 8,-7 8,7" fill="#FF4081" stroke="#C2185B" stroke-width="2"/>
+    <circle cx="0" cy="0" r="2.5" fill="#FFE082"/>
+  </g>
+  <!-- Bow 2 -->
+  <g transform="translate(110, 186) rotate(-25)">
+    <polygon points="0,0 -8,-7 -8,7" fill="#FFCA28" stroke="#FFA000" stroke-width="2"/>
+    <polygon points="0,0 8,-7 8,7" fill="#FFCA28" stroke="#FFA000" stroke-width="2"/>
+    <circle cx="0" cy="0" r="2.5" fill="#FF4081"/>
+  </g>
+  <!-- Bow 3 -->
+  <g transform="translate(102, 218) rotate(35)">
+    <polygon points="0,0 -8,-7 -8,7" fill="#26A69A" stroke="#00796B" stroke-width="2"/>
+    <polygon points="0,0 8,-7 8,7" fill="#26A69A" stroke="#00796B" stroke-width="2"/>
+    <circle cx="0" cy="0" r="2.5" fill="#FFE082"/>
+  </g>
+  <!-- Bow 4 -->
+  <g transform="translate(138, 238) rotate(-10)">
+    <polygon points="0,0 -8,-7 -8,7" fill="#AB47BC" stroke="#7B1FA2" stroke-width="2"/>
+    <polygon points="0,0 8,-7 8,7" fill="#AB47BC" stroke="#7B1FA2" stroke-width="2"/>
+    <circle cx="0" cy="0" r="2.5" fill="#FFCA28"/>
+  </g>
+
+  <!-- Kite Main Body (Diamond) -->
+  <!-- Tilted slightly to show flying dynamic -->
+  <g transform="rotate(-15 118 88)">
+    <!-- Outer Diamond Base -->
+    <polygon points="118,22 178,88 118,154 58,88" fill="#FFFFFF" stroke="#37474F" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- 4 Colored Quarters -->
+    <!-- Top-Left Quarter -->
+    <polygon points="118,22 58,88 118,88" fill="url(#kite-red)"/>
+    <!-- Top-Right Quarter -->
+    <polygon points="118,22 178,88 118,88" fill="url(#kite-yellow)"/>
+    <!-- Bottom-Left Quarter -->
+    <polygon points="58,88 118,154 118,88" fill="url(#kite-blue)"/>
+    <!-- Bottom-Right Quarter -->
+    <polygon points="178,88 118,154 118,88" fill="url(#kite-green)"/>
+
+    <!-- Inner Wooden Spars / Ribs -->
+    <line x1="118" y1="22" x2="118" y2="154" stroke="#455A64" stroke-width="5" stroke-linecap="round"/>
+    <line x1="58" y1="88" x2="178" y2="88" stroke="#455A64" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Center Joint Hub -->
+    <circle cx="118" cy="88" r="5" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+
+    <!-- Diamond Outer Outline -->
+    <polygon points="118,22 178,88 118,154 58,88" fill="none" stroke="#263238" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Flying String leading from kite -->
+  <path d="M 124 102 Q 138 128 150 156" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/>
+</svg>

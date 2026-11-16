@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="noodles-bowl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="50%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="noodles-strand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="noodles-chopsticks" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="50%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Steaming Swirls -->
+  <g stroke="#90CAF9" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+    <path d="M75 52 Q65 38 75 25"/>
+    <path d="M190 52 Q200 38 190 25"/>
+  </g>
+
+  <!-- Chopsticks Lifting Noodles -->
+  <g stroke="#3E2723" stroke-width="2" stroke-linecap="round">
+    <path d="M215 35 L95 72" stroke="url(#noodles-chopsticks)" stroke-width="6"/>
+    <path d="M215 45 L102 78" stroke="url(#noodles-chopsticks)" stroke-width="6"/>
+  </g>
+
+  <!-- Lifted Noodles Drooping Down from Chopsticks -->
+  <g stroke="#FFB300" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M110 74 Q105 95 112 115 Q120 135 115 150"/>
+    <path d="M120 74 Q128 95 122 118 Q118 138 128 152"/>
+    <path d="M130 74 Q138 98 132 122 Q128 142 138 152"/>
+  </g>
+  <g stroke="#FFF176" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M110 74 Q105 95 112 115 Q120 135 115 150"/>
+    <path d="M120 74 Q128 95 122 118 Q118 138 128 152"/>
+    <path d="M130 74 Q138 98 132 122 Q128 142 138 152"/>
+  </g>
+
+  <!-- Broth / Noodles in Bowl (Top View of Bowl Interior) -->
+  <ellipse cx="128" cy="142" rx="80" ry="24" fill="#FFA726" stroke="#880E4F" stroke-width="4"/>
+
+  <!-- Curly Noodles in the Broth -->
+  <g stroke="#FFD54F" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M68 140 Q80 132 92 142 Q105 150 118 140 Q130 132 145 142 Q160 150 175 140"/>
+    <path d="M80 148 Q95 156 110 148 Q125 140 140 150 Q155 156 170 148"/>
+    <path d="M72 134 Q90 126 108 136 Q126 144 144 135 Q162 128 180 138"/>
+  </g>
+
+  <!-- Boiled Egg Half in Bowl -->
+  <ellipse cx="162" cy="140" rx="16" ry="12" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="2"/>
+  <circle cx="162" cy="140" r="7" fill="#FF9800"/>
+
+  <!-- Green Scallion Rings -->
+  <circle cx="88" cy="138" r="4.5" fill="#4CAF50" stroke="#1B5E20" stroke-width="2"/>
+  <circle cx="102" cy="146" r="4.5" fill="#4CAF50" stroke="#1B5E20" stroke-width="2"/>
+
+  <!-- Ceramic Bowl Body -->
+  <path d="M48 142 C48 196 84 222 128 222 C172 222 208 196 208 142 Z" fill="url(#noodles-bowl)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bowl Foot -->
+  <path d="M102 221 C102 227 154 227 154 221 Z" fill="#B71C1C" stroke="#880E4F" stroke-width="4"/>
+
+  <!-- Highlight on Bowl -->
+  <path d="M68 162 C64 176 70 196 82 208" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+  <!-- Cheeks on Bowl -->
+  <ellipse cx="94" cy="182" rx="7" ry="5" fill="#FFCDD2" opacity="0.6"/>
+  <ellipse cx="162" cy="182" rx="7" ry="5" fill="#FFCDD2" opacity="0.6"/>
+
+  <!-- Cute Face on Bowl -->
+  <circle cx="112" cy="174" r="4.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="174" r="4.5" fill="#FFFFFF"/>
+  <path d="M124 180 Q128 186 132 180" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

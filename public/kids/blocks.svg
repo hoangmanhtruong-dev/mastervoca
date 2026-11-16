@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="blocks-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="blocks-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="blocks-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="blocks-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="88" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- BASE ROW -->
+  <!-- Left Red Cube -->
+  <rect x="42" y="156" width="54" height="54" rx="8" fill="url(#blocks-red)" stroke="#B71C1C" stroke-width="5"/>
+  <rect x="44" y="158" width="50" height="8" rx="4" fill="#FFCDD2" opacity="0.6"/>
+  <!-- Symbol on Red Block: White Star -->
+  <path d="M 69 173 L 71 180 L 78 180 L 72 184 L 74 191 L 69 187 L 64 191 L 66 184 L 60 180 L 67 180 Z" fill="#FFFFFF"/>
+
+  <!-- Center Blue Bridge / Arch Block -->
+  <path d="M 101 156 L 155 156 L 155 210 L 143 210 A 15 15 0 0 0 113 210 L 101 210 Z" fill="url(#blocks-blue)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="103" y="158" width="50" height="8" rx="4" fill="#BBDEFB" opacity="0.6"/>
+  <!-- Symbol on Blue Arch: Yellow Circle -->
+  <circle cx="128" cy="174" r="7" fill="#FFEE58"/>
+
+  <!-- Right Yellow Cube -->
+  <rect x="160" y="156" width="54" height="54" rx="8" fill="url(#blocks-yellow)" stroke="#F57F17" stroke-width="5"/>
+  <rect x="162" y="158" width="50" height="8" rx="4" fill="#FFFDE7" opacity="0.7"/>
+  <!-- Symbol on Yellow Block: Red Heart -->
+  <path d="M 187 180 C 185 174 177 175 177 181 C 177 187 187 193 187 193 C 187 193 197 187 197 181 C 197 175 189 174 187 180 Z" fill="#FF5252"/>
+
+  <!-- MIDDLE ROW -->
+  <!-- Left Middle Yellow Cylinder / Cube -->
+  <rect x="71" y="100" width="52" height="52" rx="8" fill="url(#blocks-yellow)" stroke="#F57F17" stroke-width="5"/>
+  <rect x="73" y="102" width="48" height="8" rx="4" fill="#FFFDE7" opacity="0.7"/>
+  <!-- Symbol: Blue Diamond -->
+  <polygon points="97,114 105,126 97,138 89,126" fill="#1976D2"/>
+
+  <!-- Right Middle Red Cube -->
+  <rect x="133" y="100" width="52" height="52" rx="8" fill="url(#blocks-red)" stroke="#B71C1C" stroke-width="5"/>
+  <rect x="135" y="102" width="48" height="8" rx="4" fill="#FFCDD2" opacity="0.6"/>
+  <!-- Symbol: Green Triangle -->
+  <polygon points="159,114 170,134 148,134" fill="#2E7D32"/>
+
+  <!-- TOP ROOF: Triangular Green Prism -->
+  <polygon points="128,42 78,96 178,96" fill="url(#blocks-green)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Roof bevel highlight -->
+  <line x1="126" y1="46" x2="84" y2="92" stroke="#C8E6C9" stroke-width="4" stroke-linecap="round"/>
+  <!-- Symbol on Green Roof: White Smiley / Star -->
+  <circle cx="128" cy="74" r="6" fill="#FFFFFF"/>
+</svg>

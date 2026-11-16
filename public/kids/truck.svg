@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="truck-cab" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="truck-bed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="truck-tire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#455A64"/>
+      <stop offset="100%" stop-color="#263238"/>
+    </linearGradient>
+    <linearGradient id="truck-window" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="98" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Exhaust Pipe behind cab -->
+  <path d="M 152 130 L 152 74 Q 152 66 144 66" fill="none" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+  <!-- Smoke puffs from exhaust -->
+  <circle cx="134" cy="62" r="6" fill="#CFD8DC" opacity="0.7"/>
+  <circle cx="122" cy="56" r="8" fill="#ECEFF1" opacity="0.6"/>
+
+  <!-- Cargo Box / Dump Bed (Rear Left) -->
+  <rect x="28" y="92" width="120" height="88" rx="10" fill="url(#truck-bed)" stroke="#BF360C" stroke-width="7"/>
+  <!-- Corrugated side ribs on cargo bed -->
+  <rect x="42" y="102" width="22" height="68" rx="4" fill="#FB8C00" stroke="#BF360C" stroke-width="3"/>
+  <rect x="76" y="102" width="22" height="68" rx="4" fill="#FB8C00" stroke="#BF360C" stroke-width="3"/>
+  <rect x="110" y="102" width="22" height="68" rx="4" fill="#FB8C00" stroke="#BF360C" stroke-width="3"/>
+
+  <!-- Truck Cab (Front Right) -->
+  <path d="M 148 116 
+           L 174 116 
+           L 194 136 
+           L 224 140 
+           Q 230 142 230 152 
+           L 230 180 
+           L 148 180 Z" fill="url(#truck-cab)" stroke="#0D47A1" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Cab Windshield & Side Window -->
+  <path d="M 166 122 L 186 122 L 198 144 L 166 144 Z" fill="url(#truck-window)" stroke="#0D47A1" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="172,126 182,126 172,140" fill="#FFF" opacity="0.6"/>
+
+  <!-- Cab Door Line & Handle -->
+  <path d="M 162 122 L 162 178" stroke="#0D47A1" stroke-width="3"/>
+  <rect x="166" y="152" width="10" height="4" rx="2" fill="#ECEFF1"/>
+
+  <!-- Front Headlight -->
+  <circle cx="226" cy="154" r="6" fill="#FFF59D" stroke="#FFA000" stroke-width="3"/>
+
+  <!-- Front Bumper -->
+  <rect x="220" y="172" width="16" height="12" rx="4" fill="#ECEFF1" stroke="#455A64" stroke-width="3"/>
+
+  <!-- Chassis Beam -->
+  <rect x="36" y="176" width="186" height="10" rx="3" fill="#37474F"/>
+
+  <!-- Wheels (Chunky Mud Tires) -->
+  <!-- Rear Wheel 1 (Far Left) -->
+  <circle cx="62" cy="190" r="23" fill="url(#truck-tire)" stroke="#212121" stroke-width="6"/>
+  <circle cx="62" cy="190" r="10" fill="#ECEFF1" stroke="#78909C" stroke-width="3"/>
+  <circle cx="62" cy="190" r="3.5" fill="#455A64"/>
+
+  <!-- Rear Wheel 2 (Middle Left) -->
+  <circle cx="112" cy="190" r="23" fill="url(#truck-tire)" stroke="#212121" stroke-width="6"/>
+  <circle cx="112" cy="190" r="10" fill="#ECEFF1" stroke="#78909C" stroke-width="3"/>
+  <circle cx="112" cy="190" r="3.5" fill="#455A64"/>
+
+  <!-- Front Wheel (Right) -->
+  <circle cx="192" cy="190" r="23" fill="url(#truck-tire)" stroke="#212121" stroke-width="6"/>
+  <circle cx="192" cy="190" r="10" fill="#ECEFF1" stroke="#78909C" stroke-width="3"/>
+  <circle cx="192" cy="190" r="3.5" fill="#455A64"/>
+</svg>

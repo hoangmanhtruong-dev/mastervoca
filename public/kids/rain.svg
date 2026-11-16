@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rain-cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0BEC5"/>
+      <stop offset="50%" stop-color="#90A4AE"/>
+      <stop offset="100%" stop-color="#607D8B"/>
+    </linearGradient>
+    <linearGradient id="rain-drop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81D4FA"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Puddle Splash Ripples at bottom -->
+  <ellipse cx="80" cy="232" rx="18" ry="4" fill="none" stroke="#81D4FA" stroke-width="2.5"/>
+  <ellipse cx="140" cy="236" rx="22" ry="5" fill="none" stroke="#81D4FA" stroke-width="2.5"/>
+  <ellipse cx="196" cy="232" rx="16" ry="4" fill="none" stroke="#81D4FA" stroke-width="2.5"/>
+
+  <!-- Rain Drops (Falling at a slight slant) -->
+  <!-- Top row of drops -->
+  <!-- Drop 1 -->
+  <path d="M 68 150 C 68 150 60 162 60 168 A 8 8 0 0 0 76 168 C 76 162 68 150 68 150 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="66" cy="166" r="1.5" fill="#FFF"/>
+
+  <!-- Drop 2 -->
+  <path d="M 108 144 C 108 144 100 156 100 162 A 8 8 0 0 0 116 162 C 116 156 108 144 108 144 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="106" cy="160" r="1.5" fill="#FFF"/>
+
+  <!-- Drop 3 -->
+  <path d="M 148 148 C 148 148 140 160 140 166 A 8 8 0 0 0 156 166 C 156 160 148 148 148 148 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="146" cy="164" r="1.5" fill="#FFF"/>
+
+  <!-- Drop 4 -->
+  <path d="M 188 146 C 188 146 180 158 180 164 A 8 8 0 0 0 196 164 C 196 158 188 146 188 146 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="186" cy="162" r="1.5" fill="#FFF"/>
+
+  <!-- Lower row of drops -->
+  <!-- Drop 5 -->
+  <path d="M 82 188 C 82 188 74 200 74 206 A 8 8 0 0 0 90 206 C 90 200 82 188 82 188 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="80" cy="204" r="1.5" fill="#FFF"/>
+
+  <!-- Drop 6 -->
+  <path d="M 126 192 C 126 192 118 204 118 210 A 8 8 0 0 0 134 210 C 134 204 126 192 126 192 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="124" cy="208" r="1.5" fill="#FFF"/>
+
+  <!-- Drop 7 -->
+  <path d="M 168 186 C 168 186 160 198 160 204 A 8 8 0 0 0 176 204 C 176 198 168 186 168 186 Z" fill="url(#rain-drop)" stroke="#01579B" stroke-width="2"/>
+  <circle cx="166" cy="202" r="1.5" fill="#FFF"/>
+
+  <!-- Rain Cloud Body -->
+  <path d="M 64 140 
+           C 42 140 26 124 26 102 
+           C 26 82 42 66 62 64 
+           C 72 40 98 24 130 24 
+           C 166 24 196 44 204 72 
+           C 220 76 232 90 232 106 
+           C 232 126 214 140 192 140 
+           Z" 
+        fill="url(#rain-cloud)" stroke="#37474F" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Cloud Top Highlights -->
+  <path d="M 106 32 A 40 40 0 0 1 170 34" fill="none" stroke="#CFD8DC" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 44 82 A 22 22 0 0 1 64 68" fill="none" stroke="#CFD8DC" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cute Rain Cloud Face -->
+  <circle cx="106" cy="92" r="6" fill="#212121"/>
+  <circle cx="108" cy="90" r="2" fill="#FFFFFF"/>
+
+  <circle cx="152" cy="92" r="6" fill="#212121"/>
+  <circle cx="154" cy="90" r="2" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="94" cy="102" rx="7" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="164" cy="102" rx="7" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Sweet gentle mouth -->
+  <path d="M 124 102 Q 129 108 134 102" fill="none" stroke="#212121" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="farmer-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="farmer-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="farmer-hat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+    <linearGradient id="farmer-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="farmer-overalls" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#54A0FF"/>
+      <stop offset="100%" stop-color="#2E86DE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Farmer Boots -->
+  <ellipse cx="110" cy="220" rx="14" ry="7" fill="#6E2C00"/>
+  <ellipse cx="146" cy="220" rx="14" ry="7" fill="#6E2C00"/>
+
+  <!-- Overalls Pants & Bib -->
+  <path d="M 104 182 L 100 216 L 122 216 L 128 196 L 134 216 L 156 216 L 152 182 Z" fill="url(#farmer-overalls)" stroke="#1B4F72" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Overalls Bib -->
+  <rect x="106" y="150" width="44" height="34" rx="4" fill="url(#farmer-overalls)" stroke="#1B4F72" stroke-width="5"/>
+  <!-- Shoulder Straps with brass buttons -->
+  <line x1="106" y1="138" x2="114" y2="152" stroke="url(#farmer-overalls)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="150" y1="138" x2="142" y2="152" stroke="url(#farmer-overalls)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="114" cy="154" r="3" fill="#F1C40F"/>
+  <circle cx="142" cy="154" r="3" fill="#F1C40F"/>
+
+  <!-- Plaid Shirt Sleeves & Under-bib -->
+  <path d="M 98 138 L 94 186 L 162 186 L 158 138 Z" fill="url(#farmer-shirt)" stroke="#D35400" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Left Arm (Holding Pitchfork) -->
+  <path d="M 98 144 C 84 156, 76 172, 74 186" fill="none" stroke="url(#farmer-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 144 C 84 156, 76 172, 74 186" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="74" cy="186" r="7" fill="url(#farmer-skin)" stroke="#8C5332" stroke-width="4"/>
+  <!-- Pitchfork tool -->
+  <line x1="74" y1="100" x2="74" y2="226" stroke="#873600" stroke-width="5" stroke-linecap="round"/>
+  <!-- Metal prongs of pitchfork -->
+  <path d="M 64 120 L 84 120 M 64 120 L 64 96 M 74 120 L 74 96 M 84 120 L 84 96" fill="none" stroke="#7F8C8D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Arm (Holding huge fresh carrot) -->
+  <path d="M 158 144 C 172 156, 178 172, 174 184" fill="none" stroke="url(#farmer-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 144 C 172 156, 178 172, 174 184" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="174" cy="184" r="7" fill="url(#farmer-skin)" stroke="#8C5332" stroke-width="4"/>
+  <!-- Big Carrot held in right hand -->
+  <polygon points="174,188 184,182 196,220 188,222" fill="#E67E22" stroke="#B9770E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Carrot green foliage tuft -->
+  <path d="M 174,182 C 170,172 168,166 166,164 M 177,180 C 178,168 180,164 180,162 M 180,180 C 188,172 194,168 198,166" stroke="#27AE60" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="120" y="124" width="16" height="16" rx="4" fill="url(#farmer-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="92" r="38" fill="url(#farmer-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair under hat -->
+  <path d="M 90 90 C 90 70, 96 64, 128 64 C 160 64, 166 70, 166 90 C 160 74, 144 72, 128 72 C 112 72, 96 74, 90 90 Z" fill="url(#farmer-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Straw Hat -->
+  <!-- Wide brim -->
+  <ellipse cx="128" cy="62" rx="64" ry="16" fill="url(#farmer-hat)" stroke="#D68910" stroke-width="5"/>
+  <!-- Crown of hat -->
+  <path d="M 102 62 C 102 36, 112 28, 128 28 C 144 28, 154 36, 154 62 Z" fill="url(#farmer-hat)" stroke="#D68910" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Red ribbon band on hat -->
+  <path d="M 103 58 C 114 54, 142 54, 153 58 L 154 62 C 142 58, 114 58, 102 62 Z" fill="#E74C3C"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="94" r="7" fill="url(#farmer-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="94" r="7" fill="url(#farmer-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cheerful Eyes -->
+  <circle cx="114" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="115.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="143.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush & Freckles -->
+  <circle cx="104" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="103" cy="98" r="1.2" fill="#8C5332"/>
+  <circle cx="107" cy="100" r="1.2" fill="#8C5332"/>
+  <circle cx="151" cy="100" r="1.2" fill="#8C5332"/>
+  <circle cx="155" cy="98" r="1.2" fill="#8C5332"/>
+
+  <!-- Big Sunny Grin -->
+  <path d="M 116 104 C 118 116, 138 116, 140 104 Z" fill="#D63031" stroke="#8C5332" stroke-width="2.5"/>
+</svg>

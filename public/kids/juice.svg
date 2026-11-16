@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="juice-liquid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="45%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+    <linearGradient id="juice-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+    <linearGradient id="juice-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#FB8C00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Striped Straw (Sticking up and angled to the right) -->
+  <path d="M120 180 L160 55 L186 35" stroke="#4CAF50" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M120 180 L160 55 L186 35" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9" fill="none"/>
+  <path d="M120 180 L160 55 L186 35" stroke="#2E7D32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Orange Wheel on Rim (Left) -->
+  <circle cx="82" cy="74" r="32" fill="url(#juice-orange)" stroke="#E65100" stroke-width="4"/>
+  <circle cx="82" cy="74" r="26" fill="#FFF3E0"/>
+  <!-- Orange segments -->
+  <g fill="#FF9800" stroke="#FFF3E0" stroke-width="1.5">
+    <path d="M82 74 L82 52 A22 22 0 0 1 98 58 Z"/>
+    <path d="M82 74 L98 58 A22 22 0 0 1 104 74 Z"/>
+    <path d="M82 74 L104 74 A22 22 0 0 1 98 90 Z"/>
+    <path d="M82 74 L98 90 A22 22 0 0 1 82 96 Z"/>
+    <path d="M82 74 L82 96 A22 22 0 0 1 66 90 Z"/>
+    <path d="M82 74 L66 90 A22 22 0 0 1 60 74 Z"/>
+    <path d="M82 74 L60 74 A22 22 0 0 1 66 58 Z"/>
+    <path d="M82 74 L66 58 A22 22 0 0 1 82 52 Z"/>
+  </g>
+
+  <!-- Glass Body -->
+  <path d="M86 78 L98 214 C100 222 156 222 158 214 L170 78 Z" fill="url(#juice-glass)" stroke="#0277BD" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Juice Liquid inside glass -->
+  <path d="M90 102 L98 212 C100 219 156 219 158 212 L166 102 Z" fill="url(#juice-liquid)"/>
+
+  <!-- Liquid Surface / Oval -->
+  <ellipse cx="128" cy="102" rx="38" ry="10" fill="#FFE082" stroke="#F57C00" stroke-width="3"/>
+
+  <!-- Floating Ice Cubes -->
+  <rect x="110" y="112" width="18" height="18" rx="4" fill="#FFFFFF" opacity="0.65" stroke="#B3E5FC" stroke-width="2"/>
+  <rect x="132" y="125" width="16" height="16" rx="4" transform="rotate(20 140 133)" fill="#FFFFFF" opacity="0.65" stroke="#B3E5FC" stroke-width="2"/>
+
+  <!-- Glass Rim Top Ellipse -->
+  <ellipse cx="128" cy="78" rx="42" ry="10" fill="none" stroke="#0277BD" stroke-width="5"/>
+
+  <!-- Glass Sheen / Highlight on side -->
+  <path d="M96 90 L104 205" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <circle cx="106" cy="85" r="3" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Cute Face on Juice -->
+  <circle cx="118" cy="168" r="4.5" fill="#3E2723"/>
+  <circle cx="119.5" cy="166.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="168" r="4.5" fill="#3E2723"/>
+  <circle cx="143.5" cy="166.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M125 174 Q128 179 131 174" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="110" cy="172" rx="4.5" ry="3.5" fill="#FF5252" opacity="0.5"/>
+  <ellipse cx="150" cy="172" rx="4.5" ry="3.5" fill="#FF5252" opacity="0.5"/>
+</svg>

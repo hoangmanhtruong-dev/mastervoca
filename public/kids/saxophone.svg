@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="saxophone-sax-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="35%" stop-color="#FFD54F"/>
+      <stop offset="75%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="saxophone-sax-bell-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA000"/>
+      <stop offset="60%" stop-color="#E65100"/>
+      <stop offset="100%" stop-color="#BF360C"/>
+    </linearGradient>
+    <linearGradient id="saxophone-sax-note" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Saxophone Group -->
+  <g transform="translate(18, 0)">
+    <!-- Neck / Crook (Top left, curving down into body) -->
+    <path d="M 52 38 Q 68 22 84 22 L 96 46 L 96 74" fill="none" stroke="url(#saxophone-sax-gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 52 38 Q 68 22 84 22 L 96 46 L 96 74" fill="none" stroke="#E65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Black Mouthpiece & Ligature -->
+    <path d="M 44 44 L 54 36 L 58 42 L 48 50 Z" fill="#212121" stroke="#000000" stroke-width="2"/>
+    <rect x="52" y="36" width="6" height="8" rx="2" fill="#FFD54F" stroke="#E65100" stroke-width="1.5" transform="rotate(-40 55 40)"/>
+
+    <!-- Main Conical Body Tube (Descending down) -->
+    <!-- Straight vertical/slightly tapering tube from y=70 to y=170 -->
+    <path d="M 88 74 L 84 172 C 84 214 148 214 154 172 L 138 172 C 134 196 102 196 102 172 L 104 74 Z" fill="url(#saxophone-sax-gold)" stroke="#E65100" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Bottom Bow & Flared Bell (Curving upward and flaring to the right) -->
+    <path d="M 84 172 C 84 222 176 222 176 142 L 146 142 C 146 190 102 190 102 172 Z" fill="url(#saxophone-sax-gold)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bell Flare (Wide upward-facing trumpet-like horn) -->
+    <path d="M 142 146 C 142 126 136 108 126 92 L 184 92 C 178 114 176 130 176 146 Z" fill="url(#saxophone-sax-gold)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Bell Rim Oval (Opening pointing upward) -->
+    <ellipse cx="155" cy="92" rx="29" ry="12" fill="url(#saxophone-sax-bell-inner)" stroke="#BF360C" stroke-width="4"/>
+    <ellipse cx="155" cy="92" rx="18" ry="7" fill="#4E342E"/>
+
+    <!-- Pearl Key Buttons along the body tube -->
+    <circle cx="97" cy="88" r="4.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.8"/>
+    <circle cx="96" cy="104" r="4.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.8"/>
+    <circle cx="95" cy="120" r="4.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.8"/>
+    <circle cx="94" cy="136" r="4.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.8"/>
+    <circle cx="93" cy="152" r="4.5" fill="#FFFFFF" stroke="#E65100" stroke-width="1.8"/>
+
+    <!-- Key Mechanism Rod / Guard on side -->
+    <line x1="82" y1="84" x2="80" y2="164" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+    <line x1="82" y1="96" x2="90" y2="96" stroke="#E65100" stroke-width="2"/>
+    <line x1="81" y1="128" x2="89" y2="128" stroke="#E65100" stroke-width="2"/>
+    <line x1="80" y1="148" x2="88" y2="148" stroke="#E65100" stroke-width="2"/>
+
+    <!-- Golden Highlights -->
+    <path d="M 100 80 L 98 160" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 148 114 C 154 130 156 150 156 166" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sound Waves coming from Bell -->
+  <path d="M 188 64 C 204 74 212 90 212 104" fill="none" stroke="#FFB300" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 202 52 C 220 66 230 84 230 106" fill="none" stroke="#FFB300" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Floating Musical Notes -->
+  <g transform="translate(176, 18)">
+    <circle cx="8" cy="20" r="6" fill="url(#saxophone-sax-note)"/>
+    <rect x="11" y="4" width="3" height="16" fill="#C2185B"/>
+    <path d="M 14 4 C 20 4 22 10 24 14" fill="none" stroke="#C2185B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(122, 16)">
+    <circle cx="6" cy="18" r="5" fill="#42A5F5"/>
+    <rect x="9" y="4" width="2.5" height="14" fill="#1565C0"/>
+    <path d="M 11.5 4 C 16 4 18 9 20 12" fill="none" stroke="#1565C0" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <polygon points="56,84 58,89 63,89 59,92 61,97 56,94 51,97 53,92 49,89 54,89" fill="#FFF59D"/>
+</svg>

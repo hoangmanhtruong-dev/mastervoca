@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="peach-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="40%" stop-color="#FF8A80"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+    <linearGradient id="peach-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#43A047"/>
+    </linearGradient>
+    <linearGradient id="peach-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Stem -->
+  <path d="M128 85 C128 55 135 44 142 38 C138 46 134 58 133 85 Z" fill="url(#peach-stem)" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Leaves -->
+  <path d="M136 68 C165 48 190 58 198 75 C175 88 150 80 136 68 Z" fill="url(#peach-leaf)" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 70 Q168 73 192 75" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <path d="M124 72 C98 52 74 60 68 76 C90 88 112 82 124 72 Z" fill="url(#peach-leaf)" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Peach Body -->
+  <path d="M128 92 C98 72 54 94 54 146 C54 196 98 225 128 226 C158 225 202 196 202 146 C202 94 158 72 128 92 Z" fill="url(#peach-grad)" stroke="#C2185B" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Peach Cleft / Crease -->
+  <path d="M128 92 Q125 125 131 165 Q135 200 128 226" stroke="#AD1457" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+  <!-- Highlights -->
+  <path d="M82 110 C68 126 66 148 68 168" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <circle cx="92" cy="106" r="4.5" fill="#FFFFFF" opacity="0.55"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="86" cy="165" r="9" fill="#FF5252" opacity="0.35"/>
+  <circle cx="170" cy="165" r="9" fill="#FF5252" opacity="0.35"/>
+
+  <!-- Cute Face -->
+  <circle cx="104" cy="155" r="4.5" fill="#4A148C"/>
+  <circle cx="106" cy="153" r="1.5" fill="#FFFFFF"/>
+  <circle cx="152" cy="155" r="4.5" fill="#4A148C"/>
+  <circle cx="154" cy="153" r="1.5" fill="#FFFFFF"/>
+  <path d="M123 162 Q128 168 133 162" stroke="#4A148C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

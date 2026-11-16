@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="dragon-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA68C8"/>
+      <stop offset="60%" stop-color="#8E24AA"/>
+      <stop offset="100%" stop-color="#4A148C"/>
+    </linearGradient>
+    <linearGradient id="dragon-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="dragon-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A80"/>
+      <stop offset="100%" stop-color="#FF5252"/>
+    </linearGradient>
+    <linearGradient id="dragon-horn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="dragon-fire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#FF3D00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="82" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Back Wing (Far left) -->
+  <path d="M 124 104 C 110 56 68 56 52 74 C 70 84 74 102 84 108 C 96 114 108 116 124 104 Z" fill="url(#dragon-wing)" stroke="#C62828" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Dragon Tail curling around -->
+  <path d="M 88 184 C 54 184 32 164 26 136 C 26 128 36 128 40 136 C 46 154 62 170 88 174 Z" fill="url(#dragon-body)" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Arrow / Spade at Tail Tip -->
+  <polygon points="26,124 14,138 38,138" fill="url(#dragon-horn)" stroke="#E65100" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Dragon Spikes along back -->
+  <polygon points="90,116 98,102 104,118" fill="url(#dragon-horn)" stroke="#E65100" stroke-width="2.5"/>
+  <polygon points="80,132 86,120 94,134" fill="url(#dragon-horn)" stroke="#E65100" stroke-width="2.5"/>
+  <polygon points="72,150 76,138 84,152" fill="url(#dragon-horn)" stroke="#E65100" stroke-width="2.5"/>
+
+  <!-- Dragon Chubby Body -->
+  <path d="M 88 136 C 88 112 118 106 142 106 C 168 106 182 126 182 164 C 182 198 160 216 128 216 C 96 216 88 196 88 136 Z" fill="url(#dragon-body)" stroke="#4A148C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Dragon Soft Yellow Belly Scales -->
+  <path d="M 128 122 C 146 122 170 136 172 168 C 172 196 156 214 136 214 C 122 214 118 186 118 162 C 118 136 122 122 128 122 Z" fill="url(#dragon-belly)"/>
+  <!-- Belly segment lines -->
+  <path d="M 124 144 Q 146 152 168 148" stroke="#FFA000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 124 164 Q 146 172 168 168" stroke="#FFA000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M 128 184 Q 146 192 164 188" stroke="#FFA000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Front Wing (Near right) -->
+  <g>
+    <!-- Wing membrane -->
+    <path d="M 112 116 C 96 58 48 64 36 84 C 54 94 62 116 74 122 C 88 130 102 126 112 116 Z" fill="url(#dragon-wing)" stroke="#C62828" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Wing strut bones -->
+    <path d="M 108 118 L 40 82" stroke="#C62828" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 72 100 L 72 120" stroke="#C62828" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Dragon Head & Horns -->
+  <!-- Back Horn -->
+  <path d="M 166 48 C 172 32 188 28 194 28 C 190 38 180 48 174 54 Z" fill="url(#dragon-horn)" stroke="#E65100" stroke-width="3"/>
+  <!-- Front Horn -->
+  <path d="M 152 50 C 158 34 174 28 180 30 C 176 40 166 50 160 56 Z" fill="url(#dragon-horn)" stroke="#E65100" stroke-width="3"/>
+
+  <!-- Head Shape (Round with friendly snout pointing right) -->
+  <path d="M 136 68 C 136 46 166 46 186 52 C 208 58 214 74 212 86 C 210 98 186 102 174 102 C 146 102 136 92 136 68 Z" fill="url(#dragon-body)" stroke="#4A148C" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Dragon Cute Big Eye -->
+  <circle cx="170" cy="66" r="8" fill="#212121"/>
+  <circle cx="172.5" cy="63.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="168" cy="68" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheek -->
+  <circle cx="164" cy="78" r="6" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Snout Nostril breathing tiny cute flame -->
+  <circle cx="202" cy="74" r="2" fill="#4A148C"/>
+  <path d="M 194 84 Q 202 88 208 82" stroke="#4A148C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Tiny Cute Flame & Sparks -->
+  <path d="M 210 74 C 218 70 236 68 238 78 C 238 88 222 86 216 80 Z" fill="url(#dragon-fire)" stroke="#FF5722" stroke-width="2"/>
+  <circle cx="244" cy="70" r="3" fill="#FFD54F"/>
+  <circle cx="236" cy="60" r="2" fill="#FF9800"/>
+
+  <!-- Dragon Feet (Chubby paws with little claws) -->
+  <!-- Left Foot -->
+  <ellipse cx="106" cy="216" rx="16" ry="10" fill="url(#dragon-body)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="98" cy="222" r="2.5" fill="#FFFFFF"/>
+  <circle cx="106" cy="223" r="2.5" fill="#FFFFFF"/>
+  <circle cx="114" cy="222" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Right Foot -->
+  <ellipse cx="152" cy="216" rx="16" ry="10" fill="url(#dragon-body)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="144" cy="222" r="2.5" fill="#FFFFFF"/>
+  <circle cx="152" cy="223" r="2.5" fill="#FFFFFF"/>
+  <circle cx="160" cy="222" r="2.5" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="basketball-body" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="50%" stop-color="#FB8C00"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Bounce motion lines under ball -->
+  <path d="M 96 218 C 112 212 144 212 160 218" fill="none" stroke="#FF9800" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 108 224 C 120 220 136 220 148 224" fill="none" stroke="#FF9800" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Main Basketball Ball -->
+  <circle cx="128" cy="128" r="76" fill="url(#basketball-body)" stroke="#BF360C" stroke-width="6"/>
+
+  <!-- Basketball Black Ribs / Seams -->
+  <!-- Vertical line -->
+  <line x1="128" y1="52" x2="128" y2="204" stroke="#212121" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Horizontal line -->
+  <line x1="52" y1="128" x2="204" y2="128" stroke="#212121" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Left Curved Rib -->
+  <path d="M 76 68 C 104 94 104 162 76 188" fill="none" stroke="#212121" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Right Curved Rib -->
+  <path d="M 180 68 C 152 94 152 162 180 188" fill="none" stroke="#212121" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Glossy Highlight Curve -->
+  <path d="M 88 74 A 60 60 0 0 1 146 60" fill="none" stroke="#FFE082" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Small star sparkles -->
+  <path d="M 44 68 L 46 72 L 50 74 L 46 76 L 44 80 L 42 76 L 38 74 L 42 72 Z" fill="#FFA726"/>
+  <path d="M 212 60 L 214 64 L 218 66 L 214 68 L 212 72 L 210 68 L 206 66 L 210 64 Z" fill="#FFA726"/>
+</svg>

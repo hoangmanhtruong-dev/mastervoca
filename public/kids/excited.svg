@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="excited-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="excited-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="excited-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Golden Stars & Sparkles radiating around -->
+  <polygon points="48,52 52,62 62,66 52,70 48,80 44,70 34,66 44,62" fill="#F1C40F"/>
+  <polygon points="208,52 212,62 222,66 212,70 208,80 204,70 194,66 204,62" fill="#F1C40F"/>
+  <circle cx="62" cy="100" r="4" fill="#FFA726"/>
+  <circle cx="194" cy="100" r="4" fill="#FFA726"/>
+
+  <!-- Arms raised high in excitement / fist pump -->
+  <!-- Left Arm -->
+  <path d="M 88 170 C 66 150, 52 120, 48 102" fill="none" stroke="url(#excited-skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 88 170 C 66 150, 52 120, 48 102" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="100" r="8.5" fill="url(#excited-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm -->
+  <path d="M 168 170 C 190 150, 204 120, 208 102" fill="none" stroke="url(#excited-skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 168 170 C 190 150, 204 120, 208 102" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="208" cy="100" r="8.5" fill="url(#excited-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Body / Shirt -->
+  <path d="M 88 172 C 88 160, 168 160, 168 172 L 178 220 L 78 220 Z" fill="url(#excited-shirt)" stroke="#B71540" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="118" y="150" width="20" height="20" rx="4" fill="url(#excited-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="108" r="54" fill="url(#excited-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair -->
+  <path d="M 76 102 C 76 52, 102 44, 128 44 C 154 44, 180 52, 180 102 C 172 78, 150 74, 128 74 C 106 74, 84 78, 76 102 Z" fill="url(#excited-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M 124 44 C 120 28, 134 22, 140 32 C 144 38, 136 44, 128 44 Z" fill="url(#excited-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="112" r="10" fill="url(#excited-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="112" r="10" fill="url(#excited-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Excited Eyebrows -->
+  <path d="M 96 82 C 104 76, 114 78, 118 84" fill="none" stroke="#3D2314" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 160 82 C 152 76, 142 78, 138 84" fill="none" stroke="#3D2314" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Big Starry Sparkle Eyes of Pure Excitement -->
+  <circle cx="108" cy="106" r="13" fill="#2D3436"/>
+  <!-- 4-point yellow star sparkle in left eye -->
+  <polygon points="108,98 110,104 116,106 110,108 108,114 106,108 100,106 106,104" fill="#F1C40F"/>
+  <circle cx="114" cy="100" r="2" fill="#FFFFFF"/>
+
+  <circle cx="148" cy="106" r="13" fill="#2D3436"/>
+  <!-- 4-point yellow star sparkle in right eye -->
+  <polygon points="148,98 150,104 156,106 150,108 148,114 146,108 140,106 146,104" fill="#F1C40F"/>
+  <circle cx="154" cy="100" r="2" fill="#FFFFFF"/>
+
+  <!-- Bright Pink Rosy Cheeks -->
+  <circle cx="92" cy="118" r="11" fill="#FF7675" opacity="0.5"/>
+  <circle cx="164" cy="118" r="11" fill="#FF7675" opacity="0.5"/>
+
+  <!-- Thrilled Open Mouth Smile -->
+  <path d="M 110 120 C 112 144, 144 144, 146 120 Z" fill="#D63031" stroke="#8C5332" stroke-width="3.5"/>
+  <path d="M 114 122 L 142 122" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 120 134 Q 128 140 136 134" fill="#FF7675"/>
+</svg>

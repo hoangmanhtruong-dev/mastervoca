@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="grandpa-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="grandpa-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="grandpa-vest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ECC71"/>
+      <stop offset="100%" stop-color="#16A085"/>
+    </linearGradient>
+    <linearGradient id="grandpa-pants" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7F8C8D"/>
+      <stop offset="100%" stop-color="#34495E"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Trousers -->
+  <path d="M 104 182 L 102 216 L 122 216 L 128 196 L 134 216 L 154 216 L 152 182 Z" fill="url(#grandpa-pants)" stroke="#2C3E50" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Shoes -->
+  <ellipse cx="112" cy="220" rx="14" ry="6" fill="#1E272C"/>
+  <ellipse cx="144" cy="220" rx="14" ry="6" fill="#1E272C"/>
+
+  <!-- Body / Vest -->
+  <path d="M 98 140 L 96 186 L 160 186 L 158 140 Z" fill="url(#grandpa-vest)" stroke="#117A65" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Shirt collar & Tie -->
+  <path d="M 112 140 L 128 156 L 144 140" fill="#FFFFFF" stroke="#117A65" stroke-width="3"/>
+  <polygon points="125,148 131,148 133,164 128,170 123,164" fill="#E74C3C"/>
+
+  <!-- Left Arm (Holding walking cane) -->
+  <path d="M 98 146 C 84 158, 80 178, 86 190" fill="none" stroke="url(#grandpa-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 146 C 84 158, 80 178, 86 190" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cane -->
+  <path d="M 76 184 C 76 172, 88 172, 88 184 L 88 226" fill="none" stroke="#8D6E63" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Right Arm (Resting) -->
+  <path d="M 158 146 C 170 160, 168 178, 162 188" fill="none" stroke="url(#grandpa-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 146 C 170 160, 168 178, 162 188" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="120" y="128" width="16" height="16" rx="4" fill="url(#grandpa-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="42" fill="url(#grandpa-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Balding Side Hair Tufts -->
+  <path d="M 86 96 C 80 84, 82 66, 92 60 C 88 74, 86 86, 88 96 Z" fill="url(#grandpa-hair)" stroke="#64748B" stroke-width="4"/>
+  <path d="M 170 96 C 176 84, 174 66, 164 60 C 168 74, 170 86, 168 96 Z" fill="url(#grandpa-hair)" stroke="#64748B" stroke-width="4"/>
+
+  <!-- Ears -->
+  <circle cx="86" cy="98" r="9" fill="url(#grandpa-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="170" cy="98" r="9" fill="url(#grandpa-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Bushy Eyebrows -->
+  <path d="M 104 80 C 112 76, 120 76, 124 82" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 132 82 C 136 76, 144 76, 152 80" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Round Glasses -->
+  <circle cx="112" cy="92" r="13" fill="#FFFFFF" fill-opacity="0.25" stroke="#34495E" stroke-width="3.5"/>
+  <circle cx="144" cy="92" r="13" fill="#FFFFFF" fill-opacity="0.25" stroke="#34495E" stroke-width="3.5"/>
+  <line x1="125" y1="92" x2="131" y2="92" stroke="#34495E" stroke-width="3.5"/>
+
+  <!-- Eyes behind glasses -->
+  <circle cx="112" cy="92" r="4" fill="#2D3436"/>
+  <circle cx="110.5" cy="90.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="92" r="4" fill="#2D3436"/>
+  <circle cx="142.5" cy="90.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <ellipse cx="102" cy="104" rx="7" ry="4" fill="#FF7675" opacity="0.35"/>
+  <ellipse cx="154" cy="104" rx="7" ry="4" fill="#FF7675" opacity="0.35"/>
+
+  <!-- Fluffy White Moustache -->
+  <path d="
+    M 128 106 
+    C 122 100, 106 102, 102 112 
+    C 98 120, 114 122, 124 114 
+    L 128 110 
+    L 132 114 
+    C 142 122, 158 120, 154 112 
+    C 150 102, 134 100, 128 106 
+    Z" 
+    fill="url(#grandpa-hair)" stroke="#94A3B8" stroke-width="3" stroke-linejoin="round"/>
+</svg>

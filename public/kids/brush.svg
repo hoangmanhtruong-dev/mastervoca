@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="brush-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="brush-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A3A22"/>
+      <stop offset="100%" stop-color="#3D2314"/>
+    </linearGradient>
+    <linearGradient id="brush-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64B5F6"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="brush-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="brush-paste" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7FFEB"/>
+      <stop offset="100%" stop-color="#00BFA5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Cute Toothpaste Tube (Bottom-Left) -->
+  <g transform="translate(48, 192) rotate(-30)">
+    <!-- Tube Body -->
+    <rect x="-8" y="-28" width="22" height="42" rx="4" 
+          fill="url(#brush-paste)" stroke="#004D40" stroke-width="2.5"/>
+    <!-- Tube Cap -->
+    <rect x="-4" y="-36" width="14" height="8" rx="2" fill="#FFFFFF" stroke="#004D40" stroke-width="2"/>
+    <!-- Stripe on tube -->
+    <rect x="-8" y="-14" width="22" height="8" fill="#FF5252"/>
+  </g>
+
+  <!-- Baby Body (Blue Shirt) -->
+  <path d="M 76 166 C 76 218, 180 218, 180 166 Z" 
+        fill="url(#brush-shirt)" stroke="#0D47A1" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Left Arm (Holding Hip / Resting) -->
+  <path d="M 80 166 C 68 180, 72 202, 92 204" fill="none" stroke="url(#brush-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 80 166 C 68 180, 72 202, 92 204" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Arm (Holding Toothbrush to Mouth) -->
+  <path d="M 176 166 C 190 182, 186 200, 164 192 L 146 142" fill="none" stroke="url(#brush-skin)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 176 166 C 190 182, 186 200, 164 192 L 146 142" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Chubby Baby Head -->
+  <circle cx="128" cy="94" r="46" fill="url(#brush-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Ears -->
+  <circle cx="82" cy="98" r="8" fill="url(#brush-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="174" cy="98" r="8" fill="url(#brush-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Brown Hair -->
+  <path d="M 82 86 
+           C 82 50, 102 44, 128 44 
+           C 154 44, 174 50, 174 86 
+           C 164 78, 154 82, 144 76 
+           C 134 70, 124 76, 114 74 
+           C 104 78, 92 76, 82 86 Z" 
+        fill="url(#brush-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Big Sparkly Eyes -->
+  <circle cx="106" cy="90" r="6" fill="#212121"/>
+  <circle cx="104" cy="88" r="2.2" fill="#FFFFFF"/>
+  <circle cx="150" cy="90" r="6" fill="#212121"/>
+  <circle cx="148" cy="88" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <circle cx="94" cy="104" r="9" fill="#FF7675" opacity="0.6"/>
+  <circle cx="162" cy="104" r="9" fill="#FF7675" opacity="0.6"/>
+
+  <!-- Wide Grinning Smile with Sparkling White Teeth -->
+  <path d="M 108 106 Q 128 132 148 106 Z" fill="#D32F2F" stroke="#8C5332" stroke-width="3"/>
+  <!-- White Shiny Teeth Row -->
+  <path d="M 112 106 C 114 114, 142 114, 144 106 Z" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="1.5"/>
+  <line x1="128" y1="106" x2="128" y2="114" stroke="#CFD8DC" stroke-width="1.5"/>
+
+  <!-- Tooth Sparkle Shine (Star on Clean Tooth) -->
+  <path d="M 112 100 Q 112 104 116 104 Q 112 104 112 108 Q 112 104 108 104 Q 112 104 112 100 Z" fill="#FFEE58"/>
+  <circle cx="112" cy="104" r="1" fill="#FFFFFF"/>
+
+  <!-- Toothpaste Foam Bubbles Around Mouth -->
+  <circle cx="104" cy="116" r="6" fill="#FFFFFF" stroke="#80DEEA" stroke-width="2"/>
+  <circle cx="100" cy="122" r="4" fill="#FFFFFF" stroke="#80DEEA" stroke-width="1.5"/>
+  <circle cx="150" cy="118" r="5" fill="#FFFFFF" stroke="#80DEEA" stroke-width="2"/>
+  <circle cx="128" cy="128" r="6" fill="#FFFFFF" stroke="#80DEEA" stroke-width="2"/>
+  <circle cx="136" cy="130" r="4" fill="#FFFFFF" stroke="#80DEEA" stroke-width="1.5"/>
+
+  <!-- Red Toothbrush Brushing Across Mouth -->
+  <g transform="translate(136, 126) rotate(-15)">
+    <!-- Brush Handle -->
+    <rect x="-8" y="-4" width="72" height="12" rx="6" 
+          fill="url(#brush-handle)" stroke="#890000" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Handle Grip Detail -->
+    <rect x="22" y="-1" width="24" height="6" rx="3" fill="#FFFFFF" opacity="0.6"/>
+
+    <!-- White Bristles Head -->
+    <rect x="-24" y="-7" width="22" height="9" rx="2" 
+          fill="#FFFFFF" stroke="#78909C" stroke-width="2"/>
+    <line x1="-18" y1="-7" x2="-18" y2="-2" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="-12" y1="-7" x2="-12" y2="-2" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="-6" y1="-7" x2="-6" y2="-2" stroke="#B0BEC5" stroke-width="1.5"/>
+
+    <!-- Foamy Toothpaste on Bristles -->
+    <ellipse cx="-13" cy="-9" rx="10" ry="5" fill="#E0F7FA" stroke="#00BFA5" stroke-width="1.8"/>
+
+    <!-- Baby's Chubby Hand Holding Brush -->
+    <circle cx="18" cy="2" r="9" fill="url(#brush-skin)" stroke="#8C5332" stroke-width="3"/>
+  </g>
+</svg>

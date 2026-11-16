@@ -1,0 +1,141 @@
+/* Hiệu ứng chuyên biệt cho trò Trùm cuối tuần (WeeklyBossGame) */
+
+/* Rung màn hình khi sát thương cao */
+@keyframes wb-screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-2px, 1px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+.wb-screen-shake {
+  animation: wb-screen-shake 0.35s ease-out both;
+}
+
+/* Viền nhấp nháy đỏ cảnh báo khi trùm sắp gục (< 25% HP) */
+@keyframes wb-danger-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(255, 69, 58, 0.25), inset 0 0 12px rgba(255, 69, 58, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 69, 58, 0.65), inset 0 0 24px rgba(255, 69, 58, 0.25);
+  }
+}
+
+.wb-boss-danger {
+  border-color: rgba(255, 69, 58, 0.6) !important;
+  animation: wb-danger-glow 1.6s ease-in-out infinite;
+}
+
+/* Vignette đỏ nhịp thở khi còn 1 tim */
+@keyframes wb-vignette-breathe {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.wb-vignette-pulse {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: inset 0 0 90px 20px rgba(255, 69, 58, 0.35);
+  animation: wb-vignette-breathe 2s ease-in-out infinite;
+}
+
+/* Số nổi trúng đòn hoặc hồi máu */
+@keyframes wb-float-dmg {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.15);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.9);
+  }
+}
+
+.wb-float-pop {
+  animation: wb-float-dmg 0.75s var(--ease, ease-out) forwards;
+}
+
+/* Trùm tan biến khi bị hạ gục */
+@keyframes wb-boss-disappear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 214, 10, 0));
+  }
+  40% {
+    opacity: 0.9;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 20px rgba(255, 214, 10, 0.9)) brightness(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.65) translateY(20px);
+    filter: brightness(2) blur(4px);
+  }
+}
+
+.wb-boss-dead {
+  animation: wb-boss-disappear 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Đáp án đúng: nảy nhẹ và sáng xanh */
+@keyframes wb-choice-bounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.wb-choice-correct {
+  animation: wb-choice-bounce 0.3s var(--spring, ease-out) both;
+}
+
+/* Mảnh confetti mừng chiến thắng */
+@keyframes wb-confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(260px) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+.wb-confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: wb-confetti-fall 2.2s linear forwards;
+}
+
+/* Tắt hoạt ảnh khi người dùng chọn giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .wb-screen-shake,
+  .wb-boss-danger,
+  .wb-vignette-pulse,
+  .wb-float-pop,
+  .wb-boss-dead,
+  .wb-choice-correct,
+  .wb-confetti-piece {
+    animation: none !important;
+    transition: none !important;
+  }
+}

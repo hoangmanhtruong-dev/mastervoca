@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="swim-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="swim-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+    <linearGradient id="swim-goggles" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00CEC9"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="swim-water1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="swim-water2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81ECEC"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Water Drops / Splashes in the air -->
+  <circle cx="56" cy="116" r="5" fill="#74B9FF"/>
+  <circle cx="70" cy="98" r="4" fill="#81ECEC"/>
+  <circle cx="198" cy="106" r="5" fill="#74B9FF"/>
+  <circle cx="212" cy="120" r="4" fill="#81ECEC"/>
+
+  <!-- Left Arm (Reaching forward in swimming stroke out of water) -->
+  <path d="M 100 134 C 74 126, 52 108, 48 94" fill="none" stroke="url(#swim-skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 100 134 C 74 126, 52 108, 48 94" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="46" cy="92" r="8" fill="url(#swim-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head (Tilted slightly as if taking a breath while swimming) -->
+  <circle cx="132" cy="104" r="42" fill="url(#swim-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Swim Cap (Covers hair cleanly) -->
+  <path d="M 92 104 C 92 60, 110 52, 132 52 C 154 52, 172 60, 172 104 C 166 84, 150 82, 132 82 C 114 82, 98 84, 92 104 Z" fill="url(#swim-cap)" stroke="#D35400" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Cap seam stripe -->
+  <path d="M 132 54 L 132 82" stroke="#FF7675" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <circle cx="92" cy="106" r="7" fill="url(#swim-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="172" cy="106" r="7" fill="url(#swim-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Swim Goggles perched cute on forehead -->
+  <!-- Strap around head -->
+  <path d="M 92 84 C 112 78, 152 78, 172 84" fill="none" stroke="#2D3436" stroke-width="4" stroke-linecap="round"/>
+  <!-- Goggle Lenses -->
+  <rect x="108" y="72" width="20" height="16" rx="6" fill="url(#swim-goggles)" stroke="#0984E3" stroke-width="3"/>
+  <rect x="136" y="72" width="20" height="16" rx="6" fill="url(#swim-goggles)" stroke="#0984E3" stroke-width="3"/>
+  <!-- Goggle bridge -->
+  <line x1="128" y1="80" x2="136" y2="80" stroke="#2D3436" stroke-width="3"/>
+  <!-- Goggle glass shine -->
+  <line x1="112" y1="76" x2="116" y2="84" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="140" y1="76" x2="144" y2="84" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Cheerful Eyes looking forward happily -->
+  <circle cx="120" cy="106" r="4.5" fill="#2D3436"/>
+  <circle cx="121.5" cy="104.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="146" cy="106" r="4.5" fill="#2D3436"/>
+  <circle cx="147.5" cy="104.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="110" cy="116" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="156" cy="116" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Happy Breath smile -->
+  <path d="M 126 118 C 130 126, 138 126, 142 118" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Right Arm (Pushing water back) -->
+  <path d="M 166 128 C 184 136, 198 148, 204 162" fill="none" stroke="url(#swim-skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 166 128 C 184 136, 198 148, 204 162" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Body / Swimsuit (Submerged partially) -->
+  <path d="M 104 140 C 104 134, 160 134, 160 140 L 158 170 C 130 178, 110 172, 104 170 Z" fill="#FF7675" stroke="#D63031" stroke-width="5"/>
+
+  <!-- Deep Water Layer (Bottom) -->
+  <path d="M 28 174 C 58 162, 88 182, 128 170 C 168 158, 198 178, 228 166 L 228 226 C 228 230, 28 230, 28 226 Z" fill="url(#swim-water1)" opacity="0.85"/>
+
+  <!-- Foreground Wave Layer -->
+  <path d="M 24 160 C 60 148, 92 174, 132 156 C 172 140, 204 168, 232 152 L 232 228 C 232 232, 24 232, 24 228 Z" fill="url(#swim-water2)" opacity="0.9" stroke="#00CEC9" stroke-width="4"/>
+
+  <!-- Foamy wave crest lines -->
+  <path d="M 40 158 C 54 152, 70 156, 82 162" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 144 154 C 158 148, 176 150, 190 160" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

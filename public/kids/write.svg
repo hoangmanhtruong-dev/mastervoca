@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="write-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="write-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A3A22"/>
+      <stop offset="100%" stop-color="#3D2314"/>
+    </linearGradient>
+    <linearGradient id="write-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="write-pencil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="write-table" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="100%" stop-color="#A1887F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="80" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Baby Body (Leaning over table attentively) -->
+  <path d="M 68 152 C 68 214, 168 214, 168 152 Z" 
+        fill="url(#write-shirt)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Left Arm (Resting on table holding the paper down) -->
+  <path d="M 72 154 C 58 174, 68 200, 94 200" fill="none" stroke="url(#write-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 72 154 C 58 174, 68 200, 94 200" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left Hand resting on paper -->
+  <ellipse cx="94" cy="198" rx="9" ry="7" fill="url(#write-skin)" stroke="#8C5332" stroke-width="3"/>
+
+  <!-- Chubby Baby Head (Tilted slightly in concentration) -->
+  <g transform="translate(118, 92) rotate(-6)">
+    <!-- Head Base -->
+    <circle cx="0" cy="0" r="46" fill="url(#write-skin)" stroke="#8C5332" stroke-width="7"/>
+
+    <!-- Ears -->
+    <circle cx="-46" cy="4" r="8" fill="url(#write-skin)" stroke="#8C5332" stroke-width="4"/>
+    <circle cx="46" cy="4" r="8" fill="url(#write-skin)" stroke="#8C5332" stroke-width="4"/>
+
+    <!-- Hair -->
+    <path d="M -46 -8 
+             C -46 -44, -26 -50, 0 -50 
+             C 26 -50, 46 -44, 46 -8 
+             C 36 -16, 26 -12, 16 -18 
+             C 6 -24, -4 -18, -14 -20 
+             C -24 -16, -36 -18, -46 -8 Z" 
+          fill="url(#write-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Focused Attentive Eyes (Looking down at paper) -->
+    <circle cx="-16" cy="8" r="7" fill="#212121"/>
+    <circle cx="-18" cy="6" r="2.8" fill="#FFFFFF"/>
+    <circle cx="-15" cy="11" r="1.2" fill="#FFFFFF"/>
+
+    <circle cx="24" cy="8" r="7" fill="#212121"/>
+    <circle cx="22" cy="6" r="2.8" fill="#FFFFFF"/>
+    <circle cx="25" cy="11" r="1.2" fill="#FFFFFF"/>
+
+    <!-- Rosy Blush Cheeks -->
+    <circle cx="-30" cy="18" r="9" fill="#FF7675" opacity="0.6"/>
+    <circle cx="36" cy="18" r="9" fill="#FF7675" opacity="0.6"/>
+
+    <!-- Sweet Focused Smile (Determined tongue tip peeking out) -->
+    <path d="M -4 22 Q 4 30 12 22" fill="none" stroke="#8C5332" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 0 24 Q 4 30 8 24 Z" fill="#FF5252"/>
+  </g>
+
+  <!-- Desk / Table Surface (In Front) -->
+  <path d="M 44 196 L 212 196 C 218 196, 222 202, 220 208 L 216 226 C 214 228, 42 228, 40 226 L 36 208 C 34 202, 38 196, 44 196 Z" 
+        fill="url(#write-table)" stroke="#5D4037" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Sheet of Paper on Table -->
+  <path d="M 82 176 L 176 170 L 184 218 L 88 224 Z" 
+        fill="#FFFFFF" stroke="#90A4AE" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Written Pencil Scribble Doodle on Paper -->
+  <path d="M 98 190 Q 112 182 126 190 Q 140 198 152 192" 
+        fill="none" stroke="#455A64" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 102 206 Q 116 198 130 206" 
+        fill="none" stroke="#455A64" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Right Arm (Active writing position holding pencil) -->
+  <path d="M 166 156 C 182 170, 186 194, 160 198" fill="none" stroke="url(#write-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 166 156 C 182 170, 186 194, 160 198" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Yellow Pencil Held in Right Hand Writing on Paper -->
+  <g transform="translate(154, 188) rotate(-30)">
+    <!-- Pink Eraser -->
+    <path d="M -5 -36 C -5 -42, 5 -42, 5 -36 L 5 -30 L -5 -30 Z" fill="#FF80AB" stroke="#C2185B" stroke-width="1.8"/>
+    <!-- Ferrule -->
+    <rect x="-5.5" y="-30" width="11" height="6" fill="#CFD8DC" stroke="#78909C" stroke-width="1.5"/>
+    <!-- Pencil Shaft -->
+    <rect x="-5" y="-24" width="10" height="32" fill="url(#write-pencil)" stroke="#E65100" stroke-width="2"/>
+    <!-- Wood Sharpened Tip -->
+    <polygon points="-5,8 5,8 0,18" fill="#FFE0B2" stroke="#E65100" stroke-width="1.5"/>
+    <!-- Graphite Lead Tip touching paper -->
+    <polygon points="-2,14 2,14 0,18" fill="#212121"/>
+  </g>
+
+  <!-- Baby's Right Chubby Hand gripping pencil -->
+  <circle cx="152" cy="186" r="9" fill="url(#write-skin)" stroke="#8C5332" stroke-width="3"/>
+  <ellipse cx="148" cy="184" rx="4" ry="5" fill="url(#write-skin)" stroke="#8C5332" stroke-width="2"/>
+</svg>

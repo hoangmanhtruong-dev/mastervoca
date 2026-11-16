@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rock-big" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="35%" stop-color="#B0BEC5"/>
+      <stop offset="100%" stop-color="#546E7A"/>
+    </linearGradient>
+    <linearGradient id="rock-small" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="60%" stop-color="#90A4AE"/>
+      <stop offset="100%" stop-color="#455A64"/>
+    </linearGradient>
+    <linearGradient id="rock-moss" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow Base -->
+  <ellipse cx="128" cy="230" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Small Companion Rock (Right) -->
+  <g>
+    <!-- Pebble Body -->
+    <path d="M 172 222 
+             C 160 206, 164 178, 186 168 
+             C 210 158, 234 180, 232 208 
+             C 230 226, 192 230, 172 222 Z" 
+          fill="url(#rock-small)" stroke="#263238" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Small Rock Face -->
+    <circle cx="196" cy="192" r="3" fill="#263238"/>
+    <circle cx="212" cy="190" r="3" fill="#263238"/>
+    <ellipse cx="190" cy="197" rx="3.5" ry="2.5" fill="#FF8A80" opacity="0.6"/>
+    <ellipse cx="218" cy="195" rx="3.5" ry="2.5" fill="#FF8A80" opacity="0.6"/>
+    <path d="M 202 198 Q 205 202 208 198" fill="none" stroke="#263238" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Big Chubby Rock (Main Hero Boulder) -->
+  <g>
+    <!-- Boulder Body Silhouette -->
+    <path d="M 52 216 
+             C 32 176, 36 122, 68 84 
+             C 98 50, 154 48, 186 78 
+             C 216 106, 212 168, 194 212 
+             C 178 228, 72 232, 52 216 Z" 
+          fill="url(#rock-big)" stroke="#263238" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Green Moss Patch on Top of Boulder -->
+    <path d="M 86 64 
+             C 106 50, 142 50, 164 68 
+             C 174 76, 180 88, 172 96 
+             C 164 88, 154 94, 146 88 
+             C 138 96, 126 90, 118 94 
+             C 108 86, 96 92, 88 84 
+             C 80 84, 76 72, 86 64 Z" 
+          fill="url(#rock-moss)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Stone Highlight Curves -->
+    <path d="M 68 96 C 88 74, 124 68, 152 74" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="64" cy="110" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+
+    <!-- Gentle Cartoon Texture Cracks -->
+    <path d="M 72 148 L 86 156 L 82 168" fill="none" stroke="#37474F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 168 128 L 158 138 L 164 148" fill="none" stroke="#37474F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Big Sparkly Eyes -->
+    <circle cx="104" cy="142" r="7" fill="#212121"/>
+    <circle cx="102" cy="139" r="2.8" fill="#FFFFFF"/>
+    <circle cx="106" cy="144" r="1.2" fill="#FFFFFF"/>
+
+    <circle cx="146" cy="142" r="7" fill="#212121"/>
+    <circle cx="144" cy="139" r="2.8" fill="#FFFFFF"/>
+    <circle cx="148" cy="144" r="1.2" fill="#FFFFFF"/>
+
+    <!-- Rosy Blush Cheeks -->
+    <ellipse cx="90" cy="154" rx="9" ry="6" fill="#FF8A80" opacity="0.6"/>
+    <ellipse cx="160" cy="154" rx="9" ry="6" fill="#FF8A80" opacity="0.6"/>
+
+    <!-- Sweet Chubby Smile with Open Mouth & Tongue -->
+    <path d="M 116 156 Q 125 172 134 156 Z" fill="#D32F2F" stroke="#B71C1C" stroke-width="2.5"/>
+    <circle cx="125" cy="164" r="3.5" fill="#FF80AB"/>
+  </g>
+
+  <!-- Tiny pebble at bottom-left -->
+  <ellipse cx="44" cy="222" rx="9" ry="6" fill="#B0BEC5" stroke="#263238" stroke-width="2.5"/>
+</svg>

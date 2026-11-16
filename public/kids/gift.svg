@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="gift-box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="gift-lid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF7676"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="gift-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="84" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles -->
+  <path d="M 44 80 Q 44 88 52 88 Q 44 88 44 96 Q 44 88 36 88 Q 44 88 44 80 Z" fill="#FFD54F"/>
+  <path d="M 212 76 Q 212 84 220 84 Q 212 84 212 92 Q 212 84 204 84 Q 212 84 212 76 Z" fill="#FFD54F"/>
+  <circle cx="216" cy="116" r="3.5" fill="#FFE082"/>
+
+  <!-- Box Body -->
+  <rect x="56" y="112" width="144" height="104" rx="14" fill="url(#gift-box)" stroke="#8E0000" stroke-width="7"/>
+
+  <!-- Horizontal Ribbon on Box Body -->
+  <rect x="56" y="152" width="144" height="24" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="4"/>
+
+  <!-- Vertical Ribbon on Box Body -->
+  <rect x="116" y="112" width="24" height="104" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="4"/>
+
+  <!-- Box Lid -->
+  <rect x="48" y="94" width="160" height="26" rx="9" fill="url(#gift-lid)" stroke="#8E0000" stroke-width="7"/>
+
+  <!-- Vertical Ribbon on Lid -->
+  <rect x="116" y="94" width="24" height="26" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="4"/>
+
+  <!-- Big Fluffy Ribbon Bow Loops -->
+  <!-- Left Bow Loop -->
+  <path d="M 124 94 C 114 62 72 44 68 68 C 64 88 106 94 124 94 Z" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Left Bow Inner Shadow/Highlight -->
+  <path d="M 98 72 C 86 64 78 72 82 82" fill="none" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Right Bow Loop -->
+  <path d="M 132 94 C 142 62 184 44 188 68 C 192 88 150 94 132 94 Z" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Right Bow Inner Shadow/Highlight -->
+  <path d="M 158 72 C 170 64 178 72 174 82" fill="none" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Ribbon Hanging Tails -->
+  <path d="M 118 94 Q 100 114 92 136 Q 104 132 114 120 Z" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 138 94 Q 156 114 164 136 Q 152 132 142 120 Z" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bow Center Knot -->
+  <ellipse cx="128" cy="94" rx="13" ry="11" fill="url(#gift-ribbon)" stroke="#B26A00" stroke-width="5"/>
+  <ellipse cx="126" cy="92" rx="4" ry="2.5" fill="#FFF9C4"/>
+</svg>

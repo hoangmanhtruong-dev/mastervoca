@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="globe-ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90CAF9"/>
+      <stop offset="40%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="globe-land" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="50%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="globe-stand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="40%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Metal Stand Base Foot & Stem -->
+  <path d="M 122 178 L 120 206 L 136 206 L 134 178 Z" 
+        fill="url(#globe-stand)" stroke="#E65100" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="214" rx="42" ry="11" fill="url(#globe-stand)" stroke="#E65100" stroke-width="5"/>
+  <ellipse cx="128" cy="210" rx="34" ry="7" fill="#FFF9C4" opacity="0.6"/>
+
+  <!-- C-Shaped Semi-Circular Calibrated Arm (Stand Ring Behind Globe) -->
+  <path d="M 128 32 A 76 76 0 0 1 128 184" 
+        fill="none" stroke="#E65100" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 128 32 A 76 76 0 0 1 128 184" 
+        fill="none" stroke="url(#globe-stand)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Center Axis Finials (North & South Poles) -->
+  <line x1="112" y1="24" x2="144" y2="192" stroke="#E65100" stroke-width="7" stroke-linecap="round"/>
+  <line x1="112" y1="24" x2="144" y2="192" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="112" cy="24" r="5" fill="#FFA000" stroke="#E65100" stroke-width="2"/>
+  <circle cx="144" cy="192" r="5" fill="#FFA000" stroke="#E65100" stroke-width="2"/>
+
+  <!-- Main Globe Sphere Body (cx=128, cy=108, r=58) -->
+  <circle cx="128" cy="108" r="58" fill="url(#globe-ocean)" stroke="#0D47A1" stroke-width="6.5"/>
+
+  <!-- Continents / Landmasses (Green stylized chubby shapes) -->
+  <!-- Eurasia / America Landmasses -->
+  <path d="M 94 68 
+           C 112 60, 134 62, 142 72 
+           C 152 74, 158 84, 150 92 
+           C 142 96, 134 90, 126 94 
+           C 114 96, 110 108, 98 106 
+           C 88 104, 82 86, 94 68 Z" 
+        fill="url(#globe-land)" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <path d="M 104 128 
+           C 118 122, 132 126, 136 136 
+           C 140 148, 128 158, 118 156 
+           C 106 154, 98 140, 104 128 Z" 
+        fill="url(#globe-land)" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <path d="M 154 116 
+           C 168 112, 178 120, 176 132 
+           C 172 142, 160 142, 154 134 
+           C 150 126, 150 120, 154 116 Z" 
+        fill="url(#globe-land)" stroke="#1B5E20" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Sphere Glossy Highlight -->
+  <path d="M 88 80 A 52 52 0 0 1 156 64" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="84" cy="92" r="3.5" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Cute Friendly Globe Face -->
+  <!-- Eyes -->
+  <circle cx="112" cy="110" r="6" fill="#212121"/>
+  <circle cx="110" cy="108" r="2.2" fill="#FFFFFF"/>
+  <circle cx="144" cy="110" r="6" fill="#212121"/>
+  <circle cx="142" cy="108" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="102" cy="120" rx="6.5" ry="4" fill="#FF8A80" opacity="0.7"/>
+  <ellipse cx="154" cy="120" rx="6.5" ry="4" fill="#FF8A80" opacity="0.7"/>
+
+  <!-- Cheerful Smile -->
+  <path d="M 122 120 Q 128 128 134 120" fill="none" stroke="#212121" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,307 @@
+/* Hiệu ứng chuyên biệt cho trò Cứu khinh khí cầu (BalloonRescueGame) */
+
+/* Lắc lư tự nhiên của khinh khí cầu theo luồng gió */
+@keyframes bl-sway {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(3.5px) rotate(1deg);
+  }
+  75% {
+    transform: translateX(-3.5px) rotate(-1deg);
+  }
+}
+
+.bl-balloon-sway {
+  animation: bl-sway 4.8s ease-in-out infinite;
+  transform-origin: 175px 145px;
+}
+
+/* Rung giỏ và khí cầu khi bóng nổ */
+@keyframes bl-basket-shake-anim {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 3px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-3px, 2px); }
+  80% { transform: translate(3px, -1px); }
+}
+
+.bl-basket-shake {
+  animation: bl-basket-shake-anim 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Rơi chạm bãi gai: va chạm, nảy nhẹ rồi dừng */
+@keyframes bl-crash-impact {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(118px); }
+  55% { transform: translateY(105px) rotate(-2deg); }
+  70% { transform: translateY(115px) rotate(1.5deg); }
+  85% { transform: translateY(112px) rotate(-0.5deg); }
+  100% { transform: translateY(115px) rotate(0deg); }
+}
+
+.bl-basket-crash {
+  animation: bl-crash-impact 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Bay vọt lên trời khi thắng */
+@keyframes bl-soar-up {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(10px) scale(0.98); }
+  100% { transform: translateY(-130px) scale(1.05); }
+}
+
+.bl-balloon-soar {
+  animation: bl-soar-up 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-basket-bounce {
+  animation: bl-basket-bounce-anim 1.2s ease-in-out infinite;
+}
+
+@keyframes bl-basket-bounce-anim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Hiệu ứng bóng nổ co nhỏ nhanh */
+@keyframes bl-pop-anim {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.22);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.bl-balloon-popped {
+  animation: bl-pop-anim 0.35s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+
+/* Mảnh vỡ bóng nổ văng ra 8 hướng */
+@keyframes bl-shard-anim {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(0.2) rotate(var(--srot));
+  }
+}
+
+.bl-shard {
+  animation: bl-shard-anim 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  transform-origin: center;
+}
+
+/* Tia mảnh toả ra khi nổ */
+@keyframes bl-burst-ray-anim {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.bl-burst-ray {
+  animation: bl-burst-ray-anim 0.45s ease-out forwards;
+  transform-origin: center;
+}
+
+/* Đầu đốt lửa bập bùng */
+@keyframes bl-flame-anim {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.25) scaleX(0.92);
+    opacity: 1;
+  }
+}
+
+.bl-flame {
+  animation: bl-flame-anim 0.28s ease-in-out infinite alternate;
+  transform-origin: 175px 126px;
+}
+
+/* Mây hoàng hôn trôi parallax */
+@keyframes bl-cloud-far-drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(18px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes bl-cloud-mid-drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-24px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes bl-cloud-front-drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(30px); }
+  100% { transform: translateX(0); }
+}
+
+.bl-cloud-far { animation: bl-cloud-far-drift 26s ease-in-out infinite; }
+.bl-cloud-mid { animation: bl-cloud-mid-drift 18s ease-in-out infinite; }
+.bl-cloud-front { animation: bl-cloud-front-drift 12s ease-in-out infinite; }
+
+/* Sao lấp lánh lúc hoàng hôn */
+@keyframes bl-star-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.3); }
+}
+
+.bl-star-1 { animation: bl-star-twinkle 2.5s ease-in-out infinite; }
+.bl-star-2 { animation: bl-star-twinkle 3.2s ease-in-out infinite 0.7s; }
+.bl-star-3 { animation: bl-star-twinkle 2.8s ease-in-out infinite 1.4s; }
+.bl-star-4 { animation: bl-star-twinkle 3.6s ease-in-out infinite 0.4s; }
+.bl-star-5 { animation: bl-star-twinkle 4.1s ease-in-out infinite 1.9s; }
+
+/* Thước đo độ cao: cảnh báo nhấp nháy khi nguy hiểm */
+@keyframes bl-gauge-pulse-anim {
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2px #ef4444); }
+  50% { opacity: 1; filter: drop-shadow(0 0 7px #ef4444); }
+}
+
+.bl-gauge-danger {
+  animation: bl-gauge-pulse-anim 0.8s ease-in-out infinite;
+}
+
+/* Ô chữ kính lật 3D */
+@keyframes bl-letter-flip-in {
+  0% {
+    transform: perspective(500px) rotateY(90deg) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: perspective(500px) rotateY(-10deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(500px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.bl-flip {
+  animation: bl-letter-flip-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Phím ảo hiệu ứng */
+@keyframes bl-key-pulse {
+  0% { transform: scale(0.94); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.bl-key-hit {
+  animation: bl-key-pulse 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bl-key-shake-anim {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.bl-key-miss {
+  animation: bl-key-shake-anim 0.35s ease-in-out;
+}
+
+@keyframes bl-key-repeat-anim {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; filter: brightness(1.3); }
+}
+
+.bl-key-repeat {
+  animation: bl-key-repeat-anim 0.3s ease-out;
+}
+
+/* Pháo hoa nổ khi thắng */
+@keyframes bl-firework-burst-anim {
+  0% {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.bl-firework {
+  animation: bl-firework-burst-anim 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  transform-origin: center;
+}
+
+/* Pháo giấy confetti */
+.bl-confetti {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: 7px;
+  height: 11px;
+  background-color: var(--color);
+  border-radius: 2px;
+  opacity: 0.95;
+  transform: rotate(var(--rot));
+  animation: bl-confetti-drop var(--duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay) forwards;
+}
+
+@keyframes bl-confetti-drop {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.7);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(270px) rotate(720deg) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Giảm chuyển động cho người dùng cần trợ năng */
+@media (prefers-reduced-motion: reduce) {
+  .bl-balloon-sway,
+  .bl-basket-shake,
+  .bl-basket-crash,
+  .bl-balloon-soar,
+  .bl-basket-bounce,
+  .bl-star-1,
+  .bl-star-2,
+  .bl-star-3,
+  .bl-star-4,
+  .bl-star-5,
+  .bl-cloud-far,
+  .bl-cloud-mid,
+  .bl-cloud-front,
+  .bl-flame,
+  .bl-gauge-danger,
+  .bl-flip,
+  .bl-key-hit,
+  .bl-key-miss,
+  .bl-key-repeat,
+  .bl-firework,
+  .bl-confetti {
+    animation: none !important;
+  }
+}

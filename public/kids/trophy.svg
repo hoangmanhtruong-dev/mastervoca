@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="trophy-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="35%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="trophy-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="trophy-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="trophy-plate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Left Handle (Ear) -->
+  <path d="M 80 72 
+           C 38 72 36 130 78 140 
+           L 82 126 
+           C 56 120 56 86 82 86 Z" 
+        fill="url(#trophy-handle)" stroke="#E65100" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Right Handle (Ear) -->
+  <path d="M 176 72 
+           C 218 72 220 130 178 140 
+           L 174 126 
+           C 200 120 200 86 174 86 Z" 
+        fill="url(#trophy-handle)" stroke="#E65100" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Trophy Stem / Neck -->
+  <path d="M 116 156 L 114 178 L 142 178 L 140 156 Z" fill="url(#trophy-gold)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="180" rx="22" ry="7" fill="url(#trophy-gold)" stroke="#E65100" stroke-width="4"/>
+
+  <!-- Trophy Base (Pedestal) -->
+  <path d="M 88 186 L 168 186 L 174 220 L 82 220 Z" fill="url(#trophy-base)" stroke="#271202" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Gold Plaque on base -->
+  <rect x="100" y="194" width="56" height="18" rx="4" fill="url(#trophy-plate)" stroke="#E65100" stroke-width="2.5"/>
+  <circle cx="106" cy="203" r="1.5" fill="#BF360C"/>
+  <circle cx="150" cy="203" r="1.5" fill="#BF360C"/>
+
+  <!-- Trophy Main Chalice / Cup Body -->
+  <path d="M 72 48 
+           L 184 48 
+           L 180 94 
+           C 176 134 154 158 128 158 
+           C 102 158 80 134 76 94 Z" 
+        fill="url(#trophy-gold)" stroke="#E65100" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top Rim of Cup -->
+  <ellipse cx="128" cy="48" rx="56" ry="14" fill="url(#trophy-gold)" stroke="#E65100" stroke-width="5"/>
+  <ellipse cx="128" cy="48" rx="46" ry="9" fill="#FFA000"/>
+
+  <!-- Cup Highlight Edge -->
+  <path d="M 88 70 C 86 98 94 130 114 148" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Star on Cup Center -->
+  <polygon points="128,82 133,96 148,96 136,105 140,119 128,111 116,119 120,105 108,96 123,96" 
+           fill="#FFF9C4" stroke="#FFA000" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Sparkles -->
+  <path d="M 216 46 L 219 54 L 227 57 L 219 60 L 216 68 L 213 60 L 205 57 L 213 54 Z" fill="#FFD54F"/>
+  <path d="M 44 46 L 46 50 L 50 52 L 46 54 L 44 58 L 42 54 L 38 52 L 42 50 Z" fill="#FFD54F"/>
+</svg>

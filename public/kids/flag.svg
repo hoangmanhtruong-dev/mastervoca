@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="flag-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="35%" stop-color="#FF1744"/>
+      <stop offset="70%" stop-color="#D50000"/>
+      <stop offset="100%" stop-color="#990000"/>
+    </linearGradient>
+    <linearGradient id="flag-pole" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="40%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="flag-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="flag-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90A4AE"/>
+      <stop offset="100%" stop-color="#546E7A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under base and flag -->
+  <ellipse cx="118" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Wind Gust Motion Trails -->
+  <path d="M 44 80 C 58 74 72 82 82 80" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 184 26 C 204 20 224 28 238 24" fill="none" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 194 168 C 210 162 226 170 238 166" fill="none" stroke="#90CAF9" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Flagpole Stand (Base) -->
+  <ellipse cx="78" cy="222" rx="36" ry="9" fill="url(#flag-base)" stroke="#37474F" stroke-width="4"/>
+  <ellipse cx="78" cy="216" rx="22" ry="6" fill="#B0BEC5" stroke="#37474F" stroke-width="3.5"/>
+
+  <!-- Flagpole (Mast) -->
+  <rect x="74" y="32" width="8" height="184" rx="4" fill="url(#flag-pole)" stroke="#37474F" stroke-width="4"/>
+
+  <!-- Golden Finial Ball on Top -->
+  <circle cx="78" cy="28" r="12" fill="url(#flag-gold)" stroke="#B8860B" stroke-width="3.5"/>
+  <circle cx="75" cy="24" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Flag Mounting Rings and Rope -->
+  <line x1="82" y1="46" x2="82" y2="216" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <circle cx="78" cy="46" r="6" fill="none" stroke="#FFA000" stroke-width="3"/>
+  <circle cx="78" cy="140" r="6" fill="none" stroke="#FFA000" stroke-width="3"/>
+
+  <!-- Main Red Flag Body (Waving in the wind) -->
+  <path d="M 80 44 
+           C 112 30, 138 60, 168 46 
+           C 190 38, 206 44, 222 46 
+           L 216 144 
+           C 200 142, 184 136, 168 144 
+           C 138 158, 112 128, 80 142 Z" 
+        fill="url(#flag-red)" stroke="#880E4F" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- 3D Wave Shadow Valley (Fold Shading) -->
+  <path d="M 126 44 
+           C 144 58, 154 56, 168 46 
+           L 168 144 
+           C 154 154, 144 156, 126 142 Z" 
+        fill="#4A0000" opacity="0.25"/>
+
+  <!-- 3D Wave Crest Highlights (Fold Lighting) -->
+  <path d="M 92 40 C 108 34 118 38 126 44" 
+        fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 92 136 C 108 130 118 134 126 140" 
+        fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+
+  <path d="M 176 43 C 192 38, 202 42, 212 45" 
+        fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 176 141 C 192 136, 202 140, 212 143" 
+        fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Flag Pole Sleeve Reinforcement (Left Rim) -->
+  <path d="M 80 44 L 88 43 L 88 143 L 80 142 Z" fill="#D50000" stroke="#880E4F" stroke-width="2"/>
+</svg>

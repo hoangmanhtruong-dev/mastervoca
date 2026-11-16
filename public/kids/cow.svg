@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cow-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDEDF0"/>
+    </linearGradient>
+    <linearGradient id="cow-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCCD5"/>
+      <stop offset="100%" stop-color="#FFA8BA"/>
+    </linearGradient>
+    <linearGradient id="cow-horn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0A96D"/>
+      <stop offset="100%" stop-color="#B87333"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tail -->
+  <path d="M175 160 C205 165 215 185 208 202" stroke="#2B2B2B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="206" cy="204" rx="7" ry="10" fill="#2B2B2B"/>
+
+  <!-- Body -->
+  <path d="M78 140 C78 120 178 120 178 140 C184 175 184 198 174 218 C150 224 106 224 82 218 C72 198 72 175 78 140 Z" fill="url(#cow-body)" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Cow Spots on Body -->
+  <path d="M82 152 C95 152 105 165 98 180 C90 192 78 188 78 175 Z" fill="#2B2B2B"/>
+  <path d="M152 165 C170 162 178 175 174 190 C168 198 152 196 148 182 Z" fill="#2B2B2B"/>
+
+  <!-- Legs -->
+  <rect x="94" y="180" width="22" height="42" rx="10" fill="url(#cow-body)" stroke="#2B2B2B" stroke-width="5"/>
+  <path d="M94 212 L116 212 L116 222 L94 222 Z" fill="#2B2B2B"/>
+
+  <rect x="140" y="180" width="22" height="42" rx="10" fill="url(#cow-body)" stroke="#2B2B2B" stroke-width="5"/>
+  <path d="M140 212 L162 212 L162 222 L140 222 Z" fill="#2B2B2B"/>
+
+  <!-- Horns -->
+  <path d="M96 64 C92 46 80 44 76 48 C76 56 86 66 94 70 Z" fill="url(#cow-horn)" stroke="#663E14" stroke-width="3"/>
+  <path d="M160 64 C164 46 176 44 180 48 C180 56 170 66 162 70 Z" fill="url(#cow-horn)" stroke="#663E14" stroke-width="3"/>
+
+  <!-- Ears -->
+  <path d="M72 82 C48 76 42 98 56 106 C66 110 76 98 76 90 Z" fill="url(#cow-body)" stroke="#2B2B2B" stroke-width="4.5"/>
+  <path d="M68 86 C55 82 50 95 58 100 C64 102 70 95 70 90 Z" fill="#FFA8BA"/>
+
+  <path d="M184 82 C208 76 214 98 200 106 C190 110 180 98 180 90 Z" fill="url(#cow-body)" stroke="#2B2B2B" stroke-width="4.5"/>
+  <path d="M188 86 C201 82 206 95 198 100 C192 102 186 95 186 90 Z" fill="#FFA8BA"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="98" rx="55" ry="46" fill="url(#cow-body)" stroke="#2B2B2B" stroke-width="5"/>
+
+  <!-- Eye Patch (Black Spot over right eye) -->
+  <path d="M142 74 C165 72 175 88 170 108 C160 118 140 112 136 98 Z" fill="#2B2B2B"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="92" r="7" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="89.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="150" cy="92" r="7" fill="#FFFFFF"/>
+  <circle cx="150" cy="92" r="6" fill="#1A1A1A"/>
+  <circle cx="152" cy="89.5" r="2.3" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="90" cy="110" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="166" cy="110" r="7" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="125" rx="34" ry="22" fill="url(#cow-muzzle)" stroke="#D4738C" stroke-width="4"/>
+  <!-- Nostrils -->
+  <ellipse cx="116" cy="120" rx="4.5" ry="6" fill="#7A3648"/>
+  <ellipse cx="140" cy="120" rx="4.5" ry="6" fill="#7A3648"/>
+  <!-- Smile -->
+  <path d="M120 134 Q128 140 136 134" stroke="#7A3648" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Bell -->
+  <polygon points="122,154 134,154 138,168 118,168" fill="#FFD700" stroke="#B8860B" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="128" cy="168" r="3" fill="#B8860B"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="corn-cob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="45%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="corn-husk-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="60%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="corn-husk-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="60%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="55" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Corn Silk (Tassels on top) -->
+  <g stroke="#8D6E63" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M120 58 Q115 42 110 32"/>
+    <path d="M125 54 Q124 38 122 28"/>
+    <path d="M130 54 Q132 38 135 28"/>
+    <path d="M136 58 Q142 42 148 34"/>
+  </g>
+
+  <!-- Central Corn Cob -->
+  <path d="M102 62 C102 52 154 52 154 62 C162 95 165 155 152 205 C142 220 114 220 104 205 C91 155 94 95 102 62 Z" fill="url(#corn-cob)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Corn Kernels Grid -->
+  <g stroke="#E65100" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.65">
+    <!-- Horizontal row arcs -->
+    <path d="M106 78 Q128 84 150 78"/>
+    <path d="M103 98 Q128 105 153 98"/>
+    <path d="M101 118 Q128 126 155 118"/>
+    <path d="M100 138 Q128 147 156 138"/>
+    <path d="M101 158 Q128 167 155 158"/>
+    <path d="M104 178 Q128 186 152 178"/>
+    <path d="M108 196 Q128 202 148 196"/>
+
+    <!-- Vertical dividers -->
+    <path d="M116 68 Q115 130 116 200"/>
+    <path d="M128 64 Q128 130 128 204"/>
+    <path d="M140 68 Q141 130 140 200"/>
+  </g>
+
+  <!-- Left Husk (Peeled open) -->
+  <path d="M112 215 C95 210 65 175 52 135 C42 105 48 85 58 74 C58 95 72 132 94 165 C102 178 108 200 112 215 Z" fill="url(#corn-husk-l)" stroke="#2E7D32" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Husk (Peeled open) -->
+  <path d="M144 215 C161 210 191 175 204 135 C214 105 208 85 198 74 C198 95 184 132 162 165 C154 178 148 200 144 215 Z" fill="url(#corn-husk-r)" stroke="#2E7D32" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Stem at bottom -->
+  <path d="M122 218 L122 230 C122 234 134 234 134 230 L134 218 Z" fill="#81C784" stroke="#2E7D32" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Cute Face -->
+  <circle cx="116" cy="132" r="4.5" fill="#3E2723"/>
+  <circle cx="117.5" cy="130.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="140" cy="132" r="4.5" fill="#3E2723"/>
+  <circle cx="141.5" cy="130.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 137 Q128 142 132 137" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="109" cy="137" rx="5" ry="3.5" fill="#FF7043" opacity="0.5"/>
+  <ellipse cx="147" cy="137" rx="5" ry="3.5" fill="#FF7043" opacity="0.5"/>
+</svg>

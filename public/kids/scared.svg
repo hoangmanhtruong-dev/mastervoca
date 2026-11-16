@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="scared-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="scared-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="scared-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Shivering fear vibration lines around head -->
+  <path d="M 48 88 L 44 94 L 48 100" fill="none" stroke="#6C5CE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 90 L 34 96 L 38 102" fill="none" stroke="#6C5CE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 208 88 L 212 94 L 208 100" fill="none" stroke="#6C5CE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 218 90 L 222 96 L 218 102" fill="none" stroke="#6C5CE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Body / Shoulders -->
+  <path d="M 88 174 C 88 164, 168 164, 168 174 L 178 220 L 78 220 Z" fill="url(#scared-shirt)" stroke="#4834D4" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Hands held up to cheeks in shock/fright (Munch's The Scream pose for kids) -->
+  <circle cx="78" cy="142" r="11" fill="url(#scared-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="178" cy="142" r="11" fill="url(#scared-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="118" y="152" width="20" height="20" rx="4" fill="url(#scared-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="110" r="54" fill="url(#scared-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Pale Blue Fear Tone on top forehead -->
+  <path d="M 86 86 C 88 64, 110 58, 128 58 C 146 58, 168 64, 170 86 C 152 92, 104 92, 86 86 Z" fill="#74B9FF" opacity="0.45"/>
+  <!-- Vertical fear stress hatch marks on forehead -->
+  <line x1="114" y1="68" x2="114" y2="82" stroke="#0984E3" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="124" y1="66" x2="124" y2="84" stroke="#0984E3" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="134" y1="66" x2="134" y2="84" stroke="#0984E3" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="142" y1="68" x2="142" y2="82" stroke="#0984E3" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Hair -->
+  <path d="M 76 104 C 76 54, 102 46, 128 46 C 154 46, 180 54, 180 104 C 172 80, 150 76, 128 76 C 106 76, 84 80, 76 104 Z" fill="url(#scared-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="114" r="10" fill="url(#scared-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="114" r="10" fill="url(#scared-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- High Anxious Wavy Eyebrows -->
+  <path d="M 96 90 Q 106 82 118 88" fill="none" stroke="#3D2314" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 160 90 Q 150 82 138 88" fill="none" stroke="#3D2314" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Wide Scared Eyes with Tiny Trembling Pupils -->
+  <!-- Left Eye -->
+  <circle cx="108" cy="112" r="13" fill="#FFFFFF" stroke="#8C5332" stroke-width="3"/>
+  <circle cx="108" cy="112" r="4.5" fill="#2D3436"/>
+  <circle cx="106.5" cy="110.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Right Eye -->
+  <circle cx="148" cy="112" r="13" fill="#FFFFFF" stroke="#8C5332" stroke-width="3"/>
+  <circle cx="148" cy="112" r="4.5" fill="#2D3436"/>
+  <circle cx="146.5" cy="110.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Pale blue fear cheeks -->
+  <circle cx="94" cy="128" r="8" fill="#74B9FF" opacity="0.35"/>
+  <circle cx="162" cy="128" r="8" fill="#74B9FF" opacity="0.35"/>
+
+  <!-- Wavy Trembling Scared Mouth (Chattering teeth / scared wave) -->
+  <path d="M 112 140 Q 118 134 124 140 Q 130 146 136 140 Q 142 134 146 140" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Sweat drop from fear -->
+  <path d="M 166 94 C 162 100, 162 108, 166 108 C 170 108, 172 100, 166 94 Z" fill="#74B9FF"/>
+</svg>

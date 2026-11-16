@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cup-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00ACC1"/>
+    </linearGradient>
+    <linearGradient id="cup-tea" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="cup-saucer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#4DD0E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="94" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Steam rising from hot cup -->
+  <path d="M 104 68 Q 96 50 106 34" fill="none" stroke="#80DEEA" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 128 64 Q 138 46 126 30" fill="none" stroke="#80DEEA" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 152 68 Q 144 50 154 34" fill="none" stroke="#80DEEA" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Saucer (Under Cup) -->
+  <ellipse cx="128" cy="204" rx="90" ry="22" fill="url(#cup-saucer)" stroke="#00838F" stroke-width="6"/>
+  <ellipse cx="128" cy="202" rx="72" ry="14" fill="#E0F7FA"/>
+
+  <!-- Cup Handle (Right side) -->
+  <path d="M 166 114 C 210 114 212 172 162 174" fill="none" stroke="#00838F" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 166 114 C 204 114 206 172 162 174" fill="none" stroke="url(#cup-body)" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Cup Main Body -->
+  <path d="M 62 104 C 62 178 92 198 128 198 C 164 198 194 178 194 104 Z" fill="url(#cup-body)" stroke="#00838F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cup Rim Inner Opening (Tea Surface) -->
+  <ellipse cx="128" cy="104" rx="66" ry="18" fill="url(#cup-tea)" stroke="#00838F" stroke-width="5"/>
+  <ellipse cx="128" cy="104" rx="54" ry="12" fill="#FFE082" opacity="0.4"/>
+
+  <!-- Cup Body Highlight Curve -->
+  <path d="M 76 122 C 72 152 90 178 108 186" fill="none" stroke="#E0F7FA" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute Polka Dots on Cup Body -->
+  <circle cx="102" cy="142" r="6" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="140" cy="148" r="6" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="122" cy="172" r="5" fill="#FFFFFF" opacity="0.8"/>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="santa-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="50%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="santa-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="santa-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Red Coat Body at bottom -->
+  <path d="M 64 220 
+           L 192 220 
+           C 188 184 178 168 158 164 
+           L 98 164 
+           C 78 168 68 184 64 220 Z" 
+        fill="url(#santa-red)" stroke="#7F0000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Fluffy White Fur Collar on Coat -->
+  <ellipse cx="128" cy="208" rx="36" ry="12" fill="url(#santa-white)" stroke="#B0BEC5" stroke-width="3"/>
+
+  <!-- Big Fluffy White Beard (Back layer) -->
+  <path d="M 68 116 
+           C 50 140 54 186 92 208 
+           C 114 220 142 220 164 208 
+           C 202 186 206 140 188 116 
+           C 188 130 180 144 170 144 
+           C 162 144 158 136 150 136 
+           C 142 136 138 144 128 144 
+           C 118 144 114 136 106 136 
+           C 98 136 94 144 86 144 
+           C 76 144 68 130 68 116 Z" 
+        fill="url(#santa-white)" stroke="#B0BEC5" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Santa Face -->
+  <ellipse cx="128" cy="108" rx="46" ry="34" fill="url(#santa-skin)" stroke="#D84315" stroke-width="4.5"/>
+
+  <!-- Rosy Red Cheeks -->
+  <circle cx="98" cy="116" r="9" fill="#FF8A80" opacity="0.6"/>
+  <circle cx="158" cy="116" r="9" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Santa Eyes (Big twinkle black eyes) -->
+  <circle cx="106" cy="104" r="6" fill="#212121"/>
+  <circle cx="108" cy="102" r="2.2" fill="#FFFFFF"/>
+  <circle cx="150" cy="104" r="6" fill="#212121"/>
+  <circle cx="152" cy="102" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Bushy White Eyebrows -->
+  <path d="M 96 92 Q 106 86 116 92" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 140 92 Q 150 86 160 92" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Big Red Nose -->
+  <ellipse cx="128" cy="114" rx="10" ry="8" fill="#FF5252" stroke="#C62828" stroke-width="2.5"/>
+  <circle cx="125" cy="112" r="2" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Big White Fluffy Mustache -->
+  <!-- Left mustache curl -->
+  <path d="M 128 118 
+           C 112 114 90 114 80 126 
+           C 86 136 106 138 128 126 Z" 
+        fill="url(#santa-white)" stroke="#B0BEC5" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Right mustache curl -->
+  <path d="M 128 118 
+           C 144 114 166 114 176 126 
+           C 170 136 150 138 128 126 Z" 
+        fill="url(#santa-white)" stroke="#B0BEC5" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Cheerful Open Mouth under mustache -->
+  <path d="M 120 126 C 120 136 136 136 136 126 Z" fill="#C62828"/>
+  <path d="M 123 131 C 126 134 130 134 133 131" fill="none" stroke="#FF8A80" stroke-width="2"/>
+
+  <!-- Santa Hat (Curving to the right) -->
+  <!-- Hat Base / Body -->
+  <path d="M 80 82 
+           C 80 40 130 26 168 34 
+           C 192 40 216 66 216 98 
+           C 216 116 204 126 196 126 
+           C 188 126 186 114 186 100 
+           C 186 64 160 52 136 50 
+           C 106 50 86 64 80 82 Z" 
+        fill="url(#santa-red)" stroke="#7F0000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Fluffy White Fur Brim on Hat -->
+  <rect x="74" y="74" width="108" height="20" rx="10" fill="url(#santa-white)" stroke="#B0BEC5" stroke-width="4"/>
+
+  <!-- Fluffy White Pompom on Hat Tip -->
+  <circle cx="196" cy="132" r="14" fill="url(#santa-white)" stroke="#B0BEC5" stroke-width="3.5"/>
+
+  <!-- Sparkles -->
+  <path d="M 44 60 L 46 64 L 50 66 L 46 68 L 44 72 L 42 68 L 38 66 L 42 64 Z" fill="#FFD54F"/>
+</svg>

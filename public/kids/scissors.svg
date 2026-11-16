@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="scissors-blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </linearGradient>
+    <linearGradient id="scissors-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="40%" stop-color="#FF5722"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Paper Confetti Snips (Snipped Craft Paper Floating Around) -->
+  <polygon points="46,68 58,62 52,78" fill="#42A5F5" stroke="#1E88E5" stroke-width="1.5"/>
+  <polygon points="206,72 218,80 204,90" fill="#FFEE58" stroke="#FBC02D" stroke-width="1.5"/>
+  <polygon points="196,152 210,154 202,166" fill="#FF80AB" stroke="#E91E63" stroke-width="1.5"/>
+  <circle cx="50" cy="144" r="3.5" fill="#66BB6A"/>
+
+  <!-- Left Blade (Pointing to top-right) -->
+  <path d="M 120 128 L 84 148 L 168 44 C 176 36, 186 44, 182 54 L 132 136 Z" 
+        fill="url(#scissors-blade)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cutting edge line -->
+  <line x1="94" y1="142" x2="174" y2="44" stroke="#78909C" stroke-width="2.5"/>
+
+  <!-- Right Blade (Pointing to top-left) -->
+  <path d="M 136 128 L 172 148 L 88 44 C 80 36, 70 44, 74 54 L 124 136 Z" 
+        fill="url(#scissors-blade)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cutting edge line -->
+  <line x1="162" y1="142" x2="82" y2="44" stroke="#78909C" stroke-width="2.5"/>
+
+  <!-- Center Pivot Screw / Rivet -->
+  <circle cx="128" cy="132" r="9" fill="#CFD8DC" stroke="#37474F" stroke-width="3"/>
+  <circle cx="128" cy="132" r="3.5" fill="#546E7A"/>
+
+  <!-- Left Finger Handle Loop -->
+  <g>
+    <!-- Outer Loop -->
+    <path d="M 112 144 C 92 152, 60 162, 54 186 C 48 210, 72 226, 96 220 C 118 214, 126 186, 116 160 Z" 
+          fill="url(#scissors-handle)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Inner Finger Hole -->
+    <ellipse cx="86" cy="194" rx="18" ry="14" fill="#FFFFFF" stroke="#BF360C" stroke-width="4"/>
+    <!-- Handle Highlight -->
+    <path d="M 64 180 C 66 168, 80 162, 94 160" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Right Thumb Handle Loop -->
+  <g>
+    <!-- Outer Loop -->
+    <path d="M 144 144 C 164 152, 196 162, 202 186 C 208 210, 184 226, 160 220 C 138 214, 130 186, 140 160 Z" 
+          fill="url(#scissors-handle)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Inner Thumb Hole -->
+    <ellipse cx="170" cy="194" rx="18" ry="14" fill="#FFFFFF" stroke="#BF360C" stroke-width="4"/>
+    <!-- Handle Highlight -->
+    <path d="M 192 180 C 190 168, 176 162, 162 160" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

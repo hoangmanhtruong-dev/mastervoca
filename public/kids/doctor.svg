@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="doctor-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="doctor-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="doctor-coat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="doctor-scrubs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81ECEC"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Pants & Shoes -->
+  <path d="M 104 182 L 100 216 L 122 216 L 128 196 L 134 216 L 156 216 L 152 182 Z" fill="#636E72" stroke="#2D3436" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="220" rx="14" ry="6" fill="#2D3436"/>
+  <ellipse cx="146" cy="220" rx="14" ry="6" fill="#2D3436"/>
+
+  <!-- Doctor White Coat & Scrubs -->
+  <path d="M 96 138 L 92 192 L 164 192 L 160 138 Z" fill="url(#doctor-coat)" stroke="#94A3B8" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Teal scrubs shirt visible in V-neck opening -->
+  <polygon points="114,138 128,168 142,138" fill="url(#doctor-scrubs)" stroke="#009688" stroke-width="3"/>
+  <!-- Coat pocket with medical pen and red cross badge -->
+  <rect x="138" y="162" width="16" height="18" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="144" y="168" width="4" height="8" rx="1" fill="#E74C3C"/>
+  <rect x="142" y="170" width="8" height="4" rx="1" fill="#E74C3C"/>
+
+  <!-- Stethoscope around neck -->
+  <!-- Tubing loop hanging down chest -->
+  <path d="M 112 142 C 112 170, 144 170, 144 142" fill="none" stroke="#0984E3" stroke-width="5" stroke-linecap="round"/>
+  <!-- Stethoscope chest piece (Resonator bell) -->
+  <line x1="128" y1="164" x2="128" y2="176" stroke="#0984E3" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="128" cy="180" r="7" fill="#BDC3C7" stroke="#2D3436" stroke-width="2.5"/>
+  <circle cx="128" cy="180" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Left Arm (Holding clipboard or resting) -->
+  <path d="M 96 144 C 84 158, 86 174, 96 186" fill="none" stroke="url(#doctor-coat)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 96 144 C 84 158, 86 174, 96 186" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="96" cy="188" r="7" fill="url(#doctor-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm (Holding clipboard) -->
+  <path d="M 160 144 C 172 158, 172 172, 162 184" fill="none" stroke="url(#doctor-coat)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 160 144 C 172 158, 172 172, 162 184" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Clipboard held in right hand -->
+  <rect x="156" y="164" width="22" height="30" rx="3" fill="#D7A15C" stroke="#873600" stroke-width="3"/>
+  <rect x="160" y="170" width="14" height="20" rx="2" fill="#FFFFFF"/>
+  <line x1="163" y1="174" x2="171" y2="174" stroke="#7F8C8D" stroke-width="1.5"/>
+  <line x1="163" y1="178" x2="171" y2="178" stroke="#7F8C8D" stroke-width="1.5"/>
+  <rect x="163" y="162" width="8" height="4" rx="1" fill="#7F8C8D"/>
+
+  <!-- Neck -->
+  <rect x="120" y="124" width="16" height="16" rx="4" fill="url(#doctor-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="92" r="38" fill="url(#doctor-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 90 90 C 90 54, 110 48, 128 48 C 146 48, 166 54, 166 90 C 160 72, 144 70, 128 70 C 112 70, 96 72, 90 90 Z" fill="url(#doctor-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Head Mirror / Reflector band on forehead -->
+  <path d="M 90 74 C 114 66, 142 66, 166 74" fill="none" stroke="#7F8C8D" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="112" cy="68" r="8.5" fill="#ECF0F1" stroke="#2D3436" stroke-width="3"/>
+  <circle cx="112" cy="68" r="3" fill="#BDC3C7"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="94" r="7" fill="url(#doctor-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="94" r="7" fill="url(#doctor-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Kind Reassuring Eyes -->
+  <circle cx="114" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="115.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="143.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="104" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Friendly Doctor Smile -->
+  <path d="M 120 104 C 124 112, 132 112, 136 104" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

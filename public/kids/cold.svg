@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cold-ice" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="50%" stop-color="#80DEEA"/>
+      <stop offset="100%" stop-color="#0097A7"/>
+    </linearGradient>
+    <linearGradient id="cold-snow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E1F5FE"/>
+    </linearGradient>
+    <linearGradient id="cold-frost" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#4DD0E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Cold Vapor / Frost Wisps around -->
+  <path d="M 44 140 C 34 130 36 116 48 114" fill="none" stroke="#80DEEA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 38 160 C 26 152 26 138 38 132" fill="none" stroke="#80DEEA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 212 140 C 222 130 220 116 208 114" fill="none" stroke="#80DEEA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 218 160 C 230 152 230 138 218 132" fill="none" stroke="#80DEEA" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Shivering action lines -->
+  <path d="M 64 96 L 56 102" stroke="#00BCD4" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 192 96 L 200 102" stroke="#00BCD4" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Main Ice Cube Body (Rounded Square) -->
+  <rect x="74" y="96" width="108" height="108" rx="26" fill="url(#cold-ice)" stroke="#006064" stroke-width="6"/>
+
+  <!-- Ice Facet / Inner Glow -->
+  <path d="M 94 104 L 162 104 C 172 104 174 112 174 120 L 174 180" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Snow Cap on top of Ice Cube -->
+  <path d="M 74 118 
+           C 74 102 86 94 100 94 
+           L 156 94 
+           C 170 94 182 102 182 118 
+           C 182 126 174 130 166 124 
+           C 158 118 150 128 142 122 
+           C 134 116 126 126 118 120 
+           C 110 116 102 126 94 122 
+           C 86 118 74 128 74 118 Z" 
+        fill="url(#cold-snow)" stroke="#006064" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Cute Shivering Face -->
+  <!-- Eyes (shivering closed squinting > <) -->
+  <path d="M 100 144 L 108 149 L 100 154" fill="none" stroke="#006064" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 156 144 L 148 149 L 156 154" fill="none" stroke="#006064" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Chilly Purple Cheeks -->
+  <ellipse cx="98" cy="164" rx="7" ry="5" fill="#B388FF" opacity="0.6"/>
+  <ellipse cx="158" cy="164" rx="7" ry="5" fill="#B388FF" opacity="0.6"/>
+
+  <!-- Chattering Teeth (Teeth shivering zigzag mouth) -->
+  <path d="M 118 168 L 122 164 L 126 168 L 130 164 L 134 168 L 138 164" fill="none" stroke="#006064" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Frozen teardrop / icicle drip on cheek -->
+  <path d="M 166 152 C 166 152 172 160 172 164 C 172 167 169 170 166 170 C 163 170 160 167 160 164 C 160 160 166 152 166 152 Z" fill="#E0F7FA" stroke="#00838F" stroke-width="2"/>
+
+  <!-- Big Snowflakes floating around -->
+  <!-- Top Center Snowflake -->
+  <g transform="translate(128, 48)" stroke="#00ACC1" stroke-width="2.5" stroke-linecap="round">
+    <line x1="0" y1="-14" x2="0" y2="14"/>
+    <line x1="-14" y1="0" x2="14" y2="0"/>
+    <line x1="-10" y1="-10" x2="10" y2="10"/>
+    <line x1="-10" y1="10" x2="10" y2="-10"/>
+    <circle cx="0" cy="0" r="2.5" fill="#E0F7FA"/>
+  </g>
+
+  <!-- Left Snowflake -->
+  <g transform="translate(48, 64)" stroke="#00ACC1" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-10" x2="0" y2="10"/>
+    <line x1="-10" y1="0" x2="10" y2="0"/>
+    <line x1="-7" y1="-7" x2="7" y2="7"/>
+    <line x1="-7" y1="7" x2="7" y2="-7"/>
+    <circle cx="0" cy="0" r="2" fill="#E0F7FA"/>
+  </g>
+
+  <!-- Right Snowflake -->
+  <g transform="translate(208, 64)" stroke="#00ACC1" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-10" x2="0" y2="10"/>
+    <line x1="-10" y1="0" x2="10" y2="0"/>
+    <line x1="-7" y1="-7" x2="7" y2="7"/>
+    <line x1="-7" y1="7" x2="7" y2="-7"/>
+    <circle cx="0" cy="0" r="2" fill="#E0F7FA"/>
+  </g>
+
+  <!-- Ice sparkles -->
+  <path d="M 88 184 L 90 188 L 94 190 L 90 192 L 88 196 L 86 192 L 82 190 L 86 188 Z" fill="#FFFFFF"/>
+</svg>

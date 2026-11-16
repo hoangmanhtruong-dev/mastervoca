@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bed-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BCAAA4"/>
+      <stop offset="100%" stop-color="#8D6E63"/>
+    </linearGradient>
+    <linearGradient id="bed-headboard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="100%" stop-color="#6D4C41"/>
+    </linearGradient>
+    <linearGradient id="bed-sheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="bed-blanket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#0097A7"/>
+    </linearGradient>
+    <linearGradient id="bed-pillow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFF176"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="96" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Bed Back Legs -->
+  <rect x="44" y="170" width="14" height="48" rx="6" fill="#5D4037"/>
+  <rect x="198" y="170" width="14" height="48" rx="6" fill="#5D4037"/>
+
+  <!-- Headboard -->
+  <rect x="36" y="66" width="184" height="110" rx="18" fill="url(#bed-headboard)" stroke="#4E342E" stroke-width="7"/>
+  <!-- Headboard decorative slats/insets -->
+  <rect x="52" y="80" width="36" height="55" rx="8" fill="#8D6E63" stroke="#4E342E" stroke-width="4"/>
+  <rect x="96" y="80" width="64" height="55" rx="8" fill="#8D6E63" stroke="#4E342E" stroke-width="4"/>
+  <rect x="168" y="80" width="36" height="55" rx="8" fill="#8D6E63" stroke="#4E342E" stroke-width="4"/>
+
+  <!-- Mattress & Frame Base -->
+  <rect x="42" y="138" width="172" height="64" rx="14" fill="url(#bed-sheet)" stroke="#90A4AE" stroke-width="6"/>
+
+  <!-- Two Fluffy Pillows -->
+  <rect x="56" y="112" width="64" height="36" rx="14" fill="url(#bed-pillow)" stroke="#FBC02D" stroke-width="5"/>
+  <circle cx="88" cy="130" r="3" fill="#FFF9C4"/>
+
+  <rect x="136" y="112" width="64" height="36" rx="14" fill="url(#bed-pillow)" stroke="#FBC02D" stroke-width="5"/>
+  <circle cx="168" cy="130" r="3" fill="#FFF9C4"/>
+
+  <!-- Cozy Quilt / Blanket -->
+  <path d="M 40 152 Q 128 144 216 152 L 216 200 Q 216 206 208 206 L 48 206 Q 40 206 40 200 Z" fill="url(#bed-blanket)" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Folded Sheet Rim on Blanket -->
+  <path d="M 40 152 Q 128 144 216 152 L 216 164 Q 128 156 40 164 Z" fill="#E0F7FA" stroke="#00838F" stroke-width="4"/>
+
+  <!-- Blanket Cute Polka Dots -->
+  <circle cx="70" cy="182" r="6" fill="#B2EBF2" opacity="0.8"/>
+  <circle cx="110" cy="176" r="6" fill="#B2EBF2" opacity="0.8"/>
+  <circle cx="150" cy="184" r="6" fill="#B2EBF2" opacity="0.8"/>
+  <circle cx="188" cy="178" r="6" fill="#B2EBF2" opacity="0.8"/>
+  <circle cx="90" cy="196" r="5" fill="#B2EBF2" opacity="0.8"/>
+  <circle cx="130" cy="198" r="5" fill="#B2EBF2" opacity="0.8"/>
+  <circle cx="170" cy="196" r="5" fill="#B2EBF2" opacity="0.8"/>
+
+  <!-- Bed Front Legs -->
+  <rect x="42" y="196" width="16" height="26" rx="6" fill="url(#bed-wood)" stroke="#4E342E" stroke-width="5"/>
+  <rect x="198" y="196" width="16" height="26" rx="6" fill="url(#bed-wood)" stroke="#4E342E" stroke-width="5"/>
+</svg>

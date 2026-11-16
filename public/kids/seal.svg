@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="seal-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2EDF8"/>
+      <stop offset="100%" stop-color="#B8D0E8"/>
+    </linearGradient>
+    <linearGradient id="seal-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D9E6F2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Rear Flippers (Tail) -->
+  <path d="M48 200 C32 195 20 205 24 218 C32 222 45 215 54 210 Z" fill="url(#seal-body)" stroke="#4A6E94" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M52 210 C40 212 30 224 38 228 C48 228 58 220 62 214 Z" fill="url(#seal-body)" stroke="#4A6E94" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Plump Body -->
+  <path d="M55 205 C55 170 85 145 130 145 C185 145 215 170 210 205 C205 224 165 225 110 225 C75 225 55 220 55 205 Z" fill="url(#seal-body)" stroke="#4A6E94" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Front Flipper (Paws) -->
+  <ellipse cx="138" cy="216" rx="20" ry="10" transform="rotate(10 138 216)" fill="url(#seal-body)" stroke="#4A6E94" stroke-width="4.5"/>
+  <ellipse cx="180" cy="214" rx="18" ry="10" transform="rotate(-15 180 214)" fill="url(#seal-body)" stroke="#4A6E94" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="152" cy="115" r="46" fill="url(#seal-body)" stroke="#4A6E94" stroke-width="5"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="166" cy="132" rx="22" ry="16" fill="url(#seal-muzzle)"/>
+
+  <!-- Black Nose -->
+  <polygon points="166,124 176,124 171,130" fill="#2B2B2B"/>
+
+  <!-- Mouth -->
+  <path d="M171 130 L171 136" stroke="#2B2B2B" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M165 136 Q171 141 177 136" stroke="#2B2B2B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Whiskers -->
+  <path d="M178 132 L196 130 M178 136 L195 138" stroke="#4A6E94" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M158 134 L142 133 M158 138 L144 140" stroke="#4A6E94" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Eyes (Large glossy dark eyes) -->
+  <circle cx="140" cy="110" r="8.5" fill="#2B2B2B"/>
+  <circle cx="142.5" cy="107" r="3.2" fill="#FFFFFF"/>
+  <circle cx="178" cy="110" r="8.5" fill="#2B2B2B"/>
+  <circle cx="180.5" cy="107" r="3.2" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="128" cy="125" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="192" cy="125" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

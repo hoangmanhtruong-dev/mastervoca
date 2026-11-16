@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="banana-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE84D"/>
+      <stop offset="100%" stop-color="#F5B300"/>
+    </linearGradient>
+    <linearGradient id="banana-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#82A734"/>
+      <stop offset="100%" stop-color="#556E1E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="70" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Stem at Top -->
+  <path d="M196 55 C208 42 216 46 220 50 C216 58 208 66 195 72 Z" fill="url(#banana-stem)" stroke="#465E14" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Banana Peel Body (Graceful curved crescent) -->
+  <path d="M198 62 C165 95 140 148 105 185 C75 218 45 208 35 198 C30 190 32 176 46 166 C75 145 132 88 198 62 Z" fill="url(#banana-body)" stroke="#B87700" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Longitudinal Ridge / Facet Lines -->
+  <path d="M195 68 C145 98 105 145 42 186" stroke="#E69500" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M188 78 C140 106 100 152 46 175" stroke="#FFF7A6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Brown Tip Blossom at Bottom -->
+  <path d="M35 198 C32 195 30 188 32 184 C36 182 40 188 42 194 Z" fill="#6B4610" stroke="#4A2F08" stroke-width="2"/>
+
+  <!-- Glossy Highlight on Outer Curve -->
+  <path d="M182 72 C148 94 116 132 82 172" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5" fill="none"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="volleyball-shade" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.2"/>
+    </radialGradient>
+    <linearGradient id="volleyball-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="volleyball-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FDD835"/>
+    </linearGradient>
+    <linearGradient id="volleyball-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Motion wind & impact lines -->
+  <path d="M 40 178 C 32 168 32 152 40 142" fill="none" stroke="#64B5F6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 28 166 C 22 158 22 148 28 140" fill="none" stroke="#64B5F6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 216 78 C 224 88 224 104 216 114" fill="none" stroke="#FFD54F" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Ball Base Circle (White) -->
+  <circle cx="128" cy="124" r="76" fill="url(#volleyball-white)" stroke="#0D47A1" stroke-width="6"/>
+
+  <!-- Volleyball Panels: 3-stripe sections -->
+  <!-- Top Section (Horizontal stripes) -->
+  <path d="M 68 84 C 98 64 158 64 188 84 L 176 58 C 148 50 108 50 80 58 Z" fill="url(#volleyball-blue)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 78 100 C 104 82 152 82 178 100 L 188 84 C 158 64 98 64 68 84 Z" fill="url(#volleyball-yellow)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Center-Left Section (Curving downwards) -->
+  <path d="M 52 124 C 54 104 64 88 78 100 C 92 120 92 148 78 168 C 64 156 52 140 52 124 Z" fill="url(#volleyball-blue)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 78 100 C 92 120 92 148 78 168 C 94 156 104 140 104 124 C 104 108 94 92 78 100 Z" fill="url(#volleyball-yellow)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Center-Right Section -->
+  <path d="M 124 106 C 148 106 166 114 178 100 C 192 118 198 136 200 148 C 182 148 164 140 152 148 C 140 156 134 174 124 190 C 114 186 108 178 104 168 C 116 148 116 124 124 106 Z" fill="url(#volleyball-yellow)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 152 148 C 164 140 182 148 200 148 C 196 168 184 186 168 196 C 162 178 152 164 152 148 Z" fill="url(#volleyball-blue)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Bottom Section -->
+  <path d="M 78 168 C 96 186 120 196 148 198 C 140 186 136 174 136 164 C 114 162 94 164 78 168 Z" fill="url(#volleyball-blue)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 88 188 C 106 198 126 202 146 200 C 136 192 130 184 126 176 C 110 178 96 182 88 188 Z" fill="url(#volleyball-yellow)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Main Ball Seam Lines Overlay -->
+  <circle cx="128" cy="124" r="76" fill="none" stroke="#0D47A1" stroke-width="6"/>
+
+  <!-- Ball highlight shine -->
+  <path d="M 88 74 A 60 60 0 0 1 146 60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Sparkles -->
+  <path d="M 216 48 L 218 52 L 222 54 L 218 56 L 216 60 L 214 56 L 210 54 L 214 52 Z" fill="#FFD54F"/>
+</svg>

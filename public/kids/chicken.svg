@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="chicken-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4EADB"/>
+    </linearGradient>
+    <linearGradient id="chicken-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D4D"/>
+      <stop offset="100%" stop-color="#D61818"/>
+    </linearGradient>
+    <linearGradient id="chicken-beak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="58" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Legs -->
+  <path d="M112 196 L112 222 M102 222 L120 222" stroke="#E67E22" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M144 196 L144 222 M134 222 L152 222" stroke="#E67E22" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Tail Feathers -->
+  <path d="M72 165 C44 150 32 115 48 95 C62 115 72 135 84 150 Z" fill="url(#chicken-body)" stroke="#8A6E4B" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M62 175 C34 168 22 138 32 120 C50 134 62 152 74 168 Z" fill="#E8DEC8" stroke="#8A6E4B" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Comb on Head -->
+  <path d="M125 58 C115 35 132 24 142 38 C152 22 170 30 166 48 C176 42 186 52 180 68 Z" fill="url(#chicken-red)" stroke="#9C0A0A" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Body -->
+  <path d="M78 165 C68 120 115 85 155 85 C190 85 204 120 196 160 C186 200 136 210 98 202 C82 195 78 180 78 165 Z" fill="url(#chicken-body)" stroke="#8A6E4B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wattle under beak -->
+  <ellipse cx="186" cy="132" rx="7" ry="11" fill="url(#chicken-red)" stroke="#9C0A0A" stroke-width="3"/>
+
+  <!-- Wing -->
+  <path d="M102 145 C102 125 132 128 142 140 C150 152 144 180 125 186 C105 188 98 168 102 145 Z" fill="#F0E5D3" stroke="#8A6E4B" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Wing Feather lines -->
+  <path d="M118 160 Q128 174 138 165" stroke="#BA9C76" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Beak -->
+  <polygon points="184,106 214,115 184,124" fill="url(#chicken-beak)" stroke="#BA6800" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Eye -->
+  <circle cx="164" cy="106" r="7.5" fill="#2B2B2B"/>
+  <circle cx="166.5" cy="103.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheek -->
+  <circle cx="152" cy="120" r="7" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="panda-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9ECEF"/>
+    </linearGradient>
+    <linearGradient id="panda-black" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A3F47"/>
+      <stop offset="100%" stop-color="#1F2328"/>
+    </linearGradient>
+    <linearGradient id="panda-bamboo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#72D636"/>
+      <stop offset="100%" stop-color="#469E13"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sitting Hind Paws (Black) -->
+  <ellipse cx="78" cy="210" rx="26" ry="18" fill="url(#panda-black)" stroke="#14171A" stroke-width="4.5"/>
+  <ellipse cx="178" cy="210" rx="26" ry="18" fill="url(#panda-black)" stroke="#14171A" stroke-width="4.5"/>
+
+  <!-- Body (White Belly with Black Shoulders) -->
+  <ellipse cx="128" cy="165" rx="55" ry="50" fill="url(#panda-white)" stroke="#14171A" stroke-width="5"/>
+
+  <!-- Black Shoulder Band & Front Arms -->
+  <path d="M78 152 C70 162 72 188 88 190 C100 190 106 172 104 158 C112 152 144 152 152 158 C150 172 156 190 168 190 C184 188 186 162 178 152 C172 140 84 140 78 152 Z" fill="url(#panda-black)" stroke="#14171A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Bamboo Stalk held in paws -->
+  <path d="M112 205 L165 140" stroke="url(#panda-bamboo)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bamboo Leaves -->
+  <path d="M165 140 C175 130 188 132 190 138 C182 145 170 146 165 140 Z" fill="#72D636" stroke="#3D7E1D" stroke-width="2"/>
+  <path d="M152 155 C162 148 174 152 175 158 C168 162 158 162 152 155 Z" fill="#72D636" stroke="#3D7E1D" stroke-width="2"/>
+
+  <!-- Ears (Black) -->
+  <circle cx="80" cy="66" r="20" fill="url(#panda-black)" stroke="#14171A" stroke-width="4.5"/>
+  <circle cx="176" cy="66" r="20" fill="url(#panda-black)" stroke="#14171A" stroke-width="4.5"/>
+
+  <!-- Head (White) -->
+  <circle cx="128" cy="104" r="52" fill="url(#panda-white)" stroke="#14171A" stroke-width="5"/>
+
+  <!-- Characteristic Black Eye Patches -->
+  <ellipse cx="104" cy="100" rx="14" ry="17" transform="rotate(-15 104 100)" fill="url(#panda-black)"/>
+  <ellipse cx="152" cy="100" rx="14" ry="17" transform="rotate(15 152 100)" fill="url(#panda-black)"/>
+
+  <!-- Eyes (Inside Patches) -->
+  <circle cx="106" cy="98" r="6" fill="#FFFFFF"/>
+  <circle cx="107" cy="98" r="4" fill="#14171A"/>
+  <circle cx="108" cy="96.5" r="1.8" fill="#FFFFFF"/>
+
+  <circle cx="150" cy="98" r="6" fill="#FFFFFF"/>
+  <circle cx="149" cy="98" r="4" fill="#14171A"/>
+  <circle cx="150" cy="96.5" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Nose -->
+  <polygon points="122,114 134,114 128,121" fill="#14171A"/>
+
+  <!-- Mouth -->
+  <path d="M128 121 L128 126" stroke="#14171A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M121 126 Q128 132 135 126" stroke="#14171A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="86" cy="120" r="8" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="170" cy="120" r="8" fill="#FF8A8A" opacity="0.6"/>
+</svg>

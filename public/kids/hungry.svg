@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hungry-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="hungry-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="hungry-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="hungry-food" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E17055"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="116" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Thought bubble of food (Top Right) -->
+  <circle cx="178" cy="80" r="5" fill="#DFE6E9"/>
+  <circle cx="188" cy="68" r="7" fill="#DFE6E9"/>
+  <circle cx="210" cy="46" r="28" fill="#FFFFFF" stroke="#BDC3C7" stroke-width="3"/>
+  <circle cx="194" cy="42" r="16" fill="#FFFFFF"/>
+  <circle cx="226" cy="42" r="16" fill="#FFFFFF"/>
+  <!-- Shiny Red Apple inside thought bubble -->
+  <circle cx="210" cy="48" r="14" fill="url(#hungry-food)"/>
+  <circle cx="205" cy="44" r="3" fill="#FFFFFF" opacity="0.6"/>
+  <!-- Apple stem and green leaf -->
+  <path d="M 210 34 C 210 28, 214 26, 214 24" fill="none" stroke="#6E2C00" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="218" cy="28" rx="5" ry="3" transform="rotate(-20 218 28)" fill="#2ECC71"/>
+
+  <!-- Body / Shirt -->
+  <path d="M 76 156 L 72 216 L 146 216 L 144 156 Z" fill="url(#hungry-shirt)" stroke="#D35400" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Hand rubbing tummy with circular tummy rumble swirl -->
+  <ellipse cx="110" cy="188" rx="14" ry="10" fill="url(#hungry-skin)" stroke="#8C5332" stroke-width="4"/>
+  <!-- Tummy rumble swirl lines -->
+  <path d="M 126 182 Q 134 188 126 196 Q 138 200 134 208" fill="none" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Left Arm (Rubbing tummy) -->
+  <path d="M 78 160 C 82 178, 92 186, 102 188" fill="none" stroke="url(#hungry-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 78 160 C 82 178, 92 186, 102 188" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Right Arm (Hand gesturing / resting) -->
+  <path d="M 142 160 C 152 174, 150 192, 144 204" fill="none" stroke="url(#hungry-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 142 160 C 152 174, 150 192, 144 204" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="104" y="136" width="18" height="20" rx="4" fill="url(#hungry-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="114" cy="96" r="48" fill="url(#hungry-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 68 92 C 68 48, 92 42, 114 42 C 136 42, 160 48, 160 92 C 154 70, 134 68, 114 68 C 94 68, 74 70, 68 92 Z" fill="url(#hungry-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="68" cy="98" r="8" fill="url(#hungry-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="160" cy="98" r="8" fill="url(#hungry-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Eyebrows looking up longingly at food -->
+  <path d="M 88 80 C 96 76, 104 78, 108 84" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 124 80 C 130 74, 138 74, 144 80" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Big Hungry Craving Eyes Looking Up-Right towards thought bubble -->
+  <circle cx="102" cy="92" r="5.5" fill="#2D3436"/>
+  <circle cx="104" cy="89.5" r="2" fill="#FFFFFF"/>
+  <circle cx="132" cy="92" r="5.5" fill="#2D3436"/>
+  <circle cx="134" cy="89.5" r="2" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="88" cy="104" r="8" fill="#FF7675" opacity="0.45"/>
+  <circle cx="146" cy="104" r="8" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Hungry Mouth Licking Lips (Open smile with tongue licking lip) -->
+  <path d="M 104 110 C 106 122, 126 122, 128 110 Z" fill="#D63031" stroke="#8C5332" stroke-width="3"/>
+  <!-- Pink tongue sticking out licking upper lip -->
+  <path d="M 112 110 Q 120 102 124 110 Z" fill="#FF7675" stroke="#8C5332" stroke-width="2"/>
+
+  <!-- Cute Drool Droplet hanging from corner of mouth -->
+  <path d="M 128 114 C 126 120, 126 124, 130 124 C 134 124, 134 120, 128 114 Z" fill="#74B9FF"/>
+</svg>

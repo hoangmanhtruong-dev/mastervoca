@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rainbow-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#FF1744"/>
+    </linearGradient>
+    <linearGradient id="rainbow-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#FB8C00"/>
+    </linearGradient>
+    <linearGradient id="rainbow-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FDD835"/>
+    </linearGradient>
+    <linearGradient id="rainbow-green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#43A047"/>
+    </linearGradient>
+    <linearGradient id="rainbow-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1E88E5"/>
+    </linearGradient>
+    <linearGradient id="rainbow-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#AB47BC"/>
+      <stop offset="100%" stop-color="#8E24AA"/>
+    </linearGradient>
+    <linearGradient id="rainbow-cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadows under clouds -->
+  <ellipse cx="62" cy="216" rx="42" ry="9" fill="#000" opacity="0.12"/>
+  <ellipse cx="194" cy="216" rx="42" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Rainbow Arcs (stroke-width 13, concentric) -->
+  <!-- Red -->
+  <path d="M 44 190 A 84 84 0 0 1 212 190" fill="none" stroke="url(#rainbow-red)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Orange -->
+  <path d="M 56 190 A 72 72 0 0 1 200 190" fill="none" stroke="url(#rainbow-orange)" stroke-width="13"/>
+  <!-- Yellow -->
+  <path d="M 68 190 A 60 60 0 0 1 188 190" fill="none" stroke="url(#rainbow-yellow)" stroke-width="13"/>
+  <!-- Green -->
+  <path d="M 80 190 A 48 48 0 0 1 176 190" fill="none" stroke="url(#rainbow-green)" stroke-width="13"/>
+  <!-- Blue -->
+  <path d="M 92 190 A 36 36 0 0 1 164 190" fill="none" stroke="url(#rainbow-blue)" stroke-width="13"/>
+  <!-- Purple -->
+  <path d="M 104 190 A 24 24 0 0 1 152 190" fill="none" stroke="url(#rainbow-purple)" stroke-width="13"/>
+
+  <!-- Sparkles -->
+  <path d="M 128 32 Q 128 40 134 40 Q 128 40 128 48 Q 128 40 122 40 Q 128 40 128 32 Z" fill="#FFEE58"/>
+  <circle cx="128" cy="40" r="2" fill="#FFFFFF"/>
+  <path d="M 68 70 Q 68 76 73 76 Q 68 76 68 82 Q 68 76 63 76 Q 68 76 68 70 Z" fill="#FFEE58"/>
+  <path d="M 188 70 Q 188 76 193 76 Q 188 76 188 82 Q 188 76 183 76 Q 188 76 188 70 Z" fill="#FFEE58"/>
+
+  <!-- Left Cloud (Chubby & Cute) -->
+  <g>
+    <!-- Cloud Puffs -->
+    <ellipse cx="60" cy="192" rx="36" ry="24" fill="url(#rainbow-cloud)" stroke="#B0BEC5" stroke-width="5"/>
+    <circle cx="46" cy="184" r="20" fill="url(#rainbow-cloud)"/>
+    <circle cx="72" cy="172" r="24" fill="url(#rainbow-cloud)"/>
+    <circle cx="46" cy="184" r="20" fill="none" stroke="#B0BEC5" stroke-width="5" stroke-dasharray="80 100"/>
+    <circle cx="72" cy="172" r="24" fill="none" stroke="#B0BEC5" stroke-width="5" stroke-dasharray="100 100"/>
+    <!-- Cute Face -->
+    <circle cx="50" cy="192" r="3.5" fill="#37474F"/>
+    <circle cx="51" cy="190.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="70" cy="192" r="3.5" fill="#37474F"/>
+    <circle cx="71" cy="190.5" r="1.2" fill="#FFFFFF"/>
+    <ellipse cx="43" cy="198" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+    <ellipse cx="77" cy="198" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+    <path d="M 57 197 Q 60 203 63 197" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Cloud -->
+  <g>
+    <!-- Cloud Puffs -->
+    <ellipse cx="196" cy="192" rx="36" ry="24" fill="url(#rainbow-cloud)" stroke="#B0BEC5" stroke-width="5"/>
+    <circle cx="182" cy="172" r="24" fill="url(#rainbow-cloud)"/>
+    <circle cx="210" cy="184" r="20" fill="url(#rainbow-cloud)"/>
+    <circle cx="182" cy="172" r="24" fill="none" stroke="#B0BEC5" stroke-width="5" stroke-dasharray="100 100"/>
+    <circle cx="210" cy="184" r="20" fill="none" stroke="#B0BEC5" stroke-width="5" stroke-dasharray="80 100"/>
+    <!-- Cute Face -->
+    <circle cx="186" cy="192" r="3.5" fill="#37474F"/>
+    <circle cx="187" cy="190.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="206" cy="192" r="3.5" fill="#37474F"/>
+    <circle cx="207" cy="190.5" r="1.2" fill="#FFFFFF"/>
+    <ellipse cx="179" cy="198" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+    <ellipse cx="213" cy="198" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+    <path d="M 193 197 Q 196 203 199 197" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

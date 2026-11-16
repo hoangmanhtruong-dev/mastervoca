@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="foot-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="foot-pad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFAAA6"/>
+      <stop offset="100%" stop-color="#FF8A8A"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Main Sole -->
+  <path d="
+    M 94 190 
+    C 94 214, 162 214, 162 190 
+    C 162 166, 172 142, 176 114 
+    C 180 84, 76 84, 80 114 
+    C 84 140, 94 166, 94 190 
+    Z" 
+    fill="url(#foot-skin)" stroke="#8C5332" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- 5 Toes -->
+  <!-- Big Toe -->
+  <circle cx="86" cy="54" r="17" fill="url(#foot-skin)" stroke="#8C5332" stroke-width="8"/>
+  <circle cx="83" cy="50" r="4.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Second Toe -->
+  <circle cx="116" cy="48" r="14" fill="url(#foot-skin)" stroke="#8C5332" stroke-width="7"/>
+  <circle cx="113" cy="45" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Third Toe -->
+  <circle cx="142" cy="54" r="12" fill="url(#foot-skin)" stroke="#8C5332" stroke-width="7"/>
+  <circle cx="140" cy="51" r="3" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Fourth Toe -->
+  <circle cx="166" cy="66" r="10.5" fill="url(#foot-skin)" stroke="#8C5332" stroke-width="7"/>
+  <circle cx="164" cy="63" r="2.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Little Toe -->
+  <circle cx="186" cy="82" r="9" fill="url(#foot-skin)" stroke="#8C5332" stroke-width="7"/>
+  <circle cx="184" cy="79" r="2" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Foot Pads (Ball and Heel) -->
+  <ellipse cx="128" cy="112" rx="34" ry="20" fill="url(#foot-pad)" opacity="0.5"/>
+  <ellipse cx="128" cy="184" rx="22" ry="16" fill="url(#foot-pad)" opacity="0.5"/>
+
+  <!-- Subtle Arch Crease -->
+  <path d="M 96 148 C 110 144, 116 156, 122 162" fill="none" stroke="#EAA684" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

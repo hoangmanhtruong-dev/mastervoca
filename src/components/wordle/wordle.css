@@ -1,0 +1,144 @@
+/* Hiệu ứng trò Đoán từ mỗi ngày (Wordle) */
+
+/* 1. Lật ô lộ kết quả lần lượt từng ô */
+@keyframes wd-reveal {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.wd-cell-reveal {
+  animation: wd-reveal 0.5s var(--ease) both;
+}
+
+/* 2. Ô vừa gõ nảy nhẹ (pop) */
+@keyframes wd-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.wd-cell-pop {
+  animation: wd-pop 0.15s var(--spring) both;
+}
+
+/* 3. Các ô hàng chiến thắng nhảy lần lượt */
+@keyframes wd-bounce {
+  0%, 20% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-8px);
+  }
+  85%, 100% {
+    transform: translateY(0);
+  }
+}
+
+.wd-cell-bounce {
+  animation: wd-bounce 0.8s var(--spring) both;
+}
+
+/* 4. Pháo giấy mini chúc mừng */
+@keyframes wd-sparkle {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.wd-sparkle {
+  animation: wd-sparkle 1.2s var(--ease) infinite;
+}
+
+/* 5. Chấm lượt đoán trên Dynamic Island thu gọn */
+.wd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+}
+
+.wd-dot-unused {
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+}
+
+.wd-dot-correct {
+  background: var(--ok, #30D158);
+}
+
+.wd-dot-present {
+  background: #FFD60A;
+}
+
+.wd-dot-absent {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* 6. Co giãn ô chữ và bàn phím trên desktop (lg:h-screen lg:overflow-hidden) */
+@media (min-width: 1024px) {
+  .wd-cell {
+    width: clamp(36px, min(6vh, calc((460px - (var(--word-len, 6) - 1) * 6px) / var(--word-len, 6))), 56px) !important;
+    height: clamp(36px, min(6vh, calc((460px - (var(--word-len, 6) - 1) * 6px) / var(--word-len, 6))), 56px) !important;
+    font-size: clamp(1rem, 2.2vh, 1.5rem) !important;
+  }
+
+  .wd-key {
+    height: clamp(36px, 5vh, 48px) !important;
+  }
+}
+
+/* Khoảng cách gọn gàng khi chiều cao màn hình thấp (<= 800px) */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .wd-grid-gap {
+    gap: 0.375rem !important; /* 6px */
+  }
+  .wd-key-gap {
+    gap: 0.25rem !important; /* 4px */
+  }
+}
+
+/* 7. Nút trợ giúp kính và thẻ cách chơi */
+.wd-help-pill {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Tắt chuyển động khi người dùng cài đặt prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .wd-cell-reveal,
+  .wd-cell-pop,
+  .wd-cell-bounce,
+  .wd-sparkle {
+    animation: none !important;
+    transform: none !important;
+  }
+}

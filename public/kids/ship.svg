@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ship-hull" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <linearGradient id="ship-keel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="ship-deck" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="ship-funnel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="ship-sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Smoke Puffs from Funnels -->
+  <circle cx="106" cy="42" r="10" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="2.5"/>
+  <circle cx="94" cy="30" r="13" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2.5"/>
+  <circle cx="156" cy="42" r="10" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="2.5"/>
+  <circle cx="144" cy="30" r="13" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2.5"/>
+
+  <!-- Funnels / Smokestacks (slanted slightly back) -->
+  <!-- Left Funnel -->
+  <path d="M 102 56 L 118 56 L 122 96 L 98 96 Z" fill="url(#ship-funnel)" stroke="#8E0000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="102,56 118,56 120,68 100,68" fill="#212121"/>
+  <ellipse cx="110" cy="56" rx="8" ry="3" fill="#37474F"/>
+
+  <!-- Right Funnel -->
+  <path d="M 152 56 L 168 56 L 172 96 L 148 96 Z" fill="url(#ship-funnel)" stroke="#8E0000" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="152,56 168,56 170,68 150,68" fill="#212121"/>
+  <ellipse cx="160" cy="56" rx="8" ry="3" fill="#37474F"/>
+
+  <!-- Upper Deck / Bridge -->
+  <rect x="78" y="92" width="112" height="28" rx="6" fill="url(#ship-deck)" stroke="#78909C" stroke-width="4"/>
+  <!-- Bridge Windows -->
+  <rect x="86" y="98" width="14" height="12" rx="3" fill="#81D4FA"/>
+  <rect x="106" y="98" width="14" height="12" rx="3" fill="#81D4FA"/>
+  <rect x="126" y="98" width="14" height="12" rx="3" fill="#81D4FA"/>
+  <rect x="146" y="98" width="14" height="12" rx="3" fill="#81D4FA"/>
+  <rect x="166" y="98" width="14" height="12" rx="3" fill="#81D4FA"/>
+
+  <!-- Main Passenger Superstructure Deck -->
+  <rect x="52" y="118" width="154" height="32" rx="6" fill="url(#ship-deck)" stroke="#78909C" stroke-width="5"/>
+  <!-- Portholes Row on White Deck -->
+  <circle cx="68" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+  <circle cx="88" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+  <circle cx="108" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+  <circle cx="128" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+  <circle cx="148" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+  <circle cx="168" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+  <circle cx="188" cy="134" r="5" fill="#81D4FA" stroke="#546E7A" stroke-width="2"/>
+
+  <!-- Lifebuoy on side -->
+  <circle cx="76" cy="164" r="9" fill="#FFFFFF" stroke="#D32F2F" stroke-width="4"/>
+  <circle cx="76" cy="164" r="4" fill="#212121"/>
+
+  <!-- Ship Hull (Dark top section) -->
+  <path d="M 28 148 
+           L 228 148 
+           C 216 182 198 190 178 190 
+           L 54 190 
+           C 36 190 30 174 28 148 Z" 
+        fill="url(#ship-hull)" stroke="#212121" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Yellow / White Trim Line along Hull -->
+  <path d="M 32 152 L 224 152" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Lower Keel (Red section below waterline) -->
+  <path d="M 54 190 L 178 190 C 168 206 148 214 120 214 C 84 214 62 204 54 190 Z" fill="url(#ship-keel)" stroke="#8E0000" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Golden Portholes on Dark Hull -->
+  <circle cx="114" cy="168" r="4.5" fill="#FFE082" stroke="#FFA000" stroke-width="2"/>
+  <circle cx="136" cy="168" r="4.5" fill="#FFE082" stroke="#FFA000" stroke-width="2"/>
+  <circle cx="158" cy="168" r="4.5" fill="#FFE082" stroke="#FFA000" stroke-width="2"/>
+  <circle cx="180" cy="168" r="4.5" fill="#FFE082" stroke="#FFA000" stroke-width="2"/>
+
+  <!-- Ocean Waves -->
+  <path d="M 16 206 Q 40 196 64 206 Q 88 216 112 206 Q 136 196 160 206 Q 184 216 208 206 Q 228 196 244 206 L 244 238 L 16 238 Z" fill="url(#ship-sea)"/>
+  <path d="M 16 206 Q 40 196 64 206 Q 88 216 112 206 Q 136 196 160 206 Q 184 216 208 206 Q 228 196 244 206" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Bow Splash Foam -->
+  <path d="M 216 196 Q 228 194 234 204" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

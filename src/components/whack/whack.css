@@ -1,0 +1,268 @@
+/* CSS riêng cho trò Đập chuột (WhackGame) */
+
+/* Mô đất bo tròn có chiều sâu */
+.whack-hole {
+  background: linear-gradient(180deg, #7c573e 0%, #4a2e1d 100%);
+  border: 2px solid #5d3b26;
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s var(--ease), filter 0.12s ease;
+}
+
+.whack-hole:hover {
+  filter: brightness(1.05);
+}
+
+.whack-hole:active {
+  transform: scale(0.97);
+}
+
+/* Đáy lỗ / vành miệng lỗ sẫm màu tạo chiều sâu hút mắt */
+.whack-hole-rim {
+  background: linear-gradient(180deg, #2e1a0f 0%, #1a0e08 100%);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Từ trồi lên với lò xo */
+@keyframes whack-rise {
+  0% {
+    transform: translateY(38px) scale(0.85);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-3px) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.whack-mole-rise {
+  animation: whack-rise 0.28s var(--spring) both;
+}
+
+/* Từ nảy rồi biến mất khi đập đúng */
+@keyframes whack-hit-ok-anim {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.2) translateY(-6px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.7) translateY(12px);
+    opacity: 0;
+  }
+}
+
+.whack-mole-ok {
+  animation: whack-hit-ok-anim 0.35s var(--ease) forwards;
+}
+
+/* Từ chìm nhanh khi đập nhầm */
+@keyframes whack-hit-bad-anim {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(0.75) translateY(16px);
+    opacity: 0;
+  }
+}
+
+.whack-mole-bad {
+  animation: whack-hit-bad-anim 0.35s var(--ease) forwards;
+}
+
+/* Hiệu ứng búa vung xuống khi đập đúng */
+@keyframes whack-hammer-swing-anim {
+  0% {
+    transform: rotate(-45deg) translate(-10px, -20px) scale(0.7);
+    opacity: 0;
+  }
+  45% {
+    transform: rotate(10deg) translate(2px, 0px) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) translate(0, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+.whack-hammer-swing {
+  animation: whack-hammer-swing-anim 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  transform-origin: bottom right;
+}
+
+/* Tia sáng toả ra khi đập đúng */
+@keyframes whack-spark-ring-anim {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.whack-spark-ring {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 2px solid var(--sun, #ffd60a);
+  animation: whack-spark-ring-anim 0.35s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Chip điểm nổi lên */
+@keyframes whack-pop-score-anim {
+  0% {
+    transform: translateY(4px) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.whack-pop-score {
+  animation: whack-pop-score-anim 0.5s ease-out forwards;
+}
+
+/* Quầng đỏ khi đập nhầm */
+@keyframes whack-miss-glow-anim {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 69, 58, 0);
+  }
+}
+
+.whack-miss-glow {
+  border-color: var(--bad, #ff453a) !important;
+  animation: whack-miss-glow-anim 0.4s ease-out both;
+}
+
+/* Dấu X đỏ bật lên khi đập nhầm */
+@keyframes whack-wrong-x-anim {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.whack-wrong-mark svg {
+  animation: whack-wrong-x-anim 0.28s var(--spring) both;
+}
+
+/* Lớp băng xanh phủ khung khi kích hoạt đóng băng */
+@keyframes whack-frost-shimmer {
+  0%, 100% {
+    box-shadow: inset 0 0 35px rgba(90, 162, 255, 0.45), 0 0 20px rgba(56, 189, 248, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 55px rgba(90, 162, 255, 0.7), 0 0 35px rgba(56, 189, 248, 0.5);
+  }
+}
+
+.whack-frozen-overlay {
+  background: radial-gradient(ellipse at center, rgba(90, 162, 255, 0.15) 0%, rgba(56, 189, 248, 0.32) 100%);
+  border: 2px solid rgba(147, 197, 253, 0.8);
+  backdrop-filter: blur(1.5px);
+  animation: whack-frost-shimmer 2s ease-in-out infinite;
+}
+
+/* Vignette đỏ nhịp thở khi còn 1 tim */
+@keyframes whack-vignette-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 50px 15px rgba(255, 69, 58, 0.2);
+  }
+  50% {
+    box-shadow: inset 0 0 95px 35px rgba(255, 69, 58, 0.45);
+  }
+}
+
+.whack-vignette {
+  animation: whack-vignette-pulse 1.6s ease-in-out infinite;
+}
+
+/* Giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .whack-hole,
+  .whack-mole-rise,
+  .whack-mole-ok,
+  .whack-mole-bad,
+  .whack-hammer-swing,
+  .whack-spark-ring,
+  .whack-pop-score,
+  .whack-miss-glow,
+  .whack-wrong-mark svg,
+  .whack-frozen-overlay,
+  .whack-vignette {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Sân cỏ 3D (WhackGame) ===== */
+.wk-field {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #6ec3ff 0%, #b6e3ff 34%, #7fd05c 34.5%, #4fa63f 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 10px 30px rgba(10, 20, 60, 0.22);
+  cursor: none;
+}
+@media (pointer: coarse) { .wk-field { cursor: auto; } }
+.wk-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.wk-sun { position: absolute; top: 6%; right: 10%; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #fff7c2, #ffd60a 55%, rgba(255, 214, 10, 0) 72%); box-shadow: 0 0 36px 10px rgba(255, 214, 10, 0.4); }
+.wk-cloud { position: absolute; height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); box-shadow: 12px -6px 0 2px rgba(255, 255, 255, 0.9), 26px 0 0 0 rgba(255, 255, 255, 0.9); animation: wk-drift 46s linear infinite; }
+.wk-cloud-a { top: 8%; left: -8%; width: 46px; }
+.wk-cloud-b { top: 18%; left: 40%; width: 36px; animation-duration: 62s; opacity: 0.8; }
+@keyframes wk-drift { from { transform: translateX(0); } to { transform: translateX(640px); } }
+.wk-hills { position: absolute; left: -5%; right: -5%; top: 22%; height: 16%; background: radial-gradient(ellipse at 20% 100%, #5fb94a 0 55%, transparent 56%), radial-gradient(ellipse at 70% 100%, #4aa63e 0 60%, transparent 61%); }
+.wk-fence { position: absolute; left: 0; right: 0; top: 31%; height: 9%; background: repeating-linear-gradient(90deg, #c99560 0 10px, transparent 10px 22px); border-top: 3px solid #b07a46; opacity: 0.9; mask-image: linear-gradient(180deg, #000 0 100%); }
+.wk-grid { align-content: center; row-gap: 0; }
+.wk-hole { display: block; height: clamp(68px, 15.5vh, 112px); padding: 0; background: none; border: 0; cursor: inherit; transition: transform 0.12s var(--ease); -webkit-tap-highlight-color: transparent; }
+.wk-hole[data-row='0'] { transform: scale(0.84); }
+.wk-hole[data-row='1'] { transform: scale(0.92); }
+.wk-hole:active { filter: brightness(0.95); }
+.wk-hole-back { position: absolute; left: 8%; right: 8%; bottom: 6%; height: 46%; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #1c0f08 0 55%, #3a2214 72%, #6b4426 100%); box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3), inset 0 4px 8px rgba(0, 0, 0, 0.6); }
+.wk-key { position: absolute; left: 10%; top: 4%; z-index: 6; padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; color: rgba(255, 255, 255, 0.85); background: rgba(10, 20, 40, 0.35); backdrop-filter: blur(4px); }
+.wk-mole-clip { position: absolute; left: 8%; right: 8%; top: 0; bottom: 26%; overflow: hidden; z-index: 3; }
+.wk-mole { position: absolute; left: 50%; bottom: 0; width: 86%; margin-left: -43%; display: flex; flex-direction: column; align-items: center; }
+.wk-sign { position: relative; z-index: 2; max-width: 100%; padding: 4px 12px; margin-bottom: -6px; border-radius: 10px; border: 2px solid #8a5a2c; background: linear-gradient(180deg, #f3d199, #d9a864); color: #3a220c; font-size: clamp(14px, 2.1vh, 19px); font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 3px 0 #6d4420, 0 6px 8px rgba(0, 0, 0, 0.25); }
+.wk-mole-svg { width: clamp(42px, 7.5vh, 62px); height: auto; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.3)); }
+.wk-mole-ok .wk-sign { background: linear-gradient(180deg, #7ff0a4, #34c759); border-color: #1f8a3c; color: #053b17; }
+.wk-mole-bad .wk-sign { background: linear-gradient(180deg, #ff9a92, #ff453a); border-color: #b1241b; color: #fff; }
+.wk-lip { position: absolute; left: 2%; right: 2%; bottom: 3%; height: 34%; z-index: 4; border-radius: 50%; background: linear-gradient(180deg, #67c24c 0%, #3d9a37 55%, #2f7d2c 100%); clip-path: polygon(0 52%, 100% 52%, 100% 100%, 0 100%); box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.15); }
+.wk-glass { background: rgba(20, 35, 70, 0.4); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(10px) saturate(1.4); }
+.wk-hammer { position: absolute; z-index: 40; left: 0; top: 0; opacity: 0; pointer-events: none; color: #5a3a1c; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.35)); transform-origin: 80% 90%; transition: opacity 0.12s; }
+.wk-hammer > svg { transform-origin: 80% 90%; transform: rotate(-35deg); transition: transform 0.08s ease-out; }
+.wk-hammer-swing > svg { animation: wk-hammer-hit 0.26s ease-out; }
+@keyframes wk-hammer-hit { 0% { transform: rotate(-35deg); } 40% { transform: rotate(30deg) scale(1.12); } 100% { transform: rotate(-35deg); } }
+@media (prefers-reduced-motion: reduce) { .wk-cloud, .wk-hammer-swing > svg { animation: none !important; } }

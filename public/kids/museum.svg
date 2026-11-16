@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="museum-stone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="museum-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="museum-pediment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="museum-vase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="98" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Museum Back Wall / Interior Hall -->
+  <rect x="42" y="96" width="172" height="106" rx="4" fill="#E0F2F1" stroke="#455A64" stroke-width="5"/>
+
+  <!-- Center Exhibition: Ancient Vase / Artifact on Pedestal inside Museum -->
+  <!-- Pedestal -->
+  <rect x="114" y="162" width="28" height="38" rx="3" fill="#ECEFF1" stroke="#607D8B" stroke-width="3"/>
+  <rect x="110" y="158" width="36" height="6" rx="2" fill="#CFD8DC" stroke="#607D8B" stroke-width="2"/>
+  <!-- Greek Amphora / Vase Artifact -->
+  <ellipse cx="128" cy="144" rx="11" ry="14" fill="url(#museum-vase)" stroke="#BF360C" stroke-width="2.5"/>
+  <path d="M 122 132 L 122 126 L 134 126 L 134 132 Z" fill="#D84315"/>
+  <ellipse cx="128" cy="126" rx="7" ry="2.5" fill="#FFAB91"/>
+  <!-- Vase handles -->
+  <path d="M 117 136 C 112 136 112 146 117 148" fill="none" stroke="#BF360C" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 139 136 C 144 136 144 146 139 148" fill="none" stroke="#BF360C" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 4 Classical Museum Columns (Pillars) -->
+  <!-- Column 1 (Far Left) -->
+  <rect x="46" y="94" width="20" height="108" fill="url(#museum-stone)" stroke="#546E7A" stroke-width="4.5"/>
+  <rect x="42" y="88" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+  <rect x="42" y="198" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+
+  <!-- Column 2 (Center Left) -->
+  <rect x="86" y="94" width="20" height="108" fill="url(#museum-stone)" stroke="#546E7A" stroke-width="4.5"/>
+  <rect x="82" y="88" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+  <rect x="82" y="198" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+
+  <!-- Column 3 (Center Right) -->
+  <rect x="150" y="94" width="20" height="108" fill="url(#museum-stone)" stroke="#546E7A" stroke-width="4.5"/>
+  <rect x="146" y="88" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+  <rect x="146" y="198" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+
+  <!-- Column 4 (Far Right) -->
+  <rect x="190" y="94" width="20" height="108" fill="url(#museum-stone)" stroke="#546E7A" stroke-width="4.5"/>
+  <rect x="186" y="88" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+  <rect x="186" y="198" width="28" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+
+  <!-- Entablature / Architrave beam across columns -->
+  <rect x="32" y="76" width="192" height="14" rx="3" fill="#ECEFF1" stroke="#546E7A" stroke-width="5"/>
+
+  <!-- Grand Triangular Pediment (Tympanum) -->
+  <polygon points="128,26 24,78 232,78" fill="url(#museum-pediment)" stroke="#546E7A" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Pediment Inner Trim -->
+  <polygon points="128,38 44,72 212,72" fill="#FFF9C4" stroke="#FFB300" stroke-width="2.5"/>
+  
+  <!-- Sculpted Medallion in Pediment Center -->
+  <circle cx="128" cy="58" r="10" fill="#FFE082" stroke="#FF8F00" stroke-width="2.5"/>
+  <polygon points="128,51 130,56 135,56 131,59 133,64 128,61 123,64 125,59 121,56 126,56" fill="#FF8F00"/>
+
+  <!-- Grand Flight of Entrance Steps (Plinth) -->
+  <rect x="36" y="204" width="184" height="8" rx="2" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+  <rect x="28" y="212" width="200" height="8" rx="2" fill="#CFD8DC" stroke="#546E7A" stroke-width="3"/>
+  <rect x="20" y="220" width="216" height="8" rx="2" fill="#B0BEC5" stroke="#546E7A" stroke-width="3"/>
+</svg>

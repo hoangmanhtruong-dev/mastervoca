@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="one-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="one-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="72" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 1 -->
+  <!-- Outer border -->
+  <path d="M 98 70 L 128 44 L 128 160 M 88 160 L 168 160" fill="none" stroke="#B71540" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main stroke -->
+  <path d="M 98 70 L 128 44 L 128 160 M 88 160 L 168 160" fill="none" stroke="url(#one-g1)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlight shine -->
+  <path d="M 124 56 L 124 148" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 104 68 L 120 54" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  
+  <!-- 1 Ball -->
+  <circle cx="128" cy="202" r="16" fill="url(#one-b1)" stroke="#0984E3" stroke-width="4"/>
+  <circle cx="123" cy="197" r="5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

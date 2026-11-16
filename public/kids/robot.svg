@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="robot-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80DEEA"/>
+      <stop offset="100%" stop-color="#00ACC1"/>
+    </linearGradient>
+    <linearGradient id="robot-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="robot-gauge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFF176"/>
+    </linearGradient>
+    <linearGradient id="robot-ear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="68" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Antenna -->
+  <line x1="128" y1="48" x2="128" y2="28" stroke="#006064" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="24" r="8" fill="#FF5252" stroke="#B71C1C" stroke-width="3"/>
+  <circle cx="126" cy="22" r="2.5" fill="#FFF"/>
+
+  <!-- Ear Bolts on Head -->
+  <rect x="74" y="66" width="10" height="18" rx="4" fill="url(#robot-ear)" stroke="#B26A00" stroke-width="3"/>
+  <rect x="172" y="66" width="10" height="18" rx="4" fill="url(#robot-ear)" stroke="#B26A00" stroke-width="3"/>
+
+  <!-- Head -->
+  <rect x="80" y="46" width="96" height="60" rx="14" fill="url(#robot-metal)" stroke="#004D40" stroke-width="6"/>
+  <!-- Head Screen Frame -->
+  <rect x="90" y="56" width="76" height="40" rx="8" fill="#006064"/>
+
+  <!-- Big Glowing Eyes -->
+  <circle cx="110" cy="74" r="9" fill="#FFEE58" stroke="#F57F17" stroke-width="2.5"/>
+  <circle cx="111" cy="73" r="3" fill="#FFFFFF"/>
+
+  <circle cx="146" cy="74" r="9" fill="#FFEE58" stroke="#F57F17" stroke-width="2.5"/>
+  <circle cx="147" cy="73" r="3" fill="#FFFFFF"/>
+
+  <!-- Cute Digital Smile / Grill -->
+  <line x1="120" y1="88" x2="136" y2="88" stroke="#80DEEA" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="116" y="106" width="24" height="10" rx="3" fill="#B0BEC5" stroke="#004D40" stroke-width="3"/>
+
+  <!-- Left Arm (Waving) -->
+  <path d="M 84 130 Q 56 122 52 98" fill="none" stroke="#006064" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 84 130 Q 56 122 52 98" fill="none" stroke="url(#robot-metal)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Left Claw Hand -->
+  <path d="M 44 94 Q 52 82 60 94" fill="none" stroke="#FF8F00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="52" cy="98" r="4" fill="#FFC107"/>
+
+  <!-- Right Arm (Resting Down) -->
+  <path d="M 172 130 Q 196 142 198 168" fill="none" stroke="#006064" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 172 130 Q 196 142 198 168" fill="none" stroke="url(#robot-metal)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Right Claw Hand -->
+  <path d="M 190 172 Q 198 184 206 172" fill="none" stroke="#FF8F00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="198" cy="168" r="4" fill="#FFC107"/>
+
+  <!-- Torso Body -->
+  <rect x="82" y="116" width="92" height="72" rx="14" fill="url(#robot-body)" stroke="#004D40" stroke-width="6"/>
+
+  <!-- Chest Meter Gauge -->
+  <rect x="94" y="126" width="44" height="26" rx="6" fill="url(#robot-gauge)" stroke="#004D40" stroke-width="3"/>
+  <!-- Meter Dial Needle -->
+  <path d="M 102 144 A 14 14 0 0 1 130 144" fill="none" stroke="#B0BEC5" stroke-width="2"/>
+  <line x1="116" y1="144" x2="124" y2="132" stroke="#D32F2F" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Chest Colored Indicator Buttons -->
+  <circle cx="154" cy="132" r="5" fill="#FF5252" stroke="#B71C1C" stroke-width="2"/>
+  <circle cx="154" cy="146" r="5" fill="#69F0AE" stroke="#00C853" stroke-width="2"/>
+
+  <!-- Speaker Grilles on lower belly -->
+  <line x1="102" y1="164" x2="154" y2="164" stroke="#004D40" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="106" y1="172" x2="150" y2="172" stroke="#004D40" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Left Leg -->
+  <rect x="96" y="188" width="16" height="26" rx="6" fill="#00ACC1" stroke="#004D40" stroke-width="4"/>
+  <ellipse cx="102" cy="216" rx="16" ry="9" fill="url(#robot-ear)" stroke="#B26A00" stroke-width="4"/>
+
+  <!-- Right Leg -->
+  <rect x="144" y="188" width="16" height="26" rx="6" fill="#00ACC1" stroke="#004D40" stroke-width="4"/>
+  <ellipse cx="154" cy="216" rx="16" ry="9" fill="url(#robot-ear)" stroke="#B26A00" stroke-width="4"/>
+</svg>

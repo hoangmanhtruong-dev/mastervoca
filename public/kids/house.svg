@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="house-roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6E6E"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="house-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E6"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="house-door" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="house-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="86" ry="14" fill="#000" opacity="0.12"/>
+
+  <!-- Chimney smoke -->
+  <circle cx="178" cy="42" r="9" fill="#E0E0E0" opacity="0.8"/>
+  <circle cx="186" cy="27" r="12" fill="#EEEEEE" opacity="0.85"/>
+  <circle cx="196" cy="15" r="10" fill="#F5F5F5" opacity="0.7"/>
+
+  <!-- Chimney -->
+  <rect x="162" y="52" width="28" height="42" rx="4" fill="#C62828" stroke="#8E0000" stroke-width="6"/>
+
+  <!-- House Body / Walls -->
+  <rect x="52" y="112" width="152" height="106" rx="14" fill="url(#house-wall)" stroke="#D4A017" stroke-width="7"/>
+
+  <!-- Roof -->
+  <path d="M 28 118 L 128 42 L 228 118 Z" fill="url(#house-roof)" stroke="#9A0007" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Roof eaves accent -->
+  <path d="M 40 114 L 128 48 L 216 114" fill="none" stroke="#FFA4A2" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Attic round window -->
+  <circle cx="128" cy="85" r="16" fill="url(#house-glass)" stroke="#9A0007" stroke-width="5"/>
+  <line x1="128" y1="69" x2="128" y2="101" stroke="#9A0007" stroke-width="4" stroke-linecap="round"/>
+  <line x1="112" y1="85" x2="144" y2="85" stroke="#9A0007" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Front Door -->
+  <path d="M 104 218 L 104 156 A 14 14 0 0 1 132 156 L 132 218 Z" fill="url(#house-door)" stroke="#004D40" stroke-width="6"/>
+  <!-- Doorknob -->
+  <circle cx="124" cy="186" r="4.5" fill="#FFD54F" stroke="#FF8F00" stroke-width="2.5"/>
+
+  <!-- Left Window -->
+  <rect x="66" y="140" width="28" height="32" rx="6" fill="url(#house-glass)" stroke="#00838F" stroke-width="5"/>
+  <line x1="80" y1="140" x2="80" y2="172" stroke="#00838F" stroke-width="3"/>
+  <line x1="66" y1="156" x2="94" y2="156" stroke="#00838F" stroke-width="3"/>
+
+  <!-- Right Window -->
+  <rect x="144" y="140" width="28" height="32" rx="6" fill="url(#house-glass)" stroke="#00838F" stroke-width="5"/>
+  <line x1="158" y1="140" x2="158" y2="172" stroke="#00838F" stroke-width="3"/>
+  <line x1="144" y1="156" x2="172" y2="156" stroke="#00838F" stroke-width="3"/>
+
+  <!-- Small Bush next to house -->
+  <ellipse cx="188" cy="214" rx="16" ry="12" fill="#81C784" stroke="#2E7D32" stroke-width="5"/>
+  <circle cx="180" cy="208" r="8" fill="#A5D6A7"/>
+</svg>

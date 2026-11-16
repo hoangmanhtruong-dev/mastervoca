@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cube-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="cube-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00ACC1"/>
+    </linearGradient>
+    <linearGradient id="cube-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26C6DA"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow Base -->
+  <ellipse cx="128" cy="228" rx="68" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles around cube -->
+  <path d="M 44 54 Q 44 62 50 62 Q 44 62 44 70 Q 44 62 38 62 Q 44 62 44 54 Z" fill="#80DEEA"/>
+  <circle cx="214" cy="58" r="3.5" fill="#80DEEA"/>
+  <circle cx="36" cy="174" r="3" fill="#80DEEA"/>
+  <path d="M 218 180 Q 218 186 224 186 Q 218 186 218 192 Q 218 186 212 186 Q 218 186 218 180 Z" fill="#80DEEA"/>
+
+  <!-- Main 3D Rounded Isometric Cube -->
+  <!-- Left Face (Foreground with Cute Face) -->
+  <polygon points="128,118 48,78 48,168 128,210" 
+           fill="url(#cube-left)" stroke="#004D40" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Right Face -->
+  <polygon points="128,118 208,78 208,168 128,210" 
+           fill="url(#cube-right)" stroke="#004D40" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Top Face -->
+  <polygon points="128,40 208,78 128,118 48,78" 
+           fill="url(#cube-top)" stroke="#004D40" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Top Glossy Highlights -->
+  <path d="M 64 76 L 128 44 L 192 74" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <circle cx="128" cy="46" r="3" fill="#FFFFFF"/>
+
+  <!-- Left Face Glossy Vertical Edge -->
+  <path d="M 54 84 L 54 162" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Cute Eyes on Front-Facing Isometric Panels -->
+  <!-- Left Eye (on Left Face) -->
+  <circle cx="84" cy="144" r="7" fill="#212121"/>
+  <circle cx="81.5" cy="141.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="86" cy="146" r="1.1" fill="#FFFFFF"/>
+
+  <!-- Right Eye (on Right Face) -->
+  <circle cx="172" cy="144" r="7" fill="#212121"/>
+  <circle cx="169.5" cy="141.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="174" cy="146" r="1.1" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="72" cy="154" rx="7.5" ry="5" fill="#FF8A80" opacity="0.65"/>
+  <ellipse cx="184" cy="154" rx="7.5" ry="5" fill="#FF8A80" opacity="0.65"/>
+
+  <!-- Center-Divided Happy Smile (Spanning across front edge) -->
+  <path d="M 112 152 Q 128 166 144 152" fill="none" stroke="#004D40" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Smile tongue -->
+  <path d="M 120 156 Q 128 168 136 156 Z" fill="#FF5252"/>
+</svg>

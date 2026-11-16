@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="kick-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="kick-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="kick-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="kick-shorts" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under standing foot and ball -->
+  <ellipse cx="90" cy="228" rx="24" ry="7" fill="#000" opacity="0.12"/>
+  <ellipse cx="204" cy="226" rx="22" ry="6" fill="#000" opacity="0.12"/>
+
+  <!-- Motion swoop trail of kicked soccer ball -->
+  <path d="M 148 200 C 166 186, 182 178, 194 176" fill="none" stroke="#FFA726" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 144 212 C 162 202, 178 196, 190 194" fill="none" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Standing Leg (Left Leg planted firmly) -->
+  <path d="M 94 176 L 88 218" stroke="url(#kick-shorts)" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="86" cy="222" rx="14" ry="7" fill="#2D3436"/>
+  <path d="M 76 224 L 98 224" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Torso (Slightly leaning back as kicking leg swings forward) -->
+  <path d="M 82 130 L 78 180 L 126 176 L 130 130 Z" fill="url(#kick-shirt)" stroke="#B71540" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Kicking Leg (Right Leg extended forward in powerful kick) -->
+  <path d="M 112 174 L 140 188 L 158 194" stroke="url(#kick-shorts)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kicking Sneaker (Toe pointing at soccer ball) -->
+  <ellipse cx="166" cy="196" rx="15" ry="8" transform="rotate(15 166 196)" fill="#2D3436"/>
+  <path d="M 154 200 L 176 196" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Soccer Ball flying ahead -->
+  <circle cx="204" cy="176" r="22" fill="#FFFFFF" stroke="#2D3436" stroke-width="5"/>
+  <!-- Soccer ball pentagon pattern -->
+  <polygon points="204,166 211,172 208,181 200,181 197,172" fill="#2D3436"/>
+  <line x1="204" y1="166" x2="204" y2="154" stroke="#2D3436" stroke-width="3"/>
+  <line x1="211" y1="172" x2="223" y2="169" stroke="#2D3436" stroke-width="3"/>
+  <line x1="208" y1="181" x2="219" y2="189" stroke="#2D3436" stroke-width="3"/>
+  <line x1="200" y1="181" x2="190" y2="189" stroke="#2D3436" stroke-width="3"/>
+  <line x1="197" y1="172" x2="185" y2="169" stroke="#2D3436" stroke-width="3"/>
+
+  <!-- Left Arm (Swung back for balance) -->
+  <path d="M 82 136 C 64 140, 52 130, 46 116" fill="none" stroke="url(#kick-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 82 136 C 64 140, 52 130, 46 116" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="44" cy="114" r="7" fill="url(#kick-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm (Swung forward for balance) -->
+  <path d="M 126 136 C 146 136, 160 126, 164 112" fill="none" stroke="url(#kick-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 126 136 C 146 136, 160 126, 164 112" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="164" cy="110" r="7" fill="url(#kick-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="100" y="118" width="16" height="16" rx="4" fill="url(#kick-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="108" cy="86" r="38" fill="url(#kick-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 70 84 C 70 48, 90 42, 108 42 C 126 42, 146 48, 146 84 C 140 66, 124 64, 108 64 C 92 64, 76 66, 70 84 Z" fill="url(#kick-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 112 42 C 116 32, 124 32, 126 42" fill="url(#kick-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="70" cy="88" r="7" fill="url(#kick-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="146" cy="88" r="7" fill="url(#kick-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Determined Happy Eyes looking at target -->
+  <circle cx="102" cy="86" r="4.5" fill="#2D3436"/>
+  <circle cx="103.5" cy="84.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="124" cy="86" r="4.5" fill="#2D3436"/>
+  <circle cx="125.5" cy="84.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="94" cy="96" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="134" cy="96" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Energetic Open Grin -->
+  <path d="M 106 98 C 110 110, 122 110, 126 98 Z" fill="#D63031" stroke="#8C5332" stroke-width="2.5"/>
+</svg>

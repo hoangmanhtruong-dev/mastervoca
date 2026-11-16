@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="princess-prin-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="princess-prin-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#5A3A22"/>
+    </linearGradient>
+    <linearGradient id="princess-prin-dress" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F48FB1"/>
+      <stop offset="60%" stop-color="#EC407A"/>
+      <stop offset="100%" stop-color="#D81B60"/>
+    </linearGradient>
+    <linearGradient id="princess-prin-crown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Back Hair (Flowing curls behind shoulders) -->
+  <path d="M 68 88 C 48 116 52 176 82 178 C 88 178 92 166 90 148 C 90 126 84 94 88 88 Z" fill="url(#princess-prin-hair)" stroke="#3E2723" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 188 88 C 208 116 204 176 174 178 C 168 178 164 166 166 148 C 166 126 172 94 168 88 Z" fill="url(#princess-prin-hair)" stroke="#3E2723" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Royal Ballgown Skirt (Chubby wide bell shape) -->
+  <path d="M 108 148 L 62 216 C 62 224 194 224 194 216 L 148 148 Z" fill="url(#princess-prin-dress)" stroke="#AD1457" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Puffy Peplum / Hip Swags on Dress -->
+  <path d="M 98 148 C 66 164 88 184 108 176 Z" fill="#F8BBD0" stroke="#AD1457" stroke-width="3"/>
+  <path d="M 158 148 C 190 164 168 184 148 176 Z" fill="#F8BBD0" stroke="#AD1457" stroke-width="3"/>
+
+  <!-- Dress Hem Ruffle / Frill -->
+  <path d="M 62 216 Q 78 222 96 216 Q 112 222 128 216 Q 144 222 160 216 Q 178 222 194 216" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Bodice (Upper Dress) -->
+  <path d="M 104 128 L 102 152 L 154 152 L 152 128 Z" fill="url(#princess-prin-dress)" stroke="#AD1457" stroke-width="4.5"/>
+  <polygon points="128,136 131,142 138,142 133,146 135,152 128,148 121,152 123,146 118,142 125,142" fill="#FFF59D"/>
+
+  <!-- Little Arms & Hands -->
+  <circle cx="94" cy="144" r="8" fill="url(#princess-prin-skin)" stroke="#D7A17A" stroke-width="3"/>
+  <circle cx="162" cy="144" r="8" fill="url(#princess-prin-skin)" stroke="#D7A17A" stroke-width="3"/>
+  <!-- Puffy Sleeves -->
+  <circle cx="96" cy="132" r="14" fill="#F8BBD0" stroke="#AD1457" stroke-width="3.5"/>
+  <circle cx="160" cy="132" r="14" fill="#F8BBD0" stroke="#AD1457" stroke-width="3.5"/>
+
+  <!-- Neck -->
+  <rect x="120" y="114" width="16" height="18" rx="6" fill="url(#princess-prin-skin)"/>
+
+  <!-- Big Round Head (Em bé đầu tròn to) -->
+  <circle cx="128" cy="84" r="46" fill="url(#princess-prin-skin)" stroke="#D7A17A" stroke-width="5"/>
+
+  <!-- Hair Front (Bangs & Framing Curls) -->
+  <path d="M 82 82 C 82 52 104 46 128 46 C 152 46 174 52 174 82 C 166 70 148 64 128 66 C 108 64 90 70 82 82 Z" fill="url(#princess-prin-hair)" stroke="#3E2723" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute Hair Bow / Buns on sides -->
+  <circle cx="84" cy="62" r="12" fill="url(#princess-prin-hair)" stroke="#3E2723" stroke-width="4"/>
+  <circle cx="172" cy="62" r="12" fill="url(#princess-prin-hair)" stroke="#3E2723" stroke-width="4"/>
+
+  <!-- Princess Golden Tiara / Crown -->
+  <path d="M 108 48 L 112 32 L 120 42 L 128 26 L 136 42 L 144 32 L 148 48 Z" fill="url(#princess-prin-crown)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Jewel on crown center -->
+  <circle cx="128" cy="38" r="4" fill="#FF4081" stroke="#C2185B" stroke-width="1.5"/>
+
+  <!-- Eyes (Big round black dots with white sparkles) -->
+  <circle cx="112" cy="88" r="7.5" fill="#212121"/>
+  <circle cx="114.5" cy="85.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="144" cy="88" r="7.5" fill="#212121"/>
+  <circle cx="146.5" cy="85.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Sweet Cheerful Smile -->
+  <path d="M 120 102 Q 128 108 136 102" fill="none" stroke="#D81B60" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="98" cy="98" r="8" fill="#FF8A8A" opacity="0.55"/>
+  <circle cx="158" cy="98" r="8" fill="#FF8A8A" opacity="0.55"/>
+
+  <!-- Sparkle Stars -->
+  <polygon points="196,44 198,49 203,49 199,52 201,57 196,54 191,57 193,52 189,49 194,49" fill="#FFF59D"/>
+</svg>

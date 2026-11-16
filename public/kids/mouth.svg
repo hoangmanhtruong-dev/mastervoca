@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mouth-lips" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B8B"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+    <linearGradient id="mouth-tongue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9FF3"/>
+      <stop offset="100%" stop-color="#F368E0"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Cheek Blushes -->
+  <circle cx="36" cy="100" r="18" fill="#FF7675" opacity="0.35"/>
+  <circle cx="220" cy="100" r="18" fill="#FF7675" opacity="0.35"/>
+
+  <!-- Full Mouth Shape (Outer Lips) -->
+  <path d="M 32 120 C 60 90, 100 84, 128 94 C 156 84, 196 90, 224 120 C 200 186, 56 186, 32 120 Z" fill="url(#mouth-lips)" stroke="#A0154E" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Mouth Cavity (Inside) -->
+  <path d="M 44 120 C 76 114, 180 114, 212 120 C 196 166, 60 166, 44 120 Z" fill="#581028"/>
+
+  <!-- Teeth (Upper Row) -->
+  <path d="M 58 120 C 80 116, 176 116, 198 120 C 194 132, 176 136, 128 136 C 80 136, 62 132, 58 120 Z" fill="#FFFFFF"/>
+  <line x1="98" y1="120" x2="98" y2="134" stroke="#CBD5E1" stroke-width="2.5"/>
+  <line x1="128" y1="120" x2="128" y2="136" stroke="#CBD5E1" stroke-width="2.5"/>
+  <line x1="158" y1="120" x2="158" y2="134" stroke="#CBD5E1" stroke-width="2.5"/>
+
+  <!-- Tongue -->
+  <path d="M 86 142 C 96 134, 160 134, 170 142 C 166 164, 90 164, 86 142 Z" fill="url(#mouth-tongue)"/>
+  <path d="M 128 138 L 128 152" stroke="#D980FA" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Lower Lip Gloss Highlight -->
+  <path d="M 92 174 C 114 182, 142 182, 164 174" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Smile Dimples -->
+  <path d="M 22 112 C 20 122, 24 132, 28 138" fill="none" stroke="#A0154E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 234 112 C 236 122, 232 132, 228 138" fill="none" stroke="#A0154E" stroke-width="5" stroke-linecap="round"/>
+</svg>

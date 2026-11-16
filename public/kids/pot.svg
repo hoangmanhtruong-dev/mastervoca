@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pot-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="pot-lid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="pot-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="88" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Steam puffs puffing from slightly tilted lid -->
+  <circle cx="168" cy="54" r="8" fill="#ECEFF1" opacity="0.8"/>
+  <circle cx="180" cy="40" r="11" fill="#F5F5F5" opacity="0.85"/>
+  <circle cx="194" cy="28" r="9" fill="#FAFAFA" opacity="0.7"/>
+
+  <!-- Left Side Loop Handle -->
+  <path d="M 52 136 C 24 136 24 168 52 168" fill="none" stroke="#37474F" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 52 136 C 28 136 28 168 52 168" fill="none" stroke="url(#pot-metal)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Right Side Loop Handle -->
+  <path d="M 204 136 C 232 136 232 168 204 168" fill="none" stroke="#37474F" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 204 136 C 228 136 228 168 204 168" fill="none" stroke="url(#pot-metal)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Pot Main Body Cylinder -->
+  <rect x="48" y="116" width="160" height="92" rx="18" fill="url(#pot-body)" stroke="#8E0000" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Body Bottom Base Curve -->
+  <ellipse cx="128" cy="204" rx="72" ry="12" fill="url(#pot-body)"/>
+
+  <!-- Pot Top Rim -->
+  <rect x="44" y="108" width="168" height="14" rx="5" fill="#B71C1C" stroke="#8E0000" stroke-width="5"/>
+
+  <!-- Lid (Domed cooking lid) -->
+  <g transform="rotate(-4 128 106)">
+    <!-- Domed lid body -->
+    <path d="M 46 106 C 46 64 210 64 210 106 Z" fill="url(#pot-lid)" stroke="#8E0000" stroke-width="6" stroke-linejoin="round"/>
+    
+    <!-- Lid rim lip -->
+    <rect x="42" y="102" width="172" height="10" rx="4" fill="#D32F2F" stroke="#8E0000" stroke-width="4"/>
+
+    <!-- Lid Knob Handle -->
+    <rect x="120" y="60" width="16" height="12" rx="3" fill="#37474F" stroke="#263238" stroke-width="3"/>
+    <ellipse cx="128" cy="58" rx="14" ry="8" fill="url(#pot-metal)" stroke="#37474F" stroke-width="3.5"/>
+
+    <!-- Lid highlight reflection -->
+    <path d="M 68 96 C 72 78 100 68 128 68" fill="none" stroke="#FFCDD2" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pot Body Highlight Reflection -->
+  <path d="M 66 128 L 68 194" stroke="#FFCDD2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="67" cy="125" r="3" fill="#FFFFFF"/>
+</svg>

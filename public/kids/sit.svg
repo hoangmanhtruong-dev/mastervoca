@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sit-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="sit-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="sit-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="sit-pants" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="sit-stool" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAB1A0"/>
+      <stop offset="100%" stop-color="#E17055"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under stool -->
+  <ellipse cx="128" cy="230" rx="58" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Wooden Stool Legs -->
+  <rect x="94" y="174" width="10" height="52" rx="4" fill="url(#sit-stool)" stroke="#B3392F" stroke-width="4"/>
+  <rect x="152" y="174" width="10" height="52" rx="4" fill="url(#sit-stool)" stroke="#B3392F" stroke-width="4"/>
+  <!-- Stool horizontal rung -->
+  <rect x="98" y="200" width="60" height="7" rx="3" fill="url(#sit-stool)" stroke="#B3392F" stroke-width="3"/>
+  <!-- Stool round seat -->
+  <ellipse cx="128" cy="174" rx="46" ry="12" fill="url(#sit-stool)" stroke="#B3392F" stroke-width="5"/>
+
+  <!-- Sitting Legs (Hanging down from stool) -->
+  <path d="M 108 174 L 106 208" stroke="url(#sit-pants)" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="106" cy="214" rx="12" ry="6" fill="#EE5253"/>
+
+  <path d="M 148 174 L 150 208" stroke="url(#sit-pants)" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="150" cy="214" rx="12" ry="6" fill="#EE5253"/>
+
+  <!-- Torso / Shirt -->
+  <path d="M 98 128 L 94 174 L 162 174 L 158 128 Z" fill="url(#sit-shirt)" stroke="#D35400" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Arms (Resting politely with hands on knees) -->
+  <!-- Left Arm -->
+  <path d="M 98 134 C 88 152, 94 170, 106 174" fill="none" stroke="url(#sit-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 134 C 88 152, 94 170, 106 174" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="106" cy="176" r="7" fill="url(#sit-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm -->
+  <path d="M 158 134 C 168 152, 162 170, 150 174" fill="none" stroke="url(#sit-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 134 C 168 152, 162 170, 150 174" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="150" cy="176" r="7" fill="url(#sit-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="120" y="114" width="16" height="16" rx="4" fill="url(#sit-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="82" r="38" fill="url(#sit-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 90 80 C 90 44, 110 38, 128 38 C 146 38, 166 44, 166 80 C 160 62, 144 60, 128 60 C 112 60, 96 62, 90 80 Z" fill="url(#sit-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 116 38 C 120 28, 128 28, 132 38" fill="url(#sit-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="84" r="7" fill="url(#sit-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="84" r="7" fill="url(#sit-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Polite, pleasant eyes looking directly forward -->
+  <circle cx="116" cy="84" r="4.5" fill="#2D3436"/>
+  <circle cx="117.5" cy="82.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="140" cy="84" r="4.5" fill="#2D3436"/>
+  <circle cx="141.5" cy="82.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="104" cy="94" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="94" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Sweet gentle smile -->
+  <path d="M 120 96 C 124 104, 132 104, 136 96" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

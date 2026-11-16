@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="zebra-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF1F5"/>
+    </linearGradient>
+    <linearGradient id="zebra-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F5660"/>
+      <stop offset="100%" stop-color="#2D3136"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tail -->
+  <path d="M168 160 C198 160 216 185 212 215 C204 220 196 210 194 195 C190 180 180 174 168 172 Z" fill="#2B2B2B" stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Body -->
+  <path d="M84 140 C84 125 172 125 172 140 C178 172 178 198 168 218 C148 224 108 224 88 218 C78 198 78 172 84 140 Z" fill="url(#zebra-body)" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Body Stripes -->
+  <path d="M96 150 L110 172 M114 144 L126 170 M142 144 L130 170 M160 150 L146 172" stroke="#2B2B2B" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Legs -->
+  <rect x="96" y="180" width="22" height="42" rx="10" fill="url(#zebra-body)" stroke="#2B2B2B" stroke-width="5"/>
+  <path d="M96 212 L118 212 L118 222 L96 222 Z" fill="#2B2B2B"/>
+  <path d="M96 195 L118 195" stroke="#2B2B2B" stroke-width="4"/>
+
+  <rect x="138" y="180" width="22" height="42" rx="10" fill="url(#zebra-body)" stroke="#2B2B2B" stroke-width="5"/>
+  <path d="M138 212 L160 212 L160 222 L138 222 Z" fill="#2B2B2B"/>
+  <path d="M138 195 L160 195" stroke="#2B2B2B" stroke-width="4"/>
+
+  <!-- Upright Mane (Mohawk style) -->
+  <path d="M110 50 C110 32 146 32 146 50 Z" fill="#2B2B2B"/>
+  <path d="M116 48 L116 38 M124 48 L124 36 M132 48 L132 36 M140 48 L140 38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <polygon points="88,80 82,42 108,62" fill="url(#zebra-body)" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="90,75 86,48 104,64" fill="#FFA8BA"/>
+  <polygon points="168,80 174,42 148,62" fill="url(#zebra-body)" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="166,75 170,48 152,64" fill="#FFA8BA"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="98" rx="50" ry="46" fill="url(#zebra-body)" stroke="#2B2B2B" stroke-width="5"/>
+
+  <!-- Head Stripes -->
+  <path d="M128 54 L128 74" stroke="#2B2B2B" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M112 60 L118 78" stroke="#2B2B2B" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M144 60 L138 78" stroke="#2B2B2B" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M84 95 L100 100" stroke="#2B2B2B" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M172 95 L156 100" stroke="#2B2B2B" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="124" rx="30" ry="20" fill="url(#zebra-muzzle)" stroke="#2B2B2B" stroke-width="4"/>
+  <!-- Nostrils -->
+  <ellipse cx="118" cy="122" rx="4" ry="5.5" fill="#1A1A1A"/>
+  <ellipse cx="138" cy="122" rx="4" ry="5.5" fill="#1A1A1A"/>
+  <!-- Mouth -->
+  <path d="M122 134 Q128 139 134 134" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="92" r="7.5" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="89.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="92" r="7.5" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="89.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="92" cy="108" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="164" cy="108" r="7" fill="#FF8A8A" opacity="0.6"/>
+</svg>

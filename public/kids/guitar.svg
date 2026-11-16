@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="guitar-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="50%" stop-color="#FB8C00"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="guitar-neck" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="100%" stop-color="#8D6E63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="140" cy="226" rx="66" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Musical Notes -->
+  <g fill="#7E57C2">
+    <!-- Note 1 -->
+    <path d="M 52 50 L 52 74 A 8 8 0 1 1 44 66 L 44 46 L 68 40 L 68 64 A 8 8 0 1 1 60 56 L 60 42 Z"/>
+    <!-- Note 2 -->
+    <circle cx="78" cy="96" r="6"/>
+    <path d="M 84 96 L 84 74 Q 92 72 96 82" fill="none" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Guitar tilted diagonally (~ -30 deg) -->
+  <g transform="rotate(-30 132 138)">
+    <!-- Headstock -->
+    <path d="M 120 22 L 136 22 L 138 52 L 118 52 Z" fill="#8D6E63" stroke="#4E342E" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Tuning Pegs Left -->
+    <circle cx="112" cy="28" r="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+    <circle cx="112" cy="38" r="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+    <circle cx="112" cy="48" r="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+    <!-- Tuning Pegs Right -->
+    <circle cx="144" cy="28" r="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+    <circle cx="144" cy="38" r="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+    <circle cx="144" cy="48" r="4" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+
+    <!-- Neck & Fretboard -->
+    <rect x="122" y="52" width="12" height="74" fill="url(#guitar-neck)" stroke="#4E342E" stroke-width="4"/>
+    <!-- Frets -->
+    <line x1="122" y1="66" x2="134" y2="66" stroke="#4E342E" stroke-width="2"/>
+    <line x1="122" y1="80" x2="134" y2="80" stroke="#4E342E" stroke-width="2"/>
+    <line x1="122" y1="94" x2="134" y2="94" stroke="#4E342E" stroke-width="2"/>
+    <line x1="122" y1="108" x2="134" y2="108" stroke="#4E342E" stroke-width="2"/>
+
+    <!-- Guitar Body (Figure-8 / Hourglass) -->
+    <path d="M 112 122 
+             C 86 122 80 144 92 164 
+             C 76 182 82 220 114 226
+             C 128 228 142 226 150 220
+             C 178 214 180 178 164 164
+             C 176 144 168 122 144 122
+             Z" fill="url(#guitar-body)" stroke="#BF360C" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Inner Soundhole Rosette Rings -->
+    <circle cx="128" cy="156" r="19" fill="#FFA726" stroke="#FFE082" stroke-width="3"/>
+    <!-- Sound Hole -->
+    <circle cx="128" cy="156" r="14" fill="#3E2723" stroke="#271202" stroke-width="2"/>
+
+    <!-- Bridge -->
+    <rect x="114" y="196" width="28" height="10" rx="3" fill="#4E342E" stroke="#271202" stroke-width="2"/>
+    <rect x="118" y="198" width="20" height="3" fill="#FFFFFF"/>
+
+    <!-- Strings -->
+    <line x1="125" y1="52" x2="125" y2="198" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85"/>
+    <line x1="128" y1="52" x2="128" y2="198" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85"/>
+    <line x1="131" y1="52" x2="131" y2="198" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85"/>
+
+    <!-- Body Highlight Edge -->
+    <path d="M 94 134 C 88 146 94 158 98 162" fill="none" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

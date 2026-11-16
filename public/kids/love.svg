@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="love-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="love-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="love-heart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="love-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9FF3"/>
+      <stop offset="100%" stop-color="#F368E0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Floating little hearts of love -->
+  <path d="M 48 68 C 48 60, 40 54, 32 58 C 24 64, 30 74, 48 86 C 66 74, 72 64, 64 58 C 56 54, 48 60, 48 68 Z" fill="#FF7675" stroke="#D63031" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 208 60 C 208 52, 200 48, 194 52 C 188 56, 192 64, 208 74 C 224 64, 228 56, 222 52 C 216 48, 208 52, 208 60 Z" fill="#FF7675" stroke="#D63031" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Body / Shirt -->
+  <path d="M 88 156 L 82 218 L 174 218 L 168 156 Z" fill="url(#love-shirt)" stroke="#A30076" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="118" y="136" width="20" height="20" rx="4" fill="url(#love-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="46" fill="url(#love-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 82 92 C 82 50, 104 42, 128 42 C 152 42, 174 50, 174 92 C 168 70, 148 66, 128 66 C 108 66, 88 70, 82 92 Z" fill="url(#love-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="82" cy="98" r="8" fill="url(#love-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="174" cy="98" r="8" fill="url(#love-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Sweet Loving Closed Eyes (^ ^) -->
+  <path d="M 106 90 Q 114 80 122 90" fill="none" stroke="#2D3436" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 134 90 Q 142 80 150 90" fill="none" stroke="#2D3436" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Big Pink Blush -->
+  <circle cx="98" cy="100" r="9" fill="#FF7675" opacity="0.5"/>
+  <circle cx="158" cy="100" r="9" fill="#FF7675" opacity="0.5"/>
+
+  <!-- Loving Sweet Smile -->
+  <path d="M 120 102 C 124 112, 132 112, 136 102" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Big Red Heart held/hugged tightly in front -->
+  <path d="M 128 152 C 128 136, 108 126, 94 136 C 76 148, 92 174, 128 202 C 164 174, 180 148, 162 136 C 148 126, 128 136, 128 152 Z" fill="url(#love-heart)" stroke="#9A0007" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Heart gloss highlight reflection -->
+  <path d="M 98 142 C 92 148, 90 156, 92 164" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Child's Arms wrapped around the heart -->
+  <!-- Left Arm -->
+  <path d="M 88 152 C 78 166, 84 184, 98 182" fill="none" stroke="url(#love-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 88 152 C 78 166, 84 184, 98 182" fill="none" stroke="#8C5332" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="102" cy="180" r="7.5" fill="url(#love-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Right Arm -->
+  <path d="M 168 152 C 178 166, 172 184, 158 182" fill="none" stroke="url(#love-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 168 152 C 178 166, 172 184, 158 182" fill="none" stroke="#8C5332" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="154" cy="180" r="7.5" fill="url(#love-skin)" stroke="#8C5332" stroke-width="3.5"/>
+</svg>

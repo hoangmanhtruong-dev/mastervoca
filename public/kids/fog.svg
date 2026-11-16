@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fog-hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#81C784"/>
+    </linearGradient>
+    <linearGradient id="fog-tree" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80CBC4"/>
+      <stop offset="100%" stop-color="#4DB6AC"/>
+    </linearGradient>
+    <linearGradient id="fog-band1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECEFF1" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#CFD8DC" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="fog-band2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ECEFF1" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground base shadow -->
+  <ellipse cx="128" cy="228" rx="80" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Background Dim Misty Hill -->
+  <path d="M 28 220 Q 80 160 148 175 Q 200 185 228 220 Z" fill="url(#fog-hill)" opacity="0.45"/>
+
+  <!-- Misty Background Pine Trees (Faded through fog) -->
+  <!-- Left Tree -->
+  <g opacity="0.5">
+    <polygon points="76,108 62,136 70,136 56,162 96,162 82,136 90,136" fill="url(#fog-tree)"/>
+    <rect x="73" y="162" width="6" height="14" rx="2" fill="#8D6E63"/>
+  </g>
+
+  <!-- Center Tall Tree -->
+  <g opacity="0.6">
+    <polygon points="128,78 112,112 120,112 102,146 154,146 136,112 144,112" fill="url(#fog-tree)"/>
+    <rect x="124" y="146" width="8" height="20" rx="2" fill="#8D6E63"/>
+  </g>
+
+  <!-- Right Tree -->
+  <g opacity="0.45">
+    <polygon points="178,114 166,140 172,140 160,166 196,166 184,140 190,140" fill="url(#fog-tree)"/>
+    <rect x="175" y="166" width="6" height="12" rx="2" fill="#8D6E63"/>
+  </g>
+
+  <!-- Top Fog Layer (Wispy wave drifting across) -->
+  <path d="M 40 92 
+           C 70 82, 100 102, 130 92 
+           C 160 82, 186 96, 216 88 
+           C 224 86, 224 98, 214 102 
+           C 184 112, 156 98, 126 108 
+           C 96 118, 68 100, 38 110 
+           C 28 112, 30 96, 40 92 Z" 
+        fill="url(#fog-band1)" stroke="#B0BEC5" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Mid Fog Layer (Main Chubby Cloud-Wave with Cute Face) -->
+  <g>
+    <!-- Fog Body -->
+    <path d="M 24 144 
+             C 40 128, 68 126, 86 138 
+             C 106 122, 142 122, 162 136 
+             C 182 126, 212 128, 232 146 
+             C 240 156, 228 172, 210 168 
+             C 186 162, 164 176, 138 168 
+             C 112 160, 92 174, 68 166 
+             C 44 158, 22 170, 20 156 
+             C 18 148, 20 146, 24 144 Z" 
+          fill="url(#fog-band2)" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Cute Peaceful Eyes on Fog -->
+    <path d="M 112 146 Q 118 140 124 146" fill="none" stroke="#546E7A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 136 146 Q 142 140 148 146" fill="none" stroke="#546E7A" stroke-width="3" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="106" cy="151" rx="5" ry="3" fill="#FFAB91" opacity="0.6"/>
+    <ellipse cx="154" cy="151" rx="5" ry="3" fill="#FFAB91" opacity="0.6"/>
+    <!-- Smile -->
+    <path d="M 127 152 Q 130 156 133 152" fill="none" stroke="#546E7A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom Fog Layer (Thick rolling blankets) -->
+  <path d="M 32 192 
+           C 54 180, 84 182, 106 194 
+           C 128 180, 162 180, 184 192 
+           C 204 184, 224 186, 236 198 
+           C 242 208, 230 220, 216 216 
+           C 190 210, 168 224, 140 216 
+           C 112 208, 88 222, 60 214 
+           C 40 208, 26 218, 24 204 
+           C 22 196, 26 194, 32 192 Z" 
+        fill="url(#fog-band2)" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Morning Dewdrops sparkling in fog -->
+  <circle cx="58" cy="178" r="3.5" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1.5"/>
+  <circle cx="204" cy="182" r="3" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1.5"/>
+  <circle cx="168" cy="106" r="2.5" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1.2"/>
+</svg>

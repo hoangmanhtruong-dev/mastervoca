@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="drink-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="drink-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A3A22"/>
+      <stop offset="100%" stop-color="#3D2314"/>
+    </linearGradient>
+    <linearGradient id="drink-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="drink-juice" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+    <linearGradient id="drink-cup" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#E0F7FA" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#80DEEA" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Baby Body (Green Shirt) -->
+  <path d="M 76 166 C 76 218, 180 218, 180 166 Z" 
+        fill="url(#drink-shirt)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Left Arm Hugging Cup -->
+  <path d="M 80 166 C 70 180, 80 206, 106 196" fill="none" stroke="url(#drink-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 80 166 C 70 180, 80 206, 106 196" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Arm Hugging Cup -->
+  <path d="M 176 166 C 186 180, 176 206, 150 196" fill="none" stroke="url(#drink-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 176 166 C 186 180, 176 206, 150 196" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Chubby Baby Head -->
+  <circle cx="128" cy="94" r="46" fill="url(#drink-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Ears -->
+  <circle cx="82" cy="98" r="8" fill="url(#drink-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="174" cy="98" r="8" fill="url(#drink-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Brown Baby Hair -->
+  <path d="M 82 86 
+           C 82 50, 102 44, 128 44 
+           C 154 44, 174 50, 174 86 
+           C 164 78, 154 82, 144 76 
+           C 134 70, 124 76, 114 74 
+           C 104 78, 92 76, 82 86 Z" 
+        fill="url(#drink-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Happy Satisfied Eyes (Happy Curves) -->
+  <path d="M 104 92 Q 112 84 120 92" fill="none" stroke="#212121" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 136 92 Q 144 84 152 92" fill="none" stroke="#212121" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Big Pink Cheeks -->
+  <circle cx="96" cy="106" r="10" fill="#FF7675" opacity="0.6"/>
+  <circle cx="160" cy="106" r="10" fill="#FF7675" opacity="0.6"/>
+
+  <!-- Sipping Pursed Mouth -->
+  <ellipse cx="128" cy="116" rx="5" ry="6" fill="#D32F2F" stroke="#8C5332" stroke-width="2.5"/>
+
+  <!-- Straw going from Cup to Baby's Mouth -->
+  <!-- Straw Back Line -->
+  <path d="M 128 116 L 128 136 L 138 160" fill="none" stroke="#FF5252" stroke-width="6" stroke-linecap="round"/>
+  <!-- White Stripe on Straw -->
+  <path d="M 128 116 L 128 136 L 138 160" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="5 5" stroke-linecap="round"/>
+
+  <!-- The Juice Cup / Glass in Forefront -->
+  <g>
+    <!-- Cup Shadow -->
+    <ellipse cx="128" cy="216" rx="26" ry="8" fill="#000" opacity="0.1"/>
+
+    <!-- Juice Glass Body -->
+    <path d="M 104 154 L 110 212 C 110 216, 146 216, 146 212 L 152 154 Z" 
+          fill="url(#drink-cup)" stroke="#00838F" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Delicious Orange Juice Inside Glass -->
+    <path d="M 106 166 L 110 210 C 112 214, 144 214, 146 210 L 150 166 Z" 
+          fill="url(#drink-juice)"/>
+
+    <!-- Glass Rim -->
+    <ellipse cx="128" cy="154" rx="24" ry="7" fill="#E0F7FA" stroke="#00838F" stroke-width="3"/>
+    <ellipse cx="128" cy="166" rx="22" ry="5" fill="#FFE082" opacity="0.6"/>
+
+    <!-- Bubbles in Juice -->
+    <circle cx="120" cy="190" r="3" fill="#FFE082"/>
+    <circle cx="136" cy="198" r="2.5" fill="#FFE082"/>
+    <circle cx="126" cy="202" r="2" fill="#FFE082"/>
+
+    <!-- Glass Highlight -->
+    <path d="M 112 168 L 115 208" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Baby's Chubby Thumbs gripping the cup -->
+    <ellipse cx="106" cy="186" rx="6" ry="8" fill="url(#drink-skin)" stroke="#8C5332" stroke-width="3"/>
+    <ellipse cx="150" cy="186" rx="6" ry="8" fill="url(#drink-skin)" stroke="#8C5332" stroke-width="3"/>
+  </g>
+
+  <!-- Joyful Splash Droplets Around -->
+  <circle cx="86" cy="148" r="3" fill="#FFA726"/>
+  <circle cx="170" cy="148" r="3.5" fill="#FFA726"/>
+</svg>

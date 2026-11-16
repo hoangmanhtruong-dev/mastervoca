@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="crab-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="crab-claw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Walking Legs (Left) -->
+  <path d="M72 170 C48 175 40 195 44 212" stroke="#B71C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M78 185 C58 195 54 212 58 222" stroke="#B71C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M88 198 C72 210 70 222 75 226" stroke="#B71C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Walking Legs (Right) -->
+  <path d="M184 170 C208 175 216 195 212 212" stroke="#B71C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M178 185 C198 195 202 212 198 222" stroke="#B71C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M168 198 C184 210 186 222 181 226" stroke="#B71C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Claw Arms -->
+  <path d="M85 145 C65 130 52 105 60 85" stroke="#B71C1C" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M171 145 C191 130 204 105 196 85" stroke="#B71C1C" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+  <!-- Left Claw (Pincer) -->
+  <g transform="translate(52, 65)">
+    <!-- Back pincer -->
+    <path d="M0 20 C-15 15 -25 -5 -10 -20 C-5 -10 -5 10 0 20 Z" fill="url(#crab-claw)" stroke="#8E0000" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Front pincer -->
+    <path d="M0 20 C15 15 25 -5 10 -20 C5 -10 5 10 0 20 Z" fill="url(#crab-claw)" stroke="#8E0000" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="0" cy="20" r="9" fill="url(#crab-claw)" stroke="#8E0000" stroke-width="4"/>
+  </g>
+
+  <!-- Right Claw (Pincer) -->
+  <g transform="translate(204, 65)">
+    <!-- Back pincer -->
+    <path d="M0 20 C15 15 25 -5 10 -20 C5 -10 5 10 0 20 Z" fill="url(#crab-claw)" stroke="#8E0000" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Front pincer -->
+    <path d="M0 20 C-15 15 -25 -5 -10 -20 C-5 -10 -5 10 0 20 Z" fill="url(#crab-claw)" stroke="#8E0000" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="0" cy="20" r="9" fill="url(#crab-claw)" stroke="#8E0000" stroke-width="4"/>
+  </g>
+
+  <!-- Main Shell Body -->
+  <ellipse cx="128" cy="165" rx="66" ry="46" fill="url(#crab-body)" stroke="#8E0000" stroke-width="5"/>
+
+  <!-- Eye Stalks -->
+  <rect x="104" y="92" width="10" height="26" rx="5" fill="url(#crab-body)" stroke="#8E0000" stroke-width="3.5"/>
+  <rect x="142" y="92" width="10" height="26" rx="5" fill="url(#crab-body)" stroke="#8E0000" stroke-width="3.5"/>
+
+  <!-- Eyeballs on top of stalks -->
+  <circle cx="109" cy="92" r="14" fill="#FFFFFF" stroke="#8E0000" stroke-width="4"/>
+  <circle cx="111" cy="92" r="8" fill="#2B2B2B"/>
+  <circle cx="113.5" cy="89" r="2.8" fill="#FFFFFF"/>
+
+  <circle cx="147" cy="92" r="14" fill="#FFFFFF" stroke="#8E0000" stroke-width="4"/>
+  <circle cx="145" cy="92" r="8" fill="#2B2B2B"/>
+  <circle cx="147.5" cy="89" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Smile on Shell -->
+  <path d="M112 165 Q128 178 144 165" stroke="#8E0000" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="98" cy="165" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="158" cy="165" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="leaf-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="30%" stop-color="#81C784"/>
+      <stop offset="70%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="leaf-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+    <radialGradient id="leaf-dew" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#4DD0E1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Stem from bottom-left extending into central vein -->
+  <path d="M 54 220 C 62 206, 76 186, 96 166" fill="none" stroke="url(#leaf-stem)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 54 220 C 62 206, 76 186, 96 166" fill="none" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Main Chubby Leaf Silhouette (Tilted comfortably) -->
+  <path d="M 78 194 
+           C 42 160, 42 104, 76 66 
+           C 110 28, 172 26, 206 44 
+           C 214 48, 214 58, 208 64 
+           C 192 108, 196 168, 154 200 
+           C 118 226, 88 206, 78 194 Z" 
+        fill="url(#leaf-body)" stroke="#1B5E20" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Glossy White Highlight on Upper Curve -->
+  <path d="M 88 64 C 116 38, 164 36, 194 48" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="82" cy="72" r="3" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Main Central Leaf Vein -->
+  <path d="M 82 190 C 116 166, 152 118, 204 48" 
+        fill="none" stroke="#1B5E20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 82 190 C 116 166, 152 118, 204 48" 
+        fill="none" stroke="#A5D6A7" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Side Leaf Veins (Branching outwards) -->
+  <!-- Pair 1 -->
+  <path d="M 108 170 C 94 164, 74 164, 64 168" fill="none" stroke="#1B5E20" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 116 162 C 128 174, 142 186, 156 188" fill="none" stroke="#1B5E20" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Pair 2 -->
+  <path d="M 132 140 C 110 130, 86 128, 70 134" fill="none" stroke="#1B5E20" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 142 130 C 158 144, 174 154, 186 156" fill="none" stroke="#1B5E20" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Pair 3 -->
+  <path d="M 158 108 C 138 96, 116 94, 98 98" fill="none" stroke="#1B5E20" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 168 98 C 182 110, 194 118, 202 120" fill="none" stroke="#1B5E20" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Pair 4 (Near tip) -->
+  <path d="M 182 78 C 168 70, 150 68, 138 72" fill="none" stroke="#1B5E20" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Big Sparkling Dewdrop on the Leaf -->
+  <g transform="translate(136, 92)">
+    <!-- Dewdrop Shadow on leaf -->
+    <ellipse cx="2" cy="12" rx="14" ry="7" fill="#1B5E20" opacity="0.35"/>
+    <!-- Dewdrop Body -->
+    <ellipse cx="0" cy="4" rx="13" ry="11" fill="url(#leaf-dew)" stroke="#00838F" stroke-width="2.5"/>
+    <!-- Big Gloss Highlight -->
+    <circle cx="-4" cy="0" r="3.5" fill="#FFFFFF"/>
+    <circle cx="3" cy="8" r="1.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Small secondary dewdrop -->
+  <circle cx="106" cy="144" r="5" fill="url(#leaf-dew)" stroke="#00838F" stroke-width="1.8"/>
+  <circle cx="104.5" cy="142.5" r="1.5" fill="#FFFFFF"/>
+</svg>

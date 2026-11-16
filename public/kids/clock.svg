@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="clock-case" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="clock-bell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="clock-face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Peg Feet -->
+  <polygon points="76,195 62,224 74,224 88,198" fill="#B0BEC5" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="180,195 194,224 182,224 168,198" fill="#B0BEC5" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Twin Bells -->
+  <!-- Left Bell -->
+  <path d="M 52 46 C 42 56 42 76 58 86 C 68 74 74 62 78 50 C 68 44 58 42 52 46 Z" fill="url(#clock-bell)" stroke="#B26A00" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Right Bell -->
+  <path d="M 204 46 C 214 56 214 76 198 86 C 188 74 182 62 178 50 C 188 44 198 42 204 46 Z" fill="url(#clock-bell)" stroke="#B26A00" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bell Mounts / Brackets -->
+  <line x1="72" y1="74" x2="90" y2="92" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+  <line x1="184" y1="74" x2="166" y2="92" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Hammer / Top Handle -->
+  <path d="M 112 56 Q 128 42 144 56" fill="none" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+  <rect x="123" y="52" width="10" height="12" rx="4" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+
+  <!-- Main Clock Body Outer Case -->
+  <circle cx="128" cy="144" r="76" fill="url(#clock-case)" stroke="#8E0000" stroke-width="8"/>
+  <!-- Highlight on Body -->
+  <path d="M 80 88 A 66 66 0 0 1 176 88" fill="none" stroke="#FFA4A2" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Clock Face (Dial) -->
+  <circle cx="128" cy="144" r="56" fill="url(#clock-face)" stroke="#8E0000" stroke-width="5"/>
+
+  <!-- 12 Hour Marks (Dots instead of numbers) -->
+  <circle cx="128" cy="98" r="4.5" fill="#37474F"/>
+  <circle cx="128" cy="190" r="4.5" fill="#37474F"/>
+  <circle cx="82" cy="144" r="4.5" fill="#37474F"/>
+  <circle cx="174" cy="144" r="4.5" fill="#37474F"/>
+
+  <!-- Secondary Hour Dots -->
+  <circle cx="151" cy="104" r="3" fill="#78909C"/>
+  <circle cx="168" cy="121" r="3" fill="#78909C"/>
+  <circle cx="168" cy="167" r="3" fill="#78909C"/>
+  <circle cx="151" cy="184" r="3" fill="#78909C"/>
+  <circle cx="105" cy="184" r="3" fill="#78909C"/>
+  <circle cx="88" cy="167" r="3" fill="#78909C"/>
+  <circle cx="88" cy="121" r="3" fill="#78909C"/>
+  <circle cx="105" cy="104" r="3" fill="#78909C"/>
+
+  <!-- Hour Hand (pointing to 10) -->
+  <line x1="128" y1="144" x2="102" y2="124" stroke="#263238" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Minute Hand (pointing to 2) -->
+  <line x1="128" y1="144" x2="156" y2="114" stroke="#263238" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Center Pin -->
+  <circle cx="128" cy="144" r="6" fill="#D32F2F" stroke="#8E0000" stroke-width="2.5"/>
+</svg>

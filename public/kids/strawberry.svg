@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="strawberry-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4058"/>
+      <stop offset="100%" stop-color="#C20E28"/>
+    </linearGradient>
+    <linearGradient id="strawberry-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ADB38"/>
+      <stop offset="100%" stop-color="#3D8E10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="58" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Stem -->
+  <path d="M128 65 C128 42 135 28 142 22 C138 32 134 46 132 65 Z" fill="#3D8E10" stroke="#225208" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Strawberry Berry Body -->
+  <path d="M128 78 C95 76 52 92 48 132 C42 172 88 208 124 224 C126 225 130 225 132 224 C168 208 214 172 208 132 C204 92 161 76 128 78 Z" fill="url(#strawberry-body)" stroke="#8A0518" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Green Calyx / Leaves Crown -->
+  <path d="M128 76 L128 50 C122 58 116 68 110 74 C96 60 76 56 68 62 C78 72 90 78 98 84 C80 86 64 96 62 106 C76 102 92 95 104 90 C96 106 102 120 110 125 C114 112 118 98 124 92 C128 92 128 92 132 92 C138 98 142 112 146 125 C154 120 160 106 152 90 C164 95 180 102 194 106 C192 96 176 86 158 84 C166 78 178 72 188 62 C180 56 160 60 146 74 C140 68 134 58 128 50 Z" fill="url(#strawberry-leaf)" stroke="#225208" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Seeds (Golden Yellow Ovals) -->
+  <g fill="#FFE66D">
+    <ellipse cx="100" cy="118" rx="2.5" ry="4" transform="rotate(-10 100 118)"/>
+    <ellipse cx="128" cy="116" rx="2.5" ry="4"/>
+    <ellipse cx="156" cy="118" rx="2.5" ry="4" transform="rotate(10 156 118)"/>
+
+    <ellipse cx="80" cy="144" rx="2.5" ry="4" transform="rotate(-15 80 144)"/>
+    <ellipse cx="112" cy="142" rx="2.5" ry="4" transform="rotate(-5 112 142)"/>
+    <ellipse cx="144" cy="142" rx="2.5" ry="4" transform="rotate(5 144 142)"/>
+    <ellipse cx="176" cy="144" rx="2.5" ry="4" transform="rotate(15 176 144)"/>
+
+    <ellipse cx="94" cy="170" rx="2.5" ry="4" transform="rotate(-10 94 170)"/>
+    <ellipse cx="128" cy="168" rx="2.5" ry="4"/>
+    <ellipse cx="162" cy="170" rx="2.5" ry="4" transform="rotate(10 162 170)"/>
+
+    <ellipse cx="112" cy="195" rx="2.5" ry="4" transform="rotate(-5 112 195)"/>
+    <ellipse cx="144" cy="195" rx="2.5" ry="4" transform="rotate(5 144 195)"/>
+
+    <ellipse cx="128" cy="214" rx="2" ry="3"/>
+  </g>
+
+  <!-- Glossy Highlight on Shoulder -->
+  <path d="M68 115 C62 135 66 160 74 175 C68 162 66 138 74 122 C78 114 84 108 92 105 C82 105 72 108 68 115 Z" fill="#FFFFFF" opacity="0.45"/>
+</svg>

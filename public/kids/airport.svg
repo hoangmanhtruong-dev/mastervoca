@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="airport-tower" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="50%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="airport-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="100%" stop-color="#0091EA"/>
+    </linearGradient>
+    <linearGradient id="airport-plane" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+    <linearGradient id="airport-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="airport-tarmac" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78909C"/>
+      <stop offset="100%" stop-color="#455A64"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="96" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tarmac / Runway at Base -->
+  <rect x="22" y="200" width="212" height="26" rx="6" fill="url(#airport-tarmac)" stroke="#37474F" stroke-width="4"/>
+  <!-- Runway Centerline Dashes -->
+  <line x1="36" y1="213" x2="62" y2="213" stroke="#FFF59D" stroke-width="4" stroke-linecap="round"/>
+  <line x1="82" y1="213" x2="114" y2="213" stroke="#FFF59D" stroke-width="4" stroke-linecap="round"/>
+  <line x1="134" y1="213" x2="166" y2="213" stroke="#FFF59D" stroke-width="4" stroke-linecap="round"/>
+  <line x1="186" y1="213" x2="218" y2="213" stroke="#FFF59D" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Terminal Building (Left) -->
+  <rect x="26" y="148" width="82" height="54" rx="6" fill="#FFFFFF" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Terminal Roof decorative arches -->
+  <path d="M 24 148 Q 46 138 68 148 Q 88 138 108 148" fill="none" stroke="#1976D2" stroke-width="5" stroke-linecap="round"/>
+  <!-- Terminal Windows -->
+  <rect x="34" y="160" width="18" height="24" rx="3" fill="url(#airport-glass)"/>
+  <rect x="58" y="160" width="18" height="24" rx="3" fill="url(#airport-glass)"/>
+  <rect x="82" y="160" width="18" height="24" rx="3" fill="url(#airport-glass)"/>
+
+  <!-- Air Traffic Control Tower (Center-Right) -->
+  <!-- Tower Shaft (Tapering upward) -->
+  <polygon points="62,156 68,76 96,76 102,156" fill="url(#airport-tower)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Shaft stripes (red & white aviation markings) -->
+  <polygon points="66,102 67,88 97,88 98,102" fill="#E53935"/>
+  <polygon points="64,130 65,116 99,116 100,130" fill="#E53935"/>
+
+  <!-- Tower Observation Cab (Hexagonal / flared out) -->
+  <polygon points="56,76 52,50 112,50 108,76" fill="url(#airport-tower)" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Observation Glass Windows -->
+  <polygon points="57,72 54,54 110,54 107,72" fill="url(#airport-glass)"/>
+  <line x1="72" y1="54" x2="72" y2="72" stroke="#455A64" stroke-width="2.5"/>
+  <line x1="92" y1="54" x2="92" y2="72" stroke="#455A64" stroke-width="2.5"/>
+
+  <!-- Tower Roof & Radar Dome -->
+  <rect x="58" y="44" width="48" height="7" rx="3" fill="#CFD8DC" stroke="#455A64" stroke-width="3"/>
+  <!-- Radar Dome (Sphere) -->
+  <circle cx="82" cy="34" r="12" fill="#FFFFFF" stroke="#455A64" stroke-width="3"/>
+  <ellipse cx="82" cy="34" rx="11" ry="5" fill="none" stroke="#90A4AE" stroke-width="1.5"/>
+
+  <!-- Cute Passenger Airplane in Foreground / Ready to take off -->
+  <g transform="translate(18, 12)">
+    <!-- Back Wing (Far) -->
+    <path d="M 148 106 L 168 84 L 178 84 L 164 108 Z" fill="url(#airport-wing)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+    
+    <!-- Tail Fin (Vertical Stabilizer) -->
+    <path d="M 96 114 L 80 82 L 94 82 L 118 114 Z" fill="url(#airport-wing)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Tail Fin decorative star/dot -->
+    <circle cx="90" cy="92" r="3" fill="#FFF59D"/>
+
+    <!-- Airplane Fuselage Body -->
+    <path d="M 88 126 C 88 114 116 110 178 110 C 206 110 218 120 218 126 C 218 134 204 142 178 142 C 116 142 88 138 88 126 Z" fill="url(#airport-plane)" stroke="#37474F" stroke-width="4.5" stroke-linejoin="round"/>
+    
+    <!-- Fuselage Blue Stripe -->
+    <path d="M 92 126 L 214 126 L 210 131 L 93 131 Z" fill="#1E88E5"/>
+
+    <!-- Cockpit Windshield -->
+    <path d="M 198 114 Q 212 116 214 124 L 198 124 Z" fill="url(#airport-glass)" stroke="#37474F" stroke-width="2"/>
+
+    <!-- Passenger Windows (Portholes) -->
+    <circle cx="120" cy="120" r="3.5" fill="url(#airport-glass)" stroke="#37474F" stroke-width="1.5"/>
+    <circle cx="134" cy="120" r="3.5" fill="url(#airport-glass)" stroke="#37474F" stroke-width="1.5"/>
+    <circle cx="148" cy="120" r="3.5" fill="url(#airport-glass)" stroke="#37474F" stroke-width="1.5"/>
+    <circle cx="162" cy="120" r="3.5" fill="url(#airport-glass)" stroke="#37474F" stroke-width="1.5"/>
+    <circle cx="176" cy="120" r="3.5" fill="url(#airport-glass)" stroke="#37474F" stroke-width="1.5"/>
+
+    <!-- Front Wing (Near) -->
+    <path d="M 140 128 L 118 158 L 134 160 L 170 132 Z" fill="url(#airport-wing)" stroke="#0D47A1" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Jet Engine under wing -->
+    <rect x="134" y="146" width="18" height="9" rx="4.5" fill="#B0BEC5" stroke="#37474F" stroke-width="2.5"/>
+    <ellipse cx="152" cy="150.5" rx="3" ry="4.5" fill="#37474F"/>
+
+    <!-- Airplane Landing Gear -->
+    <line x1="154" y1="155" x2="154" y2="182" stroke="#37474F" stroke-width="3"/>
+    <circle cx="154" cy="184" r="5" fill="#263238" stroke="#37474F" stroke-width="2"/>
+    <line x1="192" y1="138" x2="192" y2="182" stroke="#37474F" stroke-width="3"/>
+    <circle cx="192" cy="184" r="4.5" fill="#263238" stroke="#37474F" stroke-width="2"/>
+  </g>
+</svg>

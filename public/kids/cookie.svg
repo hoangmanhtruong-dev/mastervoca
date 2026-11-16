@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cookie-dough" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="45%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="cookie-chip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#2D1500"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Cookie Body with a Bite Mark on upper right -->
+  <path d="M128 44 C82 44 44 82 44 128 C44 174 82 212 128 212 C174 212 212 174 212 128 C212 118 210 110 206 102 C196 105 186 98 188 86 C190 74 180 66 172 72 C164 56 148 44 128 44 Z" fill="url(#cookie-dough)" stroke="#5D4037" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Little Crumbs near Bite -->
+  <circle cx="218" cy="85" r="3.5" fill="#FFA726" stroke="#5D4037" stroke-width="2"/>
+  <circle cx="206" cy="62" r="2.5" fill="#FFA726" stroke="#5D4037" stroke-width="1.5"/>
+  <circle cx="225" cy="102" r="2" fill="#5D4037"/>
+
+  <!-- Chocolate Chips (Plump dark chocolate mounds) -->
+  <!-- Chip 1 (Top Left) -->
+  <ellipse cx="88" cy="86" rx="9" ry="8" fill="url(#cookie-chip)"/>
+  <circle cx="86" cy="83" r="2" fill="#8D6E63"/>
+
+  <!-- Chip 2 (Center Left) -->
+  <ellipse cx="76" cy="138" rx="11" ry="9" fill="url(#cookie-chip)"/>
+  <circle cx="73" cy="135" r="2.5" fill="#8D6E63"/>
+
+  <!-- Chip 3 (Center Top) -->
+  <ellipse cx="132" cy="78" rx="10" ry="9" fill="url(#cookie-chip)"/>
+  <circle cx="129" cy="75" r="2" fill="#8D6E63"/>
+
+  <!-- Chip 4 (Center Right) -->
+  <ellipse cx="172" cy="130" rx="10" ry="8.5" fill="url(#cookie-chip)"/>
+  <circle cx="169" cy="127" r="2" fill="#8D6E63"/>
+
+  <!-- Chip 5 (Bottom Left) -->
+  <ellipse cx="94" cy="182" rx="9" ry="7.5" fill="url(#cookie-chip)"/>
+  <circle cx="92" cy="180" r="2" fill="#8D6E63"/>
+
+  <!-- Chip 6 (Bottom Right) -->
+  <ellipse cx="158" cy="180" rx="9.5" ry="8" fill="url(#cookie-chip)"/>
+  <circle cx="156" cy="177" r="2" fill="#8D6E63"/>
+
+  <!-- Texture / Surface Cracks -->
+  <g stroke="#5D4037" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.45">
+    <path d="M102 96 Q108 106 102 116"/>
+    <path d="M152 90 Q146 102 150 110"/>
+    <path d="M85 160 Q95 162 105 158"/>
+    <path d="M145 160 Q155 162 165 158"/>
+  </g>
+
+  <!-- Highlight Curve on Left -->
+  <path d="M58 100 C52 115 52 142 58 160" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="98" cy="148" rx="7.5" ry="5" fill="#FF8A80" opacity="0.5"/>
+  <ellipse cx="156" cy="148" rx="7.5" ry="5" fill="#FF8A80" opacity="0.5"/>
+
+  <!-- Cute Face -->
+  <circle cx="112" cy="138" r="4.5" fill="#3E2723"/>
+  <circle cx="113.5" cy="136.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="138" r="4.5" fill="#3E2723"/>
+  <circle cx="143.5" cy="136.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M123 145 Q127 151 131 145" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tired-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="tired-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="tired-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BDC3C7"/>
+      <stop offset="100%" stop-color="#95A5A6"/>
+    </linearGradient>
+    <linearGradient id="tired-sweat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Body / Slumped Shoulders -->
+  <path d="M 86 178 C 86 168, 170 168, 170 178 L 178 220 L 78 220 Z" fill="url(#tired-shirt)" stroke="#57606F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="118" y="154" width="20" height="20" rx="4" fill="url(#tired-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head (Slumped slightly) -->
+  <circle cx="128" cy="112" r="54" fill="url(#tired-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair -->
+  <path d="M 76 106 C 76 56, 102 48, 128 48 C 154 48, 180 56, 180 106 C 172 82, 150 78, 128 78 C 106 78, 84 82, 76 106 Z" fill="url(#tired-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="116" r="10" fill="url(#tired-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="116" r="10" fill="url(#tired-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Weary Slanted Eyebrows -->
+  <path d="M 98 94 C 106 90, 114 90, 120 94" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 136 94 C 142 90, 150 90, 158 94" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Heavy Tired Half-Closed Eyes (Droopy Eyelids) -->
+  <!-- Left Eye -->
+  <ellipse cx="110" cy="116" rx="9" ry="8" fill="#2D3436"/>
+  <circle cx="110" cy="118" r="2.5" fill="#FFFFFF"/>
+  <path d="M 98 114 Q 110 108 122 114" fill="url(#tired-skin)" stroke="#8C5332" stroke-width="3"/>
+
+  <!-- Right Eye -->
+  <ellipse cx="146" cy="116" rx="9" ry="8" fill="#2D3436"/>
+  <circle cx="146" cy="118" r="2.5" fill="#FFFFFF"/>
+  <path d="M 134 114 Q 146 108 158 114" fill="url(#tired-skin)" stroke="#8C5332" stroke-width="3"/>
+
+  <!-- Under-eye tired shadow lines -->
+  <path d="M 102 126 Q 110 130 118 126" fill="none" stroke="#D7A15C" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 138 126 Q 146 130 154 126" fill="none" stroke="#D7A15C" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Big Sweat Droplet of Exhaustion on forehead/temple -->
+  <path d="M 172 78 C 164 90, 166 100, 174 100 C 182 100, 184 90, 172 78 Z" fill="url(#tired-sweat)" stroke="#0984E3" stroke-width="2.5"/>
+
+  <!-- Cheeks pale blush -->
+  <circle cx="94" cy="126" r="9" fill="#FF7675" opacity="0.3"/>
+  <circle cx="162" cy="126" r="9" fill="#FF7675" opacity="0.3"/>
+
+  <!-- Weary Wavy Mouth / Exhaling Sigh -->
+  <path d="M 116 142 C 122 138, 126 144, 132 140 C 136 138, 140 142, 142 140" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Little Sigh Breath Cloud puff -->
+  <path d="M 152 142 C 158 138, 166 140, 168 144 C 172 144, 176 150, 172 154 C 168 156, 160 154, 154 148 Z" fill="#E2E8F0" opacity="0.75"/>
+</svg>

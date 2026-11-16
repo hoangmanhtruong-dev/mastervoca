@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hug-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="hug-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="hug-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9FF3"/>
+      <stop offset="100%" stop-color="#F368E0"/>
+    </linearGradient>
+    <linearGradient id="hug-bear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E58E26"/>
+      <stop offset="100%" stop-color="#B71540"/>
+    </linearGradient>
+    <linearGradient id="hug-bear-belly" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8C291"/>
+      <stop offset="100%" stop-color="#E58E26"/>
+    </linearGradient>
+    <linearGradient id="hug-heart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#EE5253"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Floating Heart of love -->
+  <path d="M 128 36 C 128 26, 116 18, 106 24 C 94 32, 104 48, 128 64 C 152 48, 162 32, 150 24 C 140 18, 128 26, 128 36 Z" fill="url(#hug-heart)" stroke="#C0392B" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="158" cy="68" r="4.5" fill="#FF7675" opacity="0.7"/>
+
+  <!-- Teddy Bear on right (Tilted slightly towards kid) -->
+  <!-- Bear Ear Left & Right -->
+  <circle cx="152" cy="80" r="13" fill="#D35400" stroke="#873600" stroke-width="4"/>
+  <circle cx="152" cy="80" r="7" fill="#F8C291"/>
+  <circle cx="196" cy="88" r="13" fill="#D35400" stroke="#873600" stroke-width="4"/>
+  <circle cx="196" cy="88" r="7" fill="#F8C291"/>
+
+  <!-- Bear Body -->
+  <path d="M 148 140 C 148 120, 204 120, 204 140 C 210 170, 210 206, 196 220 C 180 226, 152 226, 142 220 C 136 195, 140 165, 148 140 Z" fill="#E58E26" stroke="#873600" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="178" cy="180" rx="18" ry="22" fill="url(#hug-bear-belly)"/>
+
+  <!-- Bear Head -->
+  <circle cx="174" cy="112" r="32" fill="#E58E26" stroke="#873600" stroke-width="6"/>
+
+  <!-- Bear Muzzle -->
+  <ellipse cx="166" cy="120" rx="14" ry="11" fill="url(#hug-bear-belly)"/>
+  <!-- Bear Nose & Smile -->
+  <ellipse cx="162" cy="116" rx="5" ry="3.5" fill="#4E342E"/>
+  <path d="M 162 120 L 162 124 M 158 123 Q 162 127 166 123" stroke="#4E342E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Bear Happy Eye (^ ^) -->
+  <path d="M 172 108 Q 177 102 182 108" fill="none" stroke="#4E342E" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="186" cy="118" r="5" fill="#FF7675" opacity="0.4"/>
+
+  <!-- Bear Foot -->
+  <ellipse cx="186" cy="222" rx="15" ry="9" fill="#D35400" stroke="#873600" stroke-width="4"/>
+
+  <!-- Child Body / Pants & Shoes -->
+  <ellipse cx="90" cy="220" rx="14" ry="7" fill="#34495E"/>
+  <ellipse cx="118" cy="220" rx="14" ry="7" fill="#34495E"/>
+  <path d="M 82 182 L 80 216 L 126 216 L 124 182 Z" fill="#74B9FF" stroke="#0984E3" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Child Shirt -->
+  <path d="M 76 138 L 74 186 L 130 186 L 128 138 Z" fill="url(#hug-shirt)" stroke="#A30076" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Child Head (Leaning affectionately against bear) -->
+  <circle cx="98" cy="98" r="38" fill="url(#hug-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Child Hair -->
+  <path d="M 60 96 C 60 60, 80 54, 98 54 C 116 54, 136 60, 136 96 C 130 78, 114 76, 98 76 C 82 76, 68 80, 60 96 Z" fill="url(#hug-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Child Ear -->
+  <circle cx="60" cy="100" r="7" fill="url(#hug-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Child Happy Closed Eyes (^ ^) of pure hugging joy -->
+  <path d="M 80 96 Q 86 88 92 96" fill="none" stroke="#2D3436" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 104 96 Q 110 88 116 96" fill="none" stroke="#2D3436" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Child Rosy Blush -->
+  <circle cx="76" cy="106" r="7" fill="#FF7675" opacity="0.45"/>
+  <circle cx="120" cy="106" r="7" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Child Sweet Happy Smile -->
+  <path d="M 94 108 Q 100 116 106 108" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Arms Hugging Wrap Around: Child's arms around bear -->
+  <!-- Left arm coming from child wrapping in front of bear -->
+  <path d="M 86 148 C 96 166, 136 172, 168 160" fill="none" stroke="url(#hug-skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 86 148 C 96 166, 136 172, 168 160" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <!-- Child Hand resting on bear side -->
+  <circle cx="168" cy="158" r="8" fill="url(#hug-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Bear Arm hugging child back -->
+  <path d="M 164 146 C 146 150, 118 152, 108 142" fill="none" stroke="#E58E26" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 164 146 C 146 150, 118 152, 108 142" fill="none" stroke="#873600" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bear paw -->
+  <circle cx="106" cy="142" r="7.5" fill="#D35400" stroke="#873600" stroke-width="4"/>
+</svg>

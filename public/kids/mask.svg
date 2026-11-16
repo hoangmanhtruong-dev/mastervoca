@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mask-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C27B0"/>
+      <stop offset="50%" stop-color="#673AB7"/>
+      <stop offset="100%" stop-color="#3F51B5"/>
+    </linearGradient>
+    <linearGradient id="mask-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="mask-feather-c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#69F0AE"/>
+      <stop offset="100%" stop-color="#00BFA5"/>
+    </linearGradient>
+    <linearGradient id="mask-feather-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF80AB"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+    <linearGradient id="mask-feather-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF6D00"/>
+    </linearGradient>
+    <linearGradient id="mask-stick" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="74" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Holding Stick on Right Side -->
+  <path d="M 204 165 L 226 226" stroke="#C79100" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 204 165 L 226 226" stroke="url(#mask-stick)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="226" cy="226" r="5" fill="#FFB300"/>
+
+  <!-- Left Ribbon -->
+  <path d="M 44 145 C 24 165 36 188 22 214" fill="none" stroke="#FF4081" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 46 150 C 30 170 40 192 28 216" fill="none" stroke="#FF80AB" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Right Ribbon -->
+  <path d="M 212 145 C 228 165 218 188 230 214" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Feathers at Top Center -->
+  <!-- Left Feather (Pink/Magenta) -->
+  <path d="M 124 100 C 112 70 86 48 74 38 C 78 58 88 84 116 102 Z" 
+        fill="url(#mask-feather-l)" stroke="#C2185B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 124 100 Q 102 70 76 40" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Right Feather (Orange/Gold) -->
+  <path d="M 132 100 C 144 70 170 48 182 38 C 178 58 168 84 140 102 Z" 
+        fill="url(#mask-feather-r)" stroke="#E65100" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 132 100 Q 154 70 180 40" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Center Feather (Teal/Emerald - Tallest) -->
+  <path d="M 128 100 C 114 62 118 30 128 20 C 138 30 142 62 128 100 Z" 
+        fill="url(#mask-feather-c)" stroke="#00796B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 128 98 L 128 24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Center Jewel / Brooch -->
+  <circle cx="128" cy="98" r="12" fill="url(#mask-gold)" stroke="#B8860B" stroke-width="3"/>
+  <circle cx="128" cy="98" r="6" fill="#E91E63"/>
+  <circle cx="126" cy="96" r="2" fill="#FFFFFF"/>
+
+  <!-- Main Mask Body -->
+  <path d="M 128 120 
+           C 114 104 88 96 46 106 
+           C 34 109 30 124 38 132 
+           C 48 142 58 164 74 176 
+           C 92 190 114 186 128 168 
+           C 142 186 164 190 182 176 
+           C 198 164 208 142 218 132 
+           C 226 124 222 109 210 106 
+           C 168 96 142 104 128 120 Z" 
+        fill="url(#mask-body)" stroke="url(#mask-gold)" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Inner Edge Highlight -->
+  <path d="M 44 114 C 78 106 108 112 124 126" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 212 114 C 178 106 148 112 132 126" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Eye Openings (Friendly, mysterious and cute) -->
+  <!-- Left Eye -->
+  <ellipse cx="88" cy="144" rx="19" ry="12" transform="rotate(-6 88 144)" 
+           fill="#1A103C" stroke="url(#mask-gold)" stroke-width="4"/>
+  <circle cx="92" cy="142" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Right Eye -->
+  <ellipse cx="168" cy="144" rx="19" ry="12" transform="rotate(6 168 144)" 
+           fill="#1A103C" stroke="url(#mask-gold)" stroke-width="4"/>
+  <circle cx="172" cy="142" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks on Mask -->
+  <ellipse cx="66" cy="162" rx="9" ry="6" fill="#FF4081" opacity="0.6"/>
+  <ellipse cx="190" cy="162" rx="9" ry="6" fill="#FF4081" opacity="0.6"/>
+
+  <!-- Golden Filigree Decorations on Cheeks -->
+  <path d="M 52 144 C 50 156 58 166 68 164" fill="none" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 204 144 C 206 156 198 166 188 164" fill="none" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Golden Brow Dots / Pearls -->
+  <circle cx="70" cy="122" r="3" fill="#FFD54F"/>
+  <circle cx="86" cy="118" r="3.5" fill="#FFD54F"/>
+  <circle cx="102" cy="122" r="3" fill="#FFD54F"/>
+
+  <circle cx="186" cy="122" r="3" fill="#FFD54F"/>
+  <circle cx="170" cy="118" r="3.5" fill="#FFD54F"/>
+  <circle cx="154" cy="122" r="3" fill="#FFD54F"/>
+
+  <!-- Sparkle Stars in Air -->
+  <path d="M 44 80 Q 44 86 48 86 Q 44 86 44 92 Q 44 86 40 86 Q 44 86 44 80 Z" fill="#FFD54F"/>
+  <path d="M 212 80 Q 212 86 216 86 Q 212 86 212 92 Q 212 86 208 86 Q 212 86 212 80 Z" fill="#FFD54F"/>
+  <circle cx="128" cy="180" r="3" fill="#FFD54F"/>
+</svg>

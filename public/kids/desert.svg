@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="desert-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="desert-sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFEB3B"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="desert-dune-back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="desert-dune-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="50%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="desert-cactus" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="40%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow Base -->
+  <ellipse cx="128" cy="232" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Plump Pillowy Desert Landscape Frame -->
+  <path d="M 28 150 
+           C 28 80, 80 40, 128 40 
+           C 176 40, 228 80, 228 150 
+           C 228 200, 190 228, 128 228 
+           C 66 228, 28 200, 28 150 Z" 
+        fill="url(#desert-sky)" stroke="#E65100" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Bright Desert Sun (Upper Right) -->
+  <g transform="translate(186, 76)">
+    <!-- Sun Ray Glow Ring -->
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#FFE082" stroke-width="5" stroke-dasharray="8 8"/>
+    <!-- Sun Disc -->
+    <circle cx="0" cy="0" r="18" fill="url(#desert-sun)" stroke="#F57F17" stroke-width="3"/>
+  </g>
+
+  <!-- Background Rolling Sand Dunes -->
+  <path d="M 28 164 
+           C 72 136, 136 172, 184 140 
+           C 204 126, 220 132, 228 138 
+           L 228 190 C 190 228, 128 228, 128 228 C 66 228, 28 200, 28 190 Z" 
+        fill="url(#desert-dune-back)"/>
+
+  <!-- Foreground Main Sweeping Sand Dune -->
+  <path d="M 28 186 
+           C 68 166, 128 192, 172 176 
+           C 198 166, 218 174, 228 180 
+           C 224 212, 186 228, 128 228 
+           C 70 228, 32 212, 28 186 Z" 
+        fill="url(#desert-dune-front)" stroke="#BF360C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Ripple Wind Lines on Sand Dune -->
+  <path d="M 68 198 Q 98 188 128 196" fill="none" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 148 196 Q 174 188 202 194" fill="none" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Chubby Saguaro Cactus in Foreground Left -->
+  <g>
+    <!-- Shadow under cactus -->
+    <ellipse cx="92" cy="224" rx="22" ry="6" fill="#BF360C" opacity="0.4"/>
+
+    <!-- Left Arm -->
+    <path d="M 82 148 L 62 148 C 54 148, 50 140, 50 132 L 50 114 C 50 106, 62 106, 62 114 L 62 136 L 82 136 Z" 
+          fill="url(#desert-cactus)" stroke="#1B5E20" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Left arm rib line -->
+    <path d="M 56 112 L 56 136 L 80 136" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Right Arm -->
+    <path d="M 102 160 L 122 160 C 130 160, 134 152, 134 144 L 134 126 C 134 118, 122 118, 122 126 L 122 148 L 102 148 Z" 
+          fill="url(#desert-cactus)" stroke="#1B5E20" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Right arm rib line -->
+    <path d="M 128 124 L 128 148 L 104 148" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Main Stem / Trunk -->
+    <path d="M 76 96 
+             C 76 80, 108 80, 108 96 
+             L 108 222 
+             C 108 224, 76 224, 76 222 Z" 
+          fill="url(#desert-cactus)" stroke="#1B5E20" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Trunk vertical rib lines -->
+    <path d="M 84 92 L 84 222" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+    <path d="M 92 88 L 92 222" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+    <path d="M 100 92 L 100 222" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+
+    <!-- Pink Blossom Flower on Cactus Head -->
+    <g transform="translate(92, 82)">
+      <circle cx="0" cy="0" r="5" fill="#FF5252" stroke="#B71C1C" stroke-width="1.8"/>
+      <circle cx="-4" cy="2" r="3.5" fill="#FF80AB"/>
+      <circle cx="4" cy="2" r="3.5" fill="#FF80AB"/>
+      <circle cx="0" cy="-2" r="2" fill="#FFEE58"/>
+    </g>
+
+    <!-- Cute Smiling Face on Cactus Trunk -->
+    <!-- Eyes -->
+    <circle cx="86" cy="116" r="3.5" fill="#1B5E20"/>
+    <circle cx="85" cy="114.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="98" cy="116" r="3.5" fill="#1B5E20"/>
+    <circle cx="97" cy="114.5" r="1.2" fill="#FFFFFF"/>
+    <!-- Blush -->
+    <ellipse cx="82" cy="122" rx="4" ry="2.5" fill="#FF8A80" opacity="0.6"/>
+    <ellipse cx="102" cy="122" rx="4" ry="2.5" fill="#FF8A80" opacity="0.6"/>
+    <!-- Smile -->
+    <path d="M 89 122 Q 92 126 95 122" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

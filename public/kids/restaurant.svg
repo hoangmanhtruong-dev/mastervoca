@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="restaurant-rest-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="restaurant-rest-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="restaurant-rest-door" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <linearGradient id="restaurant-rest-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="restaurant-rest-badge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="92" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Main Building Body -->
+  <rect x="42" y="78" width="172" height="136" rx="10" fill="url(#restaurant-rest-wall)" stroke="#C79100" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top Roof Parapet / Signboard Area -->
+  <rect x="36" y="66" width="184" height="24" rx="6" fill="#B71C1C" stroke="#7F0000" stroke-width="5"/>
+
+  <!-- Restaurant Emblem on Top: Crossed Fork & Spoon + Cloche/Chef Hat -->
+  <circle cx="128" cy="56" r="24" fill="url(#restaurant-rest-badge)" stroke="#B71C1C" stroke-width="4"/>
+  <!-- Cloche / Chef Hat -->
+  <path d="M 116 52 C 114 44 122 40 128 40 C 134 40 142 44 140 52 Z" fill="#FFFFFF" stroke="#D32F2F" stroke-width="2"/>
+  <rect x="114" y="52" width="28" height="4" rx="2" fill="#FFFFFF" stroke="#D32F2F" stroke-width="1.5"/>
+  <circle cx="128" cy="38" r="3" fill="#FFFFFF" stroke="#D32F2F" stroke-width="1.5"/>
+  <!-- Fork & Knife crossed below hat -->
+  <!-- Fork (Left to right diagonal) -->
+  <line x1="117" y1="58" x2="139" y2="70" stroke="#4E342E" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Spoon (Right to left diagonal) -->
+  <line x1="139" y1="58" x2="117" y2="70" stroke="#4E342E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="138" cy="59" r="2.5" fill="#4E342E"/>
+
+  <!-- Striped Awning (Canopy) -->
+  <g>
+    <!-- Awning main slanted body -->
+    <path d="M 38 90 L 218 90 L 226 122 L 30 122 Z" fill="#D32F2F" stroke="#7F0000" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- White Awning Stripes -->
+    <polygon points="56,90 76,90 74,122 52,122" fill="#FFFFFF"/>
+    <polygon points="96,90 116,90 116,122 94,122" fill="#FFFFFF"/>
+    <polygon points="136,90 156,90 158,122 136,122" fill="#FFFFFF"/>
+    <polygon points="176,90 196,90 200,122 178,122" fill="#FFFFFF"/>
+
+    <!-- Scalloped Lower Trim of Awning -->
+    <path d="M 30 122 Q 41 132 52 122 Q 63 132 74 122 Q 85 132 96 122 Q 107 132 118 122 Q 129 132 140 122 Q 151 132 162 122 Q 173 132 184 122 Q 195 132 206 122 Q 216 132 226 122" fill="none" stroke="#7F0000" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Large Restaurant Front Window (Left Side) -->
+  <rect x="56" y="132" width="68" height="66" rx="8" fill="url(#restaurant-rest-glass)" stroke="#455A64" stroke-width="4.5"/>
+
+  <!-- Inside Window: Dining Table with Dish and Candle -->
+  <!-- Table cloth & top -->
+  <ellipse cx="90" cy="184" rx="26" ry="7" fill="#FFCDD2" stroke="#E57373" stroke-width="2"/>
+  <path d="M 66 184 L 70 198 L 110 198 L 114 184 Z" fill="#FFCDD2"/>
+  <!-- Plate on table -->
+  <ellipse cx="90" cy="180" rx="14" ry="4" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="1.5"/>
+  <!-- Cloche dome cover on plate -->
+  <path d="M 80 180 C 80 171 100 171 100 180 Z" fill="#ECEFF1" stroke="#90A4AE" stroke-width="2"/>
+  <circle cx="90" cy="170" r="2" fill="#B0BEC5"/>
+
+  <!-- Window Reflections -->
+  <polygon points="62,136 78,136 60,178 58,162" fill="#FFFFFF" opacity="0.45"/>
+
+  <!-- Front Door (Right Side) -->
+  <rect x="138" y="128" width="56" height="86" rx="6" fill="url(#restaurant-rest-door)" stroke="#3E2723" stroke-width="5"/>
+  <!-- Door Glass Pane (Upper) -->
+  <rect x="146" y="136" width="40" height="36" rx="4" fill="url(#restaurant-rest-glass)" stroke="#3E2723" stroke-width="3"/>
+  <!-- Doorknob -->
+  <circle cx="146" cy="178" r="3.5" fill="#FFD54F" stroke="#FF8F00" stroke-width="2"/>
+
+  <!-- Potted Topiary Shrub at Entrance -->
+  <circle cx="204" cy="192" r="14" fill="#81C784" stroke="#2E7D32" stroke-width="3"/>
+  <rect x="198" y="202" width="12" height="12" rx="2" fill="#FF8A65" stroke="#D84315" stroke-width="2"/>
+</svg>

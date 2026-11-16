@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bottle-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80E8FF"/>
+      <stop offset="40%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00ACC1"/>
+    </linearGradient>
+    <linearGradient id="bottle-water" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#26C6DA"/>
+    </linearGradient>
+    <linearGradient id="bottle-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="bottle-strap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Bottle Carrying Loop / Handle on Cap -->
+  <path d="M 148 40 C 180 40 180 72 148 72" fill="none" stroke="#BF360C" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 148 40 C 176 40 176 72 148 72" fill="none" stroke="url(#bottle-strap)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Bottle Main Body -->
+  <!-- Cylinder with rounded shoulders and base -->
+  <path d="M 80 84 C 80 72 110 70 128 70 C 146 70 176 72 176 84 L 176 204 C 176 218 80 218 80 204 Z" fill="url(#bottle-body)" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Water level inside -->
+  <path d="M 82 118 Q 128 126 174 118 L 174 204 C 174 216 82 216 82 204 Z" fill="url(#bottle-water)" opacity="0.85"/>
+
+  <!-- Air bubbles inside water -->
+  <circle cx="106" cy="174" r="6" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="148" cy="158" r="5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="124" cy="142" r="4" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="112" cy="192" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Volume Measurement Tick Marks on Left Side -->
+  <line x1="84" y1="130" x2="102" y2="130" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="84" y1="148" x2="96" y2="148" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="84" y1="166" x2="102" y2="166" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="84" y1="184" x2="96" y2="184" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Bottle Cap / Spout -->
+  <!-- Neck Collar -->
+  <rect x="104" y="60" width="48" height="14" rx="3" fill="#FFE0B2" stroke="#BF360C" stroke-width="4"/>
+  <!-- Screw Cap -->
+  <rect x="100" y="38" width="56" height="24" rx="6" fill="url(#bottle-cap)" stroke="#BF360C" stroke-width="4.5"/>
+  <!-- Cap Gripping Ribs -->
+  <line x1="112" y1="42" x2="112" y2="58" stroke="#FFCCBC" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="120" y1="42" x2="120" y2="58" stroke="#FFCCBC" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="128" y1="42" x2="128" y2="58" stroke="#FFCCBC" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="136" y1="42" x2="136" y2="58" stroke="#FFCCBC" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="144" y1="42" x2="144" y2="58" stroke="#FFCCBC" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Flip spout on top of cap -->
+  <rect x="114" y="24" width="28" height="16" rx="5" fill="#FF8A65" stroke="#BF360C" stroke-width="3"/>
+
+  <!-- Highlight Reflections -->
+  <path d="M 94 92 L 94 200" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="94" cy="86" r="3.5" fill="#FFFFFF"/>
+</svg>

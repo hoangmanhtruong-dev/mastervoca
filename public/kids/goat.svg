@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="goat-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF5EE"/>
+      <stop offset="100%" stop-color="#E5D9C5"/>
+    </linearGradient>
+    <linearGradient id="goat-horn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9A86C"/>
+      <stop offset="100%" stop-color="#A66829"/>
+    </linearGradient>
+    <linearGradient id="goat-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#EEDAC5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Short Tail -->
+  <path d="M174 165 C196 160 205 174 198 185 C190 190 182 182 174 175 Z" fill="url(#goat-body)" stroke="#6E543C" stroke-width="4.5"/>
+
+  <!-- Body -->
+  <path d="M84 140 C84 125 172 125 172 140 C178 172 178 198 168 218 C148 224 108 224 88 218 C78 198 78 172 84 140 Z" fill="url(#goat-body)" stroke="#6E543C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Legs -->
+  <rect x="96" y="180" width="22" height="42" rx="10" fill="url(#goat-body)" stroke="#6E543C" stroke-width="5"/>
+  <path d="M96 212 L118 212 L118 222 L96 222 Z" fill="#6E543C"/>
+
+  <rect x="138" y="180" width="22" height="42" rx="10" fill="url(#goat-body)" stroke="#6E543C" stroke-width="5"/>
+  <path d="M138 212 L160 212 L160 222 L138 222 Z" fill="#6E543C"/>
+
+  <!-- Horns (curved backward) -->
+  <path d="M102 70 C92 45 76 34 62 38 C68 48 85 64 96 76 Z" fill="url(#goat-horn)" stroke="#573310" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M154 70 C164 45 180 34 194 38 C188 48 171 64 160 76 Z" fill="url(#goat-horn)" stroke="#573310" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Ears (drooping horizontally) -->
+  <path d="M78 92 C50 90 42 110 55 120 C68 122 78 108 78 98 Z" fill="url(#goat-body)" stroke="#6E543C" stroke-width="4.5"/>
+  <path d="M72 96 C56 95 50 108 60 115 C68 116 74 106 74 100 Z" fill="#FFA8BA"/>
+
+  <path d="M178 92 C206 90 214 110 201 120 C188 122 178 108 178 98 Z" fill="url(#goat-body)" stroke="#6E543C" stroke-width="4.5"/>
+  <path d="M184 96 C200 95 206 108 196 115 C188 116 182 106 182 100 Z" fill="#FFA8BA"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="104" rx="48" ry="44" fill="url(#goat-body)" stroke="#6E543C" stroke-width="5"/>
+
+  <!-- Beard under chin -->
+  <path d="M122 144 C120 162 126 168 128 170 C130 168 136 162 134 144 Z" fill="url(#goat-body)" stroke="#6E543C" stroke-width="3"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="126" rx="26" ry="18" fill="url(#goat-muzzle)" stroke="#8C6E52" stroke-width="3.5"/>
+  <ellipse cx="121" cy="122" rx="3.5" ry="4.5" fill="#573310"/>
+  <ellipse cx="135" cy="122" rx="3.5" ry="4.5" fill="#573310"/>
+  <!-- Smile -->
+  <path d="M122 132 Q128 137 134 132" stroke="#573310" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <ellipse cx="106" cy="98" rx="7.5" ry="8" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+  <ellipse cx="150" cy="98" rx="7.5" ry="8" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="92" cy="114" r="7" fill="#FF8A8A" opacity="0.55"/>
+  <circle cx="164" cy="114" r="7" fill="#FF8A8A" opacity="0.55"/>
+</svg>

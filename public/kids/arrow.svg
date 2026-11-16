@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="arrow-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="35%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under stem -->
+  <ellipse cx="128" cy="228" rx="52" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles around arrow -->
+  <path d="M 46 54 Q 46 62 52 62 Q 46 62 46 70 Q 46 62 40 62 Q 46 62 46 54 Z" fill="#A5D6A7"/>
+  <circle cx="212" cy="58" r="3.5" fill="#A5D6A7"/>
+  <circle cx="44" cy="180" r="3" fill="#A5D6A7"/>
+  <path d="M 216 182 Q 216 188 222 188 Q 216 188 216 194 Q 216 188 210 188 Q 216 188 216 182 Z" fill="#A5D6A7"/>
+
+  <!-- Main Plump Upward Arrow Shape (Single Continuous Path) -->
+  <path d="M 128 38 
+           C 136 38, 144 48, 150 56 
+           L 208 122 
+           C 216 132, 212 142, 198 142 
+           L 162 142 
+           L 162 206 
+           C 162 216, 154 222, 144 222 
+           L 112 222 
+           C 102 222, 94 216, 94 206 
+           L 94 142 
+           L 58 142 
+           C 44 142, 40 132, 48 122 
+           L 106 56 
+           C 112 48, 120 38, 128 38 Z" 
+        fill="url(#arrow-body)" stroke="#1B5E20" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlight on Arrow Tip & Left Edge -->
+  <path d="M 124 52 L 68 118" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="126" cy="48" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <path d="M 102 152 L 102 206" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Big Sparkling Black Eyes in Arrow Head -->
+  <circle cx="108" cy="108" r="7.5" fill="#212121"/>
+  <circle cx="105" cy="105" r="2.8" fill="#FFFFFF"/>
+  <circle cx="110" cy="110" r="1.2" fill="#FFFFFF"/>
+
+  <circle cx="148" cy="108" r="7.5" fill="#212121"/>
+  <circle cx="145" cy="105" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="110" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="94" cy="120" rx="8" ry="5.5" fill="#FF8A80" opacity="0.65"/>
+  <ellipse cx="162" cy="120" rx="8" ry="5.5" fill="#FF8A80" opacity="0.65"/>
+
+  <!-- Cheerful Open Smile with Tongue -->
+  <path d="M 118 120 Q 128 136 138 120 Z" fill="#D32F2F" stroke="#B71C1C" stroke-width="2"/>
+  <circle cx="128" cy="128" r="3.2" fill="#FF80AB"/>
+</svg>

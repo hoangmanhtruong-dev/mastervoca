@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="friend-fr-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="friend-fr-hair1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="friend-fr-hair2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#84502E"/>
+      <stop offset="100%" stop-color="#5A3A22"/>
+    </linearGradient>
+    <linearGradient id="friend-fr-shirt1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="friend-fr-shirt2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9FF3"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under both -->
+  <ellipse cx="128" cy="228" rx="80" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Floating Heart of Friendship -->
+  <path d="M 128 36 C 124 28, 114 28, 114 38 C 114 48, 128 58, 128 58 C 128 58, 142 48, 142 38 C 142 28, 132 28, 128 36 Z" fill="#FF4757"/>
+
+  <!-- Left Friend (Boy) -->
+  <!-- Pants & Shoes -->
+  <path d="M 64 190 L 62 216 L 78 216 L 82 200 L 86 216 L 102 216 L 100 190 Z" fill="#2C3E50"/>
+  <ellipse cx="70" cy="220" rx="10" ry="5" fill="#D63031"/>
+  <ellipse cx="94" cy="220" rx="10" ry="5" fill="#D63031"/>
+  <!-- Shirt -->
+  <path d="M 60 150 L 58 190 L 106 190 L 104 150 Z" fill="url(#friend-fr-shirt1)" stroke="#085A9B" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Outer Arm (Waving) -->
+  <path d="M 60 156 C 46 150, 36 134, 40 120" fill="none" stroke="url(#friend-fr-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 60 156 C 46 150, 36 134, 40 120" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="40" cy="116" r="6" fill="url(#friend-fr-skin)" stroke="#8C5332" stroke-width="3"/>
+  <!-- Head Left -->
+  <circle cx="82" cy="106" r="34" fill="url(#friend-fr-skin)" stroke="#8C5332" stroke-width="6"/>
+  <!-- Hair Left -->
+  <path d="M 50 104 C 50 72, 64 66, 82 66 C 100 66, 114 72, 114 104 C 114 90, 102 82, 82 82 C 68 82, 54 90, 50 104 Z" fill="url(#friend-fr-hair1)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Face Left -->
+  <circle cx="72" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="71" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="94" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="93" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="64" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <circle cx="100" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <path d="M 76 116 C 80 122, 88 122, 92 116" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Right Friend (Girl) -->
+  <!-- Skirt & Shoes -->
+  <path d="M 152 190 L 144 214 L 194 214 L 186 190 Z" fill="#9B59B6"/>
+  <ellipse cx="156" cy="220" rx="10" ry="5" fill="#E84393"/>
+  <ellipse cx="182" cy="220" rx="10" ry="5" fill="#E84393"/>
+  <!-- Shirt -->
+  <path d="M 150 150 L 148 190 L 196 190 L 194 150 Z" fill="url(#friend-fr-shirt2)" stroke="#A0154E" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Outer Arm (Waving) -->
+  <path d="M 194 156 C 208 150, 218 134, 214 120" fill="none" stroke="url(#friend-fr-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 194 156 C 208 150, 218 134, 214 120" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="214" cy="116" r="6" fill="url(#friend-fr-skin)" stroke="#8C5332" stroke-width="3"/>
+  <!-- Head Right -->
+  <circle cx="172" cy="106" r="34" fill="url(#friend-fr-skin)" stroke="#8C5332" stroke-width="6"/>
+  <!-- Hair Right (with side ponytail) -->
+  <path d="M 198 94 C 216 86, 224 104, 218 122 C 212 134, 202 120, 200 108 Z" fill="url(#friend-fr-hair2)" stroke="#3D2314" stroke-width="4"/>
+  <circle cx="200" cy="100" r="5" fill="#FF7675"/>
+  <path d="M 140 104 C 140 72, 154 66, 172 66 C 190 66, 204 72, 204 104 C 204 90, 192 82, 172 82 C 158 82, 144 90, 140 104 Z" fill="url(#friend-fr-hair2)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Face Right -->
+  <circle cx="160" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="159" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="182" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="181" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="152" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <circle cx="188" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <path d="M 164 116 C 168 122, 176 122, 180 116" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Shared arms around shoulders in the center -->
+  <path d="M 104 156 C 118 152, 138 152, 152 156" fill="none" stroke="url(#friend-fr-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 104 156 C 118 152, 138 152, 152 156" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+</svg>

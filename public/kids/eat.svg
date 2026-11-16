@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="eat-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="eat-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A3A22"/>
+      <stop offset="100%" stop-color="#3D2314"/>
+    </linearGradient>
+    <linearGradient id="eat-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="eat-bowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="eat-food" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Steaming Delicious Aroma Waves from Food Bowl -->
+  <path d="M 120 162 C 116 152, 124 146, 120 138" fill="none" stroke="#FFA726" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 136 162 C 140 152, 132 146, 136 138" fill="none" stroke="#FFA726" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Baby Body (Shirt & Bib) -->
+  <path d="M 76 164 C 76 216, 180 216, 180 164 Z" 
+        fill="url(#eat-shirt)" stroke="#E65100" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cute Eating Bib -->
+  <path d="M 98 148 C 98 184, 158 184, 158 148 Z" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="3"/>
+  <!-- Carrot Icon on Bib -->
+  <polygon points="128,158 124,172 132,172" fill="#FF7043"/>
+  <path d="M 126 158 Q 128 154 132 156" fill="none" stroke="#4CAF50" stroke-width="1.5"/>
+
+  <!-- Left Arm Holding Edge of Table/Bowl -->
+  <path d="M 78 166 C 68 180, 72 202, 92 204" fill="none" stroke="url(#eat-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 78 166 C 68 180, 72 202, 92 204" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Arm Bringing Spoon to Mouth -->
+  <path d="M 176 166 C 188 180, 182 200, 158 188 L 140 148" fill="none" stroke="url(#eat-skin)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 176 166 C 188 180, 182 200, 158 188 L 140 148" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Silver Spoon with Food Scooped Ready to Enter Mouth -->
+  <!-- Spoon Handle -->
+  <path d="M 160 178 L 140 144" stroke="#CFD8DC" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Spoon Bowl -->
+  <ellipse cx="138" cy="140" rx="9" ry="6" fill="#ECEFF1" stroke="#78909C" stroke-width="2"/>
+  <!-- Food Scoop in Spoon -->
+  <circle cx="138" cy="139" r="4.5" fill="url(#eat-food)"/>
+
+  <!-- Chubby Baby Head -->
+  <circle cx="128" cy="94" r="46" fill="url(#eat-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Ears -->
+  <circle cx="82" cy="98" r="8" fill="url(#eat-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="174" cy="98" r="8" fill="url(#eat-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Brown Baby Hair -->
+  <path d="M 82 86 
+           C 82 50, 102 44, 128 44 
+           C 154 44, 174 50, 174 86 
+           C 164 78, 154 82, 144 76 
+           C 134 70, 124 76, 114 74 
+           C 104 78, 92 76, 82 86 Z" 
+        fill="url(#eat-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Happy Anticipating Eyes (Curved Happy Slits) -->
+  <path d="M 104 90 Q 112 82 120 90" fill="none" stroke="#212121" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 136 90 Q 144 82 152 90" fill="none" stroke="#212121" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <circle cx="96" cy="104" r="10" fill="#FF7675" opacity="0.6"/>
+  <circle cx="160" cy="104" r="10" fill="#FF7675" opacity="0.6"/>
+
+  <!-- Wide Open Mouth Ready to Eat! -->
+  <ellipse cx="128" cy="112" rx="14" ry="16" fill="#880E4F" stroke="#8C5332" stroke-width="3"/>
+  <!-- Red Tongue -->
+  <ellipse cx="128" cy="122" rx="10" ry="6" fill="#FF5252"/>
+  <circle cx="128" cy="100" r="3" fill="#FFFFFF"/>
+
+  <!-- Food Bowl on Table in Front -->
+  <!-- Bowl Base -->
+  <ellipse cx="128" cy="216" rx="42" ry="12" fill="#000" opacity="0.08"/>
+  <path d="M 92 186 C 94 216, 162 216, 164 186 Z" 
+        fill="url(#eat-bowl)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="186" rx="36" ry="10" fill="#64B5F6" stroke="#0D47A1" stroke-width="3"/>
+  <!-- Food inside Bowl -->
+  <ellipse cx="128" cy="185" rx="30" ry="7" fill="url(#eat-food)"/>
+  <!-- Peas / Toppings -->
+  <circle cx="118" cy="184" r="2.5" fill="#76FF03"/>
+  <circle cx="134" cy="186" r="2.5" fill="#76FF03"/>
+  <circle cx="126" cy="183" r="2.5" fill="#FFEE58"/>
+</svg>

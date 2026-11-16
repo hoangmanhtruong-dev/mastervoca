@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pineapple-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="40%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#FB8C00"/>
+    </linearGradient>
+    <linearGradient id="pineapple-crown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="55" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Crown Leaves (Spiky Top) -->
+  <g stroke="#1B5E20" stroke-width="4" stroke-linejoin="round">
+    <!-- Back leaves -->
+    <path d="M128 105 C115 65 95 38 68 32 C82 58 98 85 110 108 Z" fill="url(#pineapple-crown)"/>
+    <path d="M128 105 C141 65 161 38 188 32 C174 58 158 85 146 108 Z" fill="url(#pineapple-crown)"/>
+    <!-- Center tall leaf -->
+    <path d="M128 108 C120 60 120 30 128 18 C136 30 136 60 128 108 Z" fill="url(#pineapple-crown)"/>
+    <!-- Mid spread leaves -->
+    <path d="M128 110 C105 78 75 62 48 64 C68 85 92 100 115 112 Z" fill="url(#pineapple-crown)"/>
+    <path d="M128 110 C151 78 181 62 208 64 C188 85 164 100 141 112 Z" fill="url(#pineapple-crown)"/>
+    <!-- Front small leaves -->
+    <path d="M128 112 C112 92 88 88 74 95 C92 108 110 115 122 116 Z" fill="url(#pineapple-crown)"/>
+    <path d="M128 112 C144 92 168 88 182 95 C164 108 146 115 134 116 Z" fill="url(#pineapple-crown)"/>
+  </g>
+
+  <!-- Body -->
+  <ellipse cx="128" cy="165" rx="56" ry="60" fill="url(#pineapple-body)" stroke="#E65100" stroke-width="6"/>
+
+  <!-- Texture / Scales Pattern -->
+  <g stroke="#D84315" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75">
+    <!-- Row 1 -->
+    <path d="M110 125 Q118 132 126 125"/>
+    <path d="M130 125 Q138 132 146 125"/>
+
+    <!-- Row 2 -->
+    <path d="M96 142 Q106 150 116 142"/>
+    <path d="M120 142 Q128 150 136 142"/>
+    <path d="M140 142 Q150 150 160 142"/>
+
+    <!-- Row 3 -->
+    <path d="M88 162 Q98 170 108 162"/>
+    <path d="M148 162 Q158 170 168 162"/>
+
+    <!-- Row 4 -->
+    <path d="M96 182 Q106 190 116 182"/>
+    <path d="M120 182 Q128 190 136 182"/>
+    <path d="M140 182 Q150 190 160 182"/>
+
+    <!-- Row 5 -->
+    <path d="M110 202 Q118 210 126 202"/>
+    <path d="M130 202 Q138 210 146 202"/>
+  </g>
+
+  <!-- Cute Face in center -->
+  <circle cx="102" cy="162" r="7" fill="#FF7043" opacity="0.4"/>
+  <circle cx="154" cy="162" r="7" fill="#FF7043" opacity="0.4"/>
+  <circle cx="114" cy="160" r="4.5" fill="#4E342E"/>
+  <circle cx="115.5" cy="158.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="160" r="4.5" fill="#4E342E"/>
+  <circle cx="143.5" cy="158.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 167 Q128 172 132 167" stroke="#4E342E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

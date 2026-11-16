@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="horse-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C27A3A"/>
+      <stop offset="100%" stop-color="#9C5318"/>
+    </linearGradient>
+    <linearGradient id="horse-mane" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B3310"/>
+      <stop offset="100%" stop-color="#421C03"/>
+    </linearGradient>
+    <linearGradient id="horse-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8BC92"/>
+      <stop offset="100%" stop-color="#D49E6A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Flowing Tail -->
+  <path d="M168 160 C198 160 216 185 212 215 C204 220 196 210 194 195 C190 180 180 174 168 172 Z" fill="url(#horse-mane)" stroke="#3D1A04" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Body -->
+  <path d="M84 140 C84 125 172 125 172 140 C178 172 178 198 168 218 C148 224 108 224 88 218 C78 198 78 172 84 140 Z" fill="url(#horse-body)" stroke="#592905" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Legs -->
+  <rect x="96" y="180" width="22" height="42" rx="10" fill="url(#horse-body)" stroke="#592905" stroke-width="5"/>
+  <path d="M96 212 L118 212 L118 222 L96 222 Z" fill="#3D1A04"/>
+
+  <rect x="138" y="180" width="22" height="42" rx="10" fill="url(#horse-body)" stroke="#592905" stroke-width="5"/>
+  <path d="M138 212 L160 212 L160 222 L138 222 Z" fill="#3D1A04"/>
+
+  <!-- Mane (behind neck) -->
+  <path d="M100 68 C88 85 86 115 90 135 C98 135 106 120 106 100 C106 85 102 75 100 68 Z" fill="url(#horse-mane)" stroke="#3D1A04" stroke-width="4"/>
+  <path d="M156 68 C168 85 170 115 166 135 C158 135 150 120 150 100 C150 85 154 75 156 68 Z" fill="url(#horse-mane)" stroke="#3D1A04" stroke-width="4"/>
+
+  <!-- Ears -->
+  <polygon points="88,80 82,42 108,62" fill="url(#horse-body)" stroke="#592905" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="90,75 86,48 104,64" fill="#E8BC92"/>
+  <polygon points="168,80 174,42 148,62" fill="url(#horse-body)" stroke="#592905" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="166,75 170,48 152,64" fill="#E8BC92"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="98" rx="50" ry="46" fill="url(#horse-body)" stroke="#592905" stroke-width="5"/>
+
+  <!-- Mane Bangs / Tuft between ears -->
+  <path d="M118 52 C124 40 132 40 138 52 C134 62 122 62 118 52 Z" fill="url(#horse-mane)" stroke="#3D1A04" stroke-width="3"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="124" rx="30" ry="20" fill="url(#horse-muzzle)" stroke="#8A4815" stroke-width="4"/>
+  <!-- Nostrils -->
+  <ellipse cx="118" cy="122" rx="4" ry="5.5" fill="#421C03"/>
+  <ellipse cx="138" cy="122" rx="4" ry="5.5" fill="#421C03"/>
+  <!-- Mouth -->
+  <path d="M122 134 Q128 139 134 134" stroke="#421C03" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="92" r="7.5" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="89.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="92" r="7.5" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="89.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="92" cy="108" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="164" cy="108" r="7" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="piano-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#424242"/>
+      <stop offset="60%" stop-color="#212121"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="piano-inside" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="60%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="piano-lid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#616161"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <linearGradient id="piano-note" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C51162"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="88" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Piano Legs -->
+  <!-- Left Front Leg -->
+  <rect x="52" y="174" width="14" height="46" rx="6" fill="#212121" stroke="#000000" stroke-width="3"/>
+  <circle cx="59" cy="220" r="5" fill="#FFD54F"/>
+  <!-- Right Front Leg -->
+  <rect x="190" y="174" width="14" height="46" rx="6" fill="#212121" stroke="#000000" stroke-width="3"/>
+  <circle cx="197" cy="220" r="5" fill="#FFD54F"/>
+  <!-- Back Center Leg -->
+  <rect x="122" y="160" width="12" height="48" rx="5" fill="#111111" stroke="#000000" stroke-width="2.5"/>
+  <circle cx="128" cy="208" r="4" fill="#FFD54F"/>
+
+  <!-- Piano Lyre & Pedals (Center bottom) -->
+  <rect x="122" y="178" width="12" height="26" fill="#424242"/>
+  <circle cx="124" cy="204" r="3" fill="#FFD54F"/>
+  <circle cx="132" cy="204" r="3" fill="#FFD54F"/>
+
+  <!-- Piano Inner Cast Iron Frame / Soundboard (Golden) -->
+  <path d="M 64 126 C 64 68 152 46 192 108 L 192 142 L 64 142 Z" fill="url(#piano-inside)" stroke="#E65100" stroke-width="3"/>
+  <!-- String lines -->
+  <line x1="86" y1="126" x2="164" y2="76" stroke="#FFE082" stroke-width="1.5"/>
+  <line x1="98" y1="130" x2="174" y2="84" stroke="#FFE082" stroke-width="1.5"/>
+  <line x1="110" y1="134" x2="182" y2="94" stroke="#FFE082" stroke-width="1.5"/>
+
+  <!-- Open Grand Piano Lid (Tilted prop) -->
+  <!-- Lid Prop Stick -->
+  <line x1="152" y1="120" x2="168" y2="44" stroke="#8D6E63" stroke-width="4" stroke-linecap="round"/>
+  <!-- Grand Lid (Slanted up into the air) -->
+  <path d="M 58 126 L 126 34 C 158 24 196 46 190 74 L 186 98 Z" fill="url(#piano-lid)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="68" y1="120" x2="132" y2="42" stroke="#9E9E9E" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Piano Rim & Case (Outer Curved Wall) -->
+  <path d="M 44 140 C 44 82 136 60 206 112 C 214 124 214 148 206 156 L 48 156 C 44 156 44 148 44 140 Z" fill="url(#piano-body)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Piano Keyboard Shelf / Bed -->
+  <rect x="44" y="148" width="168" height="32" rx="4" fill="url(#piano-body)" stroke="#000000" stroke-width="5"/>
+
+  <!-- White Piano Keys (14 white keys) -->
+  <g transform="translate(50, 150)">
+    <!-- Base white keys block -->
+    <rect x="0" y="0" width="156" height="26" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+    <!-- Key separator lines -->
+    <line x1="12" y1="0" x2="12" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="24" y1="0" x2="24" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="36" y1="0" x2="36" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="48" y1="0" x2="48" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="60" y1="0" x2="60" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="72" y1="0" x2="72" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="84" y1="0" x2="84" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="96" y1="0" x2="96" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="108" y1="0" x2="108" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="120" y1="0" x2="120" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="132" y1="0" x2="132" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+    <line x1="144" y1="0" x2="144" y2="26" stroke="#B0BEC5" stroke-width="1.5"/>
+
+    <!-- Black Piano Keys (Groups of 2 and 3) -->
+    <rect x="8" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+    <rect x="20" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+    
+    <rect x="44" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+    <rect x="56" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+    <rect x="68" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+
+    <rect x="92" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+    <rect x="104" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+
+    <rect x="128" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+    <rect x="140" y="0" width="7" height="16" rx="1.5" fill="#212121"/>
+  </g>
+
+  <!-- Specular Sheen on Piano Rim -->
+  <path d="M 52 144 L 202 144" stroke="#757575" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Floating Musical Notes -->
+  <!-- Eighth Note 1 (Pink) -->
+  <g transform="translate(198, 44)">
+    <circle cx="8" cy="22" r="6" fill="url(#piano-note)"/>
+    <rect x="11" y="6" width="3" height="16" fill="#C51162"/>
+    <path d="M 14 6 C 20 6 22 12 24 16" fill="none" stroke="#C51162" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Eighth Note 2 (Blue) -->
+  <g transform="translate(42, 64)">
+    <circle cx="8" cy="18" r="5" fill="#29B6F6"/>
+    <rect x="11" y="4" width="2.5" height="14" fill="#0288D1"/>
+    <path d="M 13.5 4 C 18 4 20 9 22 12" fill="none" stroke="#0288D1" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

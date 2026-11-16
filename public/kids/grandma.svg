@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="grandma-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="grandma-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="grandma-dress" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D6A2E8"/>
+      <stop offset="100%" stop-color="#8E44AD"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Top Hair Bun -->
+  <circle cx="128" cy="46" r="20" fill="url(#grandma-hair)" stroke="#64748B" stroke-width="6"/>
+  <!-- Hair pin in bun -->
+  <line x1="110" y1="44" x2="146" y2="44" stroke="#E67E22" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Dress / Shawl Body -->
+  <path d="
+    M 104 140 
+    L 82 212 
+    L 174 212 
+    L 152 140 
+    Z" 
+    fill="url(#grandma-dress)" stroke="#5B2C6F" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Shawl Fold & Buttons -->
+  <path d="M 104 140 L 128 174 L 152 140" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="184" r="3.5" fill="#FFEAA7" stroke="#5B2C6F" stroke-width="2"/>
+  <circle cx="128" cy="198" r="3.5" fill="#FFEAA7" stroke="#5B2C6F" stroke-width="2"/>
+
+  <!-- Shoes -->
+  <ellipse cx="112" cy="218" rx="14" ry="6" fill="#3D2314"/>
+  <ellipse cx="144" cy="218" rx="14" ry="6" fill="#3D2314"/>
+
+  <!-- Arms folded gently -->
+  <path d="M 98 148 C 88 166, 102 186, 120 186" fill="none" stroke="url(#grandma-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 148 C 88 166, 102 186, 120 186" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 158 148 C 168 166, 154 186, 136 186" fill="none" stroke="url(#grandma-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 148 C 168 166, 154 186, 136 186" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="120" y="128" width="16" height="16" rx="4" fill="url(#grandma-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="96" r="42" fill="url(#grandma-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair curls around head -->
+  <path d="
+    M 86 96 
+    C 86 60, 102 52, 128 52 
+    C 154 52, 170 60, 170 96 
+    C 174 86, 174 76, 164 68 
+    C 152 76, 136 70, 128 72 
+    C 120 70, 104 76, 92 68 
+    C 82 76, 82 86, 86 96 
+    Z" 
+    fill="url(#grandma-hair)" stroke="#64748B" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="86" cy="100" r="8" fill="url(#grandma-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="170" cy="100" r="8" fill="url(#grandma-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Round Glasses -->
+  <circle cx="112" cy="98" r="14" fill="#FFFFFF" fill-opacity="0.3" stroke="#8E44AD" stroke-width="4"/>
+  <circle cx="144" cy="98" r="14" fill="#FFFFFF" fill-opacity="0.3" stroke="#8E44AD" stroke-width="4"/>
+  <!-- Glasses Bridge & Temples -->
+  <line x1="126" y1="98" x2="130" y2="98" stroke="#8E44AD" stroke-width="4"/>
+  <line x1="98" y1="98" x2="88" y2="96" stroke="#8E44AD" stroke-width="3"/>
+  <line x1="158" y1="98" x2="168" y2="96" stroke="#8E44AD" stroke-width="3"/>
+
+  <!-- Eyes behind glasses -->
+  <circle cx="112" cy="98" r="4" fill="#2D3436"/>
+  <circle cx="110.5" cy="96.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="98" r="4" fill="#2D3436"/>
+  <circle cx="142.5" cy="96.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <ellipse cx="102" cy="108" rx="7" ry="4" fill="#FF7675" opacity="0.4"/>
+  <ellipse cx="154" cy="108" rx="7" ry="4" fill="#FF7675" opacity="0.4"/>
+
+  <!-- Sweet Grandma Smile & Laugh Lines -->
+  <path d="M 120 110 C 124 116, 132 116, 136 110" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

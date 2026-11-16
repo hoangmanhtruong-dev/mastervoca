@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="castle-stone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="60%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="castle-roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="castle-flag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="castle-door" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="98" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Left Flanking Watchtower -->
+  <rect x="36" y="88" width="46" height="126" rx="4" fill="url(#castle-stone)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Tower Battlements -->
+  <rect x="32" y="78" width="54" height="14" rx="2" fill="#B0BEC5" stroke="#455A64" stroke-width="4"/>
+  <rect x="34" y="72" width="10" height="8" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+  <rect x="54" y="72" width="10" height="8" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+  <rect x="74" y="72" width="10" height="8" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+  <!-- Left Conical Roof -->
+  <polygon points="59,26 28,78 90,78" fill="url(#castle-roof)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Flag -->
+  <line x1="59" y1="26" x2="59" y2="12" stroke="#455A64" stroke-width="2.5"/>
+  <polygon points="59,12 80,18 59,24" fill="url(#castle-flag)"/>
+
+  <!-- Right Flanking Watchtower -->
+  <rect x="174" y="88" width="46" height="126" rx="4" fill="url(#castle-stone)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Tower Battlements -->
+  <rect x="170" y="78" width="54" height="14" rx="2" fill="#B0BEC5" stroke="#455A64" stroke-width="4"/>
+  <rect x="172" y="72" width="10" height="8" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+  <rect x="192" y="72" width="10" height="8" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+  <rect x="212" y="72" width="10" height="8" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+  <!-- Right Conical Roof -->
+  <polygon points="197,26 166,78 228,78" fill="url(#castle-roof)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right Flag -->
+  <line x1="197" y1="26" x2="197" y2="12" stroke="#455A64" stroke-width="2.5"/>
+  <polygon points="197,12 218,18 197,24" fill="url(#castle-flag)"/>
+
+  <!-- Center Curtain Wall / Keep -->
+  <rect x="74" y="114" width="108" height="100" fill="url(#castle-stone)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Center Main Tower / Donjon (Rising higher in center) -->
+  <rect x="94" y="68" width="68" height="52" fill="url(#castle-stone)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Center Battlements -->
+  <rect x="90" y="60" width="76" height="12" rx="2" fill="#B0BEC5" stroke="#455A64" stroke-width="3.5"/>
+  <rect x="92" y="52" width="12" height="10" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+  <rect x="112" y="52" width="12" height="10" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+  <rect x="132" y="52" width="12" height="10" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+  <rect x="152" y="52" width="12" height="10" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+  <!-- Center Tall Spire Roof -->
+  <polygon points="128,14 100,56 156,56" fill="url(#castle-roof)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Center Pennant Flag -->
+  <line x1="128" y1="14" x2="128" y2="2" stroke="#455A64" stroke-width="3"/>
+  <polygon points="128,2 154,8 128,16" fill="#FFD54F" stroke="#FFA000" stroke-width="1.5"/>
+
+  <!-- Center Wall Crenellations / Battlements -->
+  <rect x="76" y="106" width="12" height="10" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+  <rect x="168" y="106" width="12" height="10" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+
+  <!-- Arched Windows in Towers -->
+  <!-- Left Tower Window -->
+  <path d="M 52 128 A 7 7 0 0 1 66 128 L 66 142 L 52 142 Z" fill="#FFE082" stroke="#455A64" stroke-width="2.5"/>
+  <!-- Right Tower Window -->
+  <path d="M 190 128 A 7 7 0 0 1 204 128 L 204 142 L 190 142 Z" fill="#FFE082" stroke="#455A64" stroke-width="2.5"/>
+  <!-- Center Tower Window -->
+  <path d="M 121 82 A 7 7 0 0 1 135 82 L 135 98 L 121 98 Z" fill="#FFE082" stroke="#455A64" stroke-width="2.5"/>
+
+  <!-- Grand Arched Gateway / Drawbridge Entrance -->
+  <path d="M 104 214 L 104 164 A 24 24 0 0 1 152 164 L 152 214 Z" fill="url(#castle-door)" stroke="#3E2723" stroke-width="5"/>
+  <!-- Iron Portcullis Grate on Gateway -->
+  <line x1="116" y1="146" x2="116" y2="214" stroke="#263238" stroke-width="2.5"/>
+  <line x1="128" y1="140" x2="128" y2="214" stroke="#263238" stroke-width="2.5"/>
+  <line x1="140" y1="146" x2="140" y2="214" stroke="#263238" stroke-width="2.5"/>
+  <line x1="104" y1="172" x2="152" y2="172" stroke="#263238" stroke-width="2.5"/>
+  <line x1="104" y1="192" x2="152" y2="192" stroke="#263238" stroke-width="2.5"/>
+
+  <!-- Stone Wall Brick Accents -->
+  <line x1="44" y1="168" x2="56" y2="168" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="64" y1="184" x2="76" y2="184" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="182" y1="168" x2="194" y2="168" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="202" y1="184" x2="214" y2="184" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

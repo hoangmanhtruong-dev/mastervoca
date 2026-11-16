@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mango-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="35%" stop-color="#FFA726"/>
+      <stop offset="85%" stop-color="#FF5722"/>
+    </linearGradient>
+    <linearGradient id="mango-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="mango-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="64" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Stem -->
+  <path d="M110 65 C108 45 116 35 125 30 C120 38 116 48 116 65 Z" fill="url(#mango-stem)" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Leaves -->
+  <path d="M120 54 C152 42 176 52 186 68 C160 76 136 66 120 54 Z" fill="url(#mango-leaf)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 56 Q150 60 178 66" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Mango Body -->
+  <path d="M110 66 C145 62 185 85 192 125 C200 168 178 214 135 224 C95 232 60 200 62 155 C64 112 80 69 110 66 Z" fill="url(#mango-grad)" stroke="#E65100" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Highlights -->
+  <path d="M82 108 C75 128 76 156 86 178" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="92" cy="94" r="5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="100" cy="165" rx="8" ry="5" fill="#FF5252" opacity="0.45"/>
+  <ellipse cx="158" cy="165" rx="8" ry="5" fill="#FF5252" opacity="0.45"/>
+
+  <!-- Cute Face -->
+  <circle cx="114" cy="154" r="4.5" fill="#4E342E"/>
+  <circle cx="116" cy="152" r="1.5" fill="#FFFFFF"/>
+  <circle cx="146" cy="154" r="4.5" fill="#4E342E"/>
+  <circle cx="148" cy="152" r="1.5" fill="#FFFFFF"/>
+  <path d="M125 162 Q130 168 135 162" stroke="#4E342E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

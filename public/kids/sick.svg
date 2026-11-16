@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sick-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="sick-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="sick-quilt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81ECEC"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+    <linearGradient id="sick-patch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Blanket wrapped around shoulders -->
+  <path d="M 80 170 C 80 156, 176 156, 176 170 L 186 220 L 70 220 Z" fill="url(#sick-quilt)" stroke="#009688" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Blanket collar fold -->
+  <path d="M 96 168 C 112 178, 144 178, 160 168" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="118" y="148" width="20" height="20" rx="4" fill="url(#sick-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="106" r="54" fill="url(#sick-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair -->
+  <path d="M 76 100 C 76 50, 102 42, 128 42 C 154 42, 180 50, 180 100 C 172 76, 150 72, 128 72 C 106 72, 84 76, 76 100 Z" fill="url(#sick-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Cooling Gel Fever Patch on Forehead -->
+  <rect x="104" y="66" width="48" height="20" rx="6" fill="url(#sick-patch)" stroke="#0652DD" stroke-width="3"/>
+  <circle cx="114" cy="76" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="138" cy="76" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="110" r="10" fill="url(#sick-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="110" r="10" fill="url(#sick-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Sad Weary Sick Eyebrows -->
+  <path d="M 96 92 C 104 94, 112 98, 116 102" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 160 92 C 152 94, 144 98, 140 102" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Droopy, Glassy Unwell Eyes -->
+  <ellipse cx="110" cy="112" rx="8" ry="9" fill="#2D3436"/>
+  <circle cx="108" cy="110" r="2.5" fill="#FFFFFF"/>
+  <ellipse cx="146" cy="112" rx="8" ry="9" fill="#2D3436"/>
+  <circle cx="144" cy="110" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Fever Red Hot Cheeks -->
+  <circle cx="92" cy="120" r="11" fill="#FF7675" opacity="0.6"/>
+  <circle cx="164" cy="120" r="11" fill="#FF7675" opacity="0.6"/>
+
+  <!-- Downturned Unwell Mouth -->
+  <path d="M 116 138 C 122 134, 134 134, 140 138" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Thermometer held in mouth angled down-right -->
+  <rect x="130" y="132" width="46" height="8" rx="4" transform="rotate(20 130 132)" fill="#FFFFFF" stroke="#636E72" stroke-width="2.5"/>
+  <!-- Thermometer Red Mercury Bulb -->
+  <circle cx="170" cy="150" r="7" fill="#EE5253" stroke="#B71540" stroke-width="2"/>
+  <!-- Mercury red line inside stem -->
+  <line x1="138" y1="138" x2="166" y2="148" stroke="#EE5253" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Little dizzy swirls/stars near head -->
+  <path d="M 54 62 L 62 62 M 58 58 L 58 66" stroke="#FFA726" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 200 66 L 208 66 M 204 62 L 204 70" stroke="#FFA726" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="island-sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81D4FA"/>
+      <stop offset="60%" stop-color="#29B6F6"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <linearGradient id="island-sand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="island-hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="50%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="island-trunk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+    <linearGradient id="island-palm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under ocean base -->
+  <ellipse cx="128" cy="232" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Ocean Water Base (Surrounding the island completely) -->
+  <ellipse cx="128" cy="188" rx="100" ry="38" fill="url(#island-sea)" stroke="#01579B" stroke-width="6"/>
+
+  <!-- Gentle Ocean Ripples Surrounding Island -->
+  <ellipse cx="128" cy="190" rx="88" ry="30" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="24 16" opacity="0.75"/>
+  <ellipse cx="128" cy="192" rx="76" ry="24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="18 12" opacity="0.8"/>
+
+  <!-- Sandy Island Base Rim -->
+  <path d="M 44 184 
+           C 44 154, 76 136, 128 136 
+           C 180 136, 212 154, 212 184 
+           C 212 208, 178 214, 128 214 
+           C 78 214, 44 208, 44 184 Z" 
+        fill="url(#island-sand)" stroke="#FF8F00" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Green Lush Grassy Mound / Hill on Island -->
+  <path d="M 64 176 
+           C 64 136, 92 118, 128 118 
+           C 164 118, 192 136, 192 176 
+           C 192 196, 164 202, 128 202 
+           C 92 202, 64 196, 64 176 Z" 
+        fill="url(#island-hill)" stroke="#1B5E20" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cute Island Face on Green Mound -->
+  <!-- Eyes -->
+  <circle cx="114" cy="166" r="4.5" fill="#1B5E20"/>
+  <circle cx="113" cy="164.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="166" r="4.5" fill="#1B5E20"/>
+  <circle cx="141" cy="164.5" r="1.5" fill="#FFFFFF"/>
+  <!-- Blush -->
+  <ellipse cx="104" cy="172" rx="6" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="152" cy="172" rx="6" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+  <!-- Smile -->
+  <path d="M 123 172 Q 128 178 133 172" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Little Wildflower on Grass -->
+  <circle cx="86" cy="180" r="3.5" fill="#FF5252"/>
+  <circle cx="86" cy="180" r="1.5" fill="#FFEE58"/>
+  <circle cx="170" cy="182" r="3.5" fill="#FFEB3B"/>
+  <circle cx="170" cy="182" r="1.5" fill="#FF9800"/>
+
+  <!-- Palm Tree 1 (Curving Left) -->
+  <g>
+    <!-- Trunk -->
+    <path d="M 120 132 C 114 102, 98 82, 88 56 C 92 56, 108 80, 126 132 Z" 
+          fill="url(#island-trunk)" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Fronds -->
+    <path d="M 88 56 C 88 32, 104 28, 118 32 C 108 42, 98 50, 88 56 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="3"/>
+    <path d="M 88 56 C 62 44, 46 54, 40 70 C 56 68, 74 64, 88 56 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="3"/>
+    <path d="M 88 56 C 68 64, 58 84, 58 100 C 70 88, 80 74, 88 56 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="3"/>
+    <path d="M 88 56 C 112 52, 130 64, 134 80 C 120 76, 102 70, 88 56 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="3"/>
+    <!-- Coconuts -->
+    <circle cx="84" cy="60" r="5" fill="#4E342E" stroke="#3E2723" stroke-width="1.8"/>
+    <circle cx="92" cy="58" r="5" fill="#3E2723" stroke="#3E2723" stroke-width="1.8"/>
+  </g>
+
+  <!-- Palm Tree 2 (Curving Right, smaller) -->
+  <g>
+    <!-- Trunk -->
+    <path d="M 134 130 C 140 106, 154 90, 164 68 C 160 68, 146 88, 128 130 Z" 
+          fill="url(#island-trunk)" stroke="#3E2723" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Fronds -->
+    <path d="M 164 68 C 164 48, 178 44, 190 48 C 182 56, 172 64, 164 68 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="2.5"/>
+    <path d="M 164 68 C 184 66, 202 76, 204 92 C 192 88, 176 80, 164 68 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="2.5"/>
+    <path d="M 164 68 C 144 58, 130 68, 124 82 C 138 80, 152 76, 164 68 Z" fill="url(#island-palm)" stroke="#1B5E20" stroke-width="2.5"/>
+    <!-- Coconut -->
+    <circle cx="166" cy="72" r="4.5" fill="#4E342E" stroke="#3E2723" stroke-width="1.5"/>
+  </g>
+
+  <!-- Flying Seagull in Sky -->
+  <path d="M 188 36 Q 194 30 200 36 Q 206 30 212 36" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

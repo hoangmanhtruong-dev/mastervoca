@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="firefighter-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="firefighter-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="firefighter-helmet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="firefighter-coat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F39C12"/>
+      <stop offset="100%" stop-color="#D35400"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Water Spray from Hose -->
+  <circle cx="218" cy="144" r="5" fill="#74B9FF"/>
+  <circle cx="230" cy="132" r="6" fill="#81ECEC"/>
+  <circle cx="238" cy="146" r="4" fill="#74B9FF"/>
+  <path d="M 194 156 Q 212 148 226 138" fill="none" stroke="#81ECEC" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Boots & Trousers -->
+  <path d="M 104 182 L 100 216 L 122 216 L 128 196 L 134 216 L 156 216 L 152 182 Z" fill="#2D3436" stroke="#1E272C" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="220" rx="14" ry="6" fill="#1E272C"/>
+  <ellipse cx="146" cy="220" rx="14" ry="6" fill="#1E272C"/>
+  <!-- Yellow safety stripe on boots -->
+  <line x1="98" y1="210" x2="122" y2="210" stroke="#F1C40F" stroke-width="3"/>
+  <line x1="134" y1="210" x2="158" y2="210" stroke="#F1C40F" stroke-width="3"/>
+
+  <!-- Firefighter Turnout Coat -->
+  <path d="M 96 140 L 92 190 L 164 190 L 160 140 Z" fill="url(#firefighter-coat)" stroke="#962D00" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Reflective neon lime safety stripes -->
+  <rect x="94" y="166" width="68" height="8" fill="#2ECC71" stroke="#27AE60" stroke-width="1.5"/>
+  <line x1="94" y1="170" x2="162" y2="170" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+
+  <!-- Arms holding Fire Hose Nozzle -->
+  <!-- Fire Hose looping from behind -->
+  <path d="M 54 216 C 60 178, 110 186, 172 164" fill="none" stroke="#7F8C8D" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 54 216 C 60 178, 110 186, 172 164" fill="none" stroke="#95A5A6" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Brass Hose Nozzle -->
+  <polygon points="172,168 192,156 196,162 176,174" fill="#F1C40F" stroke="#B7950B" stroke-width="2"/>
+
+  <!-- Left Arm -->
+  <path d="M 96 146 C 88 164, 114 176, 140 170" fill="none" stroke="url(#firefighter-coat)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 96 146 C 88 164, 114 176, 140 170" fill="none" stroke="#962D00" stroke-width="5" stroke-linecap="round"/>
+  <!-- Left Hand gripping hose -->
+  <circle cx="140" cy="170" r="7" fill="url(#firefighter-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm -->
+  <path d="M 160 146 C 172 154, 178 160, 180 166" fill="none" stroke="url(#firefighter-coat)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 160 146 C 172 154, 178 160, 180 166" fill="none" stroke="#962D00" stroke-width="5" stroke-linecap="round"/>
+  <!-- Right Hand gripping nozzle -->
+  <circle cx="180" cy="164" r="7" fill="url(#firefighter-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="120" y="126" width="16" height="16" rx="4" fill="url(#firefighter-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="38" fill="url(#firefighter-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair under helmet -->
+  <path d="M 90 94 C 90 70, 96 66, 128 66 C 160 66, 166 70, 166 94 C 160 78, 144 76, 128 76 C 112 76, 96 78, 90 94 Z" fill="url(#firefighter-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Firefighter Helmet -->
+  <!-- Neck shield flap (Back of helmet) -->
+  <path d="M 80 82 C 78 108, 178 108, 176 82 Z" fill="#2D3436"/>
+  <!-- Helmet Brim -->
+  <path d="M 76 72 C 86 64, 170 64, 180 72 C 174 80, 82 80, 76 72 Z" fill="url(#firefighter-helmet)" stroke="#9A0007" stroke-width="4"/>
+  <!-- Helmet Dome -->
+  <path d="M 92 68 C 92 34, 110 26, 128 26 C 146 26, 164 34, 164 68 Z" fill="url(#firefighter-helmet)" stroke="#9A0007" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Helmet Center Crest Ridge -->
+  <path d="M 124 26 C 124 20, 132 20, 132 26 L 130 68 L 126 68 Z" fill="#F1C40F" stroke="#B7950B" stroke-width="2"/>
+  <!-- Front Shield Badge -->
+  <polygon points="128,44 136,50 133,62 128,66 123,62 120,50" fill="#FFFFFF" stroke="#9A0007" stroke-width="2"/>
+  <circle cx="128" cy="54" r="3" fill="#D32F2F"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="96" r="7" fill="url(#firefighter-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="96" r="7" fill="url(#firefighter-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Brave Friendly Eyes -->
+  <circle cx="114" cy="96" r="4.5" fill="#2D3436"/>
+  <circle cx="115.5" cy="94.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="96" r="4.5" fill="#2D3436"/>
+  <circle cx="143.5" cy="94.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="104" cy="104" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="104" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Courageous Smile -->
+  <path d="M 120 106 C 124 114, 132 114, 136 106" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

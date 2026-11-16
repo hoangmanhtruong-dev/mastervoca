@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hot-mug" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="50%" stop-color="#F44336"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="hot-flame-outer" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF3D00"/>
+      <stop offset="50%" stop-color="#FF9100"/>
+      <stop offset="100%" stop-color="#FFEA00"/>
+    </linearGradient>
+    <linearGradient id="hot-flame-inner" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FFAB00"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="hot-liquid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="120" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Swirling Hot Steam Waves rising up -->
+  <!-- Left Steam -->
+  <path d="M 88 100 C 76 80 94 65 84 45 C 78 35 84 28 88 26" fill="none" stroke="#FF8A65" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Center Main Steam (Taller) -->
+  <path d="M 120 95 C 108 70 134 50 120 30 C 114 20 122 14 126 12" fill="none" stroke="#FF7043" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <!-- Right Steam -->
+  <path d="M 152 100 C 164 80 146 65 156 45 C 162 35 156 28 152 26" fill="none" stroke="#FF8A65" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Mug Handle (Right Ear) -->
+  <path d="M 166 122 
+           C 208 122 208 184 166 184" 
+        fill="none" stroke="url(#hot-mug)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 166 122 
+           C 208 122 208 184 166 184" 
+        fill="none" stroke="#B71C1C" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Mug Cup Body -->
+  <path d="M 68 112 
+           L 172 112 
+           L 164 198 
+           C 162 216 148 224 120 224 
+           C 92 224 78 216 76 198 Z" 
+        fill="url(#hot-mug)" stroke="#B71C1C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top Rim of Mug -->
+  <ellipse cx="120" cy="112" rx="52" ry="14" fill="url(#hot-mug)" stroke="#B71C1C" stroke-width="5"/>
+  <!-- Hot Liquid Surface -->
+  <ellipse cx="120" cy="112" rx="44" ry="10" fill="url(#hot-liquid)"/>
+
+  <!-- Flame Icon on Mug Belly -->
+  <!-- Outer Flame -->
+  <path d="M 120 196 
+           C 102 196 94 182 98 166 
+           C 100 156 108 152 110 142 
+           C 114 150 120 152 122 140 
+           C 126 150 134 154 136 146 
+           C 144 156 146 174 138 186 
+           C 134 192 128 196 120 196 Z" 
+        fill="url(#hot-flame-outer)" stroke="#D84315" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Inner Flame -->
+  <path d="M 120 192 
+           C 110 192 106 184 108 174 
+           C 110 166 114 164 116 158 
+           C 118 164 122 164 124 158 
+           C 126 164 130 166 132 162 
+           C 134 170 132 182 128 188 
+           C 126 190 122 192 120 192 Z" 
+        fill="url(#hot-flame-inner)"/>
+
+  <!-- Mug Gloss Highlight -->
+  <path d="M 80 126 L 86 196" stroke="#FFA4A2" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Heat Sweat drops / heat sparks around -->
+  <path d="M 46 134 Q 40 144 44 148 Q 48 152 52 148 Q 54 144 46 134 Z" fill="#FFAB91"/>
+  <path d="M 198 76 L 200 80 L 204 82 L 200 84 L 198 88 L 196 84 L 192 82 L 196 80 Z" fill="#FFB74D"/>
+  <path d="M 48 86 L 50 90 L 54 92 L 50 94 L 48 98 L 46 94 L 42 92 L 46 90 Z" fill="#FFB74D"/>
+</svg>

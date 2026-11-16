@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="wake-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="wake-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="wake-pj" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+    <linearGradient id="wake-quilt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81ECEC"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+    <linearGradient id="wake-headboard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAB1A0"/>
+      <stop offset="100%" stop-color="#E17055"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under bed -->
+  <ellipse cx="128" cy="226" rx="82" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Bed Headboard -->
+  <rect x="52" y="86" width="152" height="70" rx="14" fill="url(#wake-headboard)" stroke="#B3392F" stroke-width="6"/>
+
+  <!-- Pillow -->
+  <rect x="68" y="112" width="120" height="42" rx="14" fill="#FFFFFF" stroke="#BDC581" stroke-width="4"/>
+
+  <!-- Arms stretching wide up -->
+  <!-- Left Arm -->
+  <path d="M 100 138 C 76 120, 60 92, 52 82" fill="none" stroke="url(#wake-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 100 138 C 76 120, 60 92, 52 82" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="50" cy="80" r="7.5" fill="url(#wake-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm -->
+  <path d="M 156 138 C 180 120, 196 92, 204 82" fill="none" stroke="url(#wake-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 156 138 C 180 120, 196 92, 204 82" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="206" cy="80" r="7.5" fill="url(#wake-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Body / Pajamas -->
+  <path d="M 102 136 L 96 172 L 160 172 L 154 136 Z" fill="url(#wake-pj)" stroke="#D35400" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="120" y="124" width="16" height="14" fill="url(#wake-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="92" r="38" fill="url(#wake-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 90 88 C 90 52, 110 46, 128 46 C 146 46, 166 52, 166 88 C 160 70, 144 68, 128 68 C 112 68, 96 70, 90 88 Z" fill="url(#wake-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Bedhead hair cowlick tufts -->
+  <path d="M 126 46 C 122 32, 134 26, 140 34 C 144 40, 136 46, 128 46 Z" fill="url(#wake-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="94" r="7" fill="url(#wake-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="94" r="7" fill="url(#wake-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Morning Happy Stretching Eyes (^ ^) -->
+  <path d="M 108 90 Q 115 82 122 90" fill="none" stroke="#2D3436" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 134 90 Q 141 82 148 90" fill="none" stroke="#2D3436" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="104" cy="99" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="99" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Morning Yawn / Cheerful Mouth -->
+  <ellipse cx="128" cy="103" rx="7" ry="9" fill="#D63031" stroke="#8C5332" stroke-width="2.5"/>
+  <path d="M 123 107 Q 128 111 133 107" fill="#FF7675"/>
+
+  <!-- Quilt / Blanket covering bed and legs -->
+  <path d="M 46 166 C 46 156, 210 156, 210 166 L 214 218 C 214 224, 42 224, 42 218 Z" fill="url(#wake-quilt)" stroke="#009688" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Folded top edge of blanket -->
+  <path d="M 42 166 C 80 174, 176 174, 214 166 L 212 178 C 174 186, 82 186, 44 178 Z" fill="#E0F7FA" stroke="#009688" stroke-width="3"/>
+
+  <!-- Sun sparkle bursts indicating morning -->
+  <path d="M 38 60 L 38 46" stroke="#FFA726" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 28 54 L 48 54" stroke="#FFA726" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 222 52 L 222 38" stroke="#FFA726" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 212 45 L 232 45" stroke="#FFA726" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

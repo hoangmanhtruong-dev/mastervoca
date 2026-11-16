@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="nose-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="nose-tip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD1BA"/>
+      <stop offset="100%" stop-color="#F1A987"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="56" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Cheeks Blush -->
+  <ellipse cx="54" cy="152" rx="26" ry="16" fill="#FF7675" opacity="0.35"/>
+  <ellipse cx="202" cy="152" rx="26" ry="16" fill="#FF7675" opacity="0.35"/>
+
+  <!-- Nose Bridge Lines -->
+  <path d="M 116 46 C 114 80, 104 116, 92 142" fill="none" stroke="#D38E6A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 140 46 C 142 80, 152 116, 164 142" fill="none" stroke="#D38E6A" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Nose Wings (Alae) -->
+  <path d="M 82 158 C 76 138, 102 126, 114 146" fill="url(#nose-skin)" stroke="#8C5332" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 174 158 C 180 138, 154 126, 142 146" fill="url(#nose-skin)" stroke="#8C5332" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Main Bulbous Nose Tip -->
+  <path d="M 94 146 C 94 118, 162 118, 162 146 C 162 176, 94 176, 94 146 Z" fill="url(#nose-tip)" stroke="#8C5332" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Nostrils -->
+  <ellipse cx="112" cy="158" rx="8" ry="5" fill="#5A3A22" transform="rotate(-15 112 158)"/>
+  <ellipse cx="144" cy="158" rx="8" ry="5" fill="#5A3A22" transform="rotate(15 144 158)"/>
+
+  <!-- Shine Highlight -->
+  <ellipse cx="122" cy="138" rx="10" ry="6" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Friendly Smile underneath -->
+  <path d="M 100 196 C 114 212, 142 212, 156 196" fill="none" stroke="#8C5332" stroke-width="7" stroke-linecap="round"/>
+  <!-- Dimple dots -->
+  <circle cx="94" cy="192" r="3" fill="#8C5332"/>
+  <circle cx="162" cy="192" r="3" fill="#8C5332"/>
+</svg>

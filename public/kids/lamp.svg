@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="lamp-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="lamp-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DB6AC"/>
+      <stop offset="100%" stop-color="#00695C"/>
+    </linearGradient>
+    <linearGradient id="lamp-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFF9C4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="65" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Light Glow Cone -->
+  <polygon points="80,140 176,140 220,224 36,224" fill="url(#lamp-glow)"/>
+
+  <!-- Lamp Base Plate -->
+  <ellipse cx="128" cy="216" rx="46" ry="12" fill="url(#lamp-base)" stroke="#004D40" stroke-width="6"/>
+
+  <!-- Lamp Decorative Pot Base -->
+  <path d="M 104 214 C 100 186 112 170 128 170 C 144 170 156 186 152 214 Z" fill="url(#lamp-base)" stroke="#004D40" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Highlight on base -->
+  <ellipse cx="120" cy="186" rx="6" ry="3" fill="#B2DFDB"/>
+
+  <!-- Central Stem -->
+  <line x1="128" y1="136" x2="128" y2="172" stroke="#FFB300" stroke-width="8" stroke-linecap="round"/>
+  <line x1="128" y1="136" x2="128" y2="172" stroke="#B26A00" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Pull Chain & Bead -->
+  <path d="M 148 140 L 148 164" stroke="#78909C" stroke-width="2.5" stroke-dasharray="1 3" stroke-linecap="round"/>
+  <circle cx="148" cy="168" r="4.5" fill="#FFA000" stroke="#B26A00" stroke-width="2"/>
+
+  <!-- Lampshade Top Finial -->
+  <circle cx="128" cy="46" r="6" fill="#FFB300" stroke="#B26A00" stroke-width="3"/>
+
+  <!-- Lampshade -->
+  <path d="M 88 54 L 168 54 Q 174 54 178 60 L 204 134 Q 208 144 196 144 L 60 144 Q 48 144 52 134 L 78 60 Q 82 54 88 54 Z" fill="url(#lamp-shade)" stroke="#B26A00" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Lampshade Trim Bands -->
+  <path d="M 86 64 L 170 64" stroke="#FFF8E1" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 58 136 L 198 136" stroke="#FFF8E1" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute Star Sparkles of Light -->
+  <path d="M 52 156 Q 52 164 60 164 Q 52 164 52 172 Q 52 164 44 164 Q 52 164 52 156 Z" fill="#FFD54F"/>
+  <path d="M 204 156 Q 204 164 212 164 Q 204 164 204 172 Q 204 164 196 164 Q 204 164 204 156 Z" fill="#FFD54F"/>
+</svg>

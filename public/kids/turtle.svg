@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="turtle-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4E9E2A"/>
+      <stop offset="100%" stop-color="#2D6B12"/>
+    </linearGradient>
+    <linearGradient id="turtle-plate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80CE4E"/>
+      <stop offset="100%" stop-color="#5FA832"/>
+    </linearGradient>
+    <linearGradient id="turtle-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8AD94E"/>
+      <stop offset="100%" stop-color="#5EA825"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Little Tail -->
+  <path d="M48 180 C32 184 36 195 44 195 C52 195 56 188 48 180 Z" fill="url(#turtle-skin)" stroke="#22520B" stroke-width="4"/>
+
+  <!-- Back Flippers/Feet -->
+  <ellipse cx="68" cy="208" rx="20" ry="12" fill="url(#turtle-skin)" stroke="#22520B" stroke-width="4.5"/>
+  <ellipse cx="152" cy="208" rx="20" ry="12" fill="url(#turtle-skin)" stroke="#22520B" stroke-width="4.5"/>
+
+  <!-- Head & Neck -->
+  <path d="M165 170 C185 170 205 155 210 135 C215 115 198 95 178 100 C162 105 155 125 152 145 Z" fill="url(#turtle-skin)" stroke="#22520B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Turtle Head Smile -->
+  <path d="M190 128 Q200 136 206 126" stroke="#22520B" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Eye -->
+  <circle cx="188" cy="114" r="7.5" fill="#2B2B2B"/>
+  <circle cx="190.5" cy="111.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheek -->
+  <circle cx="178" cy="126" r="6.5" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Dome Shell -->
+  <path d="M45 185 C40 100 170 95 175 185 C175 198 45 198 45 185 Z" fill="url(#turtle-shell)" stroke="#1A4008" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Shell Rim / Plastron Edge -->
+  <path d="M42 185 C42 195 178 195 178 185" stroke="#1A4008" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+  <!-- Shell Plates (Hexagonal Pattern) -->
+  <polygon points="110,120 128,110 146,120 146,140 128,150 110,140" fill="url(#turtle-plate)" stroke="#1A4008" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="76,140 94,130 108,140 108,160 94,170 76,160" fill="url(#turtle-plate)" stroke="#1A4008" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="148,140 162,130 172,142 168,162 152,168 148,155" fill="url(#turtle-plate)" stroke="#1A4008" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="106,165 128,154 150,165 146,182 110,182" fill="url(#turtle-plate)" stroke="#1A4008" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Front Flippers/Feet (in front) -->
+  <ellipse cx="94" cy="214" rx="22" ry="12" fill="url(#turtle-skin)" stroke="#22520B" stroke-width="4.5"/>
+  <ellipse cx="178" cy="212" rx="22" ry="12" fill="url(#turtle-skin)" stroke="#22520B" stroke-width="4.5"/>
+</svg>

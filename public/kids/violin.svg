@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="violin-vio-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="40%" stop-color="#FB8C00"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="violin-vio-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#424242"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <linearGradient id="violin-vio-bow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="100%" stop-color="#6D4C41"/>
+    </linearGradient>
+    <linearGradient id="violin-vio-note" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#00695C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="78" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Violin Bow (Slanted behind or beside violin) -->
+  <line x1="42" y1="214" x2="216" y2="34" stroke="url(#violin-vio-bow)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bow Horsehair (white hair parallel to stick) -->
+  <line x1="48" y1="218" x2="222" y2="38" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Bow Frog (grip block at bottom left) -->
+  <rect x="44" y="210" width="8" height="12" rx="2" fill="#212121" transform="rotate(-45 48 216)"/>
+  <!-- Bow Tip (at top right) -->
+  <polygon points="216,34 222,30 220,38" fill="#FFFFFF"/>
+
+  <!-- Violin Body tilted ~20 degrees -->
+  <g transform="rotate(20 128 138)">
+    <!-- Neck & Fingerboard (Ebony) extending upwards -->
+    <rect x="124" y="24" width="8" height="90" fill="url(#violin-vio-dark)"/>
+
+    <!-- Scroll & Pegbox at Top of Neck -->
+    <rect x="122" y="16" width="12" height="24" rx="4" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+    <circle cx="128" cy="14" r="6" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+    <!-- Tuning Pegs (2 on left, 2 on right) -->
+    <line x1="112" y1="22" x2="124" y2="22" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="112" cy="22" r="3" fill="#212121"/>
+    <line x1="112" y1="32" x2="124" y2="32" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="112" cy="32" r="3" fill="#212121"/>
+    <line x1="132" y1="26" x2="144" y2="26" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="144" cy="26" r="3" fill="#212121"/>
+    <line x1="132" y1="36" x2="144" y2="36" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="144" cy="36" r="3" fill="#212121"/>
+
+    <!-- Violin Resonating Body (Classic Hourglass with C-Bouts and Corners) -->
+    <path d="M 128 88 
+             C 152 88 166 98 166 114 
+             C 166 128 152 134 150 142 
+             C 148 150 162 154 172 168 
+             C 180 180 178 206 154 214 
+             C 138 218 118 218 102 214 
+             C 78 206 76 180 84 168 
+             C 94 154 108 150 106 142 
+             C 104 134 90 128 90 114 
+             C 90 98 104 88 128 88 Z" 
+          fill="url(#violin-vio-wood)" stroke="#5D4037" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Inner Soundboard Highlight Purfling -->
+    <path d="M 128 96 C 146 96 156 104 156 116 C 156 126 144 132 142 142 C 140 152 152 158 160 170 C 166 180 164 200 146 206" fill="none" stroke="#FFE082" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- F-Holes on Soundboard (Left and Right) -->
+    <!-- Left f-hole -->
+    <path d="M 112 136 C 110 144 116 150 114 160" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <circle cx="112" cy="136" r="2" fill="#3E2723"/>
+    <circle cx="114" cy="160" r="2" fill="#3E2723"/>
+    <!-- Right f-hole -->
+    <path d="M 144 136 C 146 144 140 150 142 160" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <circle cx="144" cy="136" r="2" fill="#3E2723"/>
+    <circle cx="142" cy="160" r="2" fill="#3E2723"/>
+
+    <!-- Wooden Bridge -->
+    <rect x="122" y="152" width="12" height="4" rx="1.5" fill="#FFF9C4" stroke="#8D6E63" stroke-width="1.5"/>
+
+    <!-- Black Tailpiece (Trapezoid below bridge) -->
+    <polygon points="126,168 130,168 132,206 124,206" fill="url(#violin-vio-dark)" stroke="#000000" stroke-width="2"/>
+
+    <!-- Chinrest (Pillow on lower left bout) -->
+    <ellipse cx="106" cy="202" rx="12" ry="8" fill="url(#violin-vio-dark)" stroke="#000000" stroke-width="2"/>
+
+    <!-- 4 Strings (Silver lines spanning from tailpiece to pegbox) -->
+    <line x1="126" y1="40" x2="126" y2="172" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9"/>
+    <line x1="127.5" y1="40" x2="127.5" y2="172" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9"/>
+    <line x1="129" y1="40" x2="129" y2="172" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9"/>
+    <line x1="130.5" y1="40" x2="130.5" y2="172" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9"/>
+
+    <!-- Glossy Highlight Streak on Upper Right Bout -->
+    <path d="M 148 102 C 158 106 160 114 158 122" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Floating Musical Notes -->
+  <g transform="translate(42, 60)">
+    <circle cx="8" cy="20" r="6" fill="url(#violin-vio-note)"/>
+    <rect x="11" y="4" width="3" height="16" fill="#00695C"/>
+    <path d="M 14 4 C 20 4 22 10 24 14" fill="none" stroke="#00695C" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(194, 154)">
+    <circle cx="6" cy="18" r="5" fill="#E91E63"/>
+    <rect x="9" y="4" width="2.5" height="14" fill="#C2185B"/>
+    <path d="M 11.5 4 C 16 4 18 9 20 12" fill="none" stroke="#C2185B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

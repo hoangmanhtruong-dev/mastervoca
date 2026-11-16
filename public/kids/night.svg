@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="night-moon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="45%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="night-cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#283593"/>
+    </linearGradient>
+    <linearGradient id="night-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AB47BC"/>
+      <stop offset="100%" stop-color="#6A1B9A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under cloud -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Stars in Night Sky -->
+  <!-- Star 1 (Big Top Right) -->
+  <polygon points="196,44 200,56 212,60 200,64 196,76 192,64 180,60 192,56" fill="#FFEE58" stroke="#F57F17" stroke-width="2"/>
+  <circle cx="196" cy="60" r="3" fill="#FFF9C4"/>
+  <!-- Star 2 (Left) -->
+  <polygon points="46,78 49,86 57,89 49,92 46,100 43,92 35,89 43,86" fill="#FFEE58" stroke="#F57F17" stroke-width="1.8"/>
+  <!-- Star 3 (Top Left) -->
+  <polygon points="76,38 78,44 84,46 78,48 76,54 74,48 68,46 74,44" fill="#FFEE58" stroke="#F57F17" stroke-width="1.5"/>
+  <!-- Little Star Dots -->
+  <circle cx="216" cy="108" r="3" fill="#FFF59D"/>
+  <circle cx="36" cy="128" r="2.5" fill="#FFF59D"/>
+  <circle cx="178" cy="24" r="2.5" fill="#FFF59D"/>
+
+  <!-- Crescent Moon sleeping peacefully -->
+  <path d="M 124 38 
+           C 176 38 196 82 196 124 
+           C 196 172 160 206 108 206 
+           C 98 206 86 202 76 196 
+           C 120 186 142 152 142 118 
+           C 142 80 116 52 88 48 
+           C 100 42 112 38 124 38 Z" 
+        fill="url(#night-moon)" stroke="#E65100" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Sleeping Face on Moon -->
+  <!-- Closed Eyelash Eye -->
+  <path d="M 148 112 Q 158 122 168 112" fill="none" stroke="#BF360C" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Little Eyelashes -->
+  <line x1="152" y1="116" x2="150" y2="120" stroke="#BF360C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="158" y1="117" x2="158" y2="122" stroke="#BF360C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="164" y1="116" x2="166" y2="120" stroke="#BF360C" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Rosy Sleeping Cheek -->
+  <ellipse cx="166" cy="126" rx="6" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Gentle peaceful smile -->
+  <path d="M 148 132 Q 156 138 162 132" fill="none" stroke="#BF360C" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Cute Night Sleeping Cap (on Moon tip) -->
+  <!-- Cap cone drooping to the left -->
+  <path d="M 124 40 
+           C 112 20 84 18 64 36 
+           C 54 46 54 58 64 58 
+           C 72 58 74 48 86 42 
+           C 98 38 114 42 124 44 Z" 
+        fill="url(#night-cap)" stroke="#4A148C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Fluffy Pompom on cap tip -->
+  <circle cx="56" cy="52" r="8" fill="#FFFFFF" stroke="#4A148C" stroke-width="2.5"/>
+  <!-- Cap Brim cuff -->
+  <rect x="110" y="38" width="22" height="10" rx="5" fill="#FFFFFF" stroke="#4A148C" stroke-width="2.5" transform="rotate(-15 121 43)"/>
+
+  <!-- Dream "Z z z" bubbles floating up -->
+  <path d="M 176 90 L 186 90 L 176 102 L 186 102" fill="none" stroke="#BA68C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 194 74 L 202 74 L 194 84 L 202 84" fill="none" stroke="#BA68C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Night Cloud at bottom foreground -->
+  <path d="M 72 216 
+           C 54 216 40 202 40 184 
+           C 40 168 52 156 68 154 
+           C 72 136 90 122 112 122 
+           C 126 122 138 128 146 138 
+           C 154 130 166 126 180 126 
+           C 202 126 220 144 220 166 
+           C 220 170 218 174 216 178 
+           C 224 186 226 200 220 210 
+           C 214 216 204 216 196 216 Z" 
+        fill="url(#night-cloud)" stroke="#1A237E" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cloud Sleeping Face -->
+  <path d="M 112 174 Q 118 180 124 174" fill="none" stroke="#9FA8DA" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 142 174 Q 148 180 154 174" fill="none" stroke="#9FA8DA" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 128 184 Q 133 188 138 184" fill="none" stroke="#9FA8DA" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

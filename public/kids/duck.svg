@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="duck-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE03D"/>
+      <stop offset="100%" stop-color="#F5B800"/>
+    </linearGradient>
+    <linearGradient id="duck-bill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E2C"/>
+      <stop offset="100%" stop-color="#ED6C02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Webbed Feet -->
+  <path d="M100 208 L90 224 L114 224 Z" fill="url(#duck-bill)" stroke="#C75300" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M136 208 L126 224 L150 224 Z" fill="url(#duck-bill)" stroke="#C75300" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Body with Tail Tuft -->
+  <path d="M68 180 C48 174 38 152 46 142 C56 150 72 154 85 152 C95 125 150 120 174 142 C194 160 188 195 165 210 C136 222 92 215 68 180 Z" fill="url(#duck-body)" stroke="#C28700" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wing -->
+  <path d="M92 152 C92 136 126 138 136 150 C144 162 136 186 118 192 C98 196 90 172 92 152 Z" fill="#F0B000" stroke="#C28700" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Head Tuft of Feathers -->
+  <path d="M136 48 C140 34 150 32 156 36 C154 46 148 54 140 56 Z" fill="url(#duck-body)" stroke="#C28700" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="146" cy="88" r="46" fill="url(#duck-body)" stroke="#C28700" stroke-width="5"/>
+
+  <!-- Bill (Beak) -->
+  <path d="M175 90 C195 86 224 88 226 98 C228 108 195 114 175 106 Z" fill="url(#duck-bill)" stroke="#C75300" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="192" cy="94" r="1.5" fill="#C75300"/>
+
+  <!-- Eye -->
+  <circle cx="148" cy="80" r="7.5" fill="#2B2B2B"/>
+  <circle cx="150.5" cy="77.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="132" cy="96" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="jellyfish-dome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9EE2"/>
+      <stop offset="100%" stop-color="#E040FB"/>
+    </linearGradient>
+    <linearGradient id="jellyfish-tentacle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E040FB"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="55" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Flowing Tentacles underneath -->
+  <path d="M85 160 C75 180 95 195 85 215 C80 225 75 220 72 215" fill="none" stroke="url(#jellyfish-tentacle)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M105 165 C95 185 118 200 108 222 C104 228 98 225 96 218" fill="none" stroke="url(#jellyfish-tentacle)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M128 168 C120 190 140 205 130 226 C126 230 120 226 122 220" fill="none" stroke="url(#jellyfish-tentacle)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M151 165 C161 185 138 200 148 222 C152 228 158 225 160 218" fill="none" stroke="url(#jellyfish-tentacle)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M171 160 C181 180 161 195 171 215 C176 225 181 220 184 215" fill="none" stroke="url(#jellyfish-tentacle)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Bell Dome -->
+  <path d="M54 148 C54 75 202 75 202 148 C192 160 178 152 164 160 C150 152 136 160 128 155 C120 160 106 152 92 160 C78 152 64 160 54 148 Z" fill="url(#jellyfish-dome)" stroke="#6A0080" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Dome Highlights & Sparkles -->
+  <ellipse cx="98" cy="98" rx="14" ry="7" transform="rotate(-30 98 98)" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="175" cy="98" r="3" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="126" r="8" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="123.5" r="3" fill="#FFFFFF"/>
+  <circle cx="150" cy="126" r="8" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="123.5" r="3" fill="#FFFFFF"/>
+
+  <!-- Smile -->
+  <path d="M121 135 Q128 142 135 135" stroke="#6A0080" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="90" cy="138" r="7.5" fill="#FF4081" opacity="0.5"/>
+  <circle cx="166" cy="138" r="7.5" fill="#FF4081" opacity="0.5"/>
+</svg>

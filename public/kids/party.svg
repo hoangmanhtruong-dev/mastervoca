@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="party-balloon-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D50000"/>
+    </linearGradient>
+    <linearGradient id="party-balloon-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#40C4FF"/>
+      <stop offset="100%" stop-color="#0091EA"/>
+    </linearGradient>
+    <linearGradient id="party-balloon-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="60%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="party-hat-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B388FF"/>
+      <stop offset="100%" stop-color="#651FFF"/>
+    </linearGradient>
+    <linearGradient id="party-candy-wrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="80" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Balloon Strings (Behind hat) -->
+  <path d="M 68 108 C 64 135 78 160 84 185" fill="none" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 188 102 C 192 130 178 158 170 185" fill="none" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 132 82 C 136 110 130 140 128 170" fill="none" stroke="#78909C" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Balloon 1: Top-Center Blue (furthest back) -->
+  <g transform="translate(132, 50)">
+    <ellipse cx="0" cy="0" rx="26" ry="32" fill="url(#party-balloon-blue)" stroke="#01579B" stroke-width="4"/>
+    <ellipse cx="-8" cy="-10" rx="6" ry="12" fill="#FFFFFF" opacity="0.55" transform="rotate(-20 -8 -10)"/>
+    <!-- Balloon knot -->
+    <polygon points="-4,32 4,32 0,38" fill="#0091EA"/>
+  </g>
+
+  <!-- Balloon 2: Left Red/Coral (floating high) -->
+  <g transform="translate(68, 70)">
+    <ellipse cx="0" cy="0" rx="30" ry="36" fill="url(#party-balloon-red)" stroke="#B71C1C" stroke-width="4.5"/>
+    <ellipse cx="-10" cy="-12" rx="7" ry="14" fill="#FFFFFF" opacity="0.55" transform="rotate(-22 -10 -12)"/>
+    <circle cx="6" cy="14" r="3" fill="#FFFFFF" opacity="0.3"/>
+    <!-- Balloon knot -->
+    <polygon points="-5,36 5,36 0,42" fill="#D50000"/>
+  </g>
+
+  <!-- Balloon 3: Right Golden Yellow (floating high) -->
+  <g transform="translate(188, 66)">
+    <ellipse cx="0" cy="0" rx="28" ry="34" fill="url(#party-balloon-yellow)" stroke="#E65100" stroke-width="4.5"/>
+    <ellipse cx="-9" cy="-11" rx="6" ry="13" fill="#FFFFFF" opacity="0.6" transform="rotate(-20 -9 -11)"/>
+    <!-- Balloon knot -->
+    <polygon points="-5,34 5,34 0,40" fill="#FF9800"/>
+  </g>
+
+  <!-- Party Hat (Center Foreground) -->
+  <!-- Base Cone -->
+  <path d="M 80 196 Q 128 208 176 196 L 128 88 Z" 
+        fill="url(#party-hat-body)" stroke="#4A148C" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Colorful Festive Stripes on Hat -->
+  <!-- Yellow Stripe -->
+  <path d="M 112 124 L 144 124 L 152 144 L 104 144 Z" fill="#FFEB3B"/>
+  <!-- Turquoise Stripe -->
+  <path d="M 96 162 L 160 162 L 168 180 L 88 180 Z" fill="#00E676"/>
+  <!-- Coral Dots on Hat -->
+  <circle cx="128" cy="108" r="4.5" fill="#FF5252"/>
+  <circle cx="118" cy="153" r="5" fill="#FF4081"/>
+  <circle cx="138" cy="153" r="5" fill="#FF4081"/>
+
+  <!-- Hat Rim (Chubby Scalloped Base) -->
+  <path d="M 76 196 Q 128 208 180 196" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 76 196 Q 128 208 180 196" fill="none" stroke="#CFD8DC" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rim colored dots -->
+  <circle cx="92" cy="199" r="3" fill="#FF1744"/>
+  <circle cx="110" cy="202" r="3" fill="#FFEA00"/>
+  <circle cx="128" cy="203" r="3" fill="#00E676"/>
+  <circle cx="146" cy="202" r="3" fill="#2979FF"/>
+  <circle cx="164" cy="199" r="3" fill="#FF4081"/>
+
+  <!-- Pompom on Top of Hat -->
+  <circle cx="128" cy="84" r="14" fill="#FF4081" stroke="#C2185B" stroke-width="3.5"/>
+  <circle cx="124" cy="80" r="5" fill="#FF80AB"/>
+  <circle cx="132" cy="82" r="4" fill="#FF80AB"/>
+
+  <!-- Party Horn / Blower resting at bottom right -->
+  <g transform="translate(156, 194) rotate(12)">
+    <!-- Curled Horn Roll -->
+    <path d="M 28 -2 C 38 -2 46 6 46 16 C 46 24 38 30 30 30 C 24 30 20 26 22 20 C 24 16 30 16 32 18" 
+          fill="none" stroke="#FF5252" stroke-width="6" stroke-linecap="round"/>
+    <!-- Straight Tube -->
+    <rect x="0" y="2" width="28" height="12" rx="3" fill="#FFD54F" stroke="#E65100" stroke-width="3"/>
+    <!-- Plastic Mouthpiece -->
+    <rect x="-10" y="0" width="10" height="16" rx="2" fill="#00E676" stroke="#1B5E20" stroke-width="2.5"/>
+  </g>
+
+  <!-- Wrapped Party Candy at Bottom Left -->
+  <g transform="translate(56, 206) rotate(-10)">
+    <!-- Left twist -->
+    <polygon points="-8,0 -16,-6 -16,6" fill="#FF80AB" stroke="#C2185B" stroke-width="2"/>
+    <!-- Right twist -->
+    <polygon points="8,0 16,-6 16,6" fill="#FF80AB" stroke="#C2185B" stroke-width="2"/>
+    <!-- Candy Body -->
+    <ellipse cx="0" cy="0" rx="10" ry="7" fill="url(#party-candy-wrap)" stroke="#880E4F" stroke-width="2.5"/>
+    <!-- White candy stripe -->
+    <line x1="-3" y1="-6" x2="3" y2="6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Confetti and Streamers (Kẹo giấy & dải ruy băng) -->
+  <!-- Spiral Streamer (Left) -->
+  <path d="M 36 100 C 28 114 44 122 36 136 C 30 146 42 154 36 166" 
+        fill="none" stroke="#00E676" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Spiral Streamer (Right) -->
+  <path d="M 224 94 C 232 108 216 116 224 130 C 230 140 218 148 224 160" 
+        fill="none" stroke="#FF4081" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Floating Confetti Dots & Shapes -->
+  <circle cx="48" cy="60" r="4.5" fill="#FFD600"/>
+  <circle cx="112" cy="40" r="4" fill="#FF1744"/>
+  <circle cx="160" cy="36" r="3.5" fill="#00E676"/>
+  <circle cx="218" cy="56" r="4.5" fill="#2979FF"/>
+
+  <rect x="36" y="80" width="8" height="5" rx="1.5" transform="rotate(30 36 80)" fill="#FF4081"/>
+  <rect x="94" y="66" width="7" height="4" rx="1" transform="rotate(-25 94 66)" fill="#FFEB3B"/>
+  <rect x="156" y="70" width="8" height="4" rx="1" transform="rotate(40 156 70)" fill="#00E5FF"/>
+  <rect x="220" y="80" width="7" height="4" rx="1" transform="rotate(-35 220 80)" fill="#76FF03"/>
+
+  <circle cx="58" cy="142" r="3.5" fill="#2979FF"/>
+  <circle cx="204" cy="144" r="4" fill="#FFEA00"/>
+  <rect x="74" y="160" width="6" height="4" rx="1" transform="rotate(15 74 160)" fill="#FF1744"/>
+  <rect x="186" y="160" width="6" height="4" rx="1" transform="rotate(-20 186 160)" fill="#651FFF"/>
+</svg>

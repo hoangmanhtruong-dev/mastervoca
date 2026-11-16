@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="football-sphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </radialGradient>
+    <linearGradient id="football-patch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <linearGradient id="football-grass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Grass Tufts at bottom -->
+  <path d="M 54 226 C 50 216 42 210 38 212 C 46 220 50 224 52 230 Z" fill="url(#football-grass)"/>
+  <path d="M 64 228 C 66 214 74 206 78 208 C 74 218 70 224 66 230 Z" fill="url(#football-grass)"/>
+  <path d="M 194 228 C 190 214 182 206 178 208 C 182 218 186 224 190 230 Z" fill="url(#football-grass)"/>
+  <path d="M 204 226 C 208 216 216 210 220 212 C 212 220 208 224 206 230 Z" fill="url(#football-grass)"/>
+
+  <!-- Motion wind lines -->
+  <path d="M 32 108 C 24 116 26 126 36 128" fill="none" stroke="#90A4AE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 24 138 C 18 144 18 152 26 156" fill="none" stroke="#90A4AE" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Ball Circle Outer -->
+  <circle cx="128" cy="128" r="76" fill="url(#football-sphere)" stroke="#263238" stroke-width="6"/>
+
+  <!-- Seam Lines connecting patches -->
+  <g stroke="#37474F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lines from Center Pentagon -->
+    <line x1="128" y1="104" x2="128" y2="76"/>
+    <line x1="151" y1="121" x2="176" y2="108"/>
+    <line x1="142" y1="148" x2="160" y2="174"/>
+    <line x1="114" y1="148" x2="96" y2="174"/>
+    <line x1="105" y1="121" x2="80" y2="108"/>
+
+    <!-- Interconnecting lines -->
+    <line x1="128" y1="76" x2="102" y2="60"/>
+    <line x1="128" y1="76" x2="154" y2="60"/>
+    <line x1="176" y1="108" x2="198" y2="102"/>
+    <line x1="176" y1="108" x2="188" y2="140"/>
+    <line x1="160" y1="174" x2="188" y2="172"/>
+    <line x1="160" y1="174" x2="136" y2="198"/>
+    <line x1="96" y1="174" x2="120" y2="198"/>
+    <line x1="96" y1="174" x2="68" y2="172"/>
+    <line x1="80" y1="108" x2="58" y2="102"/>
+    <line x1="80" y1="108" x2="68" y2="140"/>
+  </g>
+
+  <!-- Center Pentagon -->
+  <polygon points="128,104 151,121 142,148 114,148 105,121" fill="url(#football-patch)" stroke="#212121" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Top Patch -->
+  <path d="M 102 60 L 128 76 L 154 60 C 146 54 137 52 128 52 C 119 52 110 54 102 60 Z" fill="url(#football-patch)" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Top Right Patch -->
+  <path d="M 176 108 L 198 102 C 204 116 204 128 200 138 L 188 140 Z" fill="url(#football-patch)" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Bottom Right Patch -->
+  <path d="M 160 174 L 188 172 C 182 186 172 196 160 200 L 136 198 Z" fill="url(#football-patch)" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Bottom Left Patch -->
+  <path d="M 96 174 L 120 198 L 96 200 C 84 196 74 186 68 172 Z" fill="url(#football-patch)" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Top Left Patch -->
+  <path d="M 80 108 L 58 102 C 52 116 52 128 56 138 L 68 140 Z" fill="url(#football-patch)" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Ball Shine Highlight -->
+  <path d="M 88 78 A 60 60 0 0 1 146 64" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+</svg>

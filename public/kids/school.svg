@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="school-roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="school-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E6"/>
+      <stop offset="100%" stop-color="#FFEAA7"/>
+    </linearGradient>
+    <linearGradient id="school-door" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="school-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under building -->
+  <ellipse cx="128" cy="226" rx="90" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Clock / Bell Tower on roof -->
+  <rect x="110" y="44" width="36" height="42" rx="4" fill="url(#school-wall)" stroke="#D35400" stroke-width="5"/>
+  <!-- Tower Pyramid Roof -->
+  <polygon points="104,44 128,18 152,44" fill="url(#school-roof)" stroke="#B71540" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Flag on top of tower -->
+  <line x1="128" y1="18" x2="128" y2="8" stroke="#7F8C8D" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="128,8 144,13 128,18" fill="#F1C40F"/>
+
+  <!-- Round School Clock in Tower -->
+  <circle cx="128" cy="64" r="12" fill="#FFFFFF" stroke="#D35400" stroke-width="3"/>
+  <line x1="128" y1="64" x2="128" y2="56" stroke="#2D3436" stroke-width="2" stroke-linecap="round"/>
+  <line x1="128" y1="64" x2="134" y2="64" stroke="#2D3436" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="128" cy="64" r="1.5" fill="#2D3436"/>
+
+  <!-- Main School House Building -->
+  <rect x="44" y="112" width="168" height="106" rx="10" fill="url(#school-wall)" stroke="#D35400" stroke-width="7"/>
+
+  <!-- Main Roof Eaves -->
+  <path d="M 28 116 L 128 72 L 228 116 Z" fill="url(#school-roof)" stroke="#B71540" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Eaves white highlight line -->
+  <path d="M 40 112 L 128 76 L 216 112" fill="none" stroke="#FFA4A2" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Front Entrance Pediment -->
+  <polygon points="106,146 128,134 150,146" fill="url(#school-roof)" stroke="#B71540" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Double Front Doors -->
+  <rect x="108" y="146" width="40" height="66" rx="4" fill="url(#school-door)" stroke="#00796B" stroke-width="4"/>
+  <line x1="128" y1="146" x2="128" y2="212" stroke="#00796B" stroke-width="3"/>
+  <circle cx="124" cy="180" r="2.5" fill="#F1C40F"/>
+  <circle cx="132" cy="180" r="2.5" fill="#F1C40F"/>
+
+  <!-- Entrance Steps -->
+  <rect x="100" y="212" width="56" height="6" rx="2" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2.5"/>
+  <rect x="94" y="218" width="68" height="6" rx="2" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2.5"/>
+
+  <!-- Left Classroom Windows (2 panes) -->
+  <rect x="58" y="132" width="22" height="26" rx="4" fill="url(#school-glass)" stroke="#00838F" stroke-width="4"/>
+  <line x1="69" y1="132" x2="69" y2="158" stroke="#00838F" stroke-width="2"/>
+  <line x1="58" y1="145" x2="80" y2="145" stroke="#00838F" stroke-width="2"/>
+
+  <rect x="58" y="172" width="22" height="26" rx="4" fill="url(#school-glass)" stroke="#00838F" stroke-width="4"/>
+  <line x1="69" y1="172" x2="69" y2="198" stroke="#00838F" stroke-width="2"/>
+  <line x1="58" y1="185" x2="80" y2="185" stroke="#00838F" stroke-width="2"/>
+
+  <!-- Right Classroom Windows (2 panes) -->
+  <rect x="176" y="132" width="22" height="26" rx="4" fill="url(#school-glass)" stroke="#00838F" stroke-width="4"/>
+  <line x1="187" y1="132" x2="187" y2="158" stroke="#00838F" stroke-width="2"/>
+  <line x1="176" y1="145" x2="198" y2="145" stroke="#00838F" stroke-width="2"/>
+
+  <rect x="176" y="172" width="22" height="26" rx="4" fill="url(#school-glass)" stroke="#00838F" stroke-width="4"/>
+  <line x1="187" y1="172" x2="187" y2="198" stroke="#00838F" stroke-width="2"/>
+  <line x1="176" y1="185" x2="198" y2="185" stroke="#00838F" stroke-width="2"/>
+
+  <!-- Bushes beside school -->
+  <ellipse cx="40" cy="214" rx="14" ry="10" fill="#2ECC71" stroke="#27AE60" stroke-width="4"/>
+  <circle cx="34" cy="210" r="6" fill="#A5D6A7"/>
+
+  <ellipse cx="216" cy="214" rx="14" ry="10" fill="#2ECC71" stroke="#27AE60" stroke-width="4"/>
+  <circle cx="222" cy="210" r="6" fill="#A5D6A7"/>
+</svg>

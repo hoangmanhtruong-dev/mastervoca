@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="shark-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78A6C8"/>
+      <stop offset="100%" stop-color="#416E94"/>
+    </linearGradient>
+    <linearGradient id="shark-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF3F8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="70" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Iconic Dorsal Fin on Top -->
+  <path d="M96 105 C96 52 128 42 144 72 C134 88 122 98 96 105 Z" fill="url(#shark-body)" stroke="#234663" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tail Fin -->
+  <path d="M46 160 C26 122 10 110 16 125 C24 145 42 155 48 160 C42 165 24 175 16 195 C10 210 26 198 46 160 Z" fill="url(#shark-body)" stroke="#234663" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Shark Body -->
+  <path d="M46 160 C46 125 90 98 152 98 C206 98 238 125 238 155 C238 190 190 215 125 215 C75 215 46 190 46 160 Z" fill="url(#shark-body)" stroke="#234663" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- White Underbelly -->
+  <path d="M85 190 C125 170 185 170 228 162 C222 190 178 215 125 215 C98 215 88 205 85 190 Z" fill="url(#shark-belly)"/>
+
+  <!-- Gill Slits (3 curved lines) -->
+  <path d="M140 142 C138 150 138 158 140 166 M147 142 C145 150 145 158 147 166 M154 142 C152 150 152 158 154 166" stroke="#234663" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Pectoral Fin (Side) -->
+  <path d="M110 168 C110 148 135 150 142 166 C146 182 126 194 112 186 Z" fill="url(#shark-body)" stroke="#234663" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Friendly Smiling Mouth with Baby Shark Teeth -->
+  <path d="M176 162 C186 182 216 182 226 162 Z" fill="#D32F2F" stroke="#234663" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top Teeth -->
+  <polygon points="186,164 191,171 196,164" fill="#FFFFFF"/>
+  <polygon points="196,164 201,171 206,164" fill="#FFFFFF"/>
+  <polygon points="206,164 211,171 216,164" fill="#FFFFFF"/>
+  <!-- Tongue -->
+  <ellipse cx="201" cy="178" rx="8" ry="4" fill="#FF8A8A"/>
+
+  <!-- Eye -->
+  <circle cx="184" cy="132" r="8" fill="#2B2B2B"/>
+  <circle cx="186.5" cy="129.5" r="3" fill="#FFFFFF"/>
+
+  <!-- Cheek -->
+  <circle cx="170" cy="148" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

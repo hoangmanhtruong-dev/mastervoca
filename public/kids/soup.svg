@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="soup-bowl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="50%" stop-color="#00ACC1"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="soup-broth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+    <linearGradient id="soup-spoon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Steaming Swirls -->
+  <g stroke="#80DEEA" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.7">
+    <path d="M102 68 Q90 50 100 35 Q110 20 98 12"/>
+    <path d="M128 62 Q140 46 130 32 Q120 18 132 10"/>
+    <path d="M154 68 Q165 50 155 35 Q145 20 156 12"/>
+  </g>
+
+  <!-- Spoon resting in bowl (Handle sticking up diagonally) -->
+  <g stroke="#78909C" stroke-width="3" stroke-linecap="round">
+    <!-- Spoon Handle -->
+    <path d="M185 45 L150 135" stroke="url(#soup-spoon)" stroke-width="8"/>
+    <!-- Spoon Bowl Head inside broth -->
+    <ellipse cx="144" cy="142" rx="15" ry="10" transform="rotate(-30 144 142)" fill="url(#soup-spoon)"/>
+  </g>
+
+  <!-- Bowl Ear Handles (Left and Right) -->
+  <path d="M52 145 C28 145 28 175 52 175" stroke="#00838F" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M204 145 C228 145 228 175 204 175" stroke="#00838F" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+  <!-- Bowl Rim and Broth Surface -->
+  <ellipse cx="128" cy="125" rx="76" ry="24" fill="url(#soup-broth)" stroke="#006064" stroke-width="5"/>
+
+  <!-- Garnish in Soup (Green herbs and carrot cubes) -->
+  <circle cx="95" cy="125" r="3" fill="#4CAF50"/>
+  <circle cx="112" cy="132" r="3" fill="#4CAF50"/>
+  <circle cx="158" cy="122" r="3" fill="#4CAF50"/>
+  <rect x="120" y="122" width="6" height="6" rx="1.5" fill="#FF5722"/>
+  <rect x="85" y="128" width="6" height="6" rx="1.5" fill="#FF5722"/>
+
+  <!-- Soup Bowl Body -->
+  <path d="M52 125 C52 185 86 220 128 220 C170 220 204 185 204 125 Z" fill="url(#soup-bowl)" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bowl Foot / Base -->
+  <path d="M104 220 C104 226 152 226 152 220 Z" fill="#00838F" stroke="#006064" stroke-width="4"/>
+
+  <!-- Highlights on Bowl -->
+  <path d="M70 148 C66 165 72 188 84 204" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <!-- Cheeks on Bowl -->
+  <ellipse cx="94" cy="176" rx="7" ry="5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="162" cy="176" rx="7" ry="5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Cute Face on Bowl -->
+  <circle cx="112" cy="168" r="4.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="168" r="4.5" fill="#FFFFFF"/>
+  <path d="M124 174 Q128 180 132 174" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

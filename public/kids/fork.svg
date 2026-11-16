@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fork-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#ECEFF1"/>
+      <stop offset="80%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="fork-grip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Fork Group tilted dynamically ~25 degrees -->
+  <g transform="rotate(25 128 128)">
+    <!-- Neck & Shaft -->
+    <path d="M 124 100 L 122 176 C 120 200 136 200 134 176 L 132 100 Z" fill="url(#fork-metal)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Fork Base / Shoulder (flaring out to support tines) -->
+    <path d="M 100 88 C 100 102 122 106 128 106 C 134 106 156 102 156 88 L 156 76 L 100 76 Z" fill="url(#fork-metal)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- 4 Tines -->
+    <!-- Tine 1 (Leftmost) -->
+    <path d="M 100 80 L 100 32 C 100 24 108 24 108 32 L 108 80 Z" fill="url(#fork-metal)" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tine 2 (Inner Left) -->
+    <path d="M 116 80 L 116 28 C 116 20 124 20 124 28 L 124 80 Z" fill="url(#fork-metal)" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tine 3 (Inner Right) -->
+    <path d="M 132 80 L 132 28 C 132 20 140 20 140 28 L 140 80 Z" fill="url(#fork-metal)" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tine 4 (Rightmost) -->
+    <path d="M 148 80 L 148 32 C 148 24 156 24 156 32 L 156 80 Z" fill="url(#fork-metal)" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Ergonomic colorful handle grip at bottom -->
+    <path d="M 120 134 C 116 166 116 202 128 206 C 140 202 140 166 136 134 Z" fill="url(#fork-grip)" stroke="#BF360C" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Grip hanging hole / loop -->
+    <circle cx="128" cy="192" r="5" fill="#FFFFFF" stroke="#BF360C" stroke-width="2.5"/>
+
+    <!-- Grip highlight line -->
+    <path d="M 124 142 L 124 178" stroke="#FFCCBC" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Fork Highlights on Shoulder -->
+    <path d="M 106 82 L 150 82" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="104" cy="40" r="2" fill="#FFFFFF"/>
+    <circle cx="120" cy="36" r="2" fill="#FFFFFF"/>
+    <circle cx="136" cy="36" r="2" fill="#FFFFFF"/>
+    <circle cx="152" cy="40" r="2" fill="#FFFFFF"/>
+  </g>
+</svg>

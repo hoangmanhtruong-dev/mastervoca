@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ski-board1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="ski-board2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="ski-binding" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78909C"/>
+      <stop offset="100%" stop-color="#37474F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Snow Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Snow Mound at base -->
+  <path d="M 44 228 C 70 216 110 214 135 220 C 160 216 190 218 214 228 Z" fill="#E1F5FE" stroke="#81D4FA" stroke-width="3"/>
+
+  <!-- Ski Pole Left (tilted -18 deg) -->
+  <g transform="rotate(-18 78 135)">
+    <!-- Shaft -->
+    <line x1="78" y1="36" x2="78" y2="216" stroke="#90A4AE" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Handle -->
+    <rect x="73" y="36" width="10" height="28" rx="4" fill="#212121"/>
+    <!-- Wrist Strap -->
+    <path d="M 78 40 C 64 42 60 56 74 58" fill="none" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+    <!-- Snow Basket Ring -->
+    <ellipse cx="78" cy="198" rx="14" ry="5" fill="#212121" stroke="#37474F" stroke-width="2"/>
+    <!-- Tip -->
+    <polygon points="75,214 81,214 78,226" fill="#37474F"/>
+  </g>
+
+  <!-- Ski Pole Right (tilted 18 deg) -->
+  <g transform="rotate(18 178 135)">
+    <!-- Shaft -->
+    <line x1="178" y1="36" x2="178" y2="216" stroke="#90A4AE" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Handle -->
+    <rect x="173" y="36" width="10" height="28" rx="4" fill="#212121"/>
+    <!-- Wrist Strap -->
+    <path d="M 178 40 C 192 42 196 56 182 58" fill="none" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+    <!-- Snow Basket Ring -->
+    <ellipse cx="178" cy="198" rx="14" ry="5" fill="#212121" stroke="#37474F" stroke-width="2"/>
+    <!-- Tip -->
+    <polygon points="175,214 181,214 178,226" fill="#37474F"/>
+  </g>
+
+  <!-- Left Ski (Red) -->
+  <g transform="translate(94, 128) rotate(-6)">
+    <!-- Ski Board Body -->
+    <path d="M -12 -90 
+             C -12 -100 -4 -108 0 -108 
+             C 4 -108 12 -100 12 -90 
+             L 12 88 
+             C 12 92 6 94 0 94 
+             C -6 94 -12 92 -12 88 Z" 
+          fill="url(#ski-board1)" stroke="#B71C1C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Decorative Center Stripe -->
+    <line x1="0" y1="-85" x2="0" y2="85" stroke="#FFD54F" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Tip curl line -->
+    <path d="M -8 -88 C -4 -96 4 -96 8 -88" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Binding (Foot attachment) -->
+    <rect x="-10" y="-14" width="20" height="32" rx="4" fill="url(#ski-binding)" stroke="#263238" stroke-width="2"/>
+    <circle cx="0" cy="2" r="4" fill="#FF5252"/>
+  </g>
+
+  <!-- Right Ski (Blue) -->
+  <g transform="translate(142, 128) rotate(6)">
+    <!-- Ski Board Body -->
+    <path d="M -12 -90 
+             C -12 -100 -4 -108 0 -108 
+             C 4 -108 12 -100 12 -90 
+             L 12 88 
+             C 12 92 6 94 0 94 
+             C -6 94 -12 92 -12 88 Z" 
+          fill="url(#ski-board2)" stroke="#0D47A1" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Decorative Center Stripe -->
+    <line x1="0" y1="-85" x2="0" y2="85" stroke="#FFCA28" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Tip curl line -->
+    <path d="M -8 -88 C -4 -96 4 -96 8 -88" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Binding (Foot attachment) -->
+    <rect x="-10" y="-14" width="20" height="32" rx="4" fill="url(#ski-binding)" stroke="#263238" stroke-width="2"/>
+    <circle cx="0" cy="2" r="4" fill="#42A5F5"/>
+  </g>
+
+  <!-- Snowflakes around -->
+  <g stroke="#81D4FA" stroke-width="2" stroke-linecap="round">
+    <!-- Snowflake 1 -->
+    <path d="M 40 70 L 40 82 M 34 76 L 46 76 M 36 72 L 44 80 M 36 80 L 44 72"/>
+    <!-- Snowflake 2 -->
+    <path d="M 216 70 L 216 82 M 210 76 L 222 76 M 212 72 L 220 80 M 212 80 L 220 72"/>
+  </g>
+</svg>

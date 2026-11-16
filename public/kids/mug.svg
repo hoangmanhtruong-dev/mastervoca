@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mug-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="mug-coffee" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="mug-marshmallow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5F5F5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="124" cy="228" rx="82" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Steaming Swirls -->
+  <path d="M 96 52 Q 88 34 98 18" fill="none" stroke="#FFCCBC" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 124 48 Q 134 30 122 14" fill="none" stroke="#FFCCBC" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 150 54 Q 142 36 152 20" fill="none" stroke="#FFCCBC" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Sturdy Mug Handle (Right Side) -->
+  <path d="M 166 100 C 228 100 230 184 166 186" fill="none" stroke="#BF360C" stroke-width="24" stroke-linecap="round"/>
+  <path d="M 166 100 C 220 100 222 184 166 186" fill="none" stroke="url(#mug-body)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Mug Cylindrical Body Base & Walls -->
+  <path d="M 64 88 L 68 200 C 68 218 172 218 172 200 L 176 88 Z" fill="url(#mug-body)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Body Base Oval Rim -->
+  <ellipse cx="120" cy="202" rx="52" ry="12" fill="url(#mug-body)"/>
+
+  <!-- Mug Top Rim (Ellipse) -->
+  <ellipse cx="120" cy="88" rx="56" ry="20" fill="url(#mug-body)" stroke="#BF360C" stroke-width="6"/>
+
+  <!-- Inside Liquid (Coffee / Hot Cocoa) -->
+  <ellipse cx="120" cy="88" rx="48" ry="15" fill="url(#mug-coffee)"/>
+  <ellipse cx="120" cy="88" rx="38" ry="10" fill="#8D6E63" opacity="0.4"/>
+
+  <!-- Cute Floating Marshmallow in cocoa -->
+  <ellipse cx="108" cy="88" rx="10" ry="6" fill="url(#mug-marshmallow)" stroke="#D7CCC8" stroke-width="1.5"/>
+  <ellipse cx="132" cy="90" rx="8" ry="5" fill="url(#mug-marshmallow)" stroke="#D7CCC8" stroke-width="1.5"/>
+
+  <!-- Body Highlight Reflection -->
+  <path d="M 80 106 L 82 190" stroke="#FFAB91" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 94 106 L 96 186" stroke="#FFAB91" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Cute Heart / Badge on Mug Face -->
+  <path d="M 124 140 C 124 130 110 130 110 142 C 110 154 124 164 124 164 C 124 164 138 154 138 142 C 138 130 124 130 124 140 Z" fill="#FFE082" stroke="#FFB300" stroke-width="2"/>
+</svg>

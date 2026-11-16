@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tractor-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="tractor-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="tractor-tire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#455A64"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="92" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Exhaust Smoke -->
+  <circle cx="166" cy="52" r="7" fill="#CFD8DC" opacity="0.7"/>
+  <circle cx="156" cy="40" r="10" fill="#ECEFF1" opacity="0.7"/>
+  <circle cx="144" cy="30" r="12" fill="#F5F5F5" opacity="0.6"/>
+
+  <!-- Exhaust Smoke Stack Pipe -->
+  <rect x="172" y="62" width="8" height="54" rx="4" fill="#37474F" stroke="#212121" stroke-width="3"/>
+  <path d="M 172 62 Q 172 54 164 54" fill="none" stroke="#37474F" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Tractor Engine Hood (Front Right) -->
+  <path d="M 112 116 
+           L 194 116 
+           Q 214 116 216 130 
+           L 216 172 
+           L 112 172 Z" fill="url(#tractor-body)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Front Grille Slits on Hood -->
+  <line x1="196" y1="130" x2="196" y2="158" stroke="#1B5E20" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="204" y1="130" x2="204" y2="158" stroke="#1B5E20" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Front Headlight -->
+  <circle cx="216" cy="132" r="7" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2.5"/>
+
+  <!-- Steering Wheel & Column -->
+  <line x1="124" y1="116" x2="114" y2="92" stroke="#37474F" stroke-width="5" stroke-linecap="round"/>
+  <line x1="104" y1="88" x2="124" y2="96" stroke="#212121" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Driver Seat -->
+  <path d="M 86 114 Q 82 98 74 98 L 74 118 L 94 118 Z" fill="#FFCA28" stroke="#B26A00" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Rear Giant Fender / Mudguard -->
+  <path d="M 40 170 C 38 108 104 102 118 152" fill="none" stroke="url(#tractor-body)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 40 170 C 38 108 104 102 118 152" fill="none" stroke="#1B5E20" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Front Small Wheel (Right) -->
+  <!-- Tire with deep treads -->
+  <circle cx="184" cy="188" r="24" fill="url(#tractor-tire)" stroke="#1B1B1B" stroke-width="5"/>
+  <circle cx="184" cy="188" r="14" fill="url(#tractor-rim)" stroke="#F57F17" stroke-width="3"/>
+  <circle cx="184" cy="188" r="5" fill="#37474F"/>
+
+  <!-- Giant Rear Wheel (Left) -->
+  <!-- Outer Tire with Deep Ribbed Tractor Treads -->
+  <circle cx="82" cy="166" r="46" fill="url(#tractor-tire)" stroke="#1B1B1B" stroke-width="7"/>
+  <!-- Tractor Tire Treads (Notches around rim) -->
+  <g stroke="#263238" stroke-width="5" stroke-linecap="round">
+    <line x1="82" y1="120" x2="82" y2="128"/>
+    <line x1="82" y1="204" x2="82" y2="212"/>
+    <line x1="36" y1="166" x2="44" y2="166"/>
+    <line x1="120" y1="166" x2="128" y2="166"/>
+    <line x1="50" y1="134" x2="56" y2="140"/>
+    <line x1="108" y1="192" x2="114" y2="198"/>
+    <line x1="50" y1="198" x2="56" y2="192"/>
+    <line x1="108" y1="140" x2="114" y2="134"/>
+  </g>
+
+  <!-- Giant Yellow Rim -->
+  <circle cx="82" cy="166" r="28" fill="url(#tractor-rim)" stroke="#F57F17" stroke-width="4.5"/>
+  <circle cx="82" cy="166" r="10" fill="#37474F" stroke="#212121" stroke-width="3"/>
+  <!-- Rim Lug Bolts -->
+  <circle cx="82" cy="150" r="2.5" fill="#E65100"/>
+  <circle cx="82" cy="182" r="2.5" fill="#E65100"/>
+  <circle cx="66" cy="166" r="2.5" fill="#E65100"/>
+  <circle cx="98" cy="166" r="2.5" fill="#E65100"/>
+</svg>

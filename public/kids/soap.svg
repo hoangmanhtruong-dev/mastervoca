@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="soap-bar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F48FB1"/>
+      <stop offset="50%" stop-color="#EC407A"/>
+      <stop offset="100%" stop-color="#D81B60"/>
+    </linearGradient>
+    <linearGradient id="soap-dish" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="soap-foam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E1F5FE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="90" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Soap Dish at Base -->
+  <ellipse cx="128" cy="198" rx="86" ry="24" fill="url(#soap-dish)" stroke="#0097A7" stroke-width="6"/>
+  <ellipse cx="128" cy="194" rx="72" ry="16" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Foamy Suds / Lather around the soap -->
+  <circle cx="68" cy="180" r="14" fill="url(#soap-foam)" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="86" cy="186" r="18" fill="url(#soap-foam)" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="172" cy="184" r="16" fill="url(#soap-foam)" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="192" cy="178" r="13" fill="url(#soap-foam)" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="128" cy="192" r="12" fill="url(#soap-foam)" stroke="#B2EBF2" stroke-width="2"/>
+
+  <!-- Bar of Soap (Chubby rounded pillow-shaped block) -->
+  <!-- Soap Body Profile -->
+  <rect x="58" y="104" width="140" height="74" rx="34" fill="url(#soap-bar)" stroke="#AD1457" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Soap Top Bevel / Embossed Inset -->
+  <rect x="74" y="116" width="108" height="50" rx="22" fill="#F06292" stroke="#C2185B" stroke-width="3"/>
+
+  <!-- Embossed Sparkle / Star on Soap Bar -->
+  <polygon points="128,126 131,136 141,136 133,142 136,152 128,146 120,152 123,142 115,136 125,136" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- Soap Sheen / Glossy Highlight Arc -->
+  <path d="M 80 120 C 80 110 110 108 136 108" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="86" cy="124" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Floating Soap Bubbles -->
+  <circle cx="54" cy="94" r="12" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2.5" opacity="0.85"/>
+  <path d="M 48 90 A 6 6 0 0 1 56 86" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <circle cx="196" cy="88" r="16" fill="#E1F5FE" stroke="#81D4FA" stroke-width="3" opacity="0.85"/>
+  <path d="M 188 82 A 9 9 0 0 1 200 76" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+  <circle cx="166" cy="62" r="8" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2" opacity="0.85"/>
+  <circle cx="86" cy="74" r="6" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1.5" opacity="0.8"/>
+</svg>

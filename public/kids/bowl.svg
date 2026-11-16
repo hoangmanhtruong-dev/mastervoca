@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bowl-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="bowl-soup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="bowl-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="84" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Steam plumes -->
+  <path d="M 98 76 Q 90 56 100 38" fill="none" stroke="#FFE082" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 128 72 Q 138 52 126 34" fill="none" stroke="#FFE082" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 156 76 Q 148 56 158 38" fill="none" stroke="#FFE082" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Bowl Foot / Base Ring -->
+  <ellipse cx="128" cy="214" rx="42" ry="10" fill="#FFA000" stroke="#E65100" stroke-width="5"/>
+
+  <!-- Bowl Deep Rounded Body -->
+  <path d="M 38 124 C 38 206 82 216 128 216 C 174 216 218 206 218 124 Z" fill="url(#bowl-body)" stroke="#E65100" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bowl Top Rim Opening -->
+  <ellipse cx="128" cy="124" rx="90" ry="30" fill="url(#bowl-inner)" stroke="#E65100" stroke-width="6"/>
+
+  <!-- Soup Surface Inside Bowl -->
+  <ellipse cx="128" cy="126" rx="80" ry="24" fill="url(#bowl-soup)"/>
+
+  <!-- Noodles swirl inside bowl -->
+  <path d="M 72 126 Q 102 114 134 128 Q 166 140 186 124" fill="none" stroke="#FFF176" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 84 134 Q 118 144 148 126 Q 174 118 182 132" fill="none" stroke="#FFEE58" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Toppings: Egg half & Green scallions -->
+  <!-- Hard-boiled egg half -->
+  <ellipse cx="106" cy="124" rx="14" ry="10" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1.5" transform="rotate(-15 106 124)"/>
+  <circle cx="106" cy="124" r="6" fill="#FF9800"/>
+  <!-- Green onion slices -->
+  <circle cx="146" cy="122" r="4.5" fill="#81C784" stroke="#2E7D32" stroke-width="1.5"/>
+  <circle cx="158" cy="128" r="4" fill="#81C784" stroke="#2E7D32" stroke-width="1.5"/>
+  <circle cx="136" cy="132" r="4" fill="#81C784" stroke="#2E7D32" stroke-width="1.5"/>
+
+  <!-- Decorative Pattern on Front of Bowl -->
+  <path d="M 58 146 Q 128 178 198 146" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <!-- Highlights on curved front of bowl -->
+  <path d="M 52 136 C 54 168 76 196 102 206" fill="none" stroke="#FFF9C4" stroke-width="5" stroke-linecap="round"/>
+</svg>

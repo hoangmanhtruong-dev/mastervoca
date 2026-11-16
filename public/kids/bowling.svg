@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bowling-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#7E57C2"/>
+      <stop offset="60%" stop-color="#5E35B1"/>
+      <stop offset="100%" stop-color="#311B92"/>
+    </radialGradient>
+    <linearGradient id="bowling-pin-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="bowling-stripe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadows -->
+  <ellipse cx="96" cy="228" rx="46" ry="10" fill="#000" opacity="0.12"/>
+  <ellipse cx="168" cy="228" rx="48" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Impact / action lines -->
+  <path d="M 148 116 L 136 104" stroke="#FFA726" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 160 98 L 158 84" stroke="#FFA726" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 174 104 L 186 92" stroke="#FFA726" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Pin 2 (Flying / Tilted right on impact) -->
+  <g transform="translate(196, 140) rotate(34)">
+    <!-- Base pin shape -->
+    <path d="M -14 74 
+             C -24 74 -26 44 -18 20 
+             C -10 -2 -8 -16 -6 -34 
+             C -12 -38 -12 -54 0 -54 
+             C 12 -54 12 -38 6 -34 
+             C 8 -16 10 -2 18 20 
+             C 26 44 24 74 14 74 Z" 
+          fill="url(#bowling-pin-body)" stroke="#455A64" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Red Neck Bands -->
+    <rect x="-7.5" y="-30" width="15" height="5" fill="url(#bowling-stripe)"/>
+    <rect x="-8.5" y="-22" width="17" height="5" fill="url(#bowling-stripe)"/>
+  </g>
+
+  <!-- Pin 1 (Standing Main Center) -->
+  <g transform="translate(162, 144)">
+    <!-- Base pin shape -->
+    <path d="M -16 74 
+             C -26 74 -30 42 -20 18 
+             C -12 -4 -10 -20 -8 -40 
+             C -14 -44 -14 -62 0 -62 
+             C 14 -62 14 -44 8 -40 
+             C 10 -20 12 -4 20 18 
+             C 30 42 26 74 16 74 Z" 
+          fill="url(#bowling-pin-body)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Red Neck Bands -->
+    <path d="M -8.5 -36 L 8.5 -36 L 9.5 -30 L -9.5 -30 Z" fill="url(#bowling-stripe)"/>
+    <path d="M -10.5 -24 L 10.5 -24 L 11.5 -18 L -11.5 -18 Z" fill="url(#bowling-stripe)"/>
+    <!-- Pin Highlight -->
+    <path d="M -14 36 C -18 48 -16 62 -10 68" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bowling Ball (Foreground Left) -->
+  <circle cx="94" cy="156" r="54" fill="url(#bowling-ball)" stroke="#1A237E" stroke-width="6"/>
+
+  <!-- Ball 3 Finger Holes -->
+  <circle cx="82" cy="134" r="7" fill="#1A237E" stroke="#7E57C2" stroke-width="1.5"/>
+  <circle cx="102" cy="130" r="7" fill="#1A237E" stroke="#7E57C2" stroke-width="1.5"/>
+  <circle cx="90" cy="154" r="7.5" fill="#1A237E" stroke="#7E57C2" stroke-width="1.5"/>
+
+  <!-- Ball Gloss Highlight -->
+  <path d="M 66 122 A 44 44 0 0 1 106 112" fill="none" stroke="#D1C4E9" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Motion wind trails for rolling ball -->
+  <path d="M 24 168 C 32 168 40 172 44 176" fill="none" stroke="#9575CD" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 28 184 C 36 184 44 188 48 192" fill="none" stroke="#9575CD" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Sparkles -->
+  <path d="M 124 64 L 126 68 L 130 70 L 126 72 L 124 76 L 122 72 L 118 70 L 122 68 Z" fill="#FFD54F"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="brain-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB8EC"/>
+      <stop offset="50%" stop-color="#FF9FF3"/>
+      <stop offset="100%" stop-color="#F368E0"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Idea Sparkles above brain -->
+  <path d="M 128 22 Q 128 32 138 32 Q 128 32 128 42 Q 128 32 118 32 Q 128 32 128 22 Z" fill="#F1C40F"/>
+  <circle cx="128" cy="32" r="2.5" fill="#FFFFFF"/>
+  <path d="M 72 44 Q 72 52 80 52 Q 72 52 72 60 Q 72 52 64 52 Q 72 52 72 44 Z" fill="#F1C40F"/>
+  <path d="M 184 44 Q 184 52 192 52 Q 184 52 184 60 Q 184 52 176 52 Q 184 52 184 44 Z" fill="#F1C40F"/>
+
+  <!-- Main Brain Body with rounded lobes -->
+  <path d="
+    M 128 72 
+    C 116 52, 86 52, 68 68 
+    C 46 86, 38 116, 50 144 
+    C 38 162, 44 192, 70 204 
+    C 92 214, 114 204, 128 194 
+    C 142 204, 164 214, 186 204 
+    C 212 192, 218 162, 206 144 
+    C 218 116, 210 86, 188 68 
+    C 170 52, 140 52, 128 72 
+    Z" 
+    fill="url(#brain-main)" stroke="#6F1E51" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Center division groove -->
+  <path d="M 128 72 C 124 96, 124 168, 128 194" fill="none" stroke="#6F1E51" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Left Hemisphere Brain Folds (Sulci) -->
+  <path d="M 68 76 C 88 88, 106 82, 114 96" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 52 120 C 74 116, 88 132, 76 150" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 64 178 C 84 172, 94 186, 112 184" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Right Hemisphere Brain Folds (Sulci) -->
+  <path d="M 188 76 C 168 88, 150 82, 142 96" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 204 120 C 182 116, 168 132, 180 150" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 192 178 C 172 172, 162 186, 144 184" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Top Shine Highlights -->
+  <path d="M 80 62 C 92 56, 108 58, 114 66" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 176 62 C 164 56, 148 58, 142 66" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Cute Big Eyes -->
+  <circle cx="106" cy="140" r="7.5" fill="#1E272C"/>
+  <circle cx="103" cy="137" r="2.5" fill="#FFFFFF"/>
+  <circle cx="150" cy="140" r="7.5" fill="#1E272C"/>
+  <circle cx="147" cy="137" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="90" cy="152" r="9" fill="#FF4757" opacity="0.4"/>
+  <circle cx="166" cy="152" r="9" fill="#FF4757" opacity="0.4"/>
+
+  <!-- Happy Smile -->
+  <path d="M 116 148 C 120 158, 136 158, 140 148" fill="none" stroke="#6F1E51" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="blueberry-berry1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7986CB"/>
+      <stop offset="50%" stop-color="#3F51B5"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <linearGradient id="blueberry-berry2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="50%" stop-color="#303F9F"/>
+      <stop offset="100%" stop-color="#0D47A1"/>
+    </linearGradient>
+    <linearGradient id="blueberry-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="70" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Leaves behind -->
+  <path d="M128 100 C108 55 125 30 156 24 C162 48 150 78 128 100 Z" fill="url(#blueberry-leaf)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M135 90 Q145 60 152 35" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <path d="M115 110 C80 80 82 50 60 40 C55 64 75 90 115 110 Z" fill="url(#blueberry-leaf)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Top Berry (Behind) -->
+  <circle cx="128" cy="116" r="44" fill="url(#blueberry-berry1)" stroke="#1A237E" stroke-width="5"/>
+  <!-- Calyx / Crown for Top Berry -->
+  <circle cx="128" cy="85" r="14" fill="#1A237E"/>
+  <polygon points="128,73 133,83 143,80 137,89 143,97 132,95 128,103 124,95 113,97 119,89 113,80 123,83" fill="#283593"/>
+  <circle cx="128" cy="86" r="6" fill="#0D47A1"/>
+
+  <!-- Left Front Berry -->
+  <circle cx="88" cy="170" r="48" fill="url(#blueberry-berry2)" stroke="#1A237E" stroke-width="5"/>
+  <!-- Left Calyx / Crown -->
+  <g transform="translate(68, 140) rotate(-25)">
+    <circle cx="10" cy="10" r="12" fill="#1A237E"/>
+    <polygon points="10,0 14,8 22,6 17,13 22,20 13,18 10,24 7,18 -2,20 3,13 -2,6 6,8" fill="#283593"/>
+    <circle cx="10" cy="10" r="5" fill="#0D47A1"/>
+  </g>
+  <!-- Left Berry Highlight -->
+  <path d="M62 170 C60 182 66 198 78 204" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <circle cx="68" cy="162" r="3.5" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Left Berry Face -->
+  <circle cx="82" cy="176" r="3.5" fill="#FFFFFF"/>
+  <circle cx="100" cy="176" r="3.5" fill="#FFFFFF"/>
+  <circle cx="76" cy="182" r="5" fill="#E91E63" opacity="0.45"/>
+  <circle cx="106" cy="182" r="5" fill="#E91E63" opacity="0.45"/>
+  <path d="M88 182 Q91 186 94 182" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Right Front Berry -->
+  <circle cx="168" cy="170" r="48" fill="url(#blueberry-berry1)" stroke="#1A237E" stroke-width="5"/>
+  <!-- Right Calyx / Crown -->
+  <g transform="translate(162, 138) rotate(30)">
+    <circle cx="10" cy="10" r="12" fill="#1A237E"/>
+    <polygon points="10,0 14,8 22,6 17,13 22,20 13,18 10,24 7,18 -2,20 3,13 -2,6 6,8" fill="#283593"/>
+    <circle cx="10" cy="10" r="5" fill="#0D47A1"/>
+  </g>
+  <!-- Right Berry Highlight -->
+  <path d="M144 170 C142 182 148 198 160 204" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <circle cx="150" cy="162" r="3.5" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Right Berry Face -->
+  <circle cx="162" cy="176" r="3.5" fill="#FFFFFF"/>
+  <circle cx="180" cy="176" r="3.5" fill="#FFFFFF"/>
+  <circle cx="156" cy="182" r="5" fill="#E91E63" opacity="0.45"/>
+  <circle cx="186" cy="182" r="5" fill="#E91E63" opacity="0.45"/>
+  <path d="M168 182 Q171 186 174 182" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

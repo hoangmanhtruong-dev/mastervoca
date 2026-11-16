@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="lantern-body" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="40%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </radialGradient>
+    <linearGradient id="lantern-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="lantern-tassel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under tassel -->
+  <ellipse cx="128" cy="228" rx="42" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Top Hanging String & Ring -->
+  <line x1="128" y1="18" x2="128" y2="48" stroke="#D32F2F" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="128" cy="26" rx="8" ry="8" fill="none" stroke="#FFA000" stroke-width="3"/>
+
+  <!-- Top Golden Cap / Lid -->
+  <path d="M 104 56 L 152 56 L 146 46 L 110 46 Z" fill="url(#lantern-gold)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="98" y="54" width="60" height="10" rx="4" fill="url(#lantern-gold)" stroke="#E65100" stroke-width="3"/>
+
+  <!-- Main Round Oval Lantern Body -->
+  <ellipse cx="128" cy="118" rx="66" ry="60" fill="url(#lantern-body)" stroke="#7F0000" stroke-width="6"/>
+
+  <!-- Inner Golden Glow -->
+  <ellipse cx="128" cy="118" rx="36" ry="34" fill="#FF8A80" opacity="0.25"/>
+
+  <!-- Lantern Ribs (Golden curved vertical seams) -->
+  <!-- Center rib line -->
+  <line x1="128" y1="58" x2="128" y2="178" stroke="#FFD54F" stroke-width="4" stroke-linecap="round"/>
+  <!-- Middle ribs -->
+  <path d="M 128 58 C 96 74 96 162 128 178" fill="none" stroke="#FFD54F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 128 58 C 160 74 160 162 128 178" fill="none" stroke="#FFD54F" stroke-width="4" stroke-linecap="round"/>
+  <!-- Outer ribs -->
+  <path d="M 128 58 C 70 82 70 154 128 178" fill="none" stroke="#FFD54F" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 128 58 C 186 82 186 154 128 178" fill="none" stroke="#FFD54F" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Body Highlight -->
+  <path d="M 80 84 A 54 48 0 0 1 128 66" fill="none" stroke="#FFCDD2" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Bottom Golden Cap -->
+  <rect x="98" y="172" width="60" height="10" rx="4" fill="url(#lantern-gold)" stroke="#E65100" stroke-width="3"/>
+  <path d="M 104 180 L 152 180 L 144 190 L 112 190 Z" fill="url(#lantern-gold)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Jade Bead connector at bottom -->
+  <circle cx="128" cy="196" r="6" fill="#4DB6AC" stroke="#00796B" stroke-width="2"/>
+
+  <!-- Golden Hanging Tassels (Brush Fringe) -->
+  <g stroke="url(#lantern-tassel)" stroke-width="3" stroke-linecap="round">
+    <line x1="128" y1="202" x2="128" y2="226"/>
+    <line x1="124" y1="202" x2="120" y2="225"/>
+    <line x1="132" y1="202" x2="136" y2="225"/>
+    <line x1="120" y1="202" x2="114" y2="223"/>
+    <line x1="136" y1="202" x2="142" y2="223"/>
+  </g>
+  <circle cx="128" cy="202" r="3.5" fill="#FFA000"/>
+
+  <!-- Sparkles -->
+  <path d="M 44 88 L 47 94 L 53 96 L 47 98 L 44 104 L 41 98 L 35 96 L 41 94 Z" fill="#FFD54F"/>
+  <path d="M 212 88 L 215 94 L 221 96 L 215 98 L 212 104 L 209 98 L 203 96 L 209 94 Z" fill="#FFD54F"/>
+  <path d="M 204 148 L 206 152 L 210 154 L 206 156 L 204 160 L 202 156 L 198 154 L 202 152 Z" fill="#FFD54F"/>
+</svg>

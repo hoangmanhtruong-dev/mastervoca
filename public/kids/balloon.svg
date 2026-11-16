@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="balloon-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="balloon-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="balloon-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#40C4FF"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Strings gathered at bottom -->
+  <path d="M 86 142 Q 106 182 128 214" fill="none" stroke="#78909C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 170 142 Q 150 182 128 214" fill="none" stroke="#78909C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 128 152 L 128 214" fill="none" stroke="#78909C" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Free flowing string tail -->
+  <path d="M 128 214 Q 138 226 126 238" fill="none" stroke="#78909C" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Left Yellow Balloon (Behind) -->
+  <g transform="rotate(-12 86 96)">
+    <!-- Knot -->
+    <polygon points="82,142 90,142 86,148" fill="#FBC02D" stroke="#F57F17" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Balloon Body -->
+    <path d="M 86 36 C 114 36 128 64 124 100 C 120 128 98 142 86 142 C 74 142 52 128 48 100 C 44 64 58 36 86 36 Z" fill="url(#balloon-yellow)" stroke="#F57F17" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Highlight -->
+    <path d="M 66 60 A 24 24 0 0 1 84 50" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Right Blue Balloon (Behind) -->
+  <g transform="rotate(12 170 96)">
+    <!-- Knot -->
+    <polygon points="166,142 174,142 170,148" fill="#0288D1" stroke="#01579B" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Balloon Body -->
+    <path d="M 170 36 C 198 36 212 64 208 100 C 204 128 182 142 170 142 C 158 142 136 128 132 100 C 128 64 142 36 170 36 Z" fill="url(#balloon-blue)" stroke="#01579B" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Highlight -->
+    <path d="M 150 60 A 24 24 0 0 1 168 50" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Main Center Red Balloon (Front & Prominent) -->
+  <g>
+    <!-- Knot -->
+    <polygon points="122,150 134,150 128,158" fill="#D32F2F" stroke="#B71C1C" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Balloon Body -->
+    <path d="M 128 42 C 164 42 180 76 174 116 C 168 144 142 152 128 152 C 114 152 88 144 82 116 C 76 76 92 42 128 42 Z" fill="url(#balloon-red)" stroke="#B71C1C" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Big Glossy Highlight -->
+    <path d="M 104 68 A 36 36 0 0 1 134 54" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="98" cy="84" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+
+  <!-- Ribbon Tie Knot at Bottom -->
+  <circle cx="128" cy="214" r="5" fill="#FF4081" stroke="#C2185B" stroke-width="2"/>
+  <path d="M 124 214 Q 112 210 116 222 Q 124 218 126 214" fill="#FF4081"/>
+  <path d="M 132 214 Q 144 210 140 222 Q 132 218 130 214" fill="#FF4081"/>
+
+  <!-- Confetti Sparkles -->
+  <circle cx="48" cy="48" r="3" fill="#FFCA28"/>
+  <circle cx="212" cy="54" r="3" fill="#AB47BC"/>
+  <circle cx="36" cy="120" r="2.5" fill="#42A5F5"/>
+  <circle cx="220" cy="130" r="2.5" fill="#66BB6A"/>
+</svg>

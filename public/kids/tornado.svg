@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tornado-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="50%" stop-color="#90A4AE"/>
+      <stop offset="100%" stop-color="#607D8B"/>
+    </linearGradient>
+    <linearGradient id="tornado-dust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="100%" stop-color="#A1887F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Dust & Shadow -->
+  <ellipse cx="128" cy="230" rx="36" ry="8" fill="#000" opacity="0.12"/>
+  <ellipse cx="128" cy="226" rx="28" ry="6" fill="url(#tornado-dust)" opacity="0.7"/>
+  <ellipse cx="140" cy="222" rx="14" ry="4" fill="url(#tornado-dust)"/>
+
+  <!-- Swirling Flying Debris / Leaves -->
+  <!-- Flying leaf 1 -->
+  <path d="M 46 92 C 34 84, 42 74, 52 78 C 50 88, 44 94, 46 92 Z" fill="#81C784" stroke="#2E7D32" stroke-width="2"/>
+  <!-- Flying leaf 2 -->
+  <path d="M 206 142 C 218 136, 212 124, 202 128 C 202 138, 206 144, 206 142 Z" fill="#FFB74D" stroke="#E65100" stroke-width="2"/>
+  <!-- Debris dots -->
+  <circle cx="56" cy="154" r="3" fill="#90A4AE"/>
+  <circle cx="200" cy="88" r="3.5" fill="#90A4AE"/>
+
+  <!-- Funnel Clouds Stacked from Top to Bottom -->
+  <!-- Layer 1: Top Wide Head -->
+  <ellipse cx="128" cy="52" rx="86" ry="24" fill="url(#tornado-body)" stroke="#37474F" stroke-width="6"/>
+  <ellipse cx="128" cy="46" rx="76" ry="16" fill="#ECEFF1" opacity="0.6"/>
+
+  <!-- Layer 2: Upper Mid -->
+  <ellipse cx="128" cy="88" rx="72" ry="22" fill="url(#tornado-body)" stroke="#37474F" stroke-width="6"/>
+
+  <!-- Layer 3: Mid (With Cute Face) -->
+  <ellipse cx="128" cy="126" rx="58" ry="20" fill="url(#tornado-body)" stroke="#37474F" stroke-width="6"/>
+  <!-- Face details on Layer 3 -->
+  <g>
+    <!-- Big cute eyes -->
+    <circle cx="112" cy="122" r="5" fill="#263238"/>
+    <circle cx="110" cy="120" r="1.8" fill="#FFFFFF"/>
+    <circle cx="144" cy="122" r="5" fill="#263238"/>
+    <circle cx="142" cy="120" r="1.8" fill="#FFFFFF"/>
+    <!-- Blush -->
+    <ellipse cx="102" cy="128" rx="6" ry="4" fill="#FF8A80" opacity="0.6"/>
+    <ellipse cx="154" cy="128" rx="6" ry="4" fill="#FF8A80" opacity="0.6"/>
+    <!-- Smile -->
+    <path d="M 123 128 Q 128 134 133 128" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layer 4: Lower Mid -->
+  <ellipse cx="128" cy="162" rx="44" ry="16" fill="url(#tornado-body)" stroke="#37474F" stroke-width="6"/>
+
+  <!-- Layer 5: Lower Taper -->
+  <ellipse cx="128" cy="192" rx="30" ry="12" fill="url(#tornado-body)" stroke="#37474F" stroke-width="6"/>
+
+  <!-- Layer 6: Tip touching ground -->
+  <ellipse cx="128" cy="216" rx="16" ry="8" fill="url(#tornado-body)" stroke="#37474F" stroke-width="5"/>
+
+  <!-- Swirl lines wrapping around body -->
+  <path d="M 52 56 C 80 72, 176 72, 204 56" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 64 92 C 90 106, 166 106, 192 92" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 90 166 C 110 176, 146 176, 166 166" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 104 196 C 116 202, 140 202, 152 196" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Swirl Motion Arcs on Outside -->
+  <path d="M 40 40 C 26 56, 30 76, 42 86" fill="none" stroke="#90A4AE" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 216 40 C 230 56, 226 76, 214 86" fill="none" stroke="#90A4AE" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

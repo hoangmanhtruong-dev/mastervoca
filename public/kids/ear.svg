@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ear-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0CC"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="ear-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAD3B8"/>
+      <stop offset="100%" stop-color="#EAA684"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="56" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Sound Waves on right -->
+  <path d="M 208 92 C 220 110, 220 138, 208 156" fill="none" stroke="#74B9FF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 224 80 C 242 104, 242 144, 224 168" fill="none" stroke="#74B9FF" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Head edge on left -->
+  <path d="M 88 32 C 84 80, 84 176, 88 224" fill="none" stroke="#FEDBC2" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 88 32 C 84 80, 84 176, 88 224" fill="none" stroke="#8C5332" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Ear Outer Pinna -->
+  <path d="M 86 86 C 92 48, 126 36, 156 40 C 190 44, 204 80, 202 124 C 200 162, 184 204, 150 206 C 122 208, 100 186, 96 166 L 86 166" fill="url(#ear-skin)" stroke="#8C5332" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Inner Ear Cavity (Concha & Antihelix) -->
+  <path d="M 148 66 C 176 74, 182 116, 168 144 C 158 162, 140 166, 126 150 C 116 136, 122 108, 142 96" fill="url(#ear-inner)" stroke="#8C5332" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M 120 120 C 126 136, 138 140, 150 134" fill="none" stroke="#D38E6A" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Earring on Lobe -->
+  <circle cx="146" cy="192" r="8" fill="#F1C40F" stroke="#B7950B" stroke-width="3"/>
+  <circle cx="143" cy="189" r="2.5" fill="#FFFFFF"/>
+</svg>

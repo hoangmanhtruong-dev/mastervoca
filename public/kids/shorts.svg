@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="shorts-sho-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="50%" stop-color="#FF7F50"/>
+      <stop offset="100%" stop-color="#E17055"/>
+    </linearGradient>
+    <linearGradient id="shorts-sho-waist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB142"/>
+      <stop offset="100%" stop-color="#CC6600"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under short legs -->
+  <ellipse cx="88" cy="226" rx="34" ry="7" fill="#000" opacity="0.12"/>
+  <ellipse cx="168" cy="226" rx="34" ry="7" fill="#000" opacity="0.12"/>
+
+  <!-- Main Shorts Body -->
+  <path d="
+    M 76 60 
+    L 180 60 
+    C 192 100, 206 150, 204 208 
+    C 204 214, 196 216, 188 216 
+    L 142 216 
+    C 136 216, 134 212, 134 204 
+    L 134 148 
+    C 134 142, 122 142, 122 148 
+    L 122 204 
+    C 122 212, 120 216, 114 216 
+    L 68 216 
+    C 60 216, 52 214, 52 208 
+    C 50 150, 64 100, 76 60 
+    Z" 
+    fill="url(#shorts-sho-main)" stroke="#A3360D" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- White Sporty Side Stripes -->
+  <path d="M 68 84 C 58 124, 52 166, 54 208" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 188 84 C 198 124, 204 166, 202 208" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Leg Openings Hem -->
+  <line x1="56" y1="208" x2="114" y2="208" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="142" y1="208" x2="200" y2="208" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Elastic Waistband -->
+  <rect x="70" y="58" width="116" height="26" rx="6" fill="url(#shorts-sho-waist)" stroke="#A3360D" stroke-width="7"/>
+  <!-- Elastic Gathering Stitches -->
+  <line x1="84" y1="62" x2="84" y2="80" stroke="#FFEAA7" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="62" x2="100" y2="80" stroke="#FFEAA7" stroke-width="3" stroke-linecap="round"/>
+  <line x1="156" y1="62" x2="156" y2="80" stroke="#FFEAA7" stroke-width="3" stroke-linecap="round"/>
+  <line x1="172" y1="62" x2="172" y2="80" stroke="#FFEAA7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Drawstring Grommets & Tied Bow -->
+  <circle cx="120" cy="71" r="3.5" fill="#A3360D"/>
+  <circle cx="136" cy="71" r="3.5" fill="#A3360D"/>
+  <!-- Bow loops -->
+  <path d="M 120 71 C 108 62, 110 82, 128 73 Z" fill="#FFFFFF" stroke="#A3360D" stroke-width="2.5"/>
+  <path d="M 136 71 C 148 62, 146 82, 128 73 Z" fill="#FFFFFF" stroke="#A3360D" stroke-width="2.5"/>
+  <circle cx="128" cy="72" r="3" fill="#FFFFFF"/>
+  <!-- String ends hanging down -->
+  <path d="M 124 74 C 120 86, 122 96, 116 102" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 132 74 C 136 86, 134 96, 140 102" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Side Pockets -->
+  <path d="M 72 88 C 88 92, 98 106, 98 122" fill="none" stroke="#A3360D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 184 88 C 168 92, 158 106, 158 122" fill="none" stroke="#A3360D" stroke-width="4" stroke-linecap="round"/>
+</svg>

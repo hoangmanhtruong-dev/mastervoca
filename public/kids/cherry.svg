@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cherry-body1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="60%" stop-color="#D50000"/>
+      <stop offset="100%" stop-color="#880E4F"/>
+    </linearGradient>
+    <linearGradient id="cherry-body2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="60%" stop-color="#C62828"/>
+      <stop offset="100%" stop-color="#7B1FA2"/>
+    </linearGradient>
+    <linearGradient id="cherry-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadows -->
+  <ellipse cx="86" cy="225" rx="42" ry="10" fill="#000" opacity="0.12"/>
+  <ellipse cx="170" cy="225" rx="44" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Stems -->
+  <path d="M138 46 C115 72 82 108 92 165" stroke="#43A047" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M138 46 C145 78 162 106 166 158" stroke="#388E3C" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Leaf at junction -->
+  <path d="M138 46 C172 32 198 44 204 62 C178 72 150 62 138 46 Z" fill="url(#cherry-leaf)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="138" cy="46" r="4.5" fill="#2E7D32"/>
+
+  <!-- Left Cherry -->
+  <ellipse cx="90" cy="178" rx="45" ry="42" fill="url(#cherry-body1)" stroke="#880E4F" stroke-width="5"/>
+  <!-- Left Indent at stem base -->
+  <path d="M85 140 Q90 146 96 140" stroke="#880E4F" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- Left Highlights -->
+  <path d="M64 162 C62 174 65 190 74 198" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="70" cy="155" r="4" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Left Cheeks & Face -->
+  <circle cx="76" cy="184" r="6" fill="#FF8A80" opacity="0.5"/>
+  <circle cx="106" cy="184" r="6" fill="#FF8A80" opacity="0.5"/>
+  <circle cx="85" cy="176" r="3.5" fill="#3E2723"/>
+  <circle cx="98" cy="176" r="3.5" fill="#3E2723"/>
+  <path d="M89 181 Q91.5 185 94 181" stroke="#3E2723" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Right Cherry -->
+  <ellipse cx="170" cy="172" rx="46" ry="43" fill="url(#cherry-body2)" stroke="#880E4F" stroke-width="5"/>
+  <!-- Right Indent -->
+  <path d="M164 133 Q169 139 175 133" stroke="#880E4F" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- Right Highlights -->
+  <path d="M145 154 C142 166 145 182 154 190" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="150" cy="148" r="4" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Right Cheeks & Face -->
+  <circle cx="156" cy="178" r="6" fill="#FF8A80" opacity="0.5"/>
+  <circle cx="186" cy="178" r="6" fill="#FF8A80" opacity="0.5"/>
+  <circle cx="165" cy="170" r="3.5" fill="#3E2723"/>
+  <circle cx="177" cy="170" r="3.5" fill="#3E2723"/>
+  <path d="M169 175 Q171.5 179 174 175" stroke="#3E2723" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ten-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4757"/>
+      <stop offset="100%" stop-color="#E84118"/>
+    </linearGradient>
+    <linearGradient id="ten-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="ten-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="100%" stop-color="#FF7F50"/>
+    </linearGradient>
+    <linearGradient id="ten-b3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <linearGradient id="ten-b4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="ten-b5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2D3"/>
+      <stop offset="100%" stop-color="#01A3A4"/>
+    </linearGradient>
+    <linearGradient id="ten-b6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="ten-b7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+    <linearGradient id="ten-b8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF78CB"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+    <linearGradient id="ten-b9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#E67E22"/>
+    </linearGradient>
+    <linearGradient id="ten-b10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FD79A8"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="80" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 10 -->
+  <!-- Outer border -->
+  <path d="M 68 64 L 92 48 L 92 152 M 62 152 L 118 152" fill="none" stroke="#B71540" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 172 46 C 196 46, 206 68, 206 98 C 206 128, 196 150, 172 150 C 148 150, 138 128, 138 98 C 138 68, 148 46, 172 46 Z" fill="none" stroke="#B71540" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main stroke -->
+  <path d="M 68 64 L 92 48 L 92 152 M 62 152 L 118 152" fill="none" stroke="url(#ten-g1)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 172 46 C 196 46, 206 68, 206 98 C 206 128, 196 150, 172 150 C 148 150, 138 128, 138 98 C 138 68, 148 46, 172 46 Z" fill="none" stroke="url(#ten-g1)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Highlights -->
+  <line x1="88" y1="56" x2="88" y2="142" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 158 56 C 166 50, 178 50, 186 56" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- 10 Balls (2 rows of 5) -->
+  <circle cx="54" cy="190" r="8" fill="url(#ten-b1)" stroke="#B71540" stroke-width="2"/>
+  <circle cx="51" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="91" cy="190" r="8" fill="url(#ten-b2)" stroke="#C0392B" stroke-width="2"/>
+  <circle cx="88" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="128" cy="190" r="8" fill="url(#ten-b3)" stroke="#D35400" stroke-width="2"/>
+  <circle cx="125" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="165" cy="190" r="8" fill="url(#ten-b4)" stroke="#007965" stroke-width="2"/>
+  <circle cx="162" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="202" cy="190" r="8" fill="url(#ten-b5)" stroke="#006266" stroke-width="2"/>
+  <circle cx="199" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+
+  <circle cx="54" cy="213" r="8" fill="url(#ten-b6)" stroke="#085A9B" stroke-width="2"/>
+  <circle cx="51" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="91" cy="213" r="8" fill="url(#ten-b7)" stroke="#4834D4" stroke-width="2"/>
+  <circle cx="88" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="128" cy="213" r="8" fill="url(#ten-b8)" stroke="#AD1457" stroke-width="2"/>
+  <circle cx="125" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="165" cy="213" r="8" fill="url(#ten-b9)" stroke="#D35400" stroke-width="2"/>
+  <circle cx="162" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="202" cy="213" r="8" fill="url(#ten-b10)" stroke="#880E4F" stroke-width="2"/>
+  <circle cx="199" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

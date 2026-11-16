@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="knife-blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </linearGradient>
+    <linearGradient id="knife-bevel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="knife-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Knife tilted dynamically ~25 degrees -->
+  <g transform="rotate(-25 128 128)">
+    <!-- Knife Blade -->
+    <!-- Safe rounded table knife shape -->
+    <path d="M 120 114 L 120 40 C 120 25 138 25 142 42 L 142 114 Z" fill="url(#knife-blade)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Cutting Edge Bevel (Right side) -->
+    <path d="M 132 114 L 132 44 C 132 30 138 30 142 42 L 142 114 Z" fill="url(#knife-bevel)"/>
+
+    <!-- Subtle gentle serrations on edge -->
+    <circle cx="142" cy="56" r="1.5" fill="#455A64"/>
+    <circle cx="142" cy="68" r="1.5" fill="#455A64"/>
+    <circle cx="142" cy="80" r="1.5" fill="#455A64"/>
+    <circle cx="142" cy="92" r="1.5" fill="#455A64"/>
+    <circle cx="142" cy="104" r="1.5" fill="#455A64"/>
+
+    <!-- Blade shine reflection streak -->
+    <line x1="125" y1="45" x2="125" y2="105" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Bolster (Metal band between blade and handle) -->
+    <rect x="116" y="112" width="30" height="10" rx="3" fill="#CFD8DC" stroke="#455A64" stroke-width="4"/>
+
+    <!-- Handle -->
+    <path d="M 118 122 L 114 196 C 114 208 148 208 148 196 L 144 122 Z" fill="url(#knife-handle)" stroke="#3E2723" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Handle Rivets (Brass Pins) -->
+    <circle cx="131" cy="142" r="4" fill="#FFD54F" stroke="#FF8F00" stroke-width="1.5"/>
+    <circle cx="131" cy="166" r="4" fill="#FFD54F" stroke="#FF8F00" stroke-width="1.5"/>
+    <circle cx="131" cy="190" r="4" fill="#FFD54F" stroke="#FF8F00" stroke-width="1.5"/>
+
+    <!-- Handle highlight -->
+    <path d="M 120 130 L 118 190" stroke="#A1887F" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

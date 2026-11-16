@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="wash-faucet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+    <linearGradient id="wash-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B3E5FC"/>
+      <stop offset="50%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <linearGradient id="wash-hands" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="wash-soap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF80AB"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Water Droplets Splashing -->
+  <circle cx="78" cy="148" r="4.5" fill="#4FC3F7"/>
+  <circle cx="68" cy="174" r="3.5" fill="#81D4FA"/>
+  <circle cx="178" cy="144" r="4" fill="#4FC3F7"/>
+  <circle cx="190" cy="172" r="3" fill="#81D4FA"/>
+
+  <!-- Cute Pink Bar of Soap on Dish (Bottom-Right) -->
+  <g transform="translate(186, 198)">
+    <!-- Soap Dish -->
+    <ellipse cx="0" cy="16" rx="26" ry="8" fill="#CFD8DC" stroke="#78909C" stroke-width="2.5"/>
+    <!-- Soap Bar -->
+    <rect x="-18" y="2" width="36" height="18" rx="8" 
+          fill="url(#wash-soap)" stroke="#C2185B" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="-4" cy="6" rx="10" ry="3" fill="#FFFFFF" opacity="0.6"/>
+    <!-- Soap Bubble -->
+    <circle cx="12" cy="0" r="4.5" fill="#FFFFFF" stroke="#81D4FA" stroke-width="1.5" opacity="0.8"/>
+  </g>
+
+  <!-- Flowing Gush of Clean Tap Water -->
+  <path d="M 118 78 
+           C 118 100, 114 136, 108 176 
+           C 118 184, 138 184, 148 176 
+           C 142 136, 138 100, 138 78 Z" 
+        fill="url(#wash-water)" opacity="0.85"/>
+  <path d="M 124 84 L 122 170" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <path d="M 132 84 L 134 170" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Two Chubby Baby Hands Lathering Together -->
+  <!-- Left Hand / Arm -->
+  <g>
+    <path d="M 54 204 C 64 190, 84 172, 110 162 C 122 158, 132 168, 126 178 C 118 188, 98 206, 84 218 Z" 
+          fill="url(#wash-hands)" stroke="#8C5332" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left Thumb -->
+    <ellipse cx="118" cy="164" rx="7" ry="5" fill="url(#wash-hands)" stroke="#8C5332" stroke-width="3"/>
+  </g>
+
+  <!-- Right Hand / Arm (Overlapping Left Hand) -->
+  <g>
+    <path d="M 202 204 C 192 190, 172 172, 146 162 C 134 158, 124 168, 130 178 C 138 188, 158 206, 172 218 Z" 
+          fill="url(#wash-hands)" stroke="#8C5332" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Right Thumb -->
+    <ellipse cx="138" cy="164" rx="7" ry="5" fill="url(#wash-hands)" stroke="#8C5332" stroke-width="3"/>
+  </g>
+
+  <!-- Chubby Fingers Details -->
+  <path d="M 112 174 Q 120 178 126 172" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 144 174 Q 136 178 130 172" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Plump Fluffy White Soap Bubbles Clustering on Hands -->
+  <!-- Cluster 1 (Center) -->
+  <circle cx="128" cy="168" r="14" fill="#FFFFFF" stroke="#90CAF9" stroke-width="3"/>
+  <circle cx="124" cy="164" r="4" fill="#E1F5FE"/>
+  <!-- Bubble highlights -->
+  <ellipse cx="124" cy="160" rx="4" ry="2" fill="#FFFFFF"/>
+
+  <circle cx="110" cy="182" r="11" fill="#FFFFFF" stroke="#90CAF9" stroke-width="3"/>
+  <circle cx="146" cy="182" r="11" fill="#FFFFFF" stroke="#90CAF9" stroke-width="3"/>
+  <circle cx="128" cy="192" r="12" fill="#FFFFFF" stroke="#90CAF9" stroke-width="3"/>
+
+  <!-- Floating Soap Bubbles with Rainbow Highlights -->
+  <circle cx="92" cy="142" r="8" fill="#FFFFFF" stroke="#81D4FA" stroke-width="2.5" opacity="0.9"/>
+  <circle cx="90" cy="140" r="2.5" fill="#FFFFFF"/>
+
+  <circle cx="164" cy="138" r="9" fill="#FFFFFF" stroke="#81D4FA" stroke-width="2.5" opacity="0.9"/>
+  <circle cx="162" cy="135" r="3" fill="#FFFFFF"/>
+
+  <circle cx="128" cy="136" r="6" fill="#FFFFFF" stroke="#81D4FA" stroke-width="2" opacity="0.85"/>
+
+  <!-- Chrome Curved Water Faucet at the Top -->
+  <!-- Wall Base Plate -->
+  <rect x="52" y="52" width="16" height="34" rx="4" fill="#78909C" stroke="#37474F" stroke-width="3"/>
+
+  <!-- Faucet Pipe Arching Over -->
+  <path d="M 68 68 L 102 68 C 122 68, 128 72, 128 82" 
+        fill="none" stroke="url(#wash-faucet)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 68 68 L 102 68 C 122 68, 128 72, 128 82" 
+        fill="none" stroke="#37474F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Faucet Spout Aerator Tip -->
+  <rect x="118" y="76" width="20" height="10" rx="3" 
+        fill="url(#wash-faucet)" stroke="#37474F" stroke-width="3"/>
+
+  <!-- Blue Cross Valve Handle on Top of Faucet -->
+  <g transform="translate(98, 54)">
+    <circle cx="0" cy="0" r="5" fill="#0288D1"/>
+    <rect x="-10" y="-3" width="20" height="6" rx="2" fill="#29B6F6" stroke="#01579B" stroke-width="2"/>
+    <rect x="-3" y="-10" width="6" height="20" rx="2" fill="#29B6F6" stroke="#01579B" stroke-width="2"/>
+  </g>
+</svg>

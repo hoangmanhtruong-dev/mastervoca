@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="television-tv-cabinet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="television-tv-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80DEEA"/>
+      <stop offset="100%" stop-color="#26C6DA"/>
+    </linearGradient>
+    <linearGradient id="television-tv-knob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFD54F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="86" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Legs -->
+  <polygon points="68,188 56,222 68,222 78,188" fill="#8D6E63" stroke="#4E342E" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="188,188 178,222 190,222 198,188" fill="#8D6E63" stroke="#4E342E" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Antenna Base & Rods -->
+  <circle cx="128" cy="74" r="9" fill="#B0BEC5" stroke="#455A64" stroke-width="4"/>
+  <line x1="124" y1="70" x2="82" y2="28" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="82" cy="28" r="6" fill="#FF7043" stroke="#BF360C" stroke-width="3"/>
+  <line x1="132" y1="70" x2="174" y2="28" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="174" cy="28" r="6" fill="#FF7043" stroke="#BF360C" stroke-width="3"/>
+
+  <!-- TV Outer Cabinet -->
+  <rect x="36" y="70" width="184" height="126" rx="22" fill="url(#television-tv-cabinet)" stroke="#BF360C" stroke-width="7"/>
+
+  <!-- Cabinet Bevel Highlight -->
+  <path d="M 54 78 L 202 78" stroke="#FFAB91" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Screen Outer Frame -->
+  <rect x="48" y="82" width="128" height="102" rx="14" fill="#37474F" stroke="#263238" stroke-width="4"/>
+
+  <!-- Glass Screen -->
+  <rect x="52" y="86" width="120" height="94" rx="10" fill="url(#television-tv-screen)"/>
+
+  <!-- Screen Gloss Diagonal Highlight -->
+  <polygon points="56,88 90,88 56,122" fill="#FFFFFF" opacity="0.45"/>
+  <polygon points="102,88 126,88 56,158 56,134" fill="#FFFFFF" opacity="0.3"/>
+
+  <!-- Control Panel on Right -->
+  <!-- Upper Knob -->
+  <circle cx="194" cy="98" r="11" fill="url(#television-tv-knob)" stroke="#B26A00" stroke-width="3"/>
+  <line x1="194" y1="92" x2="194" y2="98" stroke="#B26A00" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Lower Knob -->
+  <circle cx="194" cy="126" r="11" fill="url(#television-tv-knob)" stroke="#B26A00" stroke-width="3"/>
+  <line x1="194" y1="120" x2="194" y2="126" stroke="#B26A00" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Speaker Grilles -->
+  <line x1="185" y1="150" x2="203" y2="150" stroke="#BF360C" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="185" y1="158" x2="203" y2="158" stroke="#BF360C" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="185" y1="166" x2="203" y2="166" stroke="#BF360C" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

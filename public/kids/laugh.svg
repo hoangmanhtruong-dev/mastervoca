@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="laugh-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="laugh-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="laugh-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Body / Shoulders (Shaking with laughter) -->
+  <path d="M 86 172 C 86 160, 170 160, 170 172 L 180 220 L 76 220 Z" fill="url(#laugh-shirt)" stroke="#00796B" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hands clutching tummy from laughing so hard -->
+  <circle cx="82" cy="192" r="10" fill="url(#laugh-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="174" cy="192" r="10" fill="url(#laugh-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="118" y="150" width="20" height="20" rx="4" fill="url(#laugh-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head (Tilted back in hearty laughter) -->
+  <circle cx="128" cy="106" r="54" fill="url(#laugh-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair -->
+  <path d="M 76 100 C 76 50, 102 42, 128 42 C 154 42, 180 50, 180 100 C 172 76, 150 72, 128 72 C 106 72, 84 76, 76 100 Z" fill="url(#laugh-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Bouncing hair tufts on top -->
+  <path d="M 120 42 C 114 26, 130 20, 136 30 C 140 36, 132 42, 126 42 Z" fill="url(#laugh-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="110" r="10" fill="url(#laugh-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="110" r="10" fill="url(#laugh-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Laughing Raised Eyebrows -->
+  <path d="M 96 82 Q 106 74 116 82" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 140 82 Q 150 74 160 82" fill="none" stroke="#5A3A22" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Squeezed Shut Laughing Eyes (^ ^) -->
+  <path d="M 98 98 Q 108 86 118 98" fill="none" stroke="#2D3436" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 138 98 Q 148 86 158 98" fill="none" stroke="#2D3436" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Little Joyful Tears of Laughter flying from eye corners -->
+  <path d="M 88 94 C 84 98, 82 104, 88 104 C 92 104, 94 98, 88 94 Z" fill="#74B9FF" stroke="#0984E3" stroke-width="1.5"/>
+  <path d="M 168 94 C 172 98, 174 104, 168 104 C 164 104, 162 98, 168 94 Z" fill="#74B9FF" stroke="#0984E3" stroke-width="1.5"/>
+
+  <!-- Bright Pink Cheeks -->
+  <circle cx="92" cy="112" r="11" fill="#FF7675" opacity="0.5"/>
+  <circle cx="164" cy="112" r="11" fill="#FF7675" opacity="0.5"/>
+
+  <!-- Huge Wide Laughing Open Mouth -->
+  <path d="M 106 114 C 108 146, 148 146, 150 114 Z" fill="#D63031" stroke="#8C5332" stroke-width="4"/>
+  <!-- White top teeth row -->
+  <path d="M 110 116 L 146 116" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bouncing pink tongue -->
+  <path d="M 118 134 Q 128 142 138 134" fill="#FF7675"/>
+
+  <!-- Laughter sparkles around head -->
+  <path d="M 52 74 L 52 66 M 48 70 L 56 70" stroke="#FFA726" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 204 74 L 204 66 M 200 70 L 208 70" stroke="#FFA726" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

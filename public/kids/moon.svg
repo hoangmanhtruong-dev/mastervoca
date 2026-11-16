@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="moon-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FFCA28"/>
+    </linearGradient>
+    <linearGradient id="moon-star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFD54F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Twinkling Little Stars -->
+  <path d="M 44 60 Q 44 68 52 68 Q 44 68 44 76 Q 44 68 36 68 Q 44 68 44 60 Z" fill="#FFE082"/>
+  <circle cx="72" cy="40" r="3" fill="#FFF9C4"/>
+  <circle cx="48" cy="180" r="3" fill="#FFF9C4"/>
+  <path d="M 64 210 Q 64 216 70 216 Q 64 216 64 222 Q 64 216 58 216 Q 64 216 64 210 Z" fill="#FFE082"/>
+
+  <!-- Companion Cute Little Star on the right -->
+  <g transform="translate(186, 76)">
+    <polygon points="0,-18 5,-5 18,-5 8,4 12,17 0,9 -12,17 -8,4 -18,-5 -5,-5" fill="url(#moon-star)" stroke="#F57F17" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="-3" cy="-1" r="1.8" fill="#212121"/>
+    <circle cx="3" cy="-1" r="1.8" fill="#212121"/>
+    <path d="M -2 3 Q 0 6 2 3" fill="none" stroke="#212121" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crescent Moon Main Shape -->
+  <path d="M 152 32 
+           C 76 42 46 112 68 180 
+           C 86 226 138 238 174 220 
+           C 120 216 94 162 108 116 
+           C 120 74 154 52 152 32 Z" 
+        fill="url(#moon-body)" stroke="#F57F17" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Outer Highlight Crescent Line -->
+  <path d="M 136 48 C 84 66 66 122 84 176" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Cute Sleeping / Happy Closed Curved Eye -->
+  <path d="M 98 122 Q 106 132 116 124" fill="none" stroke="#212121" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cute Sleepy Eyelash -->
+  <path d="M 114 128 L 118 132" stroke="#212121" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Rosy Blush Cheek -->
+  <ellipse cx="106" cy="140" rx="8" ry="5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Sweet Gentle Smile -->
+  <path d="M 112 148 Q 120 156 126 148" fill="none" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+</svg>

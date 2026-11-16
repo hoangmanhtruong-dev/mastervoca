@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="owl-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9C6B3D"/>
+      <stop offset="100%" stop-color="#73471D"/>
+    </linearGradient>
+    <linearGradient id="owl-chest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="100%" stop-color="#FFE0B2"/>
+    </linearGradient>
+    <linearGradient id="owl-eye" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE03D"/>
+      <stop offset="100%" stop-color="#F5B800"/>
+    </linearGradient>
+    <linearGradient id="owl-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7D4E24"/>
+      <stop offset="100%" stop-color="#54300E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Perch Branch -->
+  <path d="M42 208 Q128 214 214 204" stroke="#5E3816" stroke-width="12" stroke-linecap="round"/>
+  <!-- Leaves on Branch -->
+  <path d="M192 206 C206 192 222 195 226 204 C218 214 202 215 192 206 Z" fill="#69C938" stroke="#3D7E1D" stroke-width="3"/>
+
+  <!-- Talons/Claws gripping branch -->
+  <circle cx="106" cy="208" r="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+  <circle cx="114" cy="210" r="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+  <circle cx="122" cy="208" r="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+
+  <circle cx="134" cy="208" r="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+  <circle cx="142" cy="210" r="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+  <circle cx="150" cy="208" r="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+
+  <!-- Ear Tufts / Horns -->
+  <polygon points="76,80 62,35 102,60" fill="url(#owl-body)" stroke="#4A280B" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="180,80 194,35 154,60" fill="url(#owl-body)" stroke="#4A280B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Body -->
+  <path d="M80 85 C80 55 176 55 176 85 C186 130 186 175 168 204 C150 212 106 212 88 204 C70 175 70 130 80 85 Z" fill="url(#owl-body)" stroke="#4A280B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Wings on sides -->
+  <path d="M78 95 C62 120 62 165 80 185 C75 160 72 125 78 95 Z" fill="url(#owl-wing)" stroke="#4A280B" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M178 95 C194 120 194 165 176 185 C181 160 184 125 178 95 Z" fill="url(#owl-wing)" stroke="#4A280B" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Chest -->
+  <ellipse cx="128" cy="154" rx="38" ry="46" fill="url(#owl-chest)"/>
+  <!-- Feather chevrons on chest -->
+  <path d="M120 142 L128 148 L136 142 M114 158 L128 168 L142 158 M120 178 L128 184 L136 178" stroke="#D19E66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Huge Eye Rings (White / Cream) -->
+  <circle cx="102" cy="98" r="26" fill="#FFFFFF" stroke="#4A280B" stroke-width="4"/>
+  <circle cx="154" cy="98" r="26" fill="#FFFFFF" stroke="#4A280B" stroke-width="4"/>
+
+  <!-- Irises (Yellow/Gold) -->
+  <circle cx="102" cy="98" r="18" fill="url(#owl-eye)"/>
+  <circle cx="154" cy="98" r="18" fill="url(#owl-eye)"/>
+
+  <!-- Pupils (Big shiny black) -->
+  <circle cx="104" cy="98" r="11" fill="#2B2B2B"/>
+  <circle cx="107" cy="94" r="3.8" fill="#FFFFFF"/>
+  <circle cx="152" cy="98" r="11" fill="#2B2B2B"/>
+  <circle cx="155" cy="94" r="3.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="82" cy="118" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="174" cy="118" r="7" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Beak -->
+  <polygon points="122,106 134,106 128,122" fill="#FF9800" stroke="#B85600" stroke-width="3" stroke-linejoin="round"/>
+</svg>

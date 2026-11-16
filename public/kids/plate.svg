@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate-outer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="plate-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="100%" stop-color="#0091EA"/>
+    </linearGradient>
+    <linearGradient id="plate-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="plate-cookie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="222" rx="100" ry="16" fill="#000" opacity="0.12"/>
+
+  <!-- Plate Bottom Rim / Base Profile -->
+  <ellipse cx="128" cy="154" rx="108" ry="52" fill="#B0BEC5"/>
+
+  <!-- Plate Outer Flange / Rim -->
+  <ellipse cx="128" cy="146" rx="108" ry="50" fill="url(#plate-outer)" stroke="#546E7A" stroke-width="6"/>
+
+  <!-- Decorative Blue Pattern Ring on Rim -->
+  <ellipse cx="128" cy="146" rx="98" ry="43" fill="none" stroke="url(#plate-rim)" stroke-width="5" stroke-dasharray="14,10"/>
+
+  <!-- Inner Plate Depression / Well -->
+  <ellipse cx="128" cy="148" rx="74" ry="32" fill="url(#plate-inner)" stroke="#78909C" stroke-width="4"/>
+
+  <!-- Rim Highlight Sheen -->
+  <path d="M 44 140 C 44 122 84 104 128 104 C 158 104 186 112 202 126" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Food on Plate: Cute Chocolate Chip Cookie -->
+  <g transform="translate(100, 126)">
+    <!-- Cookie Body -->
+    <ellipse cx="28" cy="18" rx="26" ry="16" fill="url(#plate-cookie)" stroke="#BF360C" stroke-width="3"/>
+    <!-- Chocolate Chips -->
+    <circle cx="16" cy="12" r="3" fill="#3E2723"/>
+    <circle cx="28" cy="8" r="3.5" fill="#3E2723"/>
+    <circle cx="40" cy="13" r="3" fill="#3E2723"/>
+    <circle cx="24" cy="20" r="3" fill="#3E2723"/>
+    <circle cx="36" cy="22" r="2.5" fill="#3E2723"/>
+    <circle cx="14" cy="22" r="2.5" fill="#3E2723"/>
+  </g>
+
+  <!-- Small strawberry or berry next to cookie -->
+  <path d="M 82 144 C 82 138 94 138 94 144 C 94 152 88 158 88 158 C 88 158 82 152 82 144 Z" fill="#E53935" stroke="#B71C1C" stroke-width="2"/>
+  <!-- Berry green calyx -->
+  <polygon points="86,138 88,142 90,138 89,141" fill="#4CAF50"/>
+</svg>

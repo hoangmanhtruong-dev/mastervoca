@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="flower-petal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF80AB"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+    <linearGradient id="flower-center" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="40%" stop-color="#FFEB3B"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </linearGradient>
+    <linearGradient id="flower-stem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="flower-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="230" rx="42" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Stem -->
+  <path d="M 128 128 Q 120 176 128 226" fill="none" stroke="url(#flower-stem)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 128 128 Q 120 176 128 226" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Leaves on stem -->
+  <!-- Left Leaf -->
+  <g>
+    <path d="M 124 176 C 88 174, 72 152, 70 144 C 92 144, 116 160, 124 176 Z" 
+          fill="url(#flower-leaf)" stroke="#1B5E20" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 122 174 Q 96 156 72 146" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Right Leaf -->
+  <g>
+    <path d="M 126 190 C 162 188, 178 166, 180 158 C 158 158, 134 174, 126 190 Z" 
+          fill="url(#flower-leaf)" stroke="#1B5E20" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 128 188 Q 154 170 178 160" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 8 Petals Around Center (cx=128, cy=96) -->
+  <!-- Top -->
+  <circle cx="128" cy="46" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Bottom -->
+  <circle cx="128" cy="146" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Left -->
+  <circle cx="78" cy="96" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Right -->
+  <circle cx="178" cy="96" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Top-Left -->
+  <circle cx="92" cy="60" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Top-Right -->
+  <circle cx="164" cy="60" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Bottom-Left -->
+  <circle cx="92" cy="132" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+  <!-- Bottom-Right -->
+  <circle cx="164" cy="132" r="24" fill="url(#flower-petal)" stroke="#AD1457" stroke-width="5"/>
+
+  <!-- Center Disc -->
+  <circle cx="128" cy="96" r="34" fill="url(#flower-center)" stroke="#E65100" stroke-width="6"/>
+
+  <!-- Disc Highlight -->
+  <path d="M 106 80 C 114 72, 128 70, 142 72" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="102" cy="84" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Happy Face in Disc -->
+  <!-- Eyes -->
+  <circle cx="114" cy="92" r="5.5" fill="#212121"/>
+  <circle cx="112" cy="89.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="142" cy="92" r="5.5" fill="#212121"/>
+  <circle cx="140" cy="89.5" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="104" cy="102" rx="7" ry="5" fill="#FF5252" opacity="0.5"/>
+  <ellipse cx="152" cy="102" rx="7" ry="5" fill="#FF5252" opacity="0.5"/>
+
+  <!-- Big Sweet Smile with Tongue -->
+  <path d="M 120 102 Q 128 116 136 102 Z" fill="#D32F2F" stroke="#B71C1C" stroke-width="2"/>
+  <circle cx="128" cy="109" r="3" fill="#FF80AB"/>
+</svg>

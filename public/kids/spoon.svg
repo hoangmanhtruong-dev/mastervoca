@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="spoon-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#ECEFF1"/>
+      <stop offset="80%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="spoon-bowl-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </linearGradient>
+    <linearGradient id="spoon-grip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Spoon Group tilted dynamically ~25 degrees -->
+  <g transform="rotate(-25 128 128)">
+    <!-- Shadow directly under spoon -->
+    <ellipse cx="132" cy="180" rx="14" ry="46" fill="#000" opacity="0.08"/>
+
+    <!-- Handle shaft -->
+    <path d="M 124 100 L 122 176 C 120 200 136 200 134 176 L 132 100 Z" fill="url(#spoon-metal)" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Ergonomic colorful handle grip at bottom -->
+    <path d="M 120 134 C 116 166 116 202 128 206 C 140 202 140 166 136 134 Z" fill="url(#spoon-grip)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+    
+    <!-- Grip hanging hole / loop -->
+    <circle cx="128" cy="192" r="5" fill="#FFFFFF" stroke="#0D47A1" stroke-width="2.5"/>
+
+    <!-- Grip highlight line -->
+    <path d="M 124 142 L 124 178" stroke="#BBDEFB" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Spoon Oval Bowl -->
+    <ellipse cx="128" cy="62" rx="36" ry="48" fill="url(#spoon-metal)" stroke="#455A64" stroke-width="6"/>
+
+    <!-- Inner Scoop Concavity -->
+    <ellipse cx="128" cy="64" rx="27" ry="38" fill="url(#spoon-bowl-inner)" stroke="#607D8B" stroke-width="2"/>
+
+    <!-- Bowl Metallic Reflection Arc -->
+    <path d="M 108 42 C 102 54 104 76 112 88" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="112" cy="40" r="3.5" fill="#FFFFFF"/>
+  </g>
+</svg>

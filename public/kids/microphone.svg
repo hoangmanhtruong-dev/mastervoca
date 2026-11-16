@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="microphone-mic-mesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#ECEFF1"/>
+      <stop offset="80%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="microphone-mic-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#546E7A"/>
+      <stop offset="50%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <linearGradient id="microphone-mic-band" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="microphone-mic-note" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sound Waves (Vibrant curved waves radiating from mic head) -->
+  <path d="M 68 56 C 54 74 48 98 52 122" fill="none" stroke="#29B6F6" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 52 42 C 34 68 28 98 34 130" fill="none" stroke="#29B6F6" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M 188 56 C 202 74 208 98 204 122" fill="none" stroke="#29B6F6" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 204 42 C 222 68 228 98 222 130" fill="none" stroke="#29B6F6" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Microphone tilted ~20 degrees for dynamic singer pose -->
+  <g transform="rotate(20 128 134)">
+    <!-- Microphone Handle (Tapering downward cylinder) -->
+    <path d="M 112 114 L 118 206 C 118 214 138 214 138 206 L 144 114 Z" fill="url(#microphone-mic-body)" stroke="#212121" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Handle Bottom Cap (XLR Connector Base) -->
+    <rect x="120" y="206" width="16" height="12" rx="3" fill="#90A4AE" stroke="#212121" stroke-width="2.5"/>
+
+    <!-- Power On/Off Slide Switch on Handle -->
+    <rect x="124" y="142" width="8" height="22" rx="4" fill="#212121"/>
+    <!-- Switch Red LED / Indicator -->
+    <rect x="125" y="144" width="6" height="9" rx="3" fill="#E53935"/>
+
+    <!-- Handle Highlight Streak -->
+    <line x1="120" y1="120" x2="124" y2="200" stroke="#78909C" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Microphone Collar / Golden Ring Band -->
+    <rect x="108" y="106" width="40" height="10" rx="3" fill="url(#microphone-mic-band)" stroke="#E65100" stroke-width="2.5"/>
+
+    <!-- Microphone Dome Mesh Grille (Capsule head) -->
+    <!-- Lower Grille Collar -->
+    <path d="M 106 106 C 106 106 102 92 104 84 L 152 84 C 154 92 150 106 150 106 Z" fill="url(#microphone-mic-mesh)" stroke="#455A64" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Round Domed Grille -->
+    <path d="M 104 84 C 100 52 156 52 152 84 Z" fill="url(#microphone-mic-mesh)" stroke="#455A64" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Center Ring Belt on Grille Sphere -->
+    <line x1="102" y1="84" x2="154" y2="84" stroke="#455A64" stroke-width="3"/>
+
+    <!-- Mesh Texture Lines (Crosshatching on capsule) -->
+    <line x1="116" y1="62" x2="140" y2="102" stroke="#90A4AE" stroke-width="1.8"/>
+    <line x1="124" y1="56" x2="148" y2="96" stroke="#90A4AE" stroke-width="1.8"/>
+    <line x1="140" y1="62" x2="116" y2="102" stroke="#90A4AE" stroke-width="1.8"/>
+    <line x1="132" y1="56" x2="108" y2="96" stroke="#90A4AE" stroke-width="1.8"/>
+
+    <!-- Grille Glossy Specular Highlight -->
+    <ellipse cx="120" cy="70" rx="8" ry="12" fill="#FFFFFF" opacity="0.6" transform="rotate(-20 120 70)"/>
+    <circle cx="122" cy="65" r="3" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Singing Musical Notes Floating from Microphone -->
+  <!-- Note 1 (Pink double note) -->
+  <g transform="translate(182, 22)">
+    <circle cx="6" cy="18" r="5" fill="url(#microphone-mic-note)"/>
+    <circle cx="20" cy="15" r="5" fill="url(#microphone-mic-note)"/>
+    <rect x="9" y="4" width="2.5" height="14" fill="#C2185B"/>
+    <rect x="23" y="1" width="2.5" height="14" fill="#C2185B"/>
+    <polygon points="9,4 25,1 25,5 9,8" fill="#C2185B"/>
+  </g>
+
+  <!-- Note 2 (Purple single note) -->
+  <g transform="translate(62, 28)">
+    <circle cx="8" cy="18" r="5" fill="#AB47BC"/>
+    <rect x="11" y="4" width="2.5" height="14" fill="#6A1B9A"/>
+    <path d="M 13.5 4 C 18 4 20 9 22 12" fill="none" stroke="#6A1B9A" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <polygon points="128,18 130,23 135,23 131,26 133,31 128,28 123,31 125,26 121,23 126,23" fill="#FFF59D"/>
+</svg>

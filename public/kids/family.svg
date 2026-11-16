@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="family-fam-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="family-fam-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B3E26"/>
+      <stop offset="100%" stop-color="#3D2314"/>
+    </linearGradient>
+    <linearGradient id="family-fam-dad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="family-fam-mom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9FF3"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+    <linearGradient id="family-fam-kid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="84" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Big Floating Heart Above -->
+  <path d="M 128 28 C 122 18, 110 18, 110 28 C 110 40, 128 50, 128 50 C 128 50, 146 40, 146 28 C 146 18, 134 18, 128 28 Z" fill="#FF4757"/>
+
+  <!-- DAD (Left) -->
+  <!-- Dad Body -->
+  <path d="M 46 142 L 44 218 L 88 218 L 86 142 Z" fill="url(#family-fam-dad)" stroke="#085A9B" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Dad Head -->
+  <circle cx="68" cy="98" r="32" fill="url(#family-fam-skin)" stroke="#8C5332" stroke-width="6"/>
+  <!-- Dad Hair -->
+  <path d="M 38 96 C 38 66, 52 60, 68 60 C 84 60, 98 66, 98 96 C 98 84, 92 76, 80 74 C 68 72, 46 76, 38 96 Z" fill="url(#family-fam-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Dad Face -->
+  <circle cx="58" cy="98" r="3.5" fill="#2D3436"/>
+  <circle cx="57" cy="96.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="78" cy="98" r="3.5" fill="#2D3436"/>
+  <circle cx="77" cy="96.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="52" cy="106" r="5" fill="#FF7675" opacity="0.35"/>
+  <circle cx="84" cy="106" r="5" fill="#FF7675" opacity="0.35"/>
+  <path d="M 64 108 C 68 114, 74 114, 78 108" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- MOM (Right) -->
+  <!-- Mom Back Hair -->
+  <path d="M 166 94 C 150 120, 150 170, 168 186 C 176 160, 176 130, 176 120 L 214 120 C 214 130, 214 160, 222 186 C 240 170, 240 120, 224 94 Z" fill="url(#family-fam-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Mom Body / Dress -->
+  <path d="M 168 142 L 164 218 L 216 218 L 210 142 Z" fill="url(#family-fam-mom)" stroke="#A0154E" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Mom Head -->
+  <circle cx="188" cy="98" r="32" fill="url(#family-fam-skin)" stroke="#8C5332" stroke-width="6"/>
+  <!-- Mom Front Hair -->
+  <path d="M 158 96 C 158 66, 172 60, 188 60 C 204 60, 218 66, 218 96 C 218 84, 210 76, 198 76 C 184 76, 170 82, 158 96 Z" fill="url(#family-fam-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="210" cy="74" r="4.5" fill="#FF7675"/>
+  <!-- Mom Face -->
+  <circle cx="178" cy="98" r="3.5" fill="#2D3436"/>
+  <circle cx="177" cy="96.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="198" cy="98" r="3.5" fill="#2D3436"/>
+  <circle cx="197" cy="96.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="172" cy="106" r="5" fill="#FF7675" opacity="0.35"/>
+  <circle cx="204" cy="106" r="5" fill="#FF7675" opacity="0.35"/>
+  <path d="M 184 108 C 188 114, 194 114, 198 108" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- CHILD (Center, smaller & cute) -->
+  <!-- Child Body -->
+  <path d="M 110 168 L 108 218 L 148 218 L 146 168 Z" fill="url(#family-fam-kid)" stroke="#D35400" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Child Head -->
+  <circle cx="128" cy="138" r="26" fill="url(#family-fam-skin)" stroke="#8C5332" stroke-width="5"/>
+  <!-- Child Hair with cute sprout -->
+  <path d="M 104 136 C 104 112, 114 112, 128 112 C 142 112, 152 112, 152 136 C 152 126, 144 122, 128 122 C 114 122, 106 126, 104 136 Z" fill="url(#family-fam-hair)" stroke="#3D2314" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Child Face -->
+  <circle cx="120" cy="138" r="3" fill="#2D3436"/>
+  <circle cx="119" cy="136.5" r="1" fill="#FFFFFF"/>
+  <circle cx="136" cy="138" r="3" fill="#2D3436"/>
+  <circle cx="135" cy="136.5" r="1" fill="#FFFFFF"/>
+  <circle cx="114" cy="144" r="4.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="142" cy="144" r="4.5" fill="#FF7675" opacity="0.45"/>
+  <!-- Open smile -->
+  <path d="M 124 146 C 124 152, 132 152, 132 146 Z" fill="#D63031"/>
+
+  <!-- Embracing Arms -->
+  <path d="M 76 154 C 92 164, 106 172, 114 176" fill="none" stroke="url(#family-fam-skin)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 76 154 C 92 164, 106 172, 114 176" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 180 154 C 164 164, 150 172, 142 176" fill="none" stroke="url(#family-fam-skin)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 180 154 C 164 164, 150 172, 142 176" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

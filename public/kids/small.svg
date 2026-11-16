@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="small-mouse" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="60%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="small-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCDD2"/>
+      <stop offset="100%" stop-color="#F48FB1"/>
+    </linearGradient>
+    <linearGradient id="small-cheese" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow (Small neat ellipse) -->
+  <ellipse cx="128" cy="228" rx="36" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Tiny dust / sparkle lines emphasizing spacious empty surrounding -->
+  <path d="M 64 96 L 66 100 L 70 102 L 66 104 L 64 108 L 62 104 L 58 102 L 62 100 Z" fill="#CFD8DC"/>
+  <path d="M 196 84 L 198 88 L 202 90 L 198 92 L 196 96 L 194 92 L 190 90 L 194 88 Z" fill="#CFD8DC"/>
+  <path d="M 128 54 L 130 58 L 134 60 L 130 62 L 128 66 L 126 62 L 122 60 L 126 58 Z" fill="#CFD8DC"/>
+
+  <!-- Tiny Cute Mouse centered at bottom (occupying small area: y ~ 140-224) -->
+  <g transform="translate(128, 186)">
+    <!-- Long curvy tail extending to the left -->
+    <path d="M -22 28 C -42 28 -56 12 -46 -4 C -40 -14 -32 -4 -38 4 C -44 12 -34 22 -18 22" 
+          fill="none" stroke="#F48FB1" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Left Ear (Behind) -->
+    <circle cx="-18" cy="-28" r="14" fill="url(#small-mouse)" stroke="#546E7A" stroke-width="3.5"/>
+    <circle cx="-18" cy="-28" r="8" fill="url(#small-pink)"/>
+
+    <!-- Right Ear (Front) -->
+    <circle cx="14" cy="-30" r="14" fill="url(#small-mouse)" stroke="#546E7A" stroke-width="3.5"/>
+    <circle cx="14" cy="-30" r="8" fill="url(#small-pink)"/>
+
+    <!-- Mouse Body & Head (Egg shape sitting) -->
+    <path d="M -22 32 
+             C -32 32 -30 6 -20 -14 
+             C -16 -24 -6 -32 2 -32 
+             C 12 -32 24 -18 24 6 
+             C 24 24 16 34 -4 34 
+             C -12 34 -18 34 -22 32 Z" 
+          fill="url(#small-mouse)" stroke="#455A64" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Mouse Paws (Feet) -->
+    <ellipse cx="-16" cy="34" rx="8" ry="4" fill="url(#small-pink)" stroke="#455A64" stroke-width="2.5"/>
+    <ellipse cx="6" cy="34" rx="8" ry="4" fill="url(#small-pink)" stroke="#455A64" stroke-width="2.5"/>
+
+    <!-- Little Cheese Wedge held in front -->
+    <polygon points="12,12 28,6 24,24 8,24" fill="url(#small-cheese)" stroke="#E65100" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="18" cy="14" r="2" fill="#E65100" opacity="0.4"/>
+    <circle cx="22" cy="19" r="1.5" fill="#E65100" opacity="0.4"/>
+
+    <!-- Front Little Paws holding cheese -->
+    <ellipse cx="6" cy="14" rx="4" ry="3" fill="url(#small-pink)" stroke="#455A64" stroke-width="2"/>
+    <ellipse cx="14" cy="22" rx="4" ry="3" fill="url(#small-pink)" stroke="#455A64" stroke-width="2"/>
+
+    <!-- Eye (Big cute shiny black dot) -->
+    <circle cx="2" cy="-14" r="5" fill="#212121"/>
+    <circle cx="4" cy="-16" r="1.8" fill="#FFFFFF"/>
+
+    <!-- Pink Nose -->
+    <circle cx="18" cy="-8" r="3" fill="#E91E63"/>
+
+    <!-- Whiskers -->
+    <path d="M 16 -6 L 30 -10" stroke="#78909C" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 18 -4 L 32 -3" stroke="#78909C" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 16 -2 L 30 5" stroke="#78909C" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Cheerful rosy cheek -->
+    <circle cx="-6" cy="-6" r="4.5" fill="#FF8A80" opacity="0.6"/>
+  </g>
+</svg>

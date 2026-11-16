@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="toothbrush-tb-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="toothbrush-tb-grip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="toothbrush-tb-paste" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26C6DA"/>
+      <stop offset="100%" stop-color="#0097A7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="82" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Toothbrush angled diagonally ~30 degrees -->
+  <g transform="rotate(-30 128 128)">
+    <!-- Brush Handle & Neck -->
+    <path d="M 120 74 C 120 110 116 140 112 186 C 110 206 146 206 144 186 C 140 140 136 110 136 74 Z" fill="url(#toothbrush-tb-handle)" stroke="#0D47A1" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Rubber Grip Pad on Handle -->
+    <rect x="117" y="132" width="22" height="38" rx="10" fill="url(#toothbrush-tb-grip)" stroke="#BF360C" stroke-width="3"/>
+    <!-- Grip ridges -->
+    <line x1="121" y1="142" x2="135" y2="142" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="121" y1="150" x2="135" y2="150" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="121" y1="158" x2="135" y2="158" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Handle Hanging Hole -->
+    <circle cx="128" cy="192" r="5" fill="#FFFFFF" stroke="#0D47A1" stroke-width="2.5"/>
+
+    <!-- Brush Head Base (Plastic Backing) -->
+    <rect x="116" y="32" width="24" height="46" rx="10" fill="url(#toothbrush-tb-handle)" stroke="#0D47A1" stroke-width="4.5"/>
+
+    <!-- Bristles Group (White and Light Blue) -->
+    <rect x="100" y="34" width="18" height="42" rx="4" fill="#FFFFFF" stroke="#90A4AE" stroke-width="3"/>
+    <!-- Bristle Tufts Texture -->
+    <line x1="106" y1="38" x2="114" y2="38" stroke="#42A5F5" stroke-width="2"/>
+    <line x1="106" y1="46" x2="114" y2="46" stroke="#42A5F5" stroke-width="2"/>
+    <line x1="106" y1="54" x2="114" y2="54" stroke="#42A5F5" stroke-width="2"/>
+    <line x1="106" y1="62" x2="114" y2="62" stroke="#42A5F5" stroke-width="2"/>
+    <line x1="106" y1="70" x2="114" y2="70" stroke="#42A5F5" stroke-width="2"/>
+
+    <!-- Swirl of Toothpaste on Bristles -->
+    <path d="M 98 72 C 86 64 86 42 98 34 C 104 30 102 24 96 24 C 84 24 82 46 88 64 C 92 76 102 76 98 72 Z" fill="url(#toothbrush-tb-paste)" stroke="#006064" stroke-width="3" stroke-linejoin="round"/>
+    <!-- White Stripe on Toothpaste -->
+    <path d="M 95 68 C 88 60 88 44 96 36" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Handle Highlight -->
+    <path d="M 122 84 C 122 104 120 120 118 130" stroke="#BBDEFB" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkles around the clean toothbrush -->
+  <polygon points="68,54 70,60 76,60 71,64 73,70 68,66 63,70 65,64 60,60 66,60" fill="#FFF59D"/>
+  <polygon points="198,114 200,119 205,119 201,123 203,128 198,125 193,128 195,123 191,119 196,119" fill="#FFF59D"/>
+</svg>

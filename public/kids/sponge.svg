@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sponge-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="50%" stop-color="#FDD835"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="sponge-green" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="sponge-bubble" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E1F5FE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="88" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tilted perspective for chunky 3D sponge look -->
+  <!-- Bottom Scrubber Layer (Green) -->
+  <rect x="42" y="162" width="172" height="42" rx="14" fill="url(#sponge-green)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Scrubber Texture Dots -->
+  <circle cx="64" cy="182" r="3" fill="#81C784"/>
+  <circle cx="86" cy="176" r="3" fill="#81C784"/>
+  <circle cx="108" cy="184" r="3" fill="#81C784"/>
+  <circle cx="130" cy="176" r="3" fill="#81C784"/>
+  <circle cx="152" cy="184" r="3" fill="#81C784"/>
+  <circle cx="174" cy="176" r="3" fill="#81C784"/>
+  <circle cx="196" cy="182" r="3" fill="#81C784"/>
+
+  <!-- Main Yellow Sponge Layer -->
+  <rect x="42" y="96" width="172" height="74" rx="18" fill="url(#sponge-yellow)" stroke="#F57F17" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Sponge Pores (Holes of various sizes) -->
+  <circle cx="68" cy="116" r="7" fill="#F9A825" stroke="#F57F17" stroke-width="1.5"/>
+  <circle cx="94" cy="142" r="8.5" fill="#F9A825" stroke="#F57F17" stroke-width="1.5"/>
+  <circle cx="124" cy="118" r="6" fill="#F9A825" stroke="#F57F17" stroke-width="1.5"/>
+  <circle cx="154" cy="144" r="9" fill="#F9A825" stroke="#F57F17" stroke-width="1.5"/>
+  <circle cx="184" cy="122" r="7.5" fill="#F9A825" stroke="#F57F17" stroke-width="1.5"/>
+  <circle cx="140" cy="112" r="4.5" fill="#F9A825"/>
+  <circle cx="76" cy="148" r="5" fill="#F9A825"/>
+  <circle cx="114" cy="154" r="5" fill="#F9A825"/>
+  <circle cx="172" cy="152" r="5" fill="#F9A825"/>
+  <circle cx="196" cy="144" r="4" fill="#F9A825"/>
+
+  <!-- Sponge Highlight Line -->
+  <path d="M 58 106 L 198 106" stroke="#FFF59D" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Soap Suds / Foamy Bubbles Piled on Top of Sponge -->
+  <circle cx="82" cy="84" r="16" fill="url(#sponge-bubble)" stroke="#81D4FA" stroke-width="2.5"/>
+  <circle cx="108" cy="74" r="22" fill="url(#sponge-bubble)" stroke="#81D4FA" stroke-width="2.5"/>
+  <circle cx="138" cy="70" r="20" fill="url(#sponge-bubble)" stroke="#81D4FA" stroke-width="2.5"/>
+  <circle cx="164" cy="78" r="18" fill="url(#sponge-bubble)" stroke="#81D4FA" stroke-width="2.5"/>
+  <circle cx="186" cy="88" r="12" fill="url(#sponge-bubble)" stroke="#81D4FA" stroke-width="2.5"/>
+
+  <!-- Floating Soap Bubbles above sponge -->
+  <circle cx="72" cy="44" r="10" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="2" opacity="0.85"/>
+  <path d="M 68 40 A 5 5 0 0 1 74 36" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+
+  <circle cx="148" cy="34" r="14" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="2.5" opacity="0.85"/>
+  <path d="M 142 30 A 7 7 0 0 1 150 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Sparkle Star -->
+  <polygon points="188,42 190,47 195,47 191,51 193,56 188,53 183,56 185,51 181,47 186,47" fill="#FFF59D"/>
+</svg>

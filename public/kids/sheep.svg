@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sheep-wool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAECEF"/>
+    </linearGradient>
+    <linearGradient id="sheep-face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#555E68"/>
+      <stop offset="100%" stop-color="#373D44"/>
+    </linearGradient>
+    <linearGradient id="sheep-ear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCCD5"/>
+      <stop offset="100%" stop-color="#FFA4B4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Legs -->
+  <rect x="94" y="180" width="18" height="42" rx="9" fill="url(#sheep-face)" stroke="#23272B" stroke-width="4"/>
+  <rect x="144" y="180" width="18" height="42" rx="9" fill="url(#sheep-face)" stroke="#23272B" stroke-width="4"/>
+
+  <!-- Fluffy Cloud Body -->
+  <path d="M75 140 C55 130 50 160 55 180 C50 198 75 212 95 208 C110 220 146 220 160 208 C180 215 205 198 200 180 C210 160 200 130 180 135 C185 110 160 100 140 108 C128 95 105 95 95 112 C75 108 65 125 75 140 Z" fill="url(#sheep-wool)" stroke="#B0B6BD" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Ears (behind head) -->
+  <ellipse cx="78" cy="116" rx="20" ry="10" transform="rotate(-20 78 116)" fill="url(#sheep-face)" stroke="#23272B" stroke-width="4"/>
+  <ellipse cx="80" cy="116" rx="12" ry="5" transform="rotate(-20 80 116)" fill="url(#sheep-ear)"/>
+
+  <ellipse cx="178" cy="116" rx="20" ry="10" transform="rotate(20 178 116)" fill="url(#sheep-face)" stroke="#23272B" stroke-width="4"/>
+  <ellipse cx="176" cy="116" rx="12" ry="5" transform="rotate(20 176 116)" fill="url(#sheep-ear)"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="122" rx="42" ry="38" fill="url(#sheep-face)" stroke="#23272B" stroke-width="5"/>
+
+  <!-- Wool Tuft on Head -->
+  <path d="M104 94 C96 85 106 72 118 78 C124 68 140 68 146 78 C158 74 166 86 156 96 C164 106 150 114 140 106 C130 114 115 110 112 102 C100 104 96 98 104 94 Z" fill="url(#sheep-wool)" stroke="#B0B6BD" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Eyes -->
+  <circle cx="112" cy="118" r="6.5" fill="#FFFFFF"/>
+  <circle cx="113" cy="118" r="4.5" fill="#1A1A1A"/>
+  <circle cx="114" cy="116.5" r="1.8" fill="#FFFFFF"/>
+
+  <circle cx="144" cy="118" r="6.5" fill="#FFFFFF"/>
+  <circle cx="143" cy="118" r="4.5" fill="#1A1A1A"/>
+  <circle cx="144" cy="116.5" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Nose & Mouth -->
+  <polygon points="125,134 131,134 128,138" fill="#FFA4B4"/>
+  <path d="M128 138 L128 142" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M122 142 Q128 147 134 142" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="98" cy="132" r="7" fill="#FFA4B4" opacity="0.6"/>
+  <circle cx="158" cy="132" r="7" fill="#FFA4B4" opacity="0.6"/>
+</svg>

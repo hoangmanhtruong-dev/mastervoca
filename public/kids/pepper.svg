@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pepper-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="45%" stop-color="#F44336"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="pepper-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Thick Curved Green Stem -->
+  <path d="M128 88 C128 55 142 40 156 34 C148 44 140 60 138 88 Z" fill="url(#pepper-stem)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Calyx base -->
+  <ellipse cx="128" cy="88" rx="18" ry="8" fill="#388E3C" stroke="#1B5E20" stroke-width="3"/>
+
+  <!-- Bell Pepper Lobes -->
+  <!-- Left Lobe -->
+  <path d="M96 90 C62 90 52 120 52 165 C52 210 82 224 105 224 C116 224 116 200 116 165 C116 115 112 90 96 90 Z" fill="url(#pepper-body)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Right Lobe -->
+  <path d="M160 90 C194 90 204 120 204 165 C204 210 174 224 151 224 C140 224 140 200 140 165 C140 115 144 90 160 90 Z" fill="url(#pepper-body)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Center Lobe (Front) -->
+  <path d="M128 92 C104 92 98 120 98 165 C98 212 112 226 128 226 C144 226 158 212 158 165 C158 120 152 92 128 92 Z" fill="url(#pepper-body)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlights -->
+  <path d="M74 118 C66 135 68 165 74 185" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="82" cy="110" r="4.5" fill="#FFFFFF" opacity="0.65"/>
+  <path d="M116 112 C112 126 112 148 114 165" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="88" cy="172" rx="7" ry="5" fill="#FF8A80" opacity="0.45"/>
+  <ellipse cx="168" cy="172" rx="7" ry="5" fill="#FF8A80" opacity="0.45"/>
+
+  <!-- Cute Face -->
+  <circle cx="114" cy="164" r="4.5" fill="#3E2723"/>
+  <circle cx="115.5" cy="162.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="164" r="4.5" fill="#3E2723"/>
+  <circle cx="143.5" cy="162.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 171 Q128 176 132 171" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

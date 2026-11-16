@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tree-foliage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="40%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="tree-trunk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="50%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+    <linearGradient id="tree-apple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="230" rx="56" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Tree Trunk with roots and branches -->
+  <path d="M 112 140 
+           L 110 206 
+           C 106 218, 92 224, 88 226 
+           C 114 228, 142 228, 168 226 
+           C 164 224, 150 218, 146 206 
+           L 144 140 
+           C 152 148, 168 152, 172 148 
+           C 164 140, 150 134, 138 132 
+           C 134 128, 130 116, 128 110 
+           C 126 116, 122 128, 118 132 
+           C 106 134, 92 140, 84 148 
+           C 88 152, 104 148, 112 140 Z" 
+        fill="url(#tree-trunk)" stroke="#3E2723" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Tree Bark Details -->
+  <path d="M 124 164 Q 120 180 122 196" fill="none" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 134 172 Q 136 186 132 202" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Little grass tufts at tree base -->
+  <path d="M 82 226 Q 84 218 80 214 Q 88 218 90 226" fill="#4CAF50"/>
+  <path d="M 166 226 Q 168 218 174 214 Q 170 218 176 226" fill="#4CAF50"/>
+
+  <!-- Chubby Cloud-like Foliage (Canopy) -->
+  <path d="M 88 154 
+           C 54 154, 38 126, 52 102 
+           C 36 78, 62 48, 92 56 
+           C 106 32, 150 32, 164 56 
+           C 194 48, 220 78, 204 102 
+           C 218 126, 202 154, 168 154 
+           C 154 162, 102 162, 88 154 Z" 
+        fill="url(#tree-foliage)" stroke="#1B5E20" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Foliage Depth Puffs (Lighter green inner puffs) -->
+  <ellipse cx="128" cy="74" rx="34" ry="24" fill="#A5D6A7" opacity="0.4"/>
+  <ellipse cx="86" cy="112" rx="26" ry="20" fill="#A5D6A7" opacity="0.3"/>
+  <ellipse cx="170" cy="112" rx="26" ry="20" fill="#A5D6A7" opacity="0.3"/>
+
+  <!-- Glossy Highlights on Canopy -->
+  <path d="M 84 62 C 98 48, 124 44, 148 46" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="70" cy="80" r="3" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Cute Red Apples scattered on tree -->
+  <!-- Apple 1 -->
+  <g>
+    <circle cx="86" cy="98" r="10" fill="url(#tree-apple)" stroke="#B71C1C" stroke-width="2.5"/>
+    <path d="M 86 88 Q 88 84 92 84" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="83" cy="95" rx="3" ry="4" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+  <!-- Apple 2 -->
+  <g>
+    <circle cx="166" cy="92" r="10" fill="url(#tree-apple)" stroke="#B71C1C" stroke-width="2.5"/>
+    <path d="M 166 82 Q 168 78 172 78" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="163" cy="89" rx="3" ry="4" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+  <!-- Apple 3 -->
+  <g>
+    <circle cx="124" cy="122" r="10" fill="url(#tree-apple)" stroke="#B71C1C" stroke-width="2.5"/>
+    <path d="M 124 112 Q 126 108 130 108" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="121" cy="119" rx="3" ry="4" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="snow-cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+    <linearGradient id="snow-ground" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F7FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Snow Mound -->
+  <path d="M 16 238 Q 72 216 128 220 Q 184 224 240 238 Z" fill="url(#snow-ground)" stroke="#81D4FA" stroke-width="4"/>
+  <ellipse cx="128" cy="226" rx="60" ry="4" fill="#B2EBF2" opacity="0.6"/>
+
+  <!-- Frosty Snow Cloud -->
+  <path d="M 64 126 
+           C 42 126 26 112 26 92 
+           C 26 74 42 60 62 58 
+           C 72 36 98 22 130 22 
+           C 166 22 196 40 204 66 
+           C 220 70 232 82 232 98 
+           C 232 116 214 126 192 126 
+           Z" 
+        fill="url(#snow-cloud)" stroke="#0288D1" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cloud Top Highlight -->
+  <path d="M 106 30 A 40 40 0 0 1 170 32" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute Sleepy / Happy Winter Face -->
+  <circle cx="106" cy="82" r="5.5" fill="#212121"/>
+  <circle cx="108" cy="80" r="1.8" fill="#FFFFFF"/>
+
+  <circle cx="152" cy="82" r="5.5" fill="#212121"/>
+  <circle cx="154" cy="80" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="94" cy="92" rx="7" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="164" cy="92" rx="7" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Mouth -->
+  <path d="M 124 92 Q 129 98 134 92" fill="none" stroke="#0288D1" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 6-Pointed Crystalline Snowflakes -->
+  <!-- Central Big Snowflake -->
+  <g transform="translate(128, 172)" stroke="#0288D1" stroke-width="2.8" stroke-linecap="round">
+    <line x1="0" y1="-18" x2="0" y2="18"/>
+    <line x1="-16" y1="-9" x2="16" y2="9"/>
+    <line x1="-16" y1="9" x2="16" y2="-9"/>
+    <!-- Snowflake branch V's -->
+    <path d="M -4 -12 L 0 -15 L 4 -12" fill="none"/>
+    <path d="M -4 12 L 0 15 L 4 12" fill="none"/>
+    <path d="M -13 -3 L -14 -8 L -9 -7" fill="none"/>
+    <path d="M 13 3 L 14 8 L 9 7" fill="none"/>
+    <path d="M -13 3 L -14 8 L -9 7" fill="none"/>
+    <path d="M 13 -3 L 14 -8 L 9 -7" fill="none"/>
+    <circle cx="0" cy="0" r="2.5" fill="#FFFFFF" stroke="#0288D1" stroke-width="1.5"/>
+  </g>
+
+  <!-- Left Medium Snowflake -->
+  <g transform="translate(68, 164)" stroke="#29B6F6" stroke-width="2.2" stroke-linecap="round">
+    <line x1="0" y1="-12" x2="0" y2="12"/>
+    <line x1="-10" y1="-6" x2="10" y2="6"/>
+    <line x1="-10" y1="6" x2="10" y2="-6"/>
+    <circle cx="0" cy="0" r="2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Right Medium Snowflake -->
+  <g transform="translate(190, 164)" stroke="#29B6F6" stroke-width="2.2" stroke-linecap="round">
+    <line x1="0" y1="-12" x2="0" y2="12"/>
+    <line x1="-10" y1="-6" x2="10" y2="6"/>
+    <line x1="-10" y1="6" x2="10" y2="-6"/>
+    <circle cx="0" cy="0" r="2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Small Lower Left Snowflake -->
+  <g transform="translate(88, 204)" stroke="#4FC3F7" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-8" x2="0" y2="8"/>
+    <line x1="-7" y1="-4" x2="7" y2="4"/>
+    <line x1="-7" y1="4" x2="7" y2="-4"/>
+  </g>
+
+  <!-- Small Lower Right Snowflake -->
+  <g transform="translate(168, 204)" stroke="#4FC3F7" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="-8" x2="0" y2="8"/>
+    <line x1="-7" y1="-4" x2="7" y2="4"/>
+    <line x1="-7" y1="4" x2="7" y2="-4"/>
+  </g>
+
+  <!-- Falling Fluffy Snow Dots -->
+  <circle cx="44" cy="144" r="3.5" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1"/>
+  <circle cx="102" cy="138" r="3" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1"/>
+  <circle cx="156" cy="140" r="3" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1"/>
+  <circle cx="216" cy="146" r="3.5" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1"/>
+  <circle cx="130" cy="208" r="3" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1"/>
+</svg>

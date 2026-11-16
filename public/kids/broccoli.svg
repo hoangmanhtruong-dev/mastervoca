@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="broccoli-stalk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="50%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#66BB6A"/>
+    </linearGradient>
+    <linearGradient id="broccoli-head" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="50%" stop-color="#388E3C"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Stalk / Stem -->
+  <path d="M106 145 C106 175 100 205 104 220 C108 224 148 224 152 220 C156 205 150 175 150 145 Z" fill="url(#broccoli-stalk)" stroke="#2E7D32" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Branch lines on stalk -->
+  <path d="M118 175 Q114 155 104 145" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M138 175 Q142 155 152 145" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Broccoli Crown (Bubbly clouds) -->
+  <!-- Back / Lower clumps -->
+  <circle cx="70" cy="120" r="34" fill="#388E3C" stroke="#1B5E20" stroke-width="5"/>
+  <circle cx="186" cy="120" r="34" fill="#388E3C" stroke="#1B5E20" stroke-width="5"/>
+
+  <!-- Mid & Top Clumps -->
+  <circle cx="85" cy="85" r="36" fill="url(#broccoli-head)" stroke="#1B5E20" stroke-width="5"/>
+  <circle cx="171" cy="85" r="36" fill="url(#broccoli-head)" stroke="#1B5E20" stroke-width="5"/>
+  <circle cx="128" cy="65" r="42" fill="url(#broccoli-head)" stroke="#1B5E20" stroke-width="5"/>
+  <circle cx="128" cy="115" r="42" fill="url(#broccoli-head)" stroke="#1B5E20" stroke-width="5"/>
+
+  <!-- Bubbly Texture Dots on Crown -->
+  <g fill="#A5D6A7" opacity="0.6">
+    <circle cx="120" cy="50" r="4"/>
+    <circle cx="138" cy="55" r="3.5"/>
+    <circle cx="100" cy="70" r="4"/>
+    <circle cx="155" cy="72" r="4"/>
+    <circle cx="72" cy="100" r="3.5"/>
+    <circle cx="184" cy="100" r="3.5"/>
+    <circle cx="128" cy="92" r="4.5"/>
+  </g>
+
+  <!-- Cute Face on the Stalk -->
+  <circle cx="118" cy="188" r="4" fill="#1B5E20"/>
+  <circle cx="119" cy="186.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="138" cy="188" r="4" fill="#1B5E20"/>
+  <circle cx="139" cy="186.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M125 194 Q128 198 131 194" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="111" cy="192" rx="4.5" ry="3" fill="#FF8A80" opacity="0.5"/>
+  <ellipse cx="145" cy="192" rx="4.5" ry="3" fill="#FF8A80" opacity="0.5"/>
+</svg>

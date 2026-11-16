@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="boat-hull" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="boat-sail1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="boat-sail2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="boat-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Water Waves at bottom -->
+  <path d="M 18 206 Q 42 196 66 206 Q 90 216 114 206 Q 138 196 162 206 Q 186 216 210 206 Q 230 196 242 206 L 242 236 L 14 236 Z" fill="url(#boat-water)"/>
+  <path d="M 18 206 Q 42 196 66 206 Q 90 216 114 206 Q 138 196 162 206 Q 186 216 210 206 Q 230 196 242 206" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Water Splash / Ripples -->
+  <circle cx="52" cy="192" r="3" fill="#80DEEA"/>
+  <circle cx="204" cy="194" r="3" fill="#80DEEA"/>
+
+  <!-- Mast -->
+  <line x1="124" y1="36" x2="124" y2="174" stroke="#5D4037" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Pennant Flag on Mast Top -->
+  <polygon points="124,36 156,46 124,56" fill="#FF5252" stroke="#B71C1C" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Mainsail (Right Sail) -->
+  <path d="M 130 52 L 130 156 L 204 156 Q 164 104 130 52 Z" fill="url(#boat-sail1)" stroke="#546E7A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 138 72 Q 164 116 190 150" fill="none" stroke="#CFD8DC" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Jib Sail (Left Sail) -->
+  <path d="M 118 64 L 56 156 L 118 156 Z" fill="url(#boat-sail2)" stroke="#F57F17" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Boat Hull -->
+  <path d="M 38 164 
+           L 218 164 
+           C 204 196 172 206 128 206 
+           C 74 206 50 194 38 164 Z" 
+        fill="url(#boat-hull)" stroke="#BF360C" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Hull Decorative Stripe -->
+  <path d="M 46 174 L 210 174" stroke="#FFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Small Cabin / Deck Rim -->
+  <rect x="94" y="152" width="60" height="12" rx="4" fill="#8D6E63" stroke="#4E342E" stroke-width="3"/>
+  <!-- Portholes on Hull -->
+  <circle cx="98" cy="186" r="4.5" fill="#FFF9C4" stroke="#BF360C" stroke-width="2"/>
+  <circle cx="128" cy="186" r="4.5" fill="#FFF9C4" stroke="#BF360C" stroke-width="2"/>
+  <circle cx="158" cy="186" r="4.5" fill="#FFF9C4" stroke="#BF360C" stroke-width="2"/>
+</svg>

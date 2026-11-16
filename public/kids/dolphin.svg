@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="dolphin-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="dolphin-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F7FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Water Drops -->
+  <circle cx="50" cy="180" r="4.5" fill="#4DD0E1"/>
+  <circle cx="42" cy="195" r="3.5" fill="#4DD0E1"/>
+  <circle cx="218" cy="175" r="4" fill="#4DD0E1"/>
+
+  <!-- Tail Flukes -->
+  <path d="M48 186 C32 165 18 162 20 176 C24 192 46 195 50 196 C46 200 24 205 20 220 C18 232 32 228 48 206 Z" fill="url(#dolphin-body)" stroke="#004D40" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Dorsal Fin (curved back) -->
+  <path d="M102 96 C105 60 135 62 144 80 C130 88 118 92 102 96 Z" fill="url(#dolphin-body)" stroke="#004D40" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Leaping Dolphin Body -->
+  <path d="M48 196 C70 180 85 130 115 105 C155 70 205 90 226 122 C236 138 230 152 205 155 C165 160 120 178 75 208 C65 215 54 206 48 196 Z" fill="url(#dolphin-body)" stroke="#004D40" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- White Underbelly -->
+  <path d="M75 208 C120 178 165 160 205 155 C198 168 180 174 150 182 C108 192 82 210 75 208 Z" fill="url(#dolphin-belly)"/>
+
+  <!-- Side Flipper -->
+  <path d="M136 142 C146 125 168 130 170 145 C172 162 152 170 138 162 Z" fill="url(#dolphin-body)" stroke="#004D40" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Bottlenose Snout & Beak -->
+  <path d="M214 125 C232 128 244 135 240 144 C234 150 216 150 206 148" stroke="#004D40" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- Eye -->
+  <circle cx="188" cy="116" r="7.5" fill="#2B2B2B"/>
+  <circle cx="190.5" cy="113.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Smile -->
+  <path d="M204 138 Q216 144 224 138" stroke="#004D40" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheek -->
+  <circle cx="178" cy="130" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

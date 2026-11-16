@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="king-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="king-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#5A3A22"/>
+    </linearGradient>
+    <linearGradient id="king-robe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="60%" stop-color="#D32F2F"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="king-crown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="74" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Royal Red Velvet Cape (Wide at base) -->
+  <path d="M 94 136 L 54 218 C 54 224 202 224 202 218 L 162 136 Z" fill="url(#king-robe)" stroke="#7F0000" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Royal Tunic / Under-Robe (Golden/Blue center) -->
+  <rect x="106" y="146" width="44" height="74" fill="#1565C0" stroke="#0D47A1" stroke-width="3"/>
+  <!-- Gold belt -->
+  <rect x="104" y="178" width="48" height="12" rx="3" fill="url(#king-crown)" stroke="#E65100" stroke-width="2.5"/>
+  <rect x="122" y="176" width="12" height="16" rx="2" fill="#FFE082" stroke="#E65100" stroke-width="2"/>
+
+  <!-- Royal White Ermine Collar (Fluffy with black tails) -->
+  <path d="M 82 128 C 82 154 110 162 128 162 C 146 162 174 154 174 128 Z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Ermine black spots / tails -->
+  <polygon points="100,146 102,154 98,154" fill="#212121"/>
+  <polygon points="128,150 130,158 126,158" fill="#212121"/>
+  <polygon points="156,146 158,154 154,154" fill="#212121"/>
+
+  <!-- Scepter held in right hand (viewer's right) -->
+  <line x1="172" y1="126" x2="172" y2="204" stroke="url(#king-crown)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="172" cy="120" r="10" fill="url(#king-crown)" stroke="#E65100" stroke-width="3"/>
+  <circle cx="172" cy="120" r="4" fill="#E53935"/>
+
+  <!-- Hands -->
+  <circle cx="88" cy="164" r="9" fill="url(#king-skin)" stroke="#D7A17A" stroke-width="3"/>
+  <circle cx="168" cy="164" r="9" fill="url(#king-skin)" stroke="#D7A17A" stroke-width="3"/>
+
+  <!-- Neck -->
+  <rect x="120" y="112" width="16" height="18" rx="6" fill="url(#king-skin)"/>
+
+  <!-- Big Round Head (Em bé đầu tròn to) -->
+  <circle cx="128" cy="84" r="46" fill="url(#king-skin)" stroke="#D7A17A" stroke-width="5"/>
+
+  <!-- King's Hair & Royal Beard -->
+  <!-- Hair curls on sides -->
+  <circle cx="82" cy="84" r="14" fill="url(#king-hair)" stroke="#3E2723" stroke-width="4"/>
+  <circle cx="174" cy="84" r="14" fill="url(#king-hair)" stroke="#3E2723" stroke-width="4"/>
+
+  <!-- Hair front bangs -->
+  <path d="M 88 68 C 96 52 116 52 128 58 C 140 52 160 52 168 68 C 154 62 138 64 128 68 C 118 64 102 62 88 68 Z" fill="url(#king-hair)"/>
+
+  <!-- King's Majestic Crown -->
+  <path d="M 102 46 L 102 26 L 115 36 L 128 20 L 141 36 L 154 26 L 154 46 Z" fill="url(#king-crown)" stroke="#E65100" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Crown Band -->
+  <rect x="98" y="44" width="60" height="12" rx="3" fill="url(#king-crown)" stroke="#E65100" stroke-width="3"/>
+  <!-- Jewels on Crown Band -->
+  <circle cx="108" cy="50" r="3" fill="#E53935"/>
+  <circle cx="128" cy="50" r="3.5" fill="#1E88E5"/>
+  <circle cx="148" cy="50" r="3" fill="#43A047"/>
+  <!-- Cross on center peak of crown -->
+  <polygon points="128,14 128,22 126,22 130,22" stroke="#E65100" stroke-width="2"/>
+
+  <!-- Eyes (Big round black dots with white sparkles) -->
+  <circle cx="112" cy="88" r="7.5" fill="#212121"/>
+  <circle cx="114.5" cy="85.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="144" cy="88" r="7.5" fill="#212121"/>
+  <circle cx="146.5" cy="85.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Neat Little Royal Mustache & Friendly Smile -->
+  <path d="M 120 102 C 114 96 122 96 128 100 C 134 96 142 96 136 102 Z" fill="url(#king-hair)" stroke="#3E2723" stroke-width="1.5"/>
+  <path d="M 122 106 Q 128 112 134 106" fill="none" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="98" cy="96" r="7.5" fill="#FF8A8A" opacity="0.55"/>
+  <circle cx="158" cy="96" r="7.5" fill="#FF8A8A" opacity="0.55"/>
+</svg>

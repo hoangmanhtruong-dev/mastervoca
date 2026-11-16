@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="paint-palette" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="40%" stop-color="#FFCC80"/>
+      <stop offset="100%" stop-color="#D7CCC8"/>
+    </linearGradient>
+    <linearGradient id="paint-brush-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <linearGradient id="paint-ferrule" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="paint-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="paint-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </linearGradient>
+    <linearGradient id="paint-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="paint-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="paint-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA68C8"/>
+      <stop offset="100%" stop-color="#6A1B9A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Wooden Artist Palette (Plump Kidney / Oval Shape with Thumb Hole) -->
+  <path d="M 64 68 
+           C 112 36, 196 46, 218 96 
+           C 234 136, 224 192, 186 214 
+           C 152 232, 102 216, 92 196 
+           C 86 182, 88 168, 72 168 
+           C 56 168, 48 184, 38 184 
+           C 24 184, 20 156, 24 130 
+           C 28 98, 42 78, 64 68 Z" 
+        fill="url(#paint-palette)" stroke="#5D4037" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Palette Highlight Edge -->
+  <path d="M 76 60 C 114 44, 184 52, 206 92" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Thumb Hole in Palette -->
+  <ellipse cx="64" cy="180" rx="14" ry="11" fill="#FFFFFF" stroke="#5D4037" stroke-width="4.5"/>
+
+  <!-- Colorful Paint Blobs (Dollops of Fresh Paint) -->
+  <!-- 1. Red Paint Blob -->
+  <g>
+    <ellipse cx="68" cy="94" rx="14" ry="12" fill="url(#paint-red)" stroke="#890000" stroke-width="3"/>
+    <circle cx="64" cy="89" r="3" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- 2. Yellow Paint Blob -->
+  <g>
+    <ellipse cx="114" cy="74" rx="14" ry="12" fill="url(#paint-yellow)" stroke="#E65100" stroke-width="3"/>
+    <circle cx="110" cy="69" r="3" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+
+  <!-- 3. Green Paint Blob -->
+  <g>
+    <ellipse cx="162" cy="78" rx="14" ry="12" fill="url(#paint-green)" stroke="#1B5E20" stroke-width="3"/>
+    <circle cx="158" cy="73" r="3" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- 4. Blue Paint Blob -->
+  <g>
+    <ellipse cx="198" cy="112" rx="14" ry="12" fill="url(#paint-blue)" stroke="#0D47A1" stroke-width="3"/>
+    <circle cx="194" cy="107" r="3" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- 5. Purple Paint Blob -->
+  <g>
+    <ellipse cx="194" cy="162" rx="14" ry="12" fill="url(#paint-purple)" stroke="#4A148C" stroke-width="3"/>
+    <circle cx="190" cy="157" r="3" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- Paint Splatters -->
+  <circle cx="48" cy="132" r="3.5" fill="#FF5252"/>
+  <circle cx="140" cy="112" r="3" fill="#42A5F5"/>
+  <circle cx="168" cy="144" r="3.5" fill="#FFEB3B"/>
+
+  <!-- Paintbrush Laying Diagonally Across Palette -->
+  <g transform="translate(132, 144) rotate(-35)">
+    <!-- Wooden Handle -->
+    <path d="M -6 -76 L 6 -76 L 4 20 L -4 20 Z" 
+          fill="url(#paint-brush-handle)" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Handle round top -->
+    <ellipse cx="0" cy="-76" rx="6" ry="4" fill="#8D6E63"/>
+
+    <!-- Metal Ferrule (Collar) -->
+    <rect x="-6" y="20" width="12" height="16" rx="2" 
+          fill="url(#paint-ferrule)" stroke="#37474F" stroke-width="3"/>
+
+    <!-- Bristles Tip Dipped in Red Paint -->
+    <path d="M -6 36 C -8 50, 0 62, 0 62 C 0 62, 8 50, 6 36 Z" 
+          fill="url(#paint-red)" stroke="#890000" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-1" cy="46" r="2" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+</svg>

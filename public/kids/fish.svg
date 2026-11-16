@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fish-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9636"/>
+      <stop offset="100%" stop-color="#F05400"/>
+    </linearGradient>
+    <linearGradient id="fish-fin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFBD7A"/>
+      <stop offset="100%" stop-color="#FF751A"/>
+    </linearGradient>
+    <linearGradient id="fish-bubble" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Bubbles -->
+  <circle cx="212" cy="70" r="7" fill="url(#fish-bubble)" stroke="#29B6F6" stroke-width="2"/>
+  <circle cx="215" cy="68" r="2" fill="#FFFFFF"/>
+  <circle cx="226" cy="48" r="10" fill="url(#fish-bubble)" stroke="#29B6F6" stroke-width="2"/>
+  <circle cx="230" cy="45" r="3" fill="#FFFFFF"/>
+
+  <!-- Back/Tail Fin -->
+  <path d="M72 135 C42 100 24 85 20 95 C16 112 40 130 45 135 C40 140 16 158 20 175 C24 185 42 170 72 135 Z" fill="url(#fish-fin)" stroke="#B83800" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Dorsal Fin (Top) -->
+  <path d="M100 85 C95 48 135 40 152 65 C132 75 116 80 100 85 Z" fill="url(#fish-fin)" stroke="#B83800" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Ventral Fin (Bottom) -->
+  <path d="M106 178 C102 205 125 210 135 192 C125 186 115 182 106 178 Z" fill="url(#fish-fin)" stroke="#B83800" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Main Body -->
+  <ellipse cx="132" cy="135" rx="68" ry="52" fill="url(#fish-body)" stroke="#B83800" stroke-width="5"/>
+
+  <!-- White Decorative Stripes -->
+  <path d="M118 84 C128 115 128 155 118 186 C126 183 134 178 138 174 C148 148 148 122 138 96 C134 92 126 87 118 84 Z" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M78 102 C85 122 85 148 78 168 C83 164 88 158 90 154 C95 138 95 132 90 116 C88 112 83 106 78 102 Z" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Pectoral Fin (Side) -->
+  <path d="M125 138 C125 120 148 122 152 136 C155 152 138 162 126 156 Z" fill="url(#fish-fin)" stroke="#B83800" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Mouth -->
+  <path d="M198 130 C208 132 208 142 198 144" stroke="#B83800" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Eye -->
+  <circle cx="168" cy="118" r="9" fill="#2B2B2B"/>
+  <circle cx="171" cy="115" r="3.2" fill="#FFFFFF"/>
+
+  <!-- Cheek -->
+  <circle cx="164" cy="138" r="8" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="computer-comp-case" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </linearGradient>
+    <linearGradient id="computer-comp-screen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="60%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+    <linearGradient id="computer-comp-stand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#90A4AE"/>
+      <stop offset="50%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Monitor Stand Stem -->
+  <path d="M 116 156 L 112 186 L 144 186 L 140 156 Z" 
+        fill="url(#computer-comp-stand)" stroke="#37474F" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Monitor Base Foot -->
+  <ellipse cx="128" cy="188" rx="36" ry="8" fill="url(#computer-comp-case)" stroke="#37474F" stroke-width="4"/>
+
+  <!-- Main Monitor Outer Shell -->
+  <rect x="42" y="38" width="172" height="122" rx="18" 
+        fill="url(#computer-comp-case)" stroke="#37474F" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Inner Display Screen Area -->
+  <rect x="54" y="50" width="148" height="98" rx="10" 
+        fill="url(#computer-comp-screen)" stroke="#0288D1" stroke-width="3"/>
+
+  <!-- Webcam Dot on Top Bezel -->
+  <circle cx="128" cy="44" r="2.5" fill="#37474F"/>
+
+  <!-- Cute Smiling Face on Computer Screen (AI / Robot Face) -->
+  <!-- Screen Gloss Diagonal Highlight -->
+  <path d="M 64 54 L 148 54 L 84 144 L 64 144 Z" fill="#FFFFFF" opacity="0.25"/>
+
+  <!-- Big Sparkly Screen Eyes -->
+  <circle cx="98" cy="92" r="9" fill="#01579B"/>
+  <circle cx="95" cy="89" r="3.5" fill="#FFFFFF"/>
+  <circle cx="100" cy="94" r="1.5" fill="#FFFFFF"/>
+
+  <circle cx="158" cy="92" r="9" fill="#01579B"/>
+  <circle cx="155" cy="89" r="3.5" fill="#FFFFFF"/>
+  <circle cx="160" cy="94" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="84" cy="106" rx="8" ry="5" fill="#FF8A80" opacity="0.7"/>
+  <ellipse cx="172" cy="106" rx="8" ry="5" fill="#FF8A80" opacity="0.7"/>
+
+  <!-- Happy Open Smile with Tongue -->
+  <path d="M 114 104 Q 128 124 142 104 Z" fill="#D32F2F" stroke="#01579B" stroke-width="2.5"/>
+  <circle cx="128" cy="114" r="4" fill="#FF80AB"/>
+
+  <!-- Keyboard in Front -->
+  <g>
+    <!-- Keyboard Base Body -->
+    <rect x="52" y="196" width="120" height="26" rx="6" 
+          fill="url(#computer-comp-case)" stroke="#37474F" stroke-width="4.5"/>
+    <!-- Keys Grid (Cute colorful stylized key dots/bars) -->
+    <rect x="60" y="202" width="14" height="6" rx="2" fill="#90CAF9"/>
+    <rect x="78" y="202" width="14" height="6" rx="2" fill="#A5D6A7"/>
+    <rect x="96" y="202" width="14" height="6" rx="2" fill="#FFE082"/>
+    <rect x="114" y="202" width="14" height="6" rx="2" fill="#FFAB91"/>
+    <rect x="132" y="202" width="14" height="6" rx="2" fill="#CE93D8"/>
+    <rect x="150" y="202" width="14" height="6" rx="2" fill="#90CAF9"/>
+
+    <!-- Spacebar row -->
+    <rect x="70" y="211" width="84" height="6" rx="2" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1"/>
+  </g>
+
+  <!-- Mouse Beside Keyboard (Right) -->
+  <g>
+    <!-- Mouse Cord -->
+    <path d="M 194 200 C 196 192, 192 190, 186 192" fill="none" stroke="#78909C" stroke-width="2"/>
+    <!-- Mouse Body -->
+    <ellipse cx="196" cy="208" rx="12" ry="14" fill="url(#computer-comp-case)" stroke="#37474F" stroke-width="3.5"/>
+    <line x1="196" y1="196" x2="196" y2="204" stroke="#78909C" stroke-width="2"/>
+  </g>
+</svg>

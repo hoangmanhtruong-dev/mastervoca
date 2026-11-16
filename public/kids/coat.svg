@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="coat-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="50%" stop-color="#E84118"/>
+      <stop offset="100%" stop-color="#C23616"/>
+    </linearGradient>
+    <linearGradient id="coat-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DFE4EA"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="230" rx="74" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Main Coat Body & Sleeves -->
+  <path d="
+    M 94 62 
+    L 38 98 
+    C 28 106, 32 124, 44 130 
+    L 66 142 
+    L 76 126 
+    L 74 214 
+    C 74 220, 82 224, 90 224 
+    L 166 224 
+    C 174 224, 182 220, 182 214 
+    L 180 126 
+    L 190 142 
+    L 212 130 
+    C 224 124, 228 106, 218 98 
+    L 162 62 
+    Z" 
+    fill="url(#coat-main)" stroke="#801509" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Sleeve Fur Cuffs -->
+  <rect x="36" y="122" width="34" height="18" rx="6" fill="url(#coat-fur)" stroke="#801509" stroke-width="4" transform="rotate(30 53 131)"/>
+  <rect x="186" y="122" width="34" height="18" rx="6" fill="url(#coat-fur)" stroke="#801509" stroke-width="4" transform="rotate(-30 203 131)"/>
+
+  <!-- Center Placket Seam -->
+  <line x1="128" y1="84" x2="128" y2="224" stroke="#801509" stroke-width="4"/>
+
+  <!-- Toggle Peg Buttons (Duffle Coat) -->
+  <!-- Toggle 1 -->
+  <rect x="122" y="104" width="12" height="6" rx="3" fill="#FFEAA7" stroke="#801509" stroke-width="2.5"/>
+  <path d="M 114 107 C 118 103, 122 103, 126 107" fill="none" stroke="#FFEAA7" stroke-width="2.5"/>
+  <!-- Toggle 2 -->
+  <rect x="122" y="136" width="12" height="6" rx="3" fill="#FFEAA7" stroke="#801509" stroke-width="2.5"/>
+  <path d="M 114 139 C 118 135, 122 135, 126 139" fill="none" stroke="#FFEAA7" stroke-width="2.5"/>
+  <!-- Toggle 3 -->
+  <rect x="122" y="168" width="12" height="6" rx="3" fill="#FFEAA7" stroke="#801509" stroke-width="2.5"/>
+  <path d="M 114 171 C 118 167, 122 167, 126 171" fill="none" stroke="#FFEAA7" stroke-width="2.5"/>
+
+  <!-- Deep Flap Pockets -->
+  <path d="M 84 176 L 108 176 L 108 202 C 108 206, 84 206, 84 202 Z" fill="#C23616" stroke="#801509" stroke-width="4"/>
+  <path d="M 82 176 L 110 176 L 108 184 L 84 184 Z" fill="url(#coat-fur)" stroke="#801509" stroke-width="3"/>
+
+  <path d="M 148 176 L 172 176 L 172 202 C 172 206, 148 206, 148 202 Z" fill="#C23616" stroke="#801509" stroke-width="4"/>
+  <path d="M 146 176 L 174 176 L 172 184 L 148 184 Z" fill="url(#coat-fur)" stroke="#801509" stroke-width="3"/>
+
+  <!-- Fluffy White Fur Hood / Collar at Top -->
+  <path d="
+    M 88 64 
+    C 74 46, 102 34, 128 34 
+    C 154 34, 182 46, 168 64 
+    C 184 76, 166 94, 148 86 
+    C 138 96, 118 96, 108 86 
+    C 90 94, 72 76, 88 64 
+    Z" 
+    fill="url(#coat-fur)" stroke="#801509" stroke-width="7" stroke-linejoin="round"/>
+</svg>

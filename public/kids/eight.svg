@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="eight-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2D3"/>
+      <stop offset="100%" stop-color="#01A3A4"/>
+    </linearGradient>
+    <linearGradient id="eight-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="eight-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="100%" stop-color="#FF7F50"/>
+    </linearGradient>
+    <linearGradient id="eight-b3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <linearGradient id="eight-b4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="eight-b5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="eight-b6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+    <linearGradient id="eight-b7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF78CB"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+    <linearGradient id="eight-b8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FD79A8"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="76" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 8 -->
+  <path d="M 128 98 C 146 98, 160 84, 160 68 C 160 52, 146 42, 128 42 C 110 42, 96 52, 96 68 C 96 84, 110 98, 128 98 C 148 98, 164 112, 164 130 C 164 150, 148 162, 128 162 C 108 162, 92 150, 92 130 C 92 112, 108 98, 128 98 Z" fill="none" stroke="#006266" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 128 98 C 146 98, 160 84, 160 68 C 160 52, 146 42, 128 42 C 110 42, 96 52, 96 68 C 96 84, 110 98, 128 98 C 148 98, 164 112, 164 130 C 164 150, 148 162, 128 162 C 108 162, 92 150, 92 130 C 92 112, 108 98, 128 98 Z" fill="none" stroke="url(#eight-g1)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 58 C 114 48, 142 48, 148 58" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 104 122 C 112 110, 144 110, 152 122" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 8 Balls (2 rows of 4) -->
+  <circle cx="68" cy="190" r="9" fill="url(#eight-b1)" stroke="#B71540" stroke-width="2"/>
+  <circle cx="65" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="108" cy="190" r="9" fill="url(#eight-b2)" stroke="#C0392B" stroke-width="2"/>
+  <circle cx="105" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="148" cy="190" r="9" fill="url(#eight-b3)" stroke="#D35400" stroke-width="2"/>
+  <circle cx="145" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="188" cy="190" r="9" fill="url(#eight-b4)" stroke="#007965" stroke-width="2"/>
+  <circle cx="185" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+
+  <circle cx="68" cy="213" r="9" fill="url(#eight-b5)" stroke="#085A9B" stroke-width="2"/>
+  <circle cx="65" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="108" cy="213" r="9" fill="url(#eight-b6)" stroke="#4834D4" stroke-width="2"/>
+  <circle cx="105" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="148" cy="213" r="9" fill="url(#eight-b7)" stroke="#AD1457" stroke-width="2"/>
+  <circle cx="145" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="188" cy="213" r="9" fill="url(#eight-b8)" stroke="#880E4F" stroke-width="2"/>
+  <circle cx="185" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Khoá riêng ký giấy phép - KHÔNG commit
+tools/license-private.jwk
+
+# Gói MSIX sinh ra và chứng chỉ ký thử - KHÔNG commit
+/dist-msix/
+*.pfx
+!.env.example
+
+# Bản chụp + báo cáo của tools/agy-run.ps1
+.agy-runs/

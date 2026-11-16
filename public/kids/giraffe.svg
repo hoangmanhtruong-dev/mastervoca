@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="giraffe-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD13B"/>
+      <stop offset="100%" stop-color="#F2A900"/>
+    </linearGradient>
+    <linearGradient id="giraffe-spot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BD681E"/>
+      <stop offset="100%" stop-color="#8F4607"/>
+    </linearGradient>
+    <linearGradient id="giraffe-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE7B3"/>
+      <stop offset="100%" stop-color="#F5CE82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Little Tail -->
+  <path d="M164 180 C182 182 192 195 188 206" stroke="#8F4607" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="187" cy="207" rx="5" ry="8" fill="#8F4607"/>
+
+  <!-- Body -->
+  <path d="M90 165 C90 148 166 148 166 165 C170 188 170 205 162 218 C144 224 112 224 94 218 C86 205 86 188 90 165 Z" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Legs -->
+  <rect x="100" y="195" width="16" height="28" rx="8" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="4.5"/>
+  <path d="M100 216 L116 216 L116 223 L100 223 Z" fill="#542500"/>
+
+  <rect x="140" y="195" width="16" height="28" rx="8" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="4.5"/>
+  <path d="M140 216 L156 216 L156 223 L140 223 Z" fill="#542500"/>
+
+  <!-- Mane on Neck -->
+  <path d="M140 85 C146 90 146 100 140 105 M141 110 C147 115 147 125 141 130 M142 135 C148 140 148 150 142 155" stroke="url(#giraffe-spot)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Long Neck -->
+  <path d="M112 165 L116 85 L140 85 L144 165 Z" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Spots on Neck & Body -->
+  <circle cx="128" cy="110" r="7" fill="url(#giraffe-spot)"/>
+  <circle cx="126" cy="138" r="8" fill="url(#giraffe-spot)"/>
+  <circle cx="110" cy="178" r="9" fill="url(#giraffe-spot)"/>
+  <circle cx="146" cy="176" r="9" fill="url(#giraffe-spot)"/>
+  <circle cx="128" cy="192" r="7.5" fill="url(#giraffe-spot)"/>
+
+  <!-- Ossicones (Horns with knobs) -->
+  <path d="M116 46 L118 32 M140 46 L138 32" stroke="#8F4607" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="118" cy="30" r="6" fill="url(#giraffe-spot)"/>
+  <circle cx="138" cy="30" r="6" fill="url(#giraffe-spot)"/>
+
+  <!-- Ears -->
+  <ellipse cx="94" cy="56" rx="14" ry="7" transform="rotate(-25 94 56)" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="4"/>
+  <ellipse cx="94" cy="56" rx="8" ry="4" transform="rotate(-25 94 56)" fill="#FFE7B3"/>
+
+  <ellipse cx="162" cy="56" rx="14" ry="7" transform="rotate(25 162 56)" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="4"/>
+  <ellipse cx="162" cy="56" rx="8" ry="4" transform="rotate(25 162 56)" fill="#FFE7B3"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="66" rx="32" ry="28" fill="url(#giraffe-body)" stroke="#8F4607" stroke-width="5"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="80" rx="20" ry="14" fill="url(#giraffe-muzzle)" stroke="#8F4607" stroke-width="3"/>
+  <circle cx="122" cy="78" r="2.5" fill="#542500"/>
+  <circle cx="134" cy="78" r="2.5" fill="#542500"/>
+  <path d="M124 85 Q128 89 132 85" stroke="#542500" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="114" cy="62" r="6.5" fill="#2B2B2B"/>
+  <circle cx="116" cy="60" r="2.2" fill="#FFFFFF"/>
+  <circle cx="142" cy="62" r="6.5" fill="#2B2B2B"/>
+  <circle cx="144" cy="60" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="102" cy="72" r="5.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="154" cy="72" r="5.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

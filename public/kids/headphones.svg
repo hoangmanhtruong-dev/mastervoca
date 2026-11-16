@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="headphones-band" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="100%" stop-color="#0097A7"/>
+    </linearGradient>
+    <linearGradient id="headphones-pad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="100%" stop-color="#E64A19"/>
+    </linearGradient>
+    <linearGradient id="headphones-cup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26C6DA"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="headphones-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Musical notes floating -->
+  <g fill="#AB47BC">
+    <!-- Note 1 (double note) -->
+    <path d="M198 42 L224 36 L224 58 A7 7 0 1 1 217 52 L217 44 L204 47 L204 65 A7 7 0 1 1 197 59 L197 42 Z"/>
+    <!-- Note 2 (single note) -->
+    <circle cx="42" cy="72" r="6"/>
+    <path d="M48 72 L48 50 Q56 48 60 56" fill="none" stroke="#AB47BC" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Headband Arch (outer thick curve) -->
+  <path d="M 58 140 C 58 58 198 58 198 140" fill="none" stroke="url(#headphones-band)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 58 140 C 58 58 198 58 198 140" fill="none" stroke="#006064" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Top Head Cushion -->
+  <path d="M 92 68 C 114 60 142 60 164 68" fill="none" stroke="#006064" stroke-width="26" stroke-linecap="round"/>
+  <path d="M 92 68 C 114 60 142 60 164 68" fill="none" stroke="url(#headphones-inner)" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Left Ear Assembly -->
+  <!-- Left Extension arm -->
+  <rect x="52" y="128" width="12" height="24" rx="4" fill="#CFD8DC" stroke="#78909C" stroke-width="3"/>
+  <!-- Left Outer Cup -->
+  <ellipse cx="58" cy="162" rx="26" ry="34" fill="url(#headphones-cup)" stroke="#006064" stroke-width="6"/>
+  <!-- Left Inner Cushion -->
+  <ellipse cx="64" cy="162" rx="16" ry="24" fill="url(#headphones-pad)" stroke="#BF360C" stroke-width="4"/>
+  <!-- Left Accent / highlight -->
+  <path d="M 44 146 A 22 28 0 0 1 54 136" fill="none" stroke="#B2EBF2" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Ear Assembly -->
+  <!-- Right Extension arm -->
+  <rect x="192" y="128" width="12" height="24" rx="4" fill="#CFD8DC" stroke="#78909C" stroke-width="3"/>
+  <!-- Right Outer Cup -->
+  <ellipse cx="198" cy="162" rx="26" ry="34" fill="url(#headphones-cup)" stroke="#006064" stroke-width="6"/>
+  <!-- Right Inner Cushion -->
+  <ellipse cx="192" cy="162" rx="16" ry="24" fill="url(#headphones-pad)" stroke="#BF360C" stroke-width="4"/>
+  <!-- Right Accent / highlight -->
+  <path d="M 184 136 A 22 28 0 0 1 210 146" fill="none" stroke="#B2EBF2" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cute Star Sparkles -->
+  <path d="M128 140 L131 148 L139 151 L131 154 L128 162 L125 154 L117 151 L125 148 Z" fill="#FFD54F"/>
+</svg>

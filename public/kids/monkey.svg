@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="monkey-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9C6233"/>
+      <stop offset="100%" stop-color="#73421C"/>
+    </linearGradient>
+    <linearGradient id="monkey-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B8"/>
+      <stop offset="100%" stop-color="#F7C894"/>
+    </linearGradient>
+    <linearGradient id="monkey-banana" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE03D"/>
+      <stop offset="100%" stop-color="#F5B800"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Long Curled Tail -->
+  <path d="M168 180 C210 185 235 150 215 110 C200 80 168 105 185 125 C195 135 208 122 202 115" fill="none" stroke="#73421C" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Body -->
+  <ellipse cx="128" cy="165" rx="52" ry="46" fill="url(#monkey-body)" stroke="#4A260C" stroke-width="5"/>
+
+  <!-- Tummy -->
+  <ellipse cx="128" cy="172" rx="34" ry="28" fill="url(#monkey-skin)"/>
+
+  <!-- Feet -->
+  <ellipse cx="98" cy="215" rx="20" ry="11" fill="url(#monkey-skin)" stroke="#4A260C" stroke-width="4"/>
+  <ellipse cx="158" cy="215" rx="20" ry="11" fill="url(#monkey-skin)" stroke="#4A260C" stroke-width="4"/>
+
+  <!-- Ears -->
+  <circle cx="70" cy="98" r="24" fill="url(#monkey-body)" stroke="#4A260C" stroke-width="4.5"/>
+  <circle cx="70" cy="98" r="14" fill="url(#monkey-skin)"/>
+
+  <circle cx="186" cy="98" r="24" fill="url(#monkey-body)" stroke="#4A260C" stroke-width="4.5"/>
+  <circle cx="186" cy="98" r="14" fill="url(#monkey-skin)"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="98" r="50" fill="url(#monkey-body)" stroke="#4A260C" stroke-width="5"/>
+
+  <!-- Face Mask (Peach heart/peanut shape) -->
+  <path d="M128 92 C118 72 88 72 88 95 C88 120 102 136 128 136 C154 136 168 120 168 95 C168 72 138 72 128 92 Z" fill="url(#monkey-skin)"/>
+
+  <!-- Eyes -->
+  <circle cx="108" cy="95" r="7.5" fill="#2B2B2B"/>
+  <circle cx="110.5" cy="92.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="148" cy="95" r="7.5" fill="#2B2B2B"/>
+  <circle cx="150.5" cy="92.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="96" cy="112" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="160" cy="112" r="7" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Nose -->
+  <circle cx="124" cy="110" r="2.5" fill="#73421C"/>
+  <circle cx="132" cy="110" r="2.5" fill="#73421C"/>
+
+  <!-- Mouth -->
+  <path d="M116 118 Q128 130 140 118" stroke="#73421C" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Banana in hands -->
+  <path d="M110 160 C125 145 155 150 165 170 C155 174 130 172 110 160 Z" fill="url(#monkey-banana)" stroke="#C28700" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M165 170 L170 174" stroke="#4A260C" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Hands -->
+  <circle cx="115" cy="164" r="8" fill="url(#monkey-skin)" stroke="#4A260C" stroke-width="3.5"/>
+  <circle cx="145" cy="164" r="8" fill="url(#monkey-skin)" stroke="#4A260C" stroke-width="3.5"/>
+</svg>

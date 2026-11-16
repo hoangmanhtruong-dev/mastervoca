@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fly-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="fly-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="fly-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0984E3"/>
+      <stop offset="100%" stop-color="#0652DD"/>
+    </linearGradient>
+    <linearGradient id="fly-cape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fluffy cartoon clouds at bottom -->
+  <path d="M 38 214 C 38 198, 56 196, 68 202 C 78 190, 106 190, 114 204 C 122 196, 140 198, 144 214 Z" fill="#EBF5FB" stroke="#AED6F1" stroke-width="3"/>
+  <path d="M 152 218 C 152 206, 166 202, 176 208 C 184 198, 206 198, 214 208 C 220 202, 234 206, 236 218 Z" fill="#EBF5FB" stroke="#AED6F1" stroke-width="3"/>
+
+  <!-- Speed / Flight wind streaks -->
+  <path d="M 28 88 L 60 88" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 20 120 L 52 120" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 36 150 L 76 150" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Red Cape fluttering behind in the wind -->
+  <path d="M 124 102 C 92 108, 62 118, 42 128 C 58 142, 70 148, 56 166 C 88 152, 112 142, 136 136 Z" fill="url(#fly-cape)" stroke="#B71540" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Flying Body & Legs stretched horizontally -->
+  <path d="M 88 136 L 54 148 L 58 162 L 94 150 Z" fill="url(#fly-suit)" stroke="#0652DD" stroke-width="4"/>
+  <!-- Boots kicking back -->
+  <ellipse cx="48" cy="154" rx="10" ry="7" fill="#EE5253"/>
+  <ellipse cx="52" cy="166" rx="10" ry="7" fill="#EE5253"/>
+
+  <!-- Torso in superhero suit -->
+  <path d="M 94 116 L 82 152 L 138 142 L 146 110 Z" fill="url(#fly-suit)" stroke="#0652DD" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Gold star insignia on chest -->
+  <polygon points="120,120 123,127 130,127 124,131 127,138 120,133 114,138 116,131 111,127 118,127" fill="#F1C40F"/>
+
+  <!-- Back Arm (Tucked along side for aerodynamics) -->
+  <path d="M 108 126 C 98 138, 88 146, 78 150" fill="none" stroke="url(#fly-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 108 126 C 98 138, 88 146, 78 150" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Head (Looking forward and slightly up in flight) -->
+  <circle cx="152" cy="88" r="38" fill="url(#fly-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair (Slicked back by flying wind) -->
+  <path d="M 116 88 C 114 52, 134 44, 154 44 C 172 44, 190 52, 190 86 C 182 68, 168 66, 152 66 C 136 66, 122 72, 116 88 Z" fill="url(#fly-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 120 54 C 104 48, 102 58, 114 64" fill="url(#fly-hair)" stroke="#3D2314" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Ear -->
+  <circle cx="120" cy="94" r="7" fill="url(#fly-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Eyes looking boldly forward -->
+  <circle cx="158" cy="86" r="4.5" fill="#2D3436"/>
+  <circle cx="159.5" cy="84.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="178" cy="86" r="4.5" fill="#2D3436"/>
+  <circle cx="179.5" cy="84.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="150" cy="96" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="186" cy="96" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Confident Superhero Smile -->
+  <path d="M 164 98 C 168 106, 178 106, 182 98" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Front Arm & Fist (Stretched heroically forward) -->
+  <path d="M 148 112 C 172 108, 196 98, 214 88" fill="none" stroke="url(#fly-skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 148 112 C 172 108, 196 98, 214 88" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <!-- Clenched flying fist -->
+  <circle cx="216" cy="86" r="8.5" fill="url(#fly-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Sparkles around flying hero -->
+  <path d="M 230 68 L 230 60 M 226 64 L 234 64" stroke="#F1C40F" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 198 42 L 198 34 M 194 38 L 202 38" stroke="#F1C40F" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="umbrella-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#E53935"/>
+    </linearGradient>
+    <linearGradient id="umbrella-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="umbrella-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <linearGradient id="umbrella-handle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under umbrella -->
+  <ellipse cx="128" cy="230" rx="54" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Raindrops Falling Around -->
+  <!-- Left Raindrop -->
+  <path d="M 36 86 C 36 78, 42 70, 42 70 C 42 70, 48 78, 48 86 C 48 91, 45 95, 42 95 C 39 95, 36 91, 36 86 Z" fill="#29B6F6"/>
+  <path d="M 52 148 C 52 142, 57 136, 57 136 C 57 136, 62 142, 62 148 C 62 152, 60 155, 57 155 C 54 155, 52 152, 52 148 Z" fill="#4FC3F7"/>
+  <!-- Right Raindrop -->
+  <path d="M 214 96 C 214 88, 220 80, 220 80 C 220 80, 226 88, 226 96 C 226 101, 223 105, 220 105 C 217 105, 214 101, 214 96 Z" fill="#29B6F6"/>
+  <path d="M 200 156 C 200 150, 205 144, 205 144 C 205 144, 210 150, 210 156 C 210 160, 208 163, 205 163 C 202 163, 200 160, 200 156 Z" fill="#4FC3F7"/>
+
+  <!-- Umbrella Top Tip / Finial -->
+  <path d="M 125 42 L 128 30 L 131 42 Z" fill="#C62828" stroke="#8E0000" stroke-width="2"/>
+  <circle cx="128" cy="28" r="4.5" fill="#FFCA28" stroke="#C62828" stroke-width="2"/>
+
+  <!-- Umbrella Canopy Canopy Sections -->
+  <!-- Main outline & backdrop -->
+  <path d="M 32 134 
+           C 32 70, 72 38, 128 38 
+           C 184 38, 224 70, 224 134 
+           C 208 126, 192 126, 176 134 
+           C 160 126, 144 126, 128 134 
+           C 112 126, 96 126, 80 134 
+           C 64 126, 48 126, 32 134 Z" 
+        fill="#FFFFFF" stroke="#C62828" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Outer Left Panel (Red) -->
+  <path d="M 32 134 C 32 70, 72 38, 128 38 C 100 64, 82 96, 80 134 C 64 126, 48 126, 32 134 Z" 
+        fill="url(#umbrella-red)"/>
+
+  <!-- Mid-Left Panel (Yellow) -->
+  <path d="M 80 134 C 82 96, 100 64, 128 38 C 118 64, 114 96, 128 134 C 112 126, 96 126, 80 134 Z" 
+        fill="url(#umbrella-yellow)"/>
+
+  <!-- Mid-Right Panel (Blue) -->
+  <path d="M 128 134 C 114 96, 118 64, 128 38 C 138 64, 142 96, 128 134 Z" 
+        fill="url(#umbrella-blue)"/>
+  <path d="M 128 134 C 142 96, 138 64, 128 38 C 156 64, 174 96, 176 134 C 160 126, 144 126, 128 134 Z" 
+        fill="url(#umbrella-yellow)"/>
+
+  <!-- Outer Right Panel (Red) -->
+  <path d="M 176 134 C 174 96, 156 64, 128 38 C 184 38, 224 70, 224 134 C 208 126, 192 126, 176 134 Z" 
+        fill="url(#umbrella-red)"/>
+
+  <!-- Re-stroke ribs -->
+  <path d="M 80 134 C 82 96, 100 64, 128 38" fill="none" stroke="#B71C1C" stroke-width="4"/>
+  <path d="M 128 134 C 122 96, 124 64, 128 38" fill="none" stroke="#C62828" stroke-width="4"/>
+  <path d="M 176 134 C 174 96, 156 64, 128 38" fill="none" stroke="#B71C1C" stroke-width="4"/>
+  <!-- Scallop edge outline -->
+  <path d="M 32 134 
+           C 48 126, 64 126, 80 134 
+           C 96 126, 112 126, 128 134 
+           C 144 126, 160 126, 176 134 
+           C 192 126, 208 126, 224 134" 
+        fill="none" stroke="#B71C1C" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Umbrella Stem & J-Handle -->
+  <!-- Shaft -->
+  <line x1="128" y1="134" x2="128" y2="204" stroke="url(#umbrella-handle)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="128" y1="134" x2="128" y2="204" stroke="#455A64" stroke-width="2"/>
+
+  <!-- J Hook Handle -->
+  <path d="M 128 196 C 128 220, 96 226, 96 206 C 96 196, 106 194, 106 202 C 106 210, 118 210, 118 198" 
+        fill="none" stroke="#FF7043" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 128 196 C 128 220, 96 226, 96 206 C 96 196, 106 194, 106 202 C 106 210, 118 210, 118 198" 
+        fill="none" stroke="#D84315" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Little finial tips on bottom rib points -->
+  <circle cx="32" cy="134" r="3.5" fill="#FFCA28"/>
+  <circle cx="80" cy="134" r="3.5" fill="#FFCA28"/>
+  <circle cx="128" cy="134" r="3.5" fill="#FFCA28"/>
+  <circle cx="176" cy="134" r="3.5" fill="#FFCA28"/>
+  <circle cx="224" cy="134" r="3.5" fill="#FFCA28"/>
+
+  <!-- Cute glossy highlight on canopy top-left -->
+  <path d="M 58 84 C 74 58, 98 48, 120 46" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+</svg>

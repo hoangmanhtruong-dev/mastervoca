@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="aunt-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="aunt-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#84502E"/>
+      <stop offset="100%" stop-color="#4E2714"/>
+    </linearGradient>
+    <linearGradient id="aunt-dress" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Back Hair (Stylish Bob / Shoulder Length) -->
+  <path d="M 80 92 C 64 116, 62 162, 82 186 C 92 160, 94 140, 94 130 L 162 130 C 162 140, 164 160, 174 186 C 194 162, 192 116, 176 92 Z" fill="url(#aunt-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Body / Dress -->
+  <path d="
+    M 104 140 
+    L 84 210 
+    L 172 210 
+    L 152 140 
+    Z" 
+    fill="url(#aunt-dress)" stroke="#4834D4" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Belt / Sash with bow -->
+  <rect x="94" y="168" width="68" height="8" rx="2" fill="#FFEAA7"/>
+  <circle cx="128" cy="172" r="5" fill="#FFEAA7" stroke="#D35400" stroke-width="2"/>
+
+  <!-- Shoes -->
+  <ellipse cx="112" cy="216" rx="14" ry="6" fill="#4834D4"/>
+  <ellipse cx="144" cy="216" rx="14" ry="6" fill="#4834D4"/>
+
+  <!-- Arms -->
+  <path d="M 98 148 C 86 164, 94 184, 106 186" fill="none" stroke="url(#aunt-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 148 C 86 164, 94 184, 106 186" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M 158 148 C 172 144, 184 130, 186 116" fill="none" stroke="url(#aunt-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 148 C 172 144, 184 130, 186 116" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="188" cy="112" r="7.5" fill="url(#aunt-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="120" y="128" width="16" height="16" rx="4" fill="url(#aunt-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="42" fill="url(#aunt-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Ears & Gold Hoop Earrings -->
+  <circle cx="86" cy="98" r="8" fill="url(#aunt-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="170" cy="98" r="8" fill="url(#aunt-skin)" stroke="#8C5332" stroke-width="4"/>
+  <!-- Gold Hoops -->
+  <circle cx="84" cy="106" r="5" fill="none" stroke="#F1C40F" stroke-width="3"/>
+  <circle cx="172" cy="106" r="5" fill="none" stroke="#F1C40F" stroke-width="3"/>
+
+  <!-- Front Hair (Chic Bob with Side Sweep) -->
+  <path d="
+    M 84 94 
+    C 84 54, 106 44, 132 44 
+    C 158 44, 172 56, 172 94 
+    C 172 78, 158 66, 138 72 
+    C 118 78, 98 84, 84 94 
+    Z" 
+    fill="url(#aunt-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Eyes with sweet eyelashes -->
+  <circle cx="114" cy="96" r="4.5" fill="#2D3436"/>
+  <circle cx="112.5" cy="94" r="1.5" fill="#FFFFFF"/>
+  <path d="M 108 92 L 104 88" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round"/>
+
+  <circle cx="142" cy="96" r="4.5" fill="#2D3436"/>
+  <circle cx="140.5" cy="94" r="1.5" fill="#FFFFFF"/>
+  <path d="M 148 92 L 152 88" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Cheeks Blush -->
+  <ellipse cx="104" cy="104" rx="7" ry="4.5" fill="#FF7675" opacity="0.45"/>
+  <ellipse cx="152" cy="104" rx="7" ry="4.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Sweet Smile -->
+  <path d="M 120 106 C 124 114, 132 114, 136 106" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

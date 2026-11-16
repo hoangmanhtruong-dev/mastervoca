@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="uncle-unc-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="uncle-unc-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5A3A22"/>
+      <stop offset="100%" stop-color="#2D1B0F"/>
+    </linearGradient>
+    <linearGradient id="uncle-unc-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00CEC9"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="uncle-unc-pants" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#576574"/>
+      <stop offset="100%" stop-color="#222F3E"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Trousers -->
+  <path d="M 104 182 L 102 216 L 122 216 L 128 196 L 134 216 L 154 216 L 152 182 Z" fill="url(#uncle-unc-pants)" stroke="#1E272C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Shoes -->
+  <ellipse cx="112" cy="220" rx="14" ry="6" fill="#2D3436"/>
+  <ellipse cx="144" cy="220" rx="14" ry="6" fill="#2D3436"/>
+
+  <!-- Body / Casual Shirt with inner white tee -->
+  <path d="M 98 140 L 96 186 L 160 186 L 158 140 Z" fill="url(#uncle-unc-shirt)" stroke="#006266" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Inner White T-shirt visible at collar -->
+  <polygon points="116,140 140,140 128,162" fill="#FFFFFF"/>
+  <line x1="128" y1="162" x2="128" y2="186" stroke="#006266" stroke-width="3"/>
+
+  <!-- Left Arm (Resting on hip, showing cool watch) -->
+  <path d="M 98 146 C 82 156, 82 174, 94 184" fill="none" stroke="url(#uncle-unc-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 146 C 82 156, 82 174, 94 184" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <!-- Gold watch on wrist -->
+  <rect x="84" y="166" width="8" height="6" rx="2" fill="#F1C40F" stroke="#B7950B" stroke-width="1.5"/>
+
+  <!-- Right Arm (Waving high) -->
+  <path d="M 158 146 C 174 142, 184 126, 186 112" fill="none" stroke="url(#uncle-unc-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 146 C 174 142, 184 126, 186 112" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="188" cy="108" r="8" fill="url(#uncle-unc-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="120" y="128" width="16" height="16" rx="4" fill="url(#uncle-unc-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="42" fill="url(#uncle-unc-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Ears -->
+  <circle cx="86" cy="96" r="8" fill="url(#uncle-unc-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="170" cy="96" r="8" fill="url(#uncle-unc-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Stylish Hair (Swept to one side with volume) -->
+  <path d="
+    M 86 92 
+    C 86 50, 106 38, 136 40 
+    C 162 42, 172 56, 170 92 
+    C 170 78, 156 66, 138 68 
+    C 118 70, 98 76, 86 92 
+    Z" 
+    fill="url(#uncle-unc-hair)" stroke="#2D1B0F" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Eyebrows -->
+  <path d="M 106 82 C 112 78, 118 78, 122 82" fill="none" stroke="#2D1B0F" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 134 82 C 138 78, 144 78, 150 82" fill="none" stroke="#2D1B0F" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="114" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="112.5" cy="92" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="140.5" cy="92" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <ellipse cx="104" cy="104" rx="7" ry="4.5" fill="#FF7675" opacity="0.35"/>
+  <ellipse cx="152" cy="104" rx="7" ry="4.5" fill="#FF7675" opacity="0.35"/>
+
+  <!-- Neat stylish little moustache -->
+  <path d="M 116 106 C 122 104, 126 107, 128 108 C 130 107, 134 104, 140 106" fill="none" stroke="#2D1B0F" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cheerful Smile -->
+  <path d="M 120 112 C 124 118, 132 118, 136 112" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

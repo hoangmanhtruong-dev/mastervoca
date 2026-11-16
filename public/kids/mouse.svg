@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mouse-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C5CCD6"/>
+      <stop offset="100%" stop-color="#9AA3AF"/>
+    </linearGradient>
+    <linearGradient id="mouse-pink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCCD5"/>
+      <stop offset="100%" stop-color="#FFA8BA"/>
+    </linearGradient>
+    <linearGradient id="mouse-cheese" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFDE59"/>
+      <stop offset="100%" stop-color="#F5B800"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Tail -->
+  <path d="M75 195 C45 200 32 175 42 155 C48 140 60 148 55 160 C50 172 65 186 85 184" fill="none" stroke="#E58A9F" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Large Round Ears -->
+  <circle cx="82" cy="74" r="32" fill="url(#mouse-body)" stroke="#5A6472" stroke-width="5"/>
+  <circle cx="82" cy="74" r="21" fill="url(#mouse-pink)"/>
+
+  <circle cx="174" cy="74" r="32" fill="url(#mouse-body)" stroke="#5A6472" stroke-width="5"/>
+  <circle cx="174" cy="74" r="21" fill="url(#mouse-pink)"/>
+
+  <!-- Body -->
+  <ellipse cx="128" cy="168" rx="52" ry="48" fill="url(#mouse-body)" stroke="#5A6472" stroke-width="5"/>
+
+  <!-- Little Feet -->
+  <ellipse cx="98" cy="216" rx="16" ry="9" fill="url(#mouse-pink)" stroke="#5A6472" stroke-width="4"/>
+  <ellipse cx="158" cy="216" rx="16" ry="9" fill="url(#mouse-pink)" stroke="#5A6472" stroke-width="4"/>
+
+  <!-- Head -->
+  <path d="M84 122 C84 88 110 82 128 82 C146 82 172 88 172 122 C172 150 148 156 128 156 C108 156 84 150 84 122 Z" fill="url(#mouse-body)" stroke="#5A6472" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Whiskers -->
+  <path d="M72 126 L98 128 M70 135 L96 133" stroke="#5A6472" stroke-width="3" stroke-linecap="round"/>
+  <path d="M184 126 L158 128 M186 135 L160 133" stroke="#5A6472" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="108" cy="112" r="7" fill="#2B2B2B"/>
+  <circle cx="110.5" cy="109.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="148" cy="112" r="7" fill="#2B2B2B"/>
+  <circle cx="150.5" cy="109.5" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Nose & Mouth -->
+  <polygon points="123,124 133,124 128,130" fill="#FF708F"/>
+  <path d="M128 130 L128 134" stroke="#5A6472" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M122 134 Q128 139 134 134" stroke="#5A6472" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="96" cy="126" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="160" cy="126" r="7" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Cheese Wedge held by hands -->
+  <g>
+    <polygon points="112,192 148,192 130,165" fill="url(#mouse-cheese)" stroke="#C28700" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="126" cy="182" r="4" fill="#C28700" opacity="0.3"/>
+    <circle cx="138" cy="186" r="2.5" fill="#C28700" opacity="0.3"/>
+    <circle cx="120" cy="176" r="2.5" fill="#C28700" opacity="0.3"/>
+  </g>
+
+  <!-- Paws holding cheese -->
+  <ellipse cx="112" cy="180" rx="7" ry="6" fill="url(#mouse-pink)" stroke="#5A6472" stroke-width="3"/>
+  <ellipse cx="144" cy="180" rx="7" ry="6" fill="url(#mouse-pink)" stroke="#5A6472" stroke-width="3"/>
+</svg>

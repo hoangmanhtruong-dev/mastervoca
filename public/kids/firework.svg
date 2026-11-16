@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="firework-sky" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#283593"/>
+      <stop offset="65%" stop-color="#1A237E"/>
+      <stop offset="100%" stop-color="#0D1333"/>
+    </radialGradient>
+    <linearGradient id="firework-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="firework-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF80AB"/>
+      <stop offset="100%" stop-color="#F50057"/>
+    </linearGradient>
+    <linearGradient id="firework-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84FFFF"/>
+      <stop offset="100%" stop-color="#00B0FF"/>
+    </linearGradient>
+    <linearGradient id="firework-lime" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CCFF90"/>
+      <stop offset="100%" stop-color="#76FF03"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow below night disc -->
+  <ellipse cx="128" cy="228" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Round Night Sky Badge Background -->
+  <circle cx="128" cy="118" r="92" fill="url(#firework-sky)" stroke="#3949AB" stroke-width="6"/>
+
+  <!-- Background Twinkle Stars -->
+  <circle cx="68" cy="72" r="2" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="188" cy="64" r="2.5" fill="#FFF59D" opacity="0.9"/>
+  <circle cx="60" cy="140" r="1.5" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="196" cy="148" r="2" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Little 4-Point Background Sparkles -->
+  <path d="M 72 108 Q 72 114 76 114 Q 72 114 72 120 Q 72 114 68 114 Q 72 114 72 108 Z" fill="#FFE082" opacity="0.8"/>
+  <path d="M 184 94 Q 184 100 188 100 Q 184 100 184 106 Q 184 100 180 100 Q 184 100 184 94 Z" fill="#84FFFF" opacity="0.8"/>
+
+  <!-- Rising Rocket Smoke Trail -->
+  <path d="M 128 200 C 126 174 130 152 128 126" 
+        fill="none" stroke="#FFE082" stroke-width="3" stroke-dasharray="4,6" stroke-linecap="round"/>
+  <circle cx="127" cy="182" r="2" fill="#FFB74D"/>
+  <circle cx="129" cy="154" r="2.5" fill="#FFD54F"/>
+
+  <!-- Secondary Fireworks Burst (Top-Right Cyan & Purple) -->
+  <g transform="translate(172, 72)">
+    <line x1="0" y1="-20" x2="0" y2="-10" stroke="url(#firework-cyan)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="14" y1="-14" x2="7" y2="-7" stroke="url(#firework-pink)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="20" y1="0" x2="10" y2="0" stroke="url(#firework-cyan)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="14" y1="14" x2="7" y2="7" stroke="url(#firework-pink)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="20" x2="0" y2="10" stroke="url(#firework-cyan)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="-14" y1="14" x2="-7" y2="7" stroke="url(#firework-pink)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="-20" y1="0" x2="-10" y2="0" stroke="url(#firework-cyan)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="-14" y1="-14" x2="-7" y2="-7" stroke="url(#firework-pink)" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Dots on tips -->
+    <circle cx="0" cy="-22" r="3" fill="#84FFFF"/>
+    <circle cx="16" cy="-16" r="3" fill="#FF80AB"/>
+    <circle cx="22" cy="0" r="3" fill="#84FFFF"/>
+    <circle cx="16" cy="16" r="3" fill="#FF80AB"/>
+    <circle cx="0" cy="22" r="3" fill="#84FFFF"/>
+    <circle cx="-16" cy="16" r="3" fill="#FF80AB"/>
+    <circle cx="-22" cy="0" r="3" fill="#84FFFF"/>
+    <circle cx="-16" cy="-16" r="3" fill="#FF80AB"/>
+    <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Secondary Fireworks Burst (Top-Left Lime & Orange) -->
+  <g transform="translate(86, 78)">
+    <line x1="0" y1="-16" x2="0" y2="-8" stroke="url(#firework-lime)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="11" y1="-11" x2="6" y2="-6" stroke="url(#firework-gold)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="16" y1="0" x2="8" y2="0" stroke="url(#firework-lime)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="11" y1="11" x2="6" y2="6" stroke="url(#firework-gold)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="16" x2="0" y2="8" stroke="url(#firework-lime)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-11" y1="11" x2="-6" y2="6" stroke="url(#firework-gold)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-16" y1="0" x2="-8" y2="0" stroke="url(#firework-lime)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-11" y1="-11" x2="-6" y2="-6" stroke="url(#firework-gold)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-18" r="2.5" fill="#CCFF90"/>
+    <circle cx="13" cy="-13" r="2.5" fill="#FFD54F"/>
+    <circle cx="18" cy="0" r="2.5" fill="#CCFF90"/>
+    <circle cx="13" cy="13" r="2.5" fill="#FFD54F"/>
+    <circle cx="0" cy="18" r="2.5" fill="#CCFF90"/>
+    <circle cx="-13" cy="13" r="2.5" fill="#FFD54F"/>
+    <circle cx="-18" cy="0" r="2.5" fill="#CCFF90"/>
+    <circle cx="-13" cy="-13" r="2.5" fill="#FFD54F"/>
+    <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Main Grand Firework Explosion (Center: 128, 120) -->
+  <!-- Outer Colorful Bursts -->
+  <!-- 12 Main Rays -->
+  <!-- North (0 deg) -->
+  <line x1="128" y1="94" x2="128" y2="60" stroke="url(#firework-gold)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="128" cy="54" r="5" fill="#FFD54F"/>
+  <circle cx="128" cy="42" r="3" fill="#FFF59D"/>
+
+  <!-- 30 deg -->
+  <line x1="141" y1="98" x2="162" y2="61" stroke="url(#firework-pink)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="166" cy="54" r="4.5" fill="#FF4081"/>
+
+  <!-- 60 deg -->
+  <line x1="149" y1="108" x2="180" y2="90" stroke="url(#firework-cyan)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="187" cy="86" r="4.5" fill="#00E5FF"/>
+
+  <!-- East (90 deg) -->
+  <line x1="154" y1="120" x2="188" y2="120" stroke="url(#firework-gold)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="195" cy="120" r="5" fill="#FFD54F"/>
+  <circle cx="206" cy="120" r="3" fill="#FFF59D"/>
+
+  <!-- 120 deg -->
+  <line x1="149" y1="132" x2="180" y2="150" stroke="url(#firework-lime)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="187" cy="154" r="4.5" fill="#76FF03"/>
+
+  <!-- 150 deg -->
+  <line x1="141" y1="142" x2="162" y2="179" stroke="url(#firework-pink)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="166" cy="186" r="4.5" fill="#FF4081"/>
+
+  <!-- South (180 deg) -->
+  <line x1="128" y1="146" x2="128" y2="178" stroke="url(#firework-gold)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="128" cy="185" r="4.5" fill="#FFD54F"/>
+
+  <!-- 210 deg -->
+  <line x1="115" y1="142" x2="94" y2="179" stroke="url(#firework-cyan)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="90" cy="186" r="4.5" fill="#00E5FF"/>
+
+  <!-- 240 deg -->
+  <line x1="107" y1="132" x2="76" y2="150" stroke="url(#firework-pink)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="69" cy="154" r="4.5" fill="#FF4081"/>
+
+  <!-- West (270 deg) -->
+  <line x1="102" y1="120" x2="68" y2="120" stroke="url(#firework-gold)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="61" cy="120" r="5" fill="#FFD54F"/>
+  <circle cx="50" cy="120" r="3" fill="#FFF59D"/>
+
+  <!-- 300 deg -->
+  <line x1="107" y1="108" x2="76" y2="90" stroke="url(#firework-lime)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="69" cy="86" r="4.5" fill="#76FF03"/>
+
+  <!-- 330 deg -->
+  <line x1="115" y1="98" x2="94" y2="61" stroke="url(#firework-pink)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="90" cy="54" r="4.5" fill="#FF4081"/>
+
+  <!-- Inner Sparkle Star Core (Center: 128, 120) -->
+  <path d="M 128 98 Q 128 120 106 120 Q 128 120 128 142 Q 128 120 150 120 Q 128 120 128 98 Z" 
+        fill="#FFF9C4" stroke="#FFB300" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 112 104 Q 128 120 144 104 Q 128 120 144 136 Q 128 120 112 136 Q 128 120 112 104 Z" 
+        fill="#FFD54F" opacity="0.6"/>
+
+  <!-- Glowing White Core -->
+  <circle cx="128" cy="120" r="10" fill="#FFFFFF"/>
+  <circle cx="128" cy="120" r="5" fill="#FFF59D"/>
+</svg>

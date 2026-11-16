@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="butterfly-wing1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6584"/>
+      <stop offset="100%" stop-color="#E0245E"/>
+    </linearGradient>
+    <linearGradient id="butterfly-wing2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A770EF"/>
+      <stop offset="100%" stop-color="#7928CA"/>
+    </linearGradient>
+    <linearGradient id="butterfly-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80E0FF"/>
+      <stop offset="100%" stop-color="#0099FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="55" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Left Upper Wing -->
+  <path d="M120 120 C100 65 35 45 25 80 C15 115 65 145 118 135 Z" fill="url(#butterfly-wing1)" stroke="#800033" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Wing spots -->
+  <circle cx="55" cy="85" r="14" fill="#FFEB3B"/>
+  <circle cx="78" cy="110" r="7" fill="#4DD0E1"/>
+
+  <!-- Right Upper Wing -->
+  <path d="M136 120 C156 65 221 45 231 80 C241 115 191 145 138 135 Z" fill="url(#butterfly-wing1)" stroke="#800033" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Wing spots -->
+  <circle cx="201" cy="85" r="14" fill="#FFEB3B"/>
+  <circle cx="178" cy="110" r="7" fill="#4DD0E1"/>
+
+  <!-- Left Lower Wing -->
+  <path d="M120 135 C95 145 45 155 45 185 C45 210 90 205 120 165 Z" fill="url(#butterfly-wing2)" stroke="#4A0072" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="80" cy="180" r="9" fill="#FFD54F"/>
+
+  <!-- Right Lower Wing -->
+  <path d="M136 135 C161 145 211 155 211 185 C211 210 166 205 136 165 Z" fill="url(#butterfly-wing2)" stroke="#4A0072" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="176" cy="180" r="9" fill="#FFD54F"/>
+
+  <!-- Antennae -->
+  <path d="M124 85 C116 55 96 50 90 60 C86 68 96 74 100 68" fill="none" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M132 85 C140 55 160 50 166 60 C170 68 160 74 156 68" fill="none" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Butterfly Body (Segmented) -->
+  <ellipse cx="128" cy="165" rx="14" ry="38" fill="url(#butterfly-body)" stroke="#004D80" stroke-width="4.5"/>
+  <path d="M116 150 Q128 156 140 150 M116 168 Q128 174 140 168 M118 186 Q128 192 138 186" stroke="#004D80" stroke-width="2.5" fill="none"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="98" r="22" fill="url(#butterfly-body)" stroke="#004D80" stroke-width="4.5"/>
+
+  <!-- Eyes -->
+  <circle cx="120" cy="95" r="5" fill="#2B2B2B"/>
+  <circle cx="121.5" cy="93" r="1.8" fill="#FFFFFF"/>
+  <circle cx="136" cy="95" r="5" fill="#2B2B2B"/>
+  <circle cx="137.5" cy="93" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Smile -->
+  <path d="M124 104 Q128 109 132 104" stroke="#004D80" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="114" cy="102" r="4.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="142" cy="102" r="4.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="up-arrow" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#43A047"/>
+      <stop offset="60%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#A5D6A7"/>
+    </linearGradient>
+    <radialGradient id="up-balloon" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF8A80"/>
+      <stop offset="40%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </radialGradient>
+    <linearGradient id="up-cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Motion rising dash lines -->
+  <path d="M 68 180 L 68 150" stroke="#81C784" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <path d="M 198 160 L 198 126" stroke="#FF8A80" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <path d="M 214 140 L 214 116" stroke="#FF8A80" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>
+
+  <!-- Big Upward Arrow (Left & Center) -->
+  <path d="M 92 28 
+           L 142 84 
+           L 114 84 
+           L 114 212 
+           L 70 212 
+           L 70 84 
+           L 42 84 Z" 
+        fill="url(#up-arrow)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Arrow Highlight -->
+  <path d="M 92 42 L 64 80" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <line x1="78" y1="92" x2="78" y2="204" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Cute Face on Arrow -->
+  <circle cx="82" cy="130" r="4.5" fill="#1B5E20"/>
+  <circle cx="83.5" cy="128.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="102" cy="130" r="4.5" fill="#1B5E20"/>
+  <circle cx="103.5" cy="128.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M 88 138 Q 92 144 96 138" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="76" cy="135" r="3.5" fill="#81C784" opacity="0.7"/>
+  <circle cx="108" cy="135" r="3.5" fill="#81C784" opacity="0.7"/>
+
+  <!-- Flying Red Balloon rising up high (Right) -->
+  <!-- Balloon String (wavy thread) -->
+  <path d="M 174 118 C 172 136 182 152 176 172 C 170 192 178 206 174 220" fill="none" stroke="#78909C" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Balloon Knot -->
+  <polygon points="174,112 168,120 180,120" fill="#B71C1C" stroke="#7F0000" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Balloon Egg/Oval Shape -->
+  <path d="M 174 38 
+           C 198 38 214 56 214 82 
+           C 214 104 192 114 174 114 
+           C 156 114 134 104 134 82 
+           C 134 56 150 38 174 38 Z" 
+        fill="url(#up-balloon)" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Balloon Shine / Gloss Curve -->
+  <path d="M 154 54 C 146 64 146 78 150 88" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="152" cy="54" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Little Cloud at bottom right -->
+  <path d="M 134 222 C 134 212 142 206 152 208 C 156 198 168 194 178 198 C 186 194 198 198 200 208 C 208 210 214 216 214 222 Z" fill="url(#up-cloud)" stroke="#90A4AE" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Sparkles -->
+  <path d="M 124 16 L 126 20 L 130 22 L 126 24 L 124 28 L 122 24 L 118 22 L 122 20 Z" fill="#FFD54F"/>
+</svg>

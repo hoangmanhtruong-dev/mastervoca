@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="toilet-ceramic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="toilet-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="100%" stop-color="#00B0FF"/>
+    </linearGradient>
+    <linearGradient id="toilet-tank" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="40%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Toilet Pedestal Base -->
+  <path d="M 96 176 L 86 218 C 86 224 170 224 170 218 L 160 176 Z" fill="url(#toilet-ceramic)" stroke="#546E7A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Base Plinth -->
+  <ellipse cx="128" cy="218" rx="44" ry="9" fill="url(#toilet-ceramic)" stroke="#546E7A" stroke-width="4"/>
+
+  <!-- Water Tank (Back) -->
+  <rect x="68" y="34" width="120" height="92" rx="14" fill="url(#toilet-tank)" stroke="#546E7A" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Tank Lid Top -->
+  <rect x="62" y="24" width="132" height="18" rx="8" fill="url(#toilet-ceramic)" stroke="#546E7A" stroke-width="5"/>
+
+  <!-- Chrome Flush Handle (Left Side of Tank) -->
+  <circle cx="56" cy="46" r="6" fill="#90A4AE" stroke="#455A64" stroke-width="2"/>
+  <rect x="42" y="44" width="14" height="6" rx="2.5" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/>
+
+  <!-- Toilet Bowl Body -->
+  <path d="M 68 132 C 68 196 90 204 128 204 C 166 204 188 196 188 132 Z" fill="url(#toilet-ceramic)" stroke="#546E7A" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Toilet Open Lid (Upright resting against tank) -->
+  <ellipse cx="128" cy="82" rx="46" ry="46" fill="url(#toilet-ceramic)" stroke="#546E7A" stroke-width="5"/>
+  <ellipse cx="128" cy="82" rx="36" ry="36" fill="#ECEFF1" stroke="#90A4AE" stroke-width="2"/>
+
+  <!-- Toilet Seat Ring -->
+  <ellipse cx="128" cy="144" rx="58" ry="24" fill="url(#toilet-ceramic)" stroke="#546E7A" stroke-width="6"/>
+
+  <!-- Inner Bowl Water Opening -->
+  <ellipse cx="128" cy="146" rx="38" ry="15" fill="url(#toilet-water)" stroke="#0288D1" stroke-width="3"/>
+  <ellipse cx="128" cy="148" rx="26" ry="8" fill="#E1F5FE" opacity="0.6"/>
+
+  <!-- Clean Sparkles -->
+  <polygon points="196,96 198,102 204,102 199,106 201,112 196,108 191,112 193,106 188,102 194,102" fill="#FFF59D"/>
+  <polygon points="62,156 64,161 70,161 65,165 67,171 62,167 57,171 59,165 54,161 60,161" fill="#FFF59D"/>
+</svg>

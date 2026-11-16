@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="five-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+    <linearGradient id="five-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="five-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="100%" stop-color="#FF7F50"/>
+    </linearGradient>
+    <linearGradient id="five-b3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <linearGradient id="five-b4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="five-b5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="78" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 5 -->
+  <path d="M 160 46 L 102 46 L 94 94 C 102 88, 124 86, 144 88 C 166 90, 168 116, 168 126 C 168 158, 114 164, 92 148" fill="none" stroke="#4834D4" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 160 46 L 102 46 L 94 94 C 102 88, 124 86, 144 88 C 166 90, 168 116, 168 126 C 168 158, 114 164, 92 148" fill="none" stroke="url(#five-g1)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="106" y1="46" x2="152" y2="46" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 116 152 C 132 154, 156 148, 156 128" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 5 Balls -->
+  <circle cx="54" cy="202" r="11" fill="url(#five-b1)" stroke="#B71540" stroke-width="2.5"/>
+  <circle cx="51" cy="199" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="91" cy="202" r="11" fill="url(#five-b2)" stroke="#C0392B" stroke-width="2.5"/>
+  <circle cx="88" cy="199" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="128" cy="202" r="11" fill="url(#five-b3)" stroke="#D35400" stroke-width="2.5"/>
+  <circle cx="125" cy="199" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="165" cy="202" r="11" fill="url(#five-b4)" stroke="#007965" stroke-width="2.5"/>
+  <circle cx="162" cy="199" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="202" cy="202" r="11" fill="url(#five-b5)" stroke="#085A9B" stroke-width="2.5"/>
+  <circle cx="199" cy="199" r="3" fill="#FFFFFF" opacity="0.75"/>
+</svg>

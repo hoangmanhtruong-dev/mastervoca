@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="clap-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="clap-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="clap-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="clap-shorts" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under child -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Shorts & Shoes -->
+  <path d="M 104 182 L 98 216 L 122 216 L 128 196 L 134 216 L 158 216 L 152 182 Z" fill="url(#clap-shorts)" stroke="#085A9B" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="220" rx="14" ry="6" fill="#D63031"/>
+  <ellipse cx="146" cy="220" rx="14" ry="6" fill="#D63031"/>
+
+  <!-- Torso / Shirt -->
+  <path d="M 98 138 L 94 186 L 162 186 L 158 138 Z" fill="url(#clap-shirt)" stroke="#00796B" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Arms brought together in front clapping -->
+  <!-- Left Arm -->
+  <path d="M 98 144 C 94 164, 110 166, 122 156" fill="none" stroke="url(#clap-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 144 C 94 164, 110 166, 122 156" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Right Arm -->
+  <path d="M 158 144 C 162 164, 146 166, 134 156" fill="none" stroke="url(#clap-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 144 C 162 164, 146 166, 134 156" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Hands clapping together flat palm to palm -->
+  <!-- Left hand -->
+  <ellipse cx="123" cy="154" rx="8" ry="11" transform="rotate(-15 123 154)" fill="url(#clap-skin)" stroke="#8C5332" stroke-width="4"/>
+  <!-- Right hand -->
+  <ellipse cx="133" cy="154" rx="8" ry="11" transform="rotate(15 133 154)" fill="url(#clap-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Clapping Impact / Star Sparks around hands -->
+  <!-- Central star burst -->
+  <polygon points="128,136 131,142 137,142 132,146 134,152 128,148 122,152 124,146 119,142 125,142" fill="#F1C40F"/>
+  <!-- Clapping sound burst lines -->
+  <path d="M 116 138 L 108 130" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 140 138 L 148 130" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 112 154 L 102 156" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 144 154 L 154 156" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 128 166 L 128 174" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="120" y="124" width="16" height="16" rx="4" fill="url(#clap-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="92" r="38" fill="url(#clap-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 90 90 C 90 54, 110 48, 128 48 C 146 48, 166 54, 166 90 C 160 72, 144 70, 128 70 C 112 70, 96 72, 90 90 Z" fill="url(#clap-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 116 48 C 120 38, 128 38, 132 48" fill="url(#clap-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="94" r="7" fill="url(#clap-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="94" r="7" fill="url(#clap-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cheerful eyes looking at hands with joy -->
+  <circle cx="118" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="119.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="138" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="139.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="104" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Big Proud Happy Grin -->
+  <path d="M 116 104 C 118 118, 138 118, 140 104 Z" fill="#D63031" stroke="#8C5332" stroke-width="2.5"/>
+  <path d="M 120 106 L 136 106" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

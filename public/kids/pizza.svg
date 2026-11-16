@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pizza-crust" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="50%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="pizza-cheese" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="40%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="pizza-pepperoni" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF5350"/>
+      <stop offset="50%" stop-color="#D32F2F"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Thick Fluffy Pizza Crust (Arched top) -->
+  <path d="M46 64 C86 46 170 46 210 64 C216 75 212 90 200 92 C165 78 91 78 56 92 C44 90 40 75 46 64 Z" fill="url(#pizza-crust)" stroke="#5D4037" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Pizza Slice Body (Cheese triangle pointing down) -->
+  <path d="M54 84 C95 72 161 72 202 84 L138 222 C135 228 121 228 118 222 Z" fill="url(#pizza-cheese)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cheese Drips / Melt at Crust Edge -->
+  <path d="M68 84 Q74 96 80 84 Q92 102 104 84 Q128 106 148 84 Q162 98 174 84 Q186 98 194 84" fill="#FFD54F" stroke="#BF360C" stroke-width="3"/>
+
+  <!-- Pepperoni Slices -->
+  <!-- Pepperoni 1 (Top Left) -->
+  <circle cx="88" cy="112" r="16" fill="url(#pizza-pepperoni)" stroke="#880E4F" stroke-width="3"/>
+  <circle cx="84" cy="108" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="92" cy="116" r="1.5" fill="#880E4F"/>
+  <circle cx="83" cy="115" r="1.5" fill="#880E4F"/>
+
+  <!-- Pepperoni 2 (Top Right) -->
+  <circle cx="168" cy="112" r="16" fill="url(#pizza-pepperoni)" stroke="#880E4F" stroke-width="3"/>
+  <circle cx="164" cy="108" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="172" cy="116" r="1.5" fill="#880E4F"/>
+  <circle cx="163" cy="115" r="1.5" fill="#880E4F"/>
+
+  <!-- Pepperoni 3 (Center) -->
+  <circle cx="128" cy="152" r="18" fill="url(#pizza-pepperoni)" stroke="#880E4F" stroke-width="3"/>
+  <circle cx="123" cy="147" r="2" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="132" cy="156" r="2" fill="#880E4F"/>
+  <circle cx="122" cy="155" r="2" fill="#880E4F"/>
+
+  <!-- Bell Pepper Bits (Green strips) -->
+  <rect x="116" y="105" width="14" height="6" rx="3" transform="rotate(35 116 105)" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="146" y="136" width="14" height="6" rx="3" transform="rotate(-40 146 136)" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="96" y="140" width="14" height="6" rx="3" transform="rotate(20 96 140)" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+
+  <!-- Cute Face on Tip of Pizza -->
+  <circle cx="118" cy="190" r="4" fill="#3E2723"/>
+  <circle cx="119" cy="188.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="138" cy="190" r="4" fill="#3E2723"/>
+  <circle cx="139" cy="188.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M125 196 Q128 200 131 196" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="110" cy="194" rx="4.5" ry="3" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="146" cy="194" rx="4.5" ry="3" fill="#FF8A80" opacity="0.6"/>
+</svg>

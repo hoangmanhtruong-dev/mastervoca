@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="astronaut-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="astronaut-visor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="astronaut-chest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFE6E9"/>
+      <stop offset="100%" stop-color="#B2BEC3"/>
+    </linearGradient>
+    <linearGradient id="astronaut-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under astronaut -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Cosmic sparkles / stars floating around -->
+  <polygon points="42,54 46,62 54,62 48,68 50,76 42,72 34,76 36,68 30,62 38,62" fill="#F1C40F"/>
+  <polygon points="214,48 218,56 226,56 220,62 222,70 214,66 206,70 208,62 202,56 210,56" fill="#F1C40F"/>
+  <circle cx="218" cy="116" r="4.5" fill="#FFA726"/>
+  <circle cx="36" cy="118" r="4.5" fill="#FFA726"/>
+
+  <!-- Space Backpack / Life Support (Behind shoulders) -->
+  <rect x="76" y="128" width="104" height="68" rx="14" fill="#CBD5E1" stroke="#64748B" stroke-width="6"/>
+
+  <!-- Chunky Space Boots & Legs -->
+  <path d="M 104 180 L 98 216 L 122 216 L 128 196 L 134 216 L 158 216 L 152 180 Z" fill="url(#astronaut-suit)" stroke="#94A3B8" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="108" cy="220" rx="16" ry="8" fill="#64748B" stroke="#334155" stroke-width="4"/>
+  <ellipse cx="148" cy="220" rx="16" ry="8" fill="#64748B" stroke="#334155" stroke-width="4"/>
+
+  <!-- Spacesuit Torso -->
+  <path d="M 92 136 L 86 186 L 170 186 L 164 136 Z" fill="url(#astronaut-suit)" stroke="#94A3B8" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Chest Control Box -->
+  <rect x="110" y="146" width="36" height="26" rx="4" fill="url(#astronaut-chest)" stroke="#64748B" stroke-width="3"/>
+  <circle cx="118" cy="154" r="3" fill="#E74C3C"/>
+  <circle cx="128" cy="154" r="3" fill="#2ECC71"/>
+  <circle cx="138" cy="154" r="3" fill="#3498DB"/>
+  <line x1="116" y1="164" x2="138" y2="164" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Left Space Arm (Waving in zero-gravity) -->
+  <path d="M 92 142 C 74 148, 62 134, 60 118" fill="none" stroke="url(#astronaut-suit)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 92 142 C 74 148, 62 134, 60 118" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Space Glove -->
+  <circle cx="58" cy="114" r="9" fill="#CBD5E1" stroke="#64748B" stroke-width="4"/>
+
+  <!-- Right Space Arm (Resting) -->
+  <path d="M 164 142 C 182 148, 192 164, 186 178" fill="none" stroke="url(#astronaut-suit)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 164 142 C 182 148, 192 164, 186 178" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Space Glove -->
+  <circle cx="184" cy="180" r="9" fill="#CBD5E1" stroke="#64748B" stroke-width="4"/>
+
+  <!-- Neck Helmet Ring / Collar -->
+  <rect x="106" y="124" width="44" height="14" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="4"/>
+
+  <!-- Big Round Spacesuit Helmet -->
+  <circle cx="128" cy="80" r="50" fill="url(#astronaut-suit)" stroke="#94A3B8" stroke-width="7"/>
+
+  <!-- Glossy Helmet Visor (Big oval) -->
+  <ellipse cx="128" cy="80" rx="38" ry="30" fill="url(#astronaut-visor)" stroke="#0652DD" stroke-width="4"/>
+  <!-- Visor Curved Glass Shine Highlight -->
+  <path d="M 102 62 C 114 56, 142 56, 154 62" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 100 70 C 108 66, 120 66, 126 68" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Cute Child Face visible through transparent tinted visor -->
+  <circle cx="114" cy="80" r="4.5" fill="#2D3436"/>
+  <circle cx="115.5" cy="78.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="80" r="4.5" fill="#2D3436"/>
+  <circle cx="143.5" cy="78.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="106" cy="88" r="6" fill="#FF7675" opacity="0.6"/>
+  <circle cx="150" cy="88" r="6" fill="#FF7675" opacity="0.6"/>
+  <path d="M 122 88 C 126 94, 130 94, 134 88" fill="none" stroke="#2D3436" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Helmet side communication ear nodes -->
+  <circle cx="78" cy="80" r="8" fill="#CBD5E1" stroke="#64748B" stroke-width="3"/>
+  <circle cx="178" cy="80" r="8" fill="#CBD5E1" stroke="#64748B" stroke-width="3"/>
+  <!-- Helmet antenna on side -->
+  <line x1="178" y1="74" x2="190" y2="52" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="192" cy="50" r="4" fill="#E74C3C"/>
+</svg>

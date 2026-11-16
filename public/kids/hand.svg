@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hand-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="58" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Motion wave lines -->
+  <path d="M 32 78 C 24 96, 24 116, 32 134" fill="none" stroke="#74B9FF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 224 50 C 234 68, 234 88, 224 106" fill="none" stroke="#74B9FF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Hand Outline & Fill -->
+  <path d="
+    M 104 216 
+    L 104 168 
+    C 96 160, 68 152, 54 136 
+    C 42 122, 46 102, 62 98 
+    C 76 94, 88 108, 96 122 
+    L 96 66 
+    C 96 50, 114 50, 114 66 
+    L 114 116 L 118 46 
+    C 118 30, 138 30, 138 46 
+    L 138 116 L 142 56 
+    C 142 40, 162 40, 162 56 
+    L 162 122 L 166 84 
+    C 166 68, 186 68, 186 84 
+    L 186 142 
+    C 186 178, 164 196, 152 216 
+    Z" 
+    fill="url(#hand-skin)" stroke="#8C5332" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Palm Creases -->
+  <path d="M 94 146 C 114 154, 142 148, 162 134" fill="none" stroke="#EAA684" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 108 174 C 124 182, 146 178, 158 166" fill="none" stroke="#EAA684" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 92 126 C 96 148, 102 174, 108 194" fill="none" stroke="#EAA684" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Soft Palm Highlight -->
+  <ellipse cx="132" cy="154" rx="22" ry="16" fill="#FFFFFF" opacity="0.25"/>
+</svg>

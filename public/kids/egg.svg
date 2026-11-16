@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="egg-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#FFCC80"/>
+    </linearGradient>
+    <linearGradient id="egg-yolk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="40%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Whole Standing Egg (Back Left) -->
+  <path d="M100 52 C70 85 58 135 62 175 C68 212 96 224 116 224 C140 224 162 205 160 165 C158 122 135 52 100 52 Z" fill="url(#egg-shell)" stroke="#8D6E63" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Highlight on whole egg -->
+  <path d="M82 85 C75 110 74 140 80 168" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="88" cy="74" r="4.5" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Fried Egg Sunny-Side-Up (Front Right) -->
+  <!-- Wavy Egg White -->
+  <path d="M110 185 C95 170 115 145 135 140 C155 135 178 128 198 142 C218 156 226 178 215 198 C204 218 178 228 152 226 C126 224 116 210 110 185 Z" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Round Yellow Yolk -->
+  <circle cx="168" cy="180" r="28" fill="url(#egg-yolk)" stroke="#E65100" stroke-width="4"/>
+  <!-- Yolk Highlight -->
+  <path d="M152 170 C150 178 154 190 162 196" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <circle cx="158" cy="165" r="3.5" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Cute Face on Fried Yolk -->
+  <circle cx="165" cy="182" r="3.5" fill="#3E2723"/>
+  <circle cx="166" cy="180.5" r="1" fill="#FFFFFF"/>
+  <circle cx="182" cy="182" r="3.5" fill="#3E2723"/>
+  <circle cx="183" cy="180.5" r="1" fill="#FFFFFF"/>
+  <path d="M171 187 Q174 191 177 187" stroke="#3E2723" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="158" cy="186" rx="3.5" ry="2.5" fill="#FF5252" opacity="0.45"/>
+  <ellipse cx="188" cy="186" rx="3.5" ry="2.5" fill="#FF5252" opacity="0.45"/>
+</svg>

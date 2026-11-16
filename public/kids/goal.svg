@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="goal-post" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="goal-grass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <radialGradient id="goal-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Shadows -->
+  <ellipse cx="128" cy="228" rx="88" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Grass Ground Stripe -->
+  <rect x="24" y="214" width="208" height="16" rx="8" fill="url(#goal-grass)"/>
+  <ellipse cx="128" cy="214" rx="100" ry="8" fill="#4CAF50"/>
+
+  <!-- Back Frame & Net (Perspective) -->
+  <!-- Back ground bar -->
+  <line x1="72" y1="194" x2="184" y2="194" stroke="#B0BEC5" stroke-width="4" stroke-linecap="round"/>
+  <!-- Top back bar -->
+  <line x1="72" y1="104" x2="184" y2="104" stroke="#B0BEC5" stroke-width="4" stroke-linecap="round"/>
+  <!-- Side depth bars -->
+  <line x1="48" y1="74" x2="72" y2="104" stroke="#90A4AE" stroke-width="4"/>
+  <line x1="208" y1="74" x2="184" y2="104" stroke="#90A4AE" stroke-width="4"/>
+  <line x1="48" y1="216" x2="72" y2="194" stroke="#90A4AE" stroke-width="4"/>
+  <line x1="208" y1="216" x2="184" y2="194" stroke="#90A4AE" stroke-width="4"/>
+  <line x1="72" y1="104" x2="72" y2="194" stroke="#B0BEC5" stroke-width="3"/>
+  <line x1="184" y1="104" x2="184" y2="194" stroke="#B0BEC5" stroke-width="3"/>
+
+  <!-- Net Mesh (Back Wall Grid) -->
+  <g stroke="#B0BEC5" stroke-width="1.8" opacity="0.6">
+    <!-- Horizontal net lines -->
+    <line x1="72" y1="122" x2="184" y2="122"/>
+    <line x1="72" y1="140" x2="184" y2="140"/>
+    <line x1="72" y1="158" x2="184" y2="158"/>
+    <line x1="72" y1="176" x2="184" y2="176"/>
+    <!-- Vertical net lines -->
+    <line x1="90" y1="104" x2="90" y2="194"/>
+    <line x1="108" y1="104" x2="108" y2="194"/>
+    <line x1="128" y1="104" x2="128" y2="194"/>
+    <line x1="148" y1="104" x2="148" y2="194"/>
+    <line x1="166" y1="104" x2="166" y2="194"/>
+  </g>
+
+  <!-- Side Net Mesh (Left & Right slanted) -->
+  <g stroke="#CFD8DC" stroke-width="1.8" opacity="0.5">
+    <line x1="48" y1="110" x2="72" y2="126"/>
+    <line x1="48" y1="146" x2="72" y2="154"/>
+    <line x1="48" y1="182" x2="72" y2="178"/>
+    <line x1="208" y1="110" x2="184" y2="126"/>
+    <line x1="208" y1="146" x2="184" y2="154"/>
+    <line x1="208" y1="182" x2="184" y2="178"/>
+  </g>
+
+  <!-- Ball flying into net / Goal Action! -->
+  <!-- Motion trail -->
+  <path d="M 94 176 C 114 168 130 156 146 148" fill="none" stroke="#FFA726" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+  <!-- Soccer Ball -->
+  <g transform="translate(152, 142)">
+    <circle cx="0" cy="0" r="24" fill="url(#goal-ball)" stroke="#263238" stroke-width="4"/>
+    <!-- Center pentagon -->
+    <polygon points="0,-7 7,-2 4,6 -4,6 -7,-2" fill="#263238"/>
+    <!-- Seam lines -->
+    <line x1="0" y1="-7" x2="0" y2="-18" stroke="#263238" stroke-width="2.5"/>
+    <line x1="7" y1="-2" x2="16" y2="-6" stroke="#263238" stroke-width="2.5"/>
+    <line x1="4" y1="6" x2="12" y2="15" stroke="#263238" stroke-width="2.5"/>
+    <line x1="-4" y1="6" x2="-12" y2="15" stroke="#263238" stroke-width="2.5"/>
+    <line x1="-7" y1="-2" x2="-16" y2="-6" stroke="#263238" stroke-width="2.5"/>
+  </g>
+
+  <!-- Front Goal Posts (Thick White with Dark Border) -->
+  <!-- Left Post -->
+  <rect x="42" y="68" width="12" height="150" rx="5" fill="url(#goal-post)" stroke="#37474F" stroke-width="4.5"/>
+  <!-- Right Post -->
+  <rect x="202" y="68" width="12" height="150" rx="5" fill="url(#goal-post)" stroke="#37474F" stroke-width="4.5"/>
+  <!-- Crossbar -->
+  <rect x="40" y="64" width="176" height="12" rx="5" fill="url(#goal-post)" stroke="#37474F" stroke-width="4.5"/>
+
+  <!-- Post Corner Brackets / Highlights -->
+  <circle cx="48" cy="70" r="3" fill="#B0BEC5"/>
+  <circle cx="208" cy="70" r="3" fill="#B0BEC5"/>
+
+  <!-- Sparkles -->
+  <path d="M 186 112 L 188 116 L 192 118 L 188 120 L 186 124 L 184 120 L 180 118 L 184 116 Z" fill="#FFD54F"/>
+  <path d="M 124 120 L 126 124 L 130 126 L 126 128 L 124 132 L 122 128 L 118 126 L 122 124 Z" fill="#FFD54F"/>
+</svg>

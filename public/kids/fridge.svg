@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fridge-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="40%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+    <linearGradient id="fridge-metal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="fridge-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90A4AE"/>
+      <stop offset="100%" stop-color="#546E7A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="78" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Feet of Fridge -->
+  <rect x="66" y="214" width="16" height="8" rx="3" fill="#37474F"/>
+  <rect x="174" y="214" width="16" height="8" rx="3" fill="#37474F"/>
+
+  <!-- Refrigerator Main Outer Casing -->
+  <rect x="54" y="28" width="148" height="188" rx="16" fill="url(#fridge-body)" stroke="#0277BD" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top Door (Freezer) -->
+  <rect x="62" y="36" width="132" height="58" rx="10" fill="url(#fridge-metal)" stroke="#0277BD" stroke-width="4.5"/>
+  <!-- Freezer Door Handle (Vertical bar on left) -->
+  <rect x="68" y="52" width="8" height="28" rx="4" fill="url(#fridge-handle)" stroke="#37474F" stroke-width="2"/>
+
+  <!-- Freezer Magnet: Cute Ice Crystal / Snowflake -->
+  <circle cx="156" cy="62" r="10" fill="#E1F5FE" stroke="#0288D1" stroke-width="2"/>
+  <line x1="156" y1="55" x2="156" y2="69" stroke="#0288D1" stroke-width="2"/>
+  <line x1="149" y1="62" x2="163" y2="62" stroke="#0288D1" stroke-width="2"/>
+
+  <!-- Horizontal Separation Gap between Doors -->
+  <line x1="56" y1="98" x2="200" y2="98" stroke="#0277BD" stroke-width="5"/>
+
+  <!-- Bottom Door (Main Refrigerator) -->
+  <rect x="62" y="104" width="132" height="104" rx="10" fill="url(#fridge-metal)" stroke="#0277BD" stroke-width="4.5"/>
+  <!-- Main Door Handle (Vertical bar on left) -->
+  <rect x="68" y="118" width="8" height="50" rx="4" fill="url(#fridge-handle)" stroke="#37474F" stroke-width="2"/>
+
+  <!-- Cute Colorful Magnets on Main Door -->
+  <!-- Red Apple Magnet -->
+  <circle cx="152" cy="126" r="9" fill="#FF5252" stroke="#C62828" stroke-width="1.5"/>
+  <path d="M 152 117 Q 155 113 158 114" stroke="#4CAF50" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Yellow Star Magnet -->
+  <polygon points="124,136 126,141 131,141 127,144 129,149 124,146 119,149 121,144 117,141 122,141" fill="#FFD54F" stroke="#FFA000" stroke-width="1.5"/>
+
+  <!-- Small Notepad / Memo Magnet -->
+  <rect x="138" y="152" width="28" height="34" rx="3" fill="#FFF9C4" stroke="#FBC02D" stroke-width="2"/>
+  <circle cx="152" cy="156" r="3" fill="#FF5252"/>
+  <line x1="144" y1="164" x2="160" y2="164" stroke="#B0BEC5" stroke-width="2" stroke-linecap="round"/>
+  <line x1="144" y1="171" x2="158" y2="171" stroke="#B0BEC5" stroke-width="2" stroke-linecap="round"/>
+  <line x1="144" y1="178" x2="154" y2="178" stroke="#B0BEC5" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Side / Edge Specular Highlight -->
+  <path d="M 186 42 L 186 88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 186 112 L 186 198" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

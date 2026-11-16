@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="belt-strap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A76843"/>
+      <stop offset="100%" stop-color="#733D1E"/>
+    </linearGradient>
+    <linearGradient id="belt-strap-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#753C1B"/>
+      <stop offset="100%" stop-color="#552B13"/>
+    </linearGradient>
+    <linearGradient id="belt-buckle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="224" rx="80" ry="14" fill="#000" opacity="0.12"/>
+
+  <!-- Back coil of belt -->
+  <path d="M 68 150 C 68 85, 188 85, 188 150 C 188 175, 165 195, 130 195 C 105 195, 80 180, 75 160" fill="none" stroke="url(#belt-strap-inner)" stroke-width="32" stroke-linecap="round"/>
+  <path d="M 68 150 C 68 85, 188 85, 188 150 C 188 175, 165 195, 130 195 C 105 195, 80 180, 75 160" fill="none" stroke="#552B13" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Main front belt strap -->
+  <path d="M 50 155 C 50 205, 185 215, 205 155 C 215 125, 195 105, 155 105" fill="none" stroke="url(#belt-strap)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 50 155 C 50 205, 185 215, 205 155 C 215 125, 195 105, 155 105" fill="none" stroke="#5B2E15" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Belt holes -->
+  <circle cx="160" cy="186" r="4.5" fill="#42210E"/>
+  <circle cx="135" cy="195" r="4.5" fill="#42210E"/>
+  <circle cx="110" cy="192" r="4.5" fill="#42210E"/>
+  <circle cx="85" cy="178" r="4.5" fill="#42210E"/>
+
+  <!-- Belt tip end -->
+  <path d="M 160 105 L 140 105 C 132 105, 126 112, 128 120 C 130 128, 138 134, 146 134 L 160 134 Z" fill="#915632" stroke="#5B2E15" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Belt keeper loop -->
+  <rect x="98" y="128" width="16" height="46" rx="6" fill="#884C27" stroke="#552B13" stroke-width="6"/>
+
+  <!-- Golden Buckle -->
+  <rect x="42" y="123" width="56" height="56" rx="14" fill="url(#belt-buckle)" stroke="#C67D0A" stroke-width="7"/>
+  <rect x="56" y="137" width="28" height="28" rx="7" fill="#8B522F" stroke="#C67D0A" stroke-width="5"/>
+  <!-- Buckle prong -->
+  <rect x="66" y="133" width="8" height="36" rx="4" fill="#FFE082" stroke="#B26A00" stroke-width="4"/>
+  <!-- Buckle shine -->
+  <path d="M 48 132 Q 54 128 65 128" fill="none" stroke="#FFF9C4" stroke-width="4" stroke-linecap="round"/>
+</svg>

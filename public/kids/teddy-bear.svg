@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="teddy-bear-bear-fur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA8B5C"/>
+      <stop offset="100%" stop-color="#835327"/>
+    </linearGradient>
+    <linearGradient id="teddy-bear-bear-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3DFCA"/>
+      <stop offset="100%" stop-color="#E2C2A4"/>
+    </linearGradient>
+    <linearGradient id="teddy-bear-bear-snout" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBEBDC"/>
+      <stop offset="100%" stop-color="#E5C7A9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Left Ear -->
+  <circle cx="78" cy="56" r="22" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="6"/>
+  <circle cx="78" cy="56" r="12" fill="url(#teddy-bear-bear-light)"/>
+
+  <!-- Right Ear -->
+  <circle cx="178" cy="56" r="22" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="6"/>
+  <circle cx="178" cy="56" r="12" fill="url(#teddy-bear-bear-light)"/>
+
+  <!-- Bear Body (Tummy) -->
+  <ellipse cx="128" cy="156" rx="54" ry="48" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="7"/>
+
+  <!-- Lighter Belly Patch -->
+  <ellipse cx="128" cy="160" rx="34" ry="30" fill="url(#teddy-bear-bear-light)"/>
+
+  <!-- Left Arm / Paw -->
+  <ellipse cx="70" cy="144" rx="18" ry="24" transform="rotate(30 70 144)" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="6"/>
+
+  <!-- Right Arm / Paw -->
+  <ellipse cx="186" cy="144" rx="18" ry="24" transform="rotate(-30 186 144)" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="6"/>
+
+  <!-- Left Foot / Seated Paw -->
+  <ellipse cx="80" cy="202" rx="26" ry="20" transform="rotate(-10 80 202)" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="6"/>
+  <ellipse cx="80" cy="202" rx="16" ry="12" transform="rotate(-10 80 202)" fill="url(#teddy-bear-bear-light)"/>
+  <!-- Paw Pads (Toe dots) -->
+  <circle cx="68" cy="190" r="3" fill="#D7A982"/>
+  <circle cx="78" cy="187" r="3" fill="#D7A982"/>
+  <circle cx="89" cy="189" r="3" fill="#D7A982"/>
+
+  <!-- Right Foot / Seated Paw -->
+  <ellipse cx="176" cy="202" rx="26" ry="20" transform="rotate(10 176 202)" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="6"/>
+  <ellipse cx="176" cy="202" rx="16" ry="12" transform="rotate(10 176 202)" fill="url(#teddy-bear-bear-light)"/>
+  <!-- Paw Pads (Toe dots) -->
+  <circle cx="167" cy="189" r="3" fill="#D7A982"/>
+  <circle cx="178" cy="187" r="3" fill="#D7A982"/>
+  <circle cx="188" cy="190" r="3" fill="#D7A982"/>
+
+  <!-- Bear Head -->
+  <circle cx="128" cy="98" r="48" fill="url(#teddy-bear-bear-fur)" stroke="#5B3314" stroke-width="7"/>
+
+  <!-- Snout Area -->
+  <ellipse cx="128" cy="108" rx="22" ry="17" fill="url(#teddy-bear-bear-snout)" stroke="#5B3314" stroke-width="4"/>
+
+  <!-- Nose -->
+  <path d="M 121 99 Q 128 95 135 99 Q 128 108 121 99 Z" fill="#3E2723"/>
+
+  <!-- Mouth Inverted Y -->
+  <line x1="128" y1="105" x2="128" y2="114" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 120 114 Q 128 120 136 114" fill="none" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="108" cy="88" r="6.5" fill="#212121"/>
+  <circle cx="110" cy="86" r="2.2" fill="#FFFFFF"/>
+
+  <circle cx="148" cy="88" r="6.5" fill="#212121"/>
+  <circle cx="150" cy="86" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Cute Rosy Cheeks -->
+  <ellipse cx="94" cy="104" rx="8" ry="5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="162" cy="104" rx="8" ry="5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Cute Bowtie at Neck -->
+  <polygon points="120,132 108,124 108,140" fill="#FF5252" stroke="#B71C1C" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="136,132 148,124 148,140" fill="#FF5252" stroke="#B71C1C" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="128" cy="132" r="5" fill="#FF1744"/>
+</svg>

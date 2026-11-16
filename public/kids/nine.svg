@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="nine-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#54A0FF"/>
+      <stop offset="100%" stop-color="#2E86DE"/>
+    </linearGradient>
+    <linearGradient id="nine-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="nine-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="100%" stop-color="#FF7F50"/>
+    </linearGradient>
+    <linearGradient id="nine-b3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <linearGradient id="nine-b4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="nine-b5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2D3"/>
+      <stop offset="100%" stop-color="#01A3A4"/>
+    </linearGradient>
+    <linearGradient id="nine-b6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="nine-b7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+    <linearGradient id="nine-b8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF78CB"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+    <linearGradient id="nine-b9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#E67E22"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="78" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 9 -->
+  <path d="M 126 122 C 102 122, 86 104, 86 82 C 86 58, 106 44, 128 44 C 152 44, 168 62, 168 84 C 168 112, 150 126, 128 126 M 168 82 L 168 122 C 168 150, 148 162, 112 160" fill="none" stroke="#1B4F72" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 126 122 C 102 122, 86 104, 86 82 C 86 58, 106 44, 128 44 C 152 44, 168 62, 168 84 C 168 112, 150 126, 128 126 M 168 82 L 168 122 C 168 150, 148 162, 112 160" fill="none" stroke="url(#nine-g1)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112 52 C 120 48, 144 48, 154 56" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="162" y1="90" x2="162" y2="136" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 9 Balls (5 top, 4 bottom) -->
+  <circle cx="54" cy="190" r="8.5" fill="url(#nine-b1)" stroke="#B71540" stroke-width="2"/>
+  <circle cx="51" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="91" cy="190" r="8.5" fill="url(#nine-b2)" stroke="#C0392B" stroke-width="2"/>
+  <circle cx="88" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="128" cy="190" r="8.5" fill="url(#nine-b3)" stroke="#D35400" stroke-width="2"/>
+  <circle cx="125" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="165" cy="190" r="8.5" fill="url(#nine-b4)" stroke="#007965" stroke-width="2"/>
+  <circle cx="162" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="202" cy="190" r="8.5" fill="url(#nine-b5)" stroke="#006266" stroke-width="2"/>
+  <circle cx="199" cy="187" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+
+  <circle cx="72" cy="213" r="8.5" fill="url(#nine-b6)" stroke="#085A9B" stroke-width="2"/>
+  <circle cx="69" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="109" cy="213" r="8.5" fill="url(#nine-b7)" stroke="#4834D4" stroke-width="2"/>
+  <circle cx="106" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="147" cy="213" r="8.5" fill="url(#nine-b8)" stroke="#AD1457" stroke-width="2"/>
+  <circle cx="144" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="184" cy="213" r="8.5" fill="url(#nine-b9)" stroke="#D35400" stroke-width="2"/>
+  <circle cx="181" cy="210" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

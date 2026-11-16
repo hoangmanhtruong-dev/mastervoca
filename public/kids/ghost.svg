@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ghost-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+    <linearGradient id="ghost-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under floating ghost -->
+  <ellipse cx="128" cy="226" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Ghost Soft Aura / Glow (Light translucent halo) -->
+  <ellipse cx="128" cy="124" rx="84" ry="94" fill="url(#ghost-glow)" opacity="0.35"/>
+
+  <!-- Left Floating Waving Ghost Arm -->
+  <path d="M 68 126 C 42 126 36 94 54 94 C 68 94 76 112 84 126 Z" fill="url(#ghost-body)" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Floating Waving Ghost Arm -->
+  <path d="M 188 126 C 214 126 220 94 202 94 C 188 94 180 112 172 126 Z" fill="url(#ghost-body)" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main Ghost Body (Chubby dome head, flowing downwards into rippling hem) -->
+  <path d="M 60 116 C 60 52 196 52 196 116 C 196 156 200 188 196 202 C 188 212 176 198 166 204 C 154 212 142 198 128 204 C 114 198 102 212 90 204 C 80 198 68 212 60 202 C 56 188 60 156 60 116 Z" fill="url(#ghost-body)" stroke="#78909C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Big Friendly Cute Eyes -->
+  <ellipse cx="106" cy="112" rx="9" ry="12" fill="#212121"/>
+  <circle cx="109" cy="108" r="4" fill="#FFFFFF"/>
+  <circle cx="104" cy="116" r="1.8" fill="#FFFFFF"/>
+
+  <ellipse cx="150" cy="112" rx="9" ry="12" fill="#212121"/>
+  <circle cx="153" cy="108" r="4" fill="#FFFFFF"/>
+  <circle cx="148" cy="116" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Cute Open Happy Mouth -->
+  <path d="M 118 132 C 118 148 138 148 138 132 Z" fill="#D81B60" stroke="#78909C" stroke-width="2.5"/>
+  <ellipse cx="128" cy="142" rx="6" ry="3" fill="#FF80AB"/>
+
+  <!-- Rosy Pink Cheeks -->
+  <circle cx="88" cy="126" r="9" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="168" cy="126" r="9" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Cute Sparkles around friendly ghost -->
+  <polygon points="52,54 54,60 60,60 55,64 57,70 52,66 47,70 49,64 44,60 50,60" fill="#FFF59D"/>
+  <polygon points="204,64 206,69 211,69 207,72 209,77 204,74 199,77 201,72 197,69 202,69" fill="#FFF59D"/>
+</svg>

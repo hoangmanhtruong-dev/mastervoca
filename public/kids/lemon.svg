@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="lemon-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF25C"/>
+      <stop offset="100%" stop-color="#F2B705"/>
+    </linearGradient>
+    <linearGradient id="lemon-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ADB38"/>
+      <stop offset="100%" stop-color="#3D8E10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Citrus Leaves attached to stem -->
+  <!-- Left Leaf -->
+  <path d="M125 58 C95 40 76 50 68 62 C80 78 105 78 125 58 Z" fill="url(#lemon-leaf)" stroke="#225208" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M122 60 Q98 62 72 63" stroke="#225208" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Right Leaf -->
+  <path d="M130 54 C158 35 185 45 190 58 C176 72 150 72 130 54 Z" fill="url(#lemon-leaf)" stroke="#225208" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M132 55 Q158 56 186 58" stroke="#225208" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Stem -->
+  <rect x="124" y="52" width="8" height="18" rx="4" fill="#3D8E10" stroke="#225208" stroke-width="2.5"/>
+
+  <!-- Lemon Body with Characteristic Pointed Ends -->
+  <path d="M128 65 C155 65 190 75 210 105 C225 125 228 135 228 145 C228 152 222 158 215 165 C190 198 155 215 128 215 C101 215 66 198 41 165 C34 158 28 152 28 145 C28 135 31 125 46 105 C66 75 101 65 128 65 Z" fill="url(#lemon-body)" stroke="#B88600" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Subtle Rind Texture Dots -->
+  <circle cx="85" cy="115" r="2" fill="#D49B00" opacity="0.5"/>
+  <circle cx="100" cy="105" r="2.5" fill="#D49B00" opacity="0.5"/>
+  <circle cx="170" cy="115" r="2" fill="#D49B00" opacity="0.5"/>
+  <circle cx="155" cy="105" r="2.5" fill="#D49B00" opacity="0.5"/>
+  <circle cx="80" cy="155" r="2.5" fill="#D49B00" opacity="0.5"/>
+  <circle cx="175" cy="155" r="2.5" fill="#D49B00" opacity="0.5"/>
+  <circle cx="128" cy="188" r="2.5" fill="#D49B00" opacity="0.5"/>
+
+  <!-- Glossy Highlight Curve -->
+  <path d="M78 95 C62 118 64 145 74 165 C68 150 68 126 78 108 C86 94 98 86 110 82 C98 82 86 86 78 95 Z" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="95" cy="92" r="4.5" fill="#FFFFFF" opacity="0.6"/>
+</svg>

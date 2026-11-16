@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cheese-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="60%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="cheese-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="60%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="cheese-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Cheese Wedge: 3D Isometric View -->
+  <!-- Back Arch / Curved Wedge Top -->
+  <path d="M42 152 L172 74 C198 90 220 115 220 145 L88 220 C62 205 45 180 42 152 Z" fill="url(#cheese-top)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Front Curved Thickness / Front Wall -->
+  <path d="M42 152 L42 165 C45 192 65 218 88 232 L88 220 C62 205 45 180 42 152 Z" fill="url(#cheese-front)" stroke="#BF360C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Thickness Wall -->
+  <path d="M88 220 L88 232 L220 157 L220 145 Z" fill="url(#cheese-side)" stroke="#BF360C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Holes on Cheese Top -->
+  <!-- Hole 1 (Large ellipse) -->
+  <ellipse cx="125" cy="132" rx="16" ry="11" fill="#FF8F00"/>
+  <ellipse cx="124" cy="134" rx="14" ry="9" fill="#E65100"/>
+
+  <!-- Hole 2 (Small ellipse) -->
+  <ellipse cx="165" cy="115" rx="11" ry="8" fill="#FF8F00"/>
+  <ellipse cx="164" cy="116" rx="9" ry="6" fill="#E65100"/>
+
+  <!-- Hole 3 (Back left) -->
+  <ellipse cx="88" cy="148" rx="12" ry="8" fill="#FF8F00"/>
+  <ellipse cx="87" cy="149" rx="10" ry="6" fill="#E65100"/>
+
+  <!-- Hole 4 (Back rim edge cut) -->
+  <path d="M110 110 C116 106 126 108 128 114" stroke="#BF360C" stroke-width="3" fill="#FF8F00"/>
+
+  <!-- Holes on Right Side Wall -->
+  <!-- Cutout on bottom right edge -->
+  <ellipse cx="145" cy="202" rx="14" ry="9" fill="#E65100"/>
+  <ellipse cx="188" cy="178" rx="10" ry="6.5" fill="#E65100"/>
+
+  <!-- Cute Face on Top of Cheese -->
+  <circle cx="140" cy="162" r="4.5" fill="#3E2723"/>
+  <circle cx="141.5" cy="160.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="165" cy="148" r="4.5" fill="#3E2723"/>
+  <circle cx="166.5" cy="146.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M150 160 Q155 165 158 158" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="132" cy="166" rx="5" ry="3.5" fill="#FF5252" opacity="0.6"/>
+  <ellipse cx="172" cy="152" rx="5" ry="3.5" fill="#FF5252" opacity="0.6"/>
+
+  <!-- Highlights on Top Edge -->
+  <path d="M48 152 L168 78" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cucumber-cuke-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="50%" stop-color="#388E3C"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <linearGradient id="cucumber-cuke-flesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F8E9"/>
+      <stop offset="70%" stop-color="#DCEDC8"/>
+      <stop offset="100%" stop-color="#AED581"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Main Cucumber Body (Diagonal curve) -->
+  <path d="M60 85 C80 65 140 75 190 120 C215 142 215 175 190 195 C170 210 135 195 100 165 C65 135 45 105 60 85 Z" fill="url(#cucumber-cuke-skin)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Stem at top left -->
+  <path d="M56 82 C50 78 44 80 38 78" stroke="#1B5E20" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cucumber Ribs / Spots on skin -->
+  <g fill="#A5D6A7" opacity="0.7">
+    <circle cx="85" cy="100" r="2.5"/>
+    <circle cx="100" cy="92" r="3"/>
+    <circle cx="125" cy="105" r="3"/>
+    <circle cx="140" cy="120" r="3"/>
+    <circle cx="165" cy="135" r="3"/>
+    <circle cx="180" cy="155" r="2.5"/>
+  </g>
+  <path d="M92 108 Q135 125 175 155" stroke="#A5D6A7" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Cut Cucumber Slice in Front (Right) -->
+  <!-- Outer Dark Skin Ring -->
+  <circle cx="155" cy="172" r="42" fill="url(#cucumber-cuke-skin)" stroke="#1B5E20" stroke-width="5"/>
+  <!-- Light Green Flesh -->
+  <circle cx="155" cy="172" r="35" fill="url(#cucumber-cuke-flesh)"/>
+
+  <!-- Seeds in center of slice -->
+  <g fill="#9CCC65" stroke="#7CB342" stroke-width="1">
+    <ellipse cx="155" cy="158" rx="2" ry="4"/>
+    <ellipse cx="166" cy="164" rx="2" ry="4" transform="rotate(45 166 164)"/>
+    <ellipse cx="168" cy="176" rx="2" ry="4" transform="rotate(90 168 176)"/>
+    <ellipse cx="162" cy="184" rx="2" ry="4" transform="rotate(135 162 184)"/>
+    <ellipse cx="151" cy="184" rx="2" ry="4" transform="rotate(-135 151 184)"/>
+    <ellipse cx="143" cy="176" rx="2" ry="4" transform="rotate(-90 143 176)"/>
+    <ellipse cx="144" cy="164" rx="2" ry="4" transform="rotate(-45 144 164)"/>
+  </g>
+
+  <!-- Cute Face on the Cucumber -->
+  <circle cx="102" cy="122" r="4.5" fill="#FFFFFF"/>
+  <circle cx="102" cy="122" r="3.5" fill="#1B5E20"/>
+  <circle cx="122" cy="134" r="4.5" fill="#FFFFFF"/>
+  <circle cx="122" cy="134" r="3.5" fill="#1B5E20"/>
+  <path d="M108 132 Q114 138 118 134" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="96" cy="130" rx="4.5" ry="3" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="128" cy="142" rx="4.5" ry="3" fill="#FF8A80" opacity="0.6"/>
+</svg>

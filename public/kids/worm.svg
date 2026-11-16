@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="worm-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA8BA"/>
+      <stop offset="100%" stop-color="#E86B85"/>
+    </linearGradient>
+    <linearGradient id="worm-saddle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFBDCB"/>
+      <stop offset="100%" stop-color="#F2859C"/>
+    </linearGradient>
+    <linearGradient id="worm-dirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D5B36"/>
+      <stop offset="100%" stop-color="#5E381A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Earth / Dirt Mound -->
+  <ellipse cx="128" cy="222" rx="72" ry="14" fill="url(#worm-dirt)" stroke="#3E220D" stroke-width="4"/>
+  <circle cx="68" cy="225" r="4.5" fill="#5E381A"/>
+  <circle cx="82" cy="222" r="3" fill="#8D5B36"/>
+  <circle cx="178" cy="224" r="4" fill="#5E381A"/>
+  <circle cx="192" cy="226" r="3" fill="#8D5B36"/>
+
+  <!-- Waving/Wiggling Worm Body -->
+  <!-- Tail segment (left) -->
+  <path d="M52 216 C40 216 35 200 48 190 C62 180 82 195 95 212" stroke="#B83A54" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M52 216 C40 216 35 200 48 190 C62 180 82 195 95 212" stroke="url(#worm-body)" stroke-width="18" stroke-linecap="round" fill="none"/>
+
+  <!-- Middle Wavy Arch -->
+  <path d="M85 210 C95 160 135 155 150 185 C160 205 178 214 195 216" stroke="#B83A54" stroke-width="28" stroke-linecap="round" fill="none"/>
+  <path d="M85 210 C95 160 135 155 150 185 C160 205 178 214 195 216" stroke="url(#worm-body)" stroke-width="20" stroke-linecap="round" fill="none"/>
+
+  <!-- Worm Collar / Saddle (Clitellum) on the arch -->
+  <ellipse cx="118" cy="165" rx="14" ry="12" fill="url(#worm-saddle)" stroke="#B83A54" stroke-width="4"/>
+
+  <!-- Body Segment Rings -->
+  <path d="M56 195 C60 198 62 205 60 210" stroke="#B83A54" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M72 190 C76 195 78 202 75 206" stroke="#B83A54" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M96 172 C102 176 104 182 100 186" stroke="#B83A54" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M136 170 C140 176 140 184 136 190" stroke="#B83A54" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M158 190 C162 196 162 204 158 208" stroke="#B83A54" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Upright Head & Neck (Rising high and cheerful) -->
+  <path d="M142 165 C142 120 162 95 162 75" stroke="#B83A54" stroke-width="32" stroke-linecap="round" fill="none"/>
+  <path d="M142 165 C142 120 162 95 162 75" stroke="url(#worm-body)" stroke-width="24" stroke-linecap="round" fill="none"/>
+
+  <!-- Head -->
+  <circle cx="164" cy="74" r="32" fill="url(#worm-body)" stroke="#B83A54" stroke-width="5"/>
+
+  <!-- Eyes -->
+  <circle cx="156" cy="68" r="6.5" fill="#2B2B2B"/>
+  <circle cx="158" cy="65.5" r="2.4" fill="#FFFFFF"/>
+  <circle cx="178" cy="68" r="6.5" fill="#2B2B2B"/>
+  <circle cx="180" cy="65.5" r="2.4" fill="#FFFFFF"/>
+
+  <!-- Smile -->
+  <path d="M162 82 Q172 90 180 82" stroke="#B83A54" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="146" cy="78" r="6" fill="#FF5277" opacity="0.6"/>
+  <circle cx="190" cy="78" r="6" fill="#FF5277" opacity="0.6"/>
+</svg>

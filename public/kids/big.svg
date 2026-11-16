@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="big-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90CAF9"/>
+      <stop offset="50%" stop-color="#64B5F6"/>
+      <stop offset="100%" stop-color="#1E88E5"/>
+    </linearGradient>
+    <linearGradient id="big-ear-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCDD2"/>
+      <stop offset="100%" stop-color="#EF9A9A"/>
+    </linearGradient>
+    <linearGradient id="big-tusk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow (Huge shadow) -->
+  <ellipse cx="128" cy="228" rx="94" ry="14" fill="#000" opacity="0.12"/>
+
+  <!-- Tiny pebble at bottom right to emphasize huge size -->
+  <ellipse cx="220" cy="225" rx="6" ry="4" fill="#B0BEC5"/>
+
+  <!-- Tail at back -->
+  <path d="M 44 148 C 30 160 30 180 34 192" fill="none" stroke="#1565C0" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="35" cy="193" rx="4" ry="7" fill="#1565C0"/>
+
+  <!-- Back Left Leg -->
+  <rect x="58" y="160" width="34" height="64" rx="14" fill="#1976D2" stroke="#0D47A1" stroke-width="5"/>
+  <path d="M 62 220 A 4 4 0 0 1 70 220 M 72 220 A 4 4 0 0 1 80 220 M 82 220 A 4 4 0 0 1 90 220" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Back Right Leg -->
+  <rect x="150" y="160" width="34" height="64" rx="14" fill="#1976D2" stroke="#0D47A1" stroke-width="5"/>
+  <path d="M 154 220 A 4 4 0 0 1 162 220 M 164 220 A 4 4 0 0 1 172 220 M 174 220 A 4 4 0 0 1 182 220" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Giant Elephant Body & Head (Massive seamless chubby curve) -->
+  <path d="M 52 140 
+           C 40 85 80 46 142 46 
+           C 198 46 226 80 226 136 
+           C 226 182 195 210 148 210 
+           C 85 210 46 186 52 140 Z" 
+        fill="url(#big-body)" stroke="#0D47A1" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Front Left Leg -->
+  <rect x="76" y="164" width="36" height="62" rx="14" fill="url(#big-body)" stroke="#0D47A1" stroke-width="5"/>
+  <!-- Toenails -->
+  <path d="M 80 222 A 4 4 0 0 1 88 222 M 90 222 A 4 4 0 0 1 98 222 M 100 222 A 4 4 0 0 1 108 222" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Front Right Leg -->
+  <rect x="168" y="164" width="36" height="62" rx="14" fill="url(#big-body)" stroke="#0D47A1" stroke-width="5"/>
+  <!-- Toenails -->
+  <path d="M 172 222 A 4 4 0 0 1 180 222 M 182 222 A 4 4 0 0 1 190 222 M 192 222 A 4 4 0 0 1 200 222" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Big Elephant Trunk (curling joyfully upward) -->
+  <path d="M 204 126 
+           C 224 126 238 116 238 96 
+           C 238 74 218 68 206 78 
+           C 214 74 224 78 224 92 
+           C 224 106 210 114 190 116" 
+        fill="none" stroke="url(#big-body)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 204 126 
+           C 224 126 238 116 238 96 
+           C 238 74 218 68 206 78 
+           C 214 74 224 78 224 92 
+           C 224 106 210 114 190 116" 
+        fill="none" stroke="#0D47A1" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Trunk wrinkles -->
+  <line x1="214" y1="110" x2="222" y2="114" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="220" y1="98" x2="228" y2="100" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Tusk (Ivory horn) -->
+  <path d="M 194 136 C 210 140 216 128 214 122 C 206 124 198 128 190 130 Z" fill="url(#big-tusk)" stroke="#B0BEC5" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Big Flappy Ear -->
+  <path d="M 126 70 
+           C 76 60 62 108 68 142 
+           C 74 164 106 172 130 156 
+           C 142 148 144 90 126 70 Z" 
+        fill="url(#big-body)" stroke="#0D47A1" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Inner Ear Pink -->
+  <path d="M 120 84 
+           C 86 76 78 110 82 134 
+           C 86 150 108 156 124 144 
+           C 132 138 134 98 120 84 Z" 
+        fill="url(#big-ear-inner)"/>
+
+  <!-- Eye & Cheek -->
+  <circle cx="178" cy="98" r="7.5" fill="#212121"/>
+  <circle cx="180.5" cy="95.5" r="2.5" fill="#FFFFFF"/>
+  <ellipse cx="184" cy="116" rx="8" ry="6" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Cute smile -->
+  <path d="M 186 122 Q 194 126 198 120" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Sparkle star top left -->
+  <path d="M 44 48 L 47 54 L 53 56 L 47 58 L 44 64 L 41 58 L 35 56 L 41 54 Z" fill="#FFD54F"/>
+</svg>

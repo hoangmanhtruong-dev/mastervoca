@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pumpkin-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="45%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="pumpkin-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="75" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Curly Tendril / Vine behind -->
+  <path d="M128 85 Q152 75 160 55 Q168 35 152 35 Q140 45 150 60" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Stem at top -->
+  <path d="M122 88 C120 60 115 45 106 38 C116 38 132 50 134 88 Z" fill="url(#pumpkin-stem)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Pumpkin Lobes (Back / Outer) -->
+  <ellipse cx="68" cy="158" rx="36" ry="54" fill="url(#pumpkin-orange)" stroke="#BF360C" stroke-width="6"/>
+  <ellipse cx="188" cy="158" rx="36" ry="54" fill="url(#pumpkin-orange)" stroke="#BF360C" stroke-width="6"/>
+
+  <!-- Pumpkin Lobes (Mid) -->
+  <ellipse cx="98" cy="158" rx="36" ry="58" fill="url(#pumpkin-orange)" stroke="#BF360C" stroke-width="6"/>
+  <ellipse cx="158" cy="158" rx="36" ry="58" fill="url(#pumpkin-orange)" stroke="#BF360C" stroke-width="6"/>
+
+  <!-- Center Lobe (Front) -->
+  <ellipse cx="128" cy="160" rx="36" ry="60" fill="url(#pumpkin-orange)" stroke="#BF360C" stroke-width="6"/>
+
+  <!-- Highlights on center & left lobes -->
+  <path d="M72 130 C66 145 66 168 72 185" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M118 120 C114 135 114 155 116 168" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <circle cx="82" cy="120" r="4.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="92" cy="172" rx="8" ry="5.5" fill="#FF5252" opacity="0.4"/>
+  <ellipse cx="164" cy="172" rx="8" ry="5.5" fill="#FF5252" opacity="0.4"/>
+
+  <!-- Cute Face -->
+  <circle cx="112" cy="162" r="4.5" fill="#3E2723"/>
+  <circle cx="113.5" cy="160.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="162" r="4.5" fill="#3E2723"/>
+  <circle cx="145.5" cy="160.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M123 169 Q128 175 133 169" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

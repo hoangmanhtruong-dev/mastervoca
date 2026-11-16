@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="milk-carton-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64B5F6"/>
+      <stop offset="50%" stop-color="#2196F3"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="milk-white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="milk-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Milk Carton (Left / Main) -->
+  <!-- Gable Top of Carton -->
+  <polygon points="68,82 108,45 142,55 142,82" fill="#90CAF9" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="108,45 108,35 142,42 142,55" fill="#BBDEFB" stroke="#0D47A1" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Carton Body -->
+  <rect x="68" y="80" width="74" height="138" rx="8" fill="url(#milk-carton-blue)" stroke="#0D47A1" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Carton White Center Band -->
+  <rect x="68" y="115" width="74" height="60" fill="url(#milk-white)" stroke="#0D47A1" stroke-width="4"/>
+
+  <!-- Cute Cow Spot on Carton -->
+  <path d="M72 135 C80 130 92 145 88 155 C82 165 72 150 72 135 Z" fill="#1565C0"/>
+  <path d="M125 125 C135 122 140 135 135 145 C128 142 120 135 125 125 Z" fill="#1565C0"/>
+
+  <!-- Milk Drop Symbol in Center of Band -->
+  <path d="M105 130 C105 130 115 145 115 152 C115 158 110 162 105 162 C100 162 95 158 95 152 C95 145 105 130 105 130 Z" fill="#2196F3"/>
+  <circle cx="102" cy="150" r="2" fill="#FFFFFF"/>
+
+  <!-- Cute Face on Carton -->
+  <circle cx="95" cy="192" r="3.5" fill="#FFFFFF"/>
+  <circle cx="115" cy="192" r="3.5" fill="#FFFFFF"/>
+  <path d="M102 198 Q105 202 108 198" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="88" cy="196" rx="4" ry="2.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="122" cy="196" rx="4" ry="2.5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Glass of Milk (Front Right) -->
+  <!-- Striped Straw in Glass -->
+  <path d="M175 190 L188 100 L204 88" stroke="#FF5252" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M175 190 L188 100 L204 88" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8" fill="none"/>
+  <path d="M175 190 L188 100 L204 88" stroke="#D32F2F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Glass Body -->
+  <path d="M152 145 L158 215 C159 222 195 222 196 215 L202 145 Z" fill="url(#milk-white)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Milk Glass Rim -->
+  <ellipse cx="177" cy="145" rx="25" ry="7" fill="#FFFFFF" stroke="#0D47A1" stroke-width="4"/>
+
+  <!-- Glass Transparent Shading -->
+  <path d="M158 152 L162 212" stroke="#90CAF9" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute Face on Glass -->
+  <circle cx="170" cy="180" r="3" fill="#1565C0"/>
+  <circle cx="184" cy="180" r="3" fill="#1565C0"/>
+  <path d="M174 186 Q177 189 180 186" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <circle cx="164" cy="184" r="3" fill="#FF8A80" opacity="0.6"/>
+  <circle cx="190" cy="184" r="3" fill="#FF8A80" opacity="0.6"/>
+</svg>

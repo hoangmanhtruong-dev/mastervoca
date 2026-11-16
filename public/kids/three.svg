@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="three-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="three-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="three-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <linearGradient id="three-b3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="76" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 3 -->
+  <path d="M 92 64 C 98 42, 162 40, 162 76 C 162 98, 140 102, 126 102 C 142 102, 166 106, 166 132 C 166 166, 98 168, 90 148" fill="none" stroke="#007965" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 92 64 C 98 42, 162 40, 162 76 C 162 98, 140 102, 126 102 C 142 102, 166 106, 166 132 C 166 166, 98 168, 90 148" fill="none" stroke="url(#three-g1)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 104 56 C 114 48, 146 48, 154 56" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 112 154 C 130 156, 156 150, 156 132" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 3 Balls -->
+  <circle cx="74" cy="202" r="13" fill="url(#three-b1)" stroke="#B71540" stroke-width="3"/>
+  <circle cx="70" cy="198" r="4" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="128" cy="202" r="13" fill="url(#three-b2)" stroke="#D35400" stroke-width="3"/>
+  <circle cx="124" cy="198" r="4" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="182" cy="202" r="13" fill="url(#three-b3)" stroke="#4834D4" stroke-width="3"/>
+  <circle cx="178" cy="198" r="4" fill="#FFFFFF" opacity="0.75"/>
+</svg>

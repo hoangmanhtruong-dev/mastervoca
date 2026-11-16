@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bread-crust" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="40%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="bread-crumb" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="78" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Main Loaf Body -->
+  <path d="M52 135 C52 82 85 70 128 70 C171 70 204 82 204 135 C208 175 204 212 188 218 C160 224 96 224 68 218 C52 212 48 175 52 135 Z" fill="url(#bread-crust)" stroke="#5D4037" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bakery Slash Marks / Crust Cuts on Top -->
+  <!-- Cut 1 (Left) -->
+  <ellipse cx="90" cy="118" rx="14" ry="24" transform="rotate(-25 90 118)" fill="url(#bread-crumb)" stroke="#5D4037" stroke-width="3"/>
+  <!-- Cut 2 (Center) -->
+  <ellipse cx="128" cy="112" rx="14" ry="26" fill="url(#bread-crumb)" stroke="#5D4037" stroke-width="3"/>
+  <!-- Cut 3 (Right) -->
+  <ellipse cx="166" cy="118" rx="14" ry="24" transform="rotate(25 166 118)" fill="url(#bread-crumb)" stroke="#5D4037" stroke-width="3"/>
+
+  <!-- Crust Highlights -->
+  <path d="M68 135 C64 155 65 185 72 205" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <circle cx="75" cy="112" r="4" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="92" cy="180" rx="8" ry="5.5" fill="#FF8A80" opacity="0.45"/>
+  <ellipse cx="164" cy="180" rx="8" ry="5.5" fill="#FF8A80" opacity="0.45"/>
+
+  <!-- Cute Face on Loaf -->
+  <circle cx="110" cy="170" r="4.5" fill="#3E2723"/>
+  <circle cx="111.5" cy="168.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="146" cy="170" r="4.5" fill="#3E2723"/>
+  <circle cx="147.5" cy="168.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M123 177 Q128 183 133 177" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

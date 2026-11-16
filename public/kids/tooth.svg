@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tooth-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E1F0FA"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under roots -->
+  <ellipse cx="94" cy="226" rx="22" ry="6" fill="#000" opacity="0.12"/>
+  <ellipse cx="162" cy="226" rx="22" ry="6" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkle in corner -->
+  <path d="M 204 46 Q 204 62 220 62 Q 204 62 204 78 Q 204 62 188 62 Q 204 62 204 46 Z" fill="#F1C40F"/>
+  <circle cx="204" cy="62" r="3" fill="#FFFFFF"/>
+
+  <!-- Tooth Molar Body -->
+  <path d="
+    M 70 70 
+    C 70 42, 102 38, 128 50 
+    C 154 38, 186 42, 186 70 
+    C 186 110, 194 148, 178 184 
+    C 170 202, 150 216, 142 198 
+    C 134 180, 134 162, 128 162 
+    C 122 162, 122 180, 114 198 
+    C 106 216, 86 202, 78 184 
+    C 62 148, 70 110, 70 70 
+    Z" 
+    fill="url(#tooth-body)" stroke="#1B4F72" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Top Shine Highlight -->
+  <path d="M 88 56 C 98 48, 116 48, 124 54" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 82 74 C 78 94, 80 120, 82 136" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="106" r="6.5" fill="#1E272C"/>
+  <circle cx="104" cy="103" r="2" fill="#FFFFFF"/>
+  <circle cx="150" cy="106" r="6.5" fill="#1E272C"/>
+  <circle cx="148" cy="103" r="2" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="92" cy="118" r="9" fill="#FF7675" opacity="0.4"/>
+  <circle cx="164" cy="118" r="9" fill="#FF7675" opacity="0.4"/>
+
+  <!-- Happy Mouth -->
+  <path d="M 112 116 C 114 134, 142 134, 144 116 Z" fill="#D63031" stroke="#1B4F72" stroke-width="3"/>
+  <path d="M 120 126 C 124 122, 132 122, 136 126 Z" fill="#FF7675"/>
+</svg>

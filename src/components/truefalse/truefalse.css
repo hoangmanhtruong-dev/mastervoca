@@ -1,0 +1,112 @@
+/* Hiệu ứng trò Đúng sai tốc độ */
+
+@keyframes tf-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tf-enter {
+  animation: tf-enter 0.28s var(--spring) both;
+}
+
+@keyframes tf-leave-right {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(140px, -12px, 0) rotate(7deg) scale(0.93);
+  }
+}
+
+.tf-leave-right {
+  animation: tf-leave-right 0.28s var(--ease) both;
+}
+
+@keyframes tf-leave-left {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-140px, -12px, 0) rotate(-7deg) scale(0.93);
+  }
+}
+
+.tf-leave-left {
+  animation: tf-leave-left 0.28s var(--ease) both;
+}
+
+/* Quầng xanh lan ra khi trả lời đúng */
+@keyframes tf-correct-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgb(48 209 88 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgb(48 209 88 / 0);
+  }
+}
+
+.tf-correct-glow {
+  border-color: var(--ok) !important;
+  animation: tf-correct-glow 0.45s var(--ease) both;
+}
+
+/* Huy hiệu dấu kiểm bật lên khi đúng */
+@keyframes tf-pop-badge {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tf-check-badge {
+  animation: tf-pop-badge 0.35s var(--spring) both;
+}
+
+/* Widget nhân nháy sáng khi lên bậc nhân */
+@keyframes tf-mult-flash {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  35% {
+    transform: scale(1.05);
+    filter: brightness(1.3) drop-shadow(0 0 16px rgba(43, 92, 255, 0.7));
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.tf-mult-flash {
+  animation: tf-mult-flash 0.6s var(--spring) both;
+}
+
+/* Nút Đúng/Sai nén khi nhấn, nâng nhẹ khi hover */
+.tf-btn {
+  transition: transform 0.15s var(--ease), background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.tf-btn:hover {
+  transform: translateY(-2px);
+}
+.tf-btn:active {
+  transform: scale(0.96) !important;
+}

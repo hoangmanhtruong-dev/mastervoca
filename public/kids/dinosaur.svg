@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="dinosaur-dino-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="60%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="dinosaur-dino-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="dinosaur-dino-spot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="84" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Dinosaur Tail (Curving behind) -->
+  <path d="M 76 166 C 42 166 22 140 20 124 C 20 114 28 116 34 126 C 42 140 58 174 88 184 Z" fill="url(#dinosaur-dino-body)" stroke="#1B5E20" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Back Left Leg -->
+  <rect x="76" y="174" width="24" height="46" rx="12" fill="#388E3C" stroke="#1B5E20" stroke-width="4.5"/>
+  <circle cx="82" cy="216" r="3" fill="#FFFFFF"/>
+  <circle cx="90" cy="216" r="3" fill="#FFFFFF"/>
+
+  <!-- Back Right Leg (Far) -->
+  <rect x="156" y="174" width="24" height="46" rx="12" fill="#388E3C" stroke="#1B5E20" stroke-width="4.5"/>
+  <circle cx="162" cy="216" r="3" fill="#FFFFFF"/>
+  <circle cx="170" cy="216" r="3" fill="#FFFFFF"/>
+
+  <!-- Dinosaur Chubby Body -->
+  <path d="M 72 174 C 62 140 82 124 128 124 C 174 124 198 140 196 178 C 196 210 168 214 128 214 C 84 214 74 200 72 174 Z" fill="url(#dinosaur-dino-body)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Soft Pale Yellow Belly -->
+  <path d="M 104 154 C 132 154 168 158 174 186 C 174 206 148 212 128 212 C 104 212 96 196 96 180 C 96 164 100 154 104 154 Z" fill="url(#dinosaur-dino-belly)"/>
+
+  <!-- Dinosaur Long Curved Neck & Head -->
+  <path d="M 164 154 C 174 140 188 112 186 64 C 186 42 168 34 150 44 C 138 52 136 68 148 76 C 158 82 158 112 146 144 Z" fill="url(#dinosaur-dino-body)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Dinosaur Head (Snout & Jaw) -->
+  <ellipse cx="144" cy="54" rx="26" ry="18" fill="url(#dinosaur-dino-body)" stroke="#1B5E20" stroke-width="5" transform="rotate(-15 144 54)"/>
+
+  <!-- Cute Big Eye -->
+  <circle cx="152" cy="48" r="8" fill="#212121"/>
+  <circle cx="154.5" cy="45.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="50" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheek -->
+  <ellipse cx="140" cy="58" rx="7" ry="5" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Cheerful Smile & Nostril -->
+  <path d="M 124 56 Q 132 64 140 58" fill="none" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="123" cy="50" r="2" fill="#1B5E20"/>
+
+  <!-- Front Near Left Leg -->
+  <rect x="94" y="178" width="24" height="46" rx="12" fill="url(#dinosaur-dino-body)" stroke="#1B5E20" stroke-width="5"/>
+  <circle cx="100" cy="220" r="3.5" fill="#FFFFFF"/>
+  <circle cx="108" cy="220" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Front Near Right Leg -->
+  <rect x="140" y="178" width="24" height="46" rx="12" fill="url(#dinosaur-dino-body)" stroke="#1B5E20" stroke-width="5"/>
+  <circle cx="146" cy="220" r="3.5" fill="#FFFFFF"/>
+  <circle cx="154" cy="220" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Cute Colorful Spots on Back and Neck -->
+  <circle cx="166" cy="94" r="5" fill="url(#dinosaur-dino-spot)"/>
+  <circle cx="170" cy="116" r="6" fill="url(#dinosaur-dino-spot)"/>
+  <circle cx="132" cy="138" r="8" fill="url(#dinosaur-dino-spot)"/>
+  <circle cx="104" cy="144" r="7" fill="url(#dinosaur-dino-spot)"/>
+  <circle cx="82" cy="162" r="6" fill="url(#dinosaur-dino-spot)"/>
+  <circle cx="118" cy="156" r="5" fill="url(#dinosaur-dino-spot)"/>
+</svg>

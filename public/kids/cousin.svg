@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cousin-cou-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="cousin-cou-hair1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="cousin-cou-hair2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#84502E"/>
+      <stop offset="100%" stop-color="#5A3A22"/>
+    </linearGradient>
+    <linearGradient id="cousin-cou-shirt1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="cousin-cou-dress2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="80" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Colorful Ball between them -->
+  <circle cx="128" cy="204" r="18" fill="#FFFFFF" stroke="#2C3E50" stroke-width="3"/>
+  <path d="M 128 186 C 120 196, 120 212, 128 222 Z" fill="#FF7675"/>
+  <path d="M 128 186 C 136 196, 136 212, 128 222 Z" fill="#0984E3"/>
+  <circle cx="128" cy="204" r="5" fill="#FFEAA7"/>
+
+  <!-- Left Cousin (Boy) -->
+  <!-- Pants & Shoes -->
+  <path d="M 64 190 L 60 216 L 76 216 L 80 200 L 84 216 L 100 216 L 98 190 Z" fill="#0984E3"/>
+  <ellipse cx="68" cy="220" rx="9" ry="5" fill="#3D2314"/>
+  <ellipse cx="92" cy="220" rx="9" ry="5" fill="#3D2314"/>
+  <!-- Shirt -->
+  <path d="M 60 150 L 58 190 L 104 190 L 102 150 Z" fill="url(#cousin-cou-shirt1)" stroke="#007965" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Left Arm (Waving) -->
+  <path d="M 60 156 C 46 150, 36 136, 40 122" fill="none" stroke="url(#cousin-cou-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 60 156 C 46 150, 36 136, 40 122" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="40" cy="118" r="6" fill="url(#cousin-cou-skin)" stroke="#8C5332" stroke-width="3"/>
+  <!-- Right Arm (Pointing at ball) -->
+  <path d="M 102 156 C 112 168, 116 182, 118 192" fill="none" stroke="url(#cousin-cou-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 102 156 C 112 168, 116 182, 118 192" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <!-- Head Left -->
+  <circle cx="82" cy="106" r="34" fill="url(#cousin-cou-skin)" stroke="#8C5332" stroke-width="6"/>
+  <!-- Hair Left -->
+  <path d="M 50 104 C 50 72, 64 66, 82 66 C 100 66, 114 72, 114 104 C 114 90, 102 82, 82 82 C 68 82, 54 90, 50 104 Z" fill="url(#cousin-cou-hair1)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Face Left -->
+  <circle cx="72" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="71" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="94" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="93" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="64" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <circle cx="100" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <path d="M 76 116 C 80 122, 88 122, 92 116" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Right Cousin (Girl) -->
+  <!-- Dress & Shoes -->
+  <path d="M 154 150 L 146 214 L 196 214 L 188 150 Z" fill="url(#cousin-cou-dress2)" stroke="#D35400" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="158" cy="220" rx="9" ry="5" fill="#D63031"/>
+  <ellipse cx="184" cy="220" rx="9" ry="5" fill="#D63031"/>
+  <!-- Left Arm (Pointing at ball) -->
+  <path d="M 152 156 C 142 168, 138 182, 136 192" fill="none" stroke="url(#cousin-cou-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 152 156 C 142 168, 138 182, 136 192" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <!-- Right Arm (Waving) -->
+  <path d="M 190 156 C 204 150, 214 136, 210 122" fill="none" stroke="url(#cousin-cou-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 190 156 C 204 150, 214 136, 210 122" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="210" cy="118" r="6" fill="url(#cousin-cou-skin)" stroke="#8C5332" stroke-width="3"/>
+  <!-- Head Right -->
+  <circle cx="172" cy="106" r="34" fill="url(#cousin-cou-skin)" stroke="#8C5332" stroke-width="6"/>
+  <!-- Hair Right (Two buns) -->
+  <circle cx="150" cy="74" r="10" fill="url(#cousin-cou-hair2)" stroke="#3D2314" stroke-width="4"/>
+  <circle cx="194" cy="74" r="10" fill="url(#cousin-cou-hair2)" stroke="#3D2314" stroke-width="4"/>
+  <path d="M 140 104 C 140 72, 154 66, 172 66 C 190 66, 204 72, 204 104 C 204 90, 192 82, 172 82 C 158 82, 144 90, 140 104 Z" fill="url(#cousin-cou-hair2)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Face Right -->
+  <circle cx="160" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="159" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="182" cy="106" r="3.5" fill="#2D3436"/>
+  <circle cx="181" cy="104.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="152" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <circle cx="188" cy="114" r="5.5" fill="#FF7675" opacity="0.4"/>
+  <path d="M 164 116 C 168 122, 176 122, 180 116" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

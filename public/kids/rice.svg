@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rice-bowl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="40%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="rice-mound" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="rice-chopsticks" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="50%" stop-color="#A1887F"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Steaming Swirls -->
+  <g stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.65">
+    <path d="M105 60 Q95 45 105 32"/>
+    <path d="M128 55 Q138 40 128 25"/>
+    <path d="M150 60 Q160 45 150 32"/>
+  </g>
+
+  <!-- Chopsticks (Sticking up diagonally from behind the rice mound) -->
+  <g stroke="#3E2723" stroke-width="2" stroke-linecap="round">
+    <path d="M185 45 L132 145" stroke="url(#rice-chopsticks)" stroke-width="6"/>
+    <path d="M198 52 L140 152" stroke="url(#rice-chopsticks)" stroke-width="6"/>
+  </g>
+
+  <!-- Fluffy Rice Mound (Piled high above the bowl rim) -->
+  <path d="M52 145 C45 110 80 75 128 75 C176 75 211 110 204 145 Z" fill="url(#rice-mound)" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rice Grains Texture / Dimples -->
+  <g stroke="#B0BEC5" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M90 100 Q96 95 102 100"/>
+    <path d="M120 90 Q128 85 136 90"/>
+    <path d="M152 102 Q160 97 168 102"/>
+    <path d="M78 122 Q86 117 94 122"/>
+    <path d="M110 115 Q118 110 126 115"/>
+    <path d="M142 118 Q150 112 158 118"/>
+    <path d="M172 125 Q180 120 188 125"/>
+  </g>
+
+  <!-- Ceramic Bowl -->
+  <path d="M46 142 C46 195 82 222 128 222 C174 222 210 195 210 142 Z" fill="url(#rice-bowl)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bowl Rim -->
+  <ellipse cx="128" cy="142" rx="82" ry="12" fill="#E53935" stroke="#880E4F" stroke-width="5"/>
+
+  <!-- Bowl Base / Foot ring -->
+  <path d="M102 221 C102 227 154 227 154 221 Z" fill="#B71C1C" stroke="#880E4F" stroke-width="4"/>
+
+  <!-- Bowl Highlight -->
+  <path d="M68 160 C64 175 70 195 82 208" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+  <!-- Cheeks on Bowl -->
+  <ellipse cx="94" cy="182" rx="7" ry="5" fill="#FFCDD2" opacity="0.6"/>
+  <ellipse cx="162" cy="182" rx="7" ry="5" fill="#FFCDD2" opacity="0.6"/>
+
+  <!-- Cute Face on Bowl -->
+  <circle cx="112" cy="174" r="4.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="174" r="4.5" fill="#FFFFFF"/>
+  <path d="M124 180 Q128 186 132 180" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

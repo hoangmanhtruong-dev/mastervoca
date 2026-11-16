@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="train-boiler" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+    <linearGradient id="train-cab" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="train-roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="train-wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="98" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Train Tracks Rail -->
+  <line x1="20" y1="214" x2="236" y2="214" stroke="#78909C" stroke-width="6" stroke-linecap="round"/>
+  <!-- Track Ties -->
+  <line x1="36" y1="212" x2="36" y2="222" stroke="#8D6E63" stroke-width="5" stroke-linecap="round"/>
+  <line x1="84" y1="212" x2="84" y2="222" stroke="#8D6E63" stroke-width="5" stroke-linecap="round"/>
+  <line x1="132" y1="212" x2="132" y2="222" stroke="#8D6E63" stroke-width="5" stroke-linecap="round"/>
+  <line x1="180" y1="212" x2="180" y2="222" stroke="#8D6E63" stroke-width="5" stroke-linecap="round"/>
+  <line x1="220" y1="212" x2="220" y2="222" stroke="#8D6E63" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Smoke Puffs from Smokestack -->
+  <circle cx="160" cy="54" r="10" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="3"/>
+  <circle cx="140" cy="38" r="14" fill="#F5F5F5" stroke="#B0BEC5" stroke-width="3"/>
+  <circle cx="114" cy="28" r="18" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="3.5"/>
+  <circle cx="82" cy="24" r="15" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="3.5"/>
+
+  <!-- Cowcatcher (Grill at front) -->
+  <polygon points="208,184 236,206 208,206" fill="#FF7043" stroke="#BF360C" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="218" y1="192" x2="218" y2="206" stroke="#BF360C" stroke-width="3"/>
+  <line x1="226" y1="198" x2="226" y2="206" stroke="#BF360C" stroke-width="3"/>
+
+  <!-- Smokestack / Chimney -->
+  <path d="M 166 70 L 180 70 L 186 112 L 160 112 Z" fill="#37474F" stroke="#212121" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="173" cy="70" rx="10" ry="4" fill="#FFD54F" stroke="#B26A00" stroke-width="2.5"/>
+
+  <!-- Dome / Steam Cap -->
+  <path d="M 134 112 C 134 98 150 98 150 112 Z" fill="#FFA000" stroke="#B26A00" stroke-width="3.5"/>
+
+  <!-- Main Boiler Cylinder -->
+  <rect x="96" y="112" width="112" height="66" rx="14" fill="url(#train-boiler)" stroke="#0D47A1" stroke-width="6"/>
+
+  <!-- Front Headlight -->
+  <rect x="206" y="132" width="12" height="18" rx="4" fill="#FFD54F" stroke="#B26A00" stroke-width="3"/>
+  <polygon points="218,132 242,120 242,162 218,150" fill="#FFF9C4" opacity="0.45"/>
+
+  <!-- Driver Cabin at Back -->
+  <rect x="36" y="92" width="66" height="86" rx="8" fill="url(#train-cab)" stroke="#8E0000" stroke-width="6"/>
+
+  <!-- Cabin Curved Overhang Roof -->
+  <path d="M 30 92 Q 68 80 108 92 Z" fill="url(#train-roof)" stroke="#B26A00" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Cabin Window -->
+  <rect x="52" y="104" width="34" height="34" rx="8" fill="#E1F5FE" stroke="#8E0000" stroke-width="4"/>
+  <polygon points="56,108 72,108 56,132" fill="#FFF" opacity="0.6"/>
+
+  <!-- Base Chassis Frame -->
+  <rect x="30" y="174" width="186" height="14" rx="5" fill="#263238" stroke="#212121" stroke-width="3"/>
+
+  <!-- Front Wheel (Smaller) -->
+  <circle cx="192" cy="196" r="16" fill="url(#train-wheel)" stroke="#B26A00" stroke-width="5"/>
+  <circle cx="192" cy="196" r="6" fill="#37474F"/>
+
+  <!-- Center Wheel (Large) -->
+  <circle cx="138" cy="190" r="22" fill="url(#train-wheel)" stroke="#B26A00" stroke-width="6"/>
+  <circle cx="138" cy="190" r="8" fill="#37474F"/>
+
+  <!-- Rear Wheel (Large) -->
+  <circle cx="82" cy="190" r="22" fill="url(#train-wheel)" stroke="#B26A00" stroke-width="6"/>
+  <circle cx="82" cy="190" r="8" fill="#37474F"/>
+
+  <!-- Connecting Drive Rod -->
+  <line x1="82" y1="194" x2="192" y2="198" stroke="#ECEFF1" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="82" cy="194" r="4" fill="#37474F"/>
+  <circle cx="138" cy="194" r="4" fill="#37474F"/>
+  <circle cx="192" cy="198" r="3.5" fill="#37474F"/>
+</svg>

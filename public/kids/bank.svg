@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bank-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F5E9"/>
+      <stop offset="100%" stop-color="#C8E6C9"/>
+    </linearGradient>
+    <linearGradient id="bank-roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#43A047"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <linearGradient id="bank-coin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </linearGradient>
+    <linearGradient id="bank-vault" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+    <linearGradient id="bank-pillar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F1F8E9"/>
+      <stop offset="100%" stop-color="#DCEDC8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="96" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Main Bank Wall Structure -->
+  <rect x="42" y="92" width="172" height="114" rx="6" fill="url(#bank-wall)" stroke="#2E7D32" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bank Roof & Pediment -->
+  <polygon points="128,30 32,92 224,92" fill="url(#bank-roof)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Roof eaves trim -->
+  <polyline points="40,88 128,38 216,88" fill="none" stroke="#A5D6A7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Prominent Golden Coin Emblem on Pediment (Clearly denotes Bank / Money) -->
+  <circle cx="128" cy="64" r="20" fill="url(#bank-coin)" stroke="#E65100" stroke-width="3.5"/>
+  <circle cx="128" cy="64" r="15" fill="none" stroke="#F57F17" stroke-width="2"/>
+  <!-- Star in center of golden coin -->
+  <polygon points="128,54 131,61 138,61 133,65 135,72 128,68 121,72 123,65 118,61 125,61" fill="#F57F17"/>
+
+  <!-- Sturdy Pillars -->
+  <!-- Left Pillar -->
+  <rect x="52" y="92" width="22" height="114" fill="url(#bank-pillar)" stroke="#2E7D32" stroke-width="4"/>
+  <rect x="48" y="88" width="30" height="7" rx="2" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+  <rect x="48" y="202" width="30" height="7" rx="2" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+
+  <!-- Right Pillar -->
+  <rect x="182" y="92" width="22" height="114" fill="url(#bank-pillar)" stroke="#2E7D32" stroke-width="4"/>
+  <rect x="178" y="88" width="30" height="7" rx="2" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+  <rect x="178" y="202" width="30" height="7" rx="2" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+
+  <!-- Center Double Glass Doors -->
+  <rect x="94" y="128" width="68" height="78" rx="4" fill="#E0F7FA" stroke="#2E7D32" stroke-width="4.5"/>
+  <line x1="128" y1="128" x2="128" y2="206" stroke="#2E7D32" stroke-width="3"/>
+  <!-- Door Gold Handles -->
+  <rect x="120" y="160" width="5" height="18" rx="2" fill="#FFD54F" stroke="#F57F17" stroke-width="1.5"/>
+  <rect x="131" y="160" width="5" height="18" rx="2" fill="#FFD54F" stroke="#F57F17" stroke-width="1.5"/>
+
+  <!-- Bank Vault Safe Wheel Emblem above doors -->
+  <circle cx="128" cy="112" r="12" fill="url(#bank-vault)" stroke="#455A64" stroke-width="3"/>
+  <circle cx="128" cy="112" r="4" fill="#37474F"/>
+  <!-- Safe wheel spokes -->
+  <line x1="128" y1="102" x2="128" y2="122" stroke="#37474F" stroke-width="2"/>
+  <line x1="118" y1="112" x2="138" y2="112" stroke="#37474F" stroke-width="2"/>
+
+  <!-- Entrance Base Steps -->
+  <rect x="36" y="206" width="184" height="8" rx="2" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/>
+  <rect x="28" y="214" width="200" height="8" rx="2" fill="#A5D6A7" stroke="#2E7D32" stroke-width="3"/>
+
+  <!-- Sparkles on the gold coin -->
+  <polygon points="152,48 154,53 159,55 154,57 152,62 150,57 145,55 150,53" fill="#FFF59D"/>
+</svg>

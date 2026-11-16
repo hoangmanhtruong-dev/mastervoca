@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="green-blob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="45%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Satellite Droplets -->
+  <circle cx="210" cy="80" r="12" fill="url(#green-blob)" stroke="#1B5E20" stroke-width="4"/>
+  <circle cx="206" cy="76" r="3" fill="#FFFFFF" opacity="0.65"/>
+
+  <circle cx="48" cy="180" r="10" fill="url(#green-blob)" stroke="#1B5E20" stroke-width="3.5"/>
+  <circle cx="45" cy="177" r="2.5" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Main Paint Splash Blob -->
+  <path d="M128 48 C158 44 182 62 192 86 C210 96 224 118 220 142 C216 168 198 184 194 200 C188 222 162 225 138 225 C112 225 90 220 74 202 C55 184 42 160 46 134 C48 110 64 94 78 80 C92 64 108 50 128 48 Z" fill="url(#green-blob)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlights -->
+  <path d="M84 76 C102 60 135 56 160 62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <circle cx="72" cy="94" r="5" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="96" cy="158" rx="9" ry="6" fill="#FF8A80" opacity="0.65"/>
+  <ellipse cx="160" cy="158" rx="9" ry="6" fill="#FF8A80" opacity="0.65"/>
+
+  <!-- Cute Face -->
+  <circle cx="112" cy="145" r="5" fill="#1B5E20"/>
+  <circle cx="114" cy="143" r="1.8" fill="#FFFFFF"/>
+  <circle cx="144" cy="145" r="5" fill="#1B5E20"/>
+  <circle cx="146" cy="143" r="1.8" fill="#FFFFFF"/>
+  <path d="M123 154 Q128 162 133 154" stroke="#1B5E20" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

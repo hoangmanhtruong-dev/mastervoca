@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bathtub-tub-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="bathtub-tub-inside" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="bathtub-tub-feet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="bathtub-tub-duck" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FDD835"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="94" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Ornate Golden Clawfeet -->
+  <!-- Left Foot -->
+  <path d="M 52 196 C 46 206 42 220 54 224 C 62 224 64 214 62 196 Z" fill="url(#bathtub-tub-feet)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Right Foot -->
+  <path d="M 204 196 C 210 206 214 220 202 224 C 194 224 192 214 194 196 Z" fill="url(#bathtub-tub-feet)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Faucet / Tap on Left Rim -->
+  <path d="M 38 126 L 38 92 Q 38 78 52 78 L 64 78" fill="none" stroke="#78909C" stroke-width="8" stroke-linecap="round"/>
+  <rect x="58" y="74" width="8" height="12" rx="2" fill="#90A4AE"/>
+  <!-- Tap Handles -->
+  <circle cx="38" cy="100" r="6" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
+
+  <!-- Bathtub Outer Body -->
+  <path d="M 32 126 C 32 186 64 204 128 204 C 192 204 224 186 224 126 Z" fill="url(#bathtub-tub-body)" stroke="#546E7A" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bathtub Roll Rim -->
+  <ellipse cx="128" cy="126" rx="100" ry="24" fill="url(#bathtub-tub-body)" stroke="#546E7A" stroke-width="6"/>
+
+  <!-- Bathtub Water Surface -->
+  <ellipse cx="128" cy="128" rx="84" ry="18" fill="url(#bathtub-tub-inside)"/>
+
+  <!-- Bubbly Soap Suds Mound Inside Tub -->
+  <circle cx="72" cy="120" r="16" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="94" cy="112" r="22" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="120" cy="116" r="18" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="140" cy="110" r="20" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2.5"/>
+  <circle cx="186" cy="122" r="14" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2.5"/>
+
+  <!-- Little Yellow Rubber Duck Floating in Tub -->
+  <g transform="translate(148, 92)">
+    <!-- Duck Body -->
+    <path d="M 6 28 C 6 20 16 16 28 16 C 36 16 40 22 40 28 C 40 34 32 38 20 38 C 10 38 6 34 6 28 Z" fill="url(#bathtub-tub-duck)" stroke="#F57F17" stroke-width="2.5"/>
+    <!-- Duck Head -->
+    <circle cx="28" cy="14" r="10" fill="url(#bathtub-tub-duck)" stroke="#F57F17" stroke-width="2.5"/>
+    <!-- Duck Eye -->
+    <circle cx="31" cy="12" r="1.8" fill="#212121"/>
+    <!-- Duck Orange Beak -->
+    <path d="M 37 14 L 45 16 L 37 19 Z" fill="#FF5722" stroke="#E65100" stroke-width="1.5"/>
+    <!-- Duck Wing -->
+    <ellipse cx="20" cy="26" rx="6" ry="4" fill="#FDD835" stroke="#F57F17" stroke-width="1.5"/>
+  </g>
+
+  <!-- Floating Soap Bubbles above tub -->
+  <circle cx="98" cy="68" r="12" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2" opacity="0.85"/>
+  <path d="M 94 64 A 6 6 0 0 1 100 60" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+
+  <circle cx="128" cy="50" r="16" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2.5" opacity="0.85"/>
+  <path d="M 122 44 A 8 8 0 0 1 130 38" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bathtub Front Specular Highlight -->
+  <path d="M 48 140 C 48 174 72 192 110 196" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+</svg>

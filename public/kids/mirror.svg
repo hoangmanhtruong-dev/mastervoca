@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mirror-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="mirror-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="40%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="mirror-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="64" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Mirror Handle -->
+  <path d="M 122 172 L 120 216 C 120 226 136 226 136 216 L 134 172 Z" fill="url(#mirror-handle)" stroke="#E65100" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Handle decorative rounded pommel / end -->
+  <circle cx="128" cy="216" r="12" fill="url(#mirror-handle)" stroke="#E65100" stroke-width="4"/>
+  <circle cx="128" cy="216" r="5" fill="#FFFFFF"/>
+
+  <!-- Outer Mirror Frame (Oval) -->
+  <ellipse cx="128" cy="98" rx="68" ry="82" fill="url(#mirror-frame)" stroke="#E65100" stroke-width="6"/>
+
+  <!-- Frame Top Jewel / Crest -->
+  <path d="M 128 10 C 122 10 114 16 114 24 C 114 34 128 40 128 40 C 128 40 142 34 142 24 C 142 16 134 10 128 10 Z" fill="#FF5252" stroke="#C62828" stroke-width="3"/>
+  <circle cx="128" cy="22" r="4" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Inner Mirror Glass Pane (Shiny Oval) -->
+  <ellipse cx="128" cy="98" rx="52" ry="66" fill="url(#mirror-glass)" stroke="#0097A7" stroke-width="4.5"/>
+
+  <!-- Reflection Streaks Across Glass -->
+  <polygon points="106,42 128,42 90,154 68,154" fill="#FFFFFF" opacity="0.5"/>
+  <polygon points="138,46 150,46 122,152 110,152" fill="#FFFFFF" opacity="0.4"/>
+
+  <!-- Mirror Edge Highlights -->
+  <path d="M 80 56 C 92 42 110 36 128 36" fill="none" stroke="#FFF9C4" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Big Sparkle Star at Mirror Glass -->
+  <polygon points="148,68 151,75 158,75 153,80 155,87 148,83 141,87 143,80 138,75 145,75" fill="#FFFFFF"/>
+  <polygon points="98,122 100,126 104,126 101,129 102,133 98,131 94,133 95,129 92,126 96,126" fill="#FFFFFF"/>
+</svg>

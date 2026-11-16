@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="lettuce-outer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="50%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="lettuce-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="60%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="lettuce-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F5E9"/>
+      <stop offset="50%" stop-color="#C8E6C9"/>
+      <stop offset="100%" stop-color="#A5D6A7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Back Layer (Ruffled leaf crowns) -->
+  <path d="M60 140 C45 105 70 70 95 65 C108 50 148 50 161 65 C186 70 211 105 196 140 C216 175 190 210 156 218 C128 224 100 220 72 210 C42 195 40 165 60 140 Z" fill="url(#lettuce-outer)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Mid Layer (Curling leaf ripples) -->
+  <path d="M72 155 C60 125 82 92 108 88 C120 78 148 78 158 90 C182 95 198 128 184 158 C196 185 174 212 148 214 C124 216 102 210 82 200 C68 185 64 168 72 155 Z" fill="url(#lettuce-mid)" stroke="#1B5E20" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Inner Center Core (Crisp pale ruffled cabbage/lettuce heart) -->
+  <path d="M92 165 C85 140 102 118 120 115 C132 108 144 112 152 118 C168 125 174 148 165 168 C170 188 155 204 138 205 C120 206 104 200 95 188 C88 178 88 170 92 165 Z" fill="url(#lettuce-inner)" stroke="#2E7D32" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Leaf Vein Ribs -->
+  <g stroke="#C8E6C9" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6">
+    <path d="M128 202 Q128 165 128 125"/>
+    <path d="M128 170 Q142 155 155 148"/>
+    <path d="M128 175 Q114 160 102 152"/>
+  </g>
+
+  <!-- Wavy Leaf Contour Details -->
+  <g stroke="#1B5E20" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5">
+    <path d="M85 85 Q98 96 106 88"/>
+    <path d="M150 85 Q162 96 172 88"/>
+    <path d="M56 122 Q68 132 64 145"/>
+    <path d="M200 122 Q188 132 192 145"/>
+  </g>
+
+  <!-- Cute Face on Lettuce Center -->
+  <circle cx="118" cy="165" r="4" fill="#1B5E20"/>
+  <circle cx="119" cy="163.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="138" cy="165" r="4" fill="#1B5E20"/>
+  <circle cx="139" cy="163.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M125 171 Q128 175 131 171" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="110" cy="170" rx="4.5" ry="3.5" fill="#FF8A80" opacity="0.5"/>
+  <ellipse cx="146" cy="170" rx="4.5" ry="3.5" fill="#FF8A80" opacity="0.5"/>
+</svg>

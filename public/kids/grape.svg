@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="grape-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AB47BC"/>
+      <stop offset="100%" stop-color="#6A1B9A"/>
+    </linearGradient>
+    <linearGradient id="grape-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#72D636"/>
+      <stop offset="100%" stop-color="#439B11"/>
+    </linearGradient>
+    <linearGradient id="grape-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D5A36"/>
+      <stop offset="100%" stop-color="#5E381A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="55" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Vine Tendril (Curling spiral) -->
+  <path d="M140 50 C155 35 175 42 172 56 C170 66 158 65 160 55 C162 48 168 50 166 54" stroke="#5E381A" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Woody Vine Stem -->
+  <path d="M128 65 C128 45 132 30 138 25 C132 35 125 45 124 65 Z" fill="url(#grape-stem)" stroke="#3E220D" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Green Grape Leaf -->
+  <path d="M85 58 C62 48 65 25 88 32 C100 20 125 35 122 55 C128 65 110 75 98 72 C90 78 78 70 85 58 Z" fill="url(#grape-leaf)" stroke="#276108" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M106 50 L88 44 M106 50 L92 62 M106 50 L115 36" stroke="#276108" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Cluster of Grapes (Tapered triangle from top to bottom) -->
+  <!-- Top row (Back layer) -->
+  <circle cx="95" cy="88" r="22" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="135" cy="85" r="22" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="168" cy="95" r="21" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+
+  <!-- Second row -->
+  <circle cx="78" cy="120" r="22" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="116" cy="118" r="23" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="155" cy="124" r="22" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+
+  <!-- Third row -->
+  <circle cx="96" cy="154" r="22" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="136" cy="156" r="22" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="170" cy="155" r="20" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+
+  <!-- Fourth row -->
+  <circle cx="112" cy="186" r="20" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+  <circle cx="146" cy="188" r="19" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+
+  <!-- Bottom single grape -->
+  <circle cx="128" cy="212" r="17" fill="url(#grape-purple)" stroke="#4A148C" stroke-width="4.5"/>
+
+  <!-- Highlights on individual prominent grapes -->
+  <circle cx="88" cy="82" r="4" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="130" cy="78" r="4" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="70" cy="114" r="4.5" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="110" cy="110" r="5" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="148" cy="118" r="4.5" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="90" cy="148" r="4.5" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="130" cy="150" r="4.5" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="106" cy="180" r="4" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="124" cy="206" r="3.5" fill="#FFFFFF" opacity="0.4"/>
+</svg>

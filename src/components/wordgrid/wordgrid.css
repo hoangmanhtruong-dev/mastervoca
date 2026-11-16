@@ -1,0 +1,152 @@
+/* Hiệu ứng trò Nối chữ trong lưới (WordGridGame) - macOS Glass & 3D Reality */
+
+/* Bảng chữ cái nghiêng 3D nhẹ tạo chiều sâu (desk easel / glass tablet) */
+.wg-board-3d {
+  perspective: 1000px;
+}
+
+.wg-board-surface {
+  transform: rotateX(8deg);
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Tấm kính macOS nguyên khối có chiều dày và bóng đổ */
+.wg-glass-slab {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, white 35%, transparent);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.2),
+    0 24px 60px -15px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Từng ô chữ như một viên gạch kính nổi (floating glass tile) */
+.wg-cell {
+  position: relative;
+  transition:
+    transform 0.16s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    background-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    border-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+  box-shadow:
+    0 3px 6px -1px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.wg-cell:not(:disabled):hover {
+  transform: translateY(-2.5px);
+  box-shadow:
+    0 8px 16px -2px rgba(43, 92, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.wg-cell:not(:disabled):active {
+  transform: scale(0.94) translateY(1px) !important;
+}
+
+/* Viên thuốc kính bo tròn (pill overlay) phủ lên các ô được chọn */
+.wg-pill-active {
+  filter: drop-shadow(0 4px 14px rgba(43, 92, 255, 0.35));
+}
+
+.wg-pill-found {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.12));
+}
+
+/* Hiệu ứng quét sáng khi vừa nối đúng từ */
+@keyframes wg-flash {
+  0% {
+    stroke-opacity: 0.2;
+    filter: drop-shadow(0 0 24px rgba(48, 209, 88, 0.9));
+  }
+  50% {
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 32px rgba(48, 209, 88, 1));
+  }
+  100% {
+    stroke-opacity: 0.85;
+    filter: drop-shadow(0 0 12px rgba(48, 209, 88, 0.4));
+  }
+}
+
+.wg-flash {
+  animation: wg-flash 0.5s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+/* Hiệu ứng rung nhẹ khi nối sai */
+@keyframes wg-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+.wg-shake {
+  animation: wg-shake 0.38s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+/* Ô nảy (pop) khi nối đúng */
+@keyframes wg-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.wg-pop {
+  animation: wg-pop 0.35s var(--spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+/* Ô nhấp nháy viền vàng khi dùng gợi ý */
+@keyframes wg-hint-pulse {
+  0%, 100% {
+    border-color: #FFD60A !important;
+    box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.7);
+  }
+  50% {
+    border-color: #30D158 !important;
+    box-shadow: 0 0 0 8px rgba(48, 209, 88, 0);
+  }
+}
+
+.wg-hint-pulse {
+  animation: wg-hint-pulse 0.9s ease-in-out infinite;
+  z-index: 20 !important;
+}
+
+/* Hỗ trợ chế độ giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .wg-board-surface,
+  .wg-cell,
+  .wg-shake,
+  .wg-pop,
+  .wg-hint-pulse,
+  .wg-flash {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Màn thấp (laptop 768p): thu gọn 6 widget để danh sách từ cần tìm hiện đủ */
+@media (min-width: 1024px) and (max-height: 840px) {
+  .wg-stats { gap: 8px; }
+  .wg-stats > section { padding: 8px 12px; border-radius: 20px; }
+  .wg-stats .widget-num { font-size: 1.25rem; line-height: 1.2; }
+  .wg-stats > section > div.my-1 { margin: 0; }
+  .wg-stats > section > p:not(.widget-label) { display: none; }
+}

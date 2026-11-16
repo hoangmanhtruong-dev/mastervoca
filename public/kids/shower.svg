@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="shower-pipe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="shower-head" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="60%" stop-color="#B0BEC5"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+    <linearGradient id="shower-drop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="100%" stop-color="#0091EA"/>
+    </linearGradient>
+    <linearGradient id="shower-tap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow / Wet floor puddle at base -->
+  <ellipse cx="128" cy="226" rx="76" ry="12" fill="#80D8FF" opacity="0.35"/>
+  <ellipse cx="128" cy="226" rx="60" ry="8" fill="#40C4FF" opacity="0.4"/>
+
+  <!-- Shower Riser Pipe coming from wall on left -->
+  <!-- Wall Flange / Escutcheon -->
+  <rect x="22" y="58" width="12" height="28" rx="4" fill="#B0BEC5" stroke="#455A64" stroke-width="3"/>
+
+  <!-- Curved Chrome Shower Arm Pipe -->
+  <path d="M 32 72 L 102 72 Q 134 72 134 102 L 134 112" fill="none" stroke="#455A64" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 32 72 L 102 72 Q 134 72 134 102 L 134 112" fill="none" stroke="url(#shower-pipe)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Swivel Ball Joint -->
+  <circle cx="134" cy="114" r="8" fill="url(#shower-head)" stroke="#455A64" stroke-width="3"/>
+
+  <!-- Bell-shaped Showerhead (Tilted spray face) -->
+  <!-- Dome -->
+  <path d="M 112 120 C 112 114 156 114 156 120 L 168 136 C 168 142 100 142 100 136 Z" fill="url(#shower-head)" stroke="#37474F" stroke-width="5" stroke-linejoin="round"/>
+  
+  <!-- Spray Face Plate (Bottom oval) -->
+  <ellipse cx="134" cy="138" rx="36" ry="10" fill="#ECEFF1" stroke="#37474F" stroke-width="4"/>
+
+  <!-- Spray Nozzles (Holes on face plate) -->
+  <circle cx="116" cy="138" r="2" fill="#37474F"/>
+  <circle cx="125" cy="138" r="2" fill="#37474F"/>
+  <circle cx="134" cy="138" r="2" fill="#37474F"/>
+  <circle cx="143" cy="138" r="2" fill="#37474F"/>
+  <circle cx="152" cy="138" r="2" fill="#37474F"/>
+
+  <!-- Streams of Water Droplets (Spraying in gentle fan shape) -->
+  <!-- Stream 1 (Leftmost) -->
+  <path d="M 112 148 L 94 176" stroke="#40C4FF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8,6"/>
+  <path d="M 90 184 C 90 180 96 172 96 172 C 96 172 102 180 102 184 A 6 6 0 0 1 90 184 Z" fill="url(#shower-drop)"/>
+  <path d="M 80 208 C 80 204 86 196 86 196 C 86 196 92 204 92 208 A 6 6 0 0 1 80 208 Z" fill="url(#shower-drop)"/>
+
+  <!-- Stream 2 (Center Left) -->
+  <path d="M 124 150 L 114 182" stroke="#40C4FF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10,6"/>
+  <path d="M 110 196 C 110 192 116 184 116 184 C 116 184 122 192 122 196 A 6 6 0 0 1 110 196 Z" fill="url(#shower-drop)"/>
+  <path d="M 106 218 C 106 214 111 207 111 207 C 111 207 116 214 116 218 A 5 5 0 0 1 106 218 Z" fill="url(#shower-drop)"/>
+
+  <!-- Stream 3 (Center) -->
+  <path d="M 134 150 L 134 186" stroke="#40C4FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="10,6"/>
+  <path d="M 130 198 C 130 193 136 184 136 184 C 136 184 142 193 142 198 A 6 6 0 0 1 130 198 Z" fill="url(#shower-drop)"/>
+  <path d="M 131 220 C 131 216 135 210 135 210 C 135 210 139 216 139 220 A 4 4 0 0 1 131 220 Z" fill="url(#shower-drop)"/>
+
+  <!-- Stream 4 (Center Right) -->
+  <path d="M 144 150 L 154 182" stroke="#40C4FF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10,6"/>
+  <path d="M 152 196 C 152 192 158 184 158 184 C 158 184 164 192 164 196 A 6 6 0 0 1 152 196 Z" fill="url(#shower-drop)"/>
+
+  <!-- Stream 5 (Rightmost) -->
+  <path d="M 156 148 L 174 176" stroke="#40C4FF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8,6"/>
+  <path d="M 172 184 C 172 180 178 172 178 172 C 178 172 184 180 184 184 A 6 6 0 0 1 172 184 Z" fill="url(#shower-drop)"/>
+  <path d="M 180 208 C 180 204 186 196 186 196 C 186 196 192 204 192 208 A 6 6 0 0 1 180 208 Z" fill="url(#shower-drop)"/>
+
+  <!-- Water Splash Ripples at Base -->
+  <ellipse cx="134" cy="224" rx="20" ry="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <ellipse cx="134" cy="224" rx="34" ry="7" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Water Valve / Tap Knob on wall below pipe -->
+  <circle cx="34" cy="136" r="14" fill="url(#shower-tap)" stroke="#0D47A1" stroke-width="3.5"/>
+  <circle cx="34" cy="136" r="5" fill="#FFFFFF"/>
+</svg>

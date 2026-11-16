@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="notebook-cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="50%" stop-color="#26C6DA"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="notebook-label" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF9C4"/>
+    </linearGradient>
+    <linearGradient id="notebook-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="134" cy="228" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Pages Edge (Peeking out beneath cover on right & bottom) -->
+  <path d="M 68 44 L 208 44 C 214 44, 218 48, 218 54 L 218 214 C 218 220, 214 224, 208 224 L 68 224 Z" 
+        fill="#ECEFF1" stroke="#90A4AE" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Page Lines on Edge -->
+  <line x1="214" y1="52" x2="214" y2="216" stroke="#B0BEC5" stroke-width="1.5"/>
+
+  <!-- Main Notebook Front Cover -->
+  <path d="M 62 40 L 202 40 C 210 40, 214 46, 214 52 L 214 210 C 214 218, 210 222, 202 222 L 62 222 Z" 
+        fill="url(#notebook-cover)" stroke="#004D40" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Cover Glossy Highlight -->
+  <path d="M 74 48 L 198 48" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Bookplate / Label Sticker on Front Cover -->
+  <rect x="92" y="86" width="94" height="68" rx="14" 
+        fill="url(#notebook-label)" stroke="#006064" stroke-width="4"/>
+  <!-- Decorative Stitch/Border on Label -->
+  <rect x="97" y="91" width="84" height="58" rx="10" 
+        fill="none" stroke="#80DEEA" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Cute Apple Illustration on Label (No letters/words!) -->
+  <g transform="translate(139, 120)">
+    <!-- Stem & Leaf -->
+    <path d="M 0 -12 Q 4 -18 8 -16" fill="none" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 2 -14 C 8 -18, 12 -12, 10 -10 C 6 -10, 2 -12, 2 -14 Z" fill="#66BB6A"/>
+    <!-- Apple Body -->
+    <path d="M 0 -10 C -8 -16, -14 -6, -12 2 C -10 10, -2 14, 0 14 C 2 14, 10 10, 12 2 C 14 -6, 8 -16, 0 -10 Z" 
+          fill="#FF5252" stroke="#C62828" stroke-width="2"/>
+    <!-- Face on Apple -->
+    <circle cx="-3" cy="1" r="1.5" fill="#212121"/>
+    <circle cx="3" cy="1" r="1.5" fill="#212121"/>
+    <path d="M -2 4 Q 0 6 2 4" fill="none" stroke="#212121" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cute Bookmark Ribbon hanging out at bottom -->
+  <path d="M 172 220 L 172 238 L 180 232 L 188 238 L 188 220 Z" 
+        fill="#FFD54F" stroke="#E65100" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Spiral Wire Rings on Left Spine (7 Plump Metal Rings) -->
+  <!-- Ring 1 -->
+  <ellipse cx="60" cy="56" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="56" r="3.5" fill="#263238"/>
+  <!-- Ring 2 -->
+  <ellipse cx="60" cy="82" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="82" r="3.5" fill="#263238"/>
+  <!-- Ring 3 -->
+  <ellipse cx="60" cy="108" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="108" r="3.5" fill="#263238"/>
+  <!-- Ring 4 -->
+  <ellipse cx="60" cy="134" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="134" r="3.5" fill="#263238"/>
+  <!-- Ring 5 -->
+  <ellipse cx="60" cy="160" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="160" r="3.5" fill="#263238"/>
+  <!-- Ring 6 -->
+  <ellipse cx="60" cy="186" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="186" r="3.5" fill="#263238"/>
+  <!-- Ring 7 -->
+  <ellipse cx="60" cy="210" rx="14" ry="7" fill="url(#notebook-ring)" stroke="#37474F" stroke-width="3.5"/>
+  <circle cx="68" cy="210" r="3.5" fill="#263238"/>
+</svg>

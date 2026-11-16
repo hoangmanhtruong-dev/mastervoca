@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="key-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="key-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="132" cy="226" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles -->
+  <path d="M 194 56 Q 194 70 208 70 Q 194 70 194 84 Q 194 70 180 70 Q 194 70 194 56 Z" fill="#FFE082"/>
+  <circle cx="216" cy="46" r="3" fill="#FFF9C4"/>
+  <path d="M 46 170 Q 46 180 56 180 Q 46 180 46 190 Q 46 180 36 180 Q 46 180 46 170 Z" fill="#FFE082"/>
+
+  <g transform="rotate(-35 128 128)">
+    <!-- Key Shaft -->
+    <rect x="100" y="118" width="112" height="20" rx="9" fill="url(#key-gold)" stroke="#B26A00" stroke-width="7"/>
+
+    <!-- Key Collar Ribs -->
+    <rect x="94" y="113" width="10" height="30" rx="5" fill="#FFE082" stroke="#B26A00" stroke-width="5"/>
+    <rect x="108" y="114" width="8" height="28" rx="4" fill="#FFE082" stroke="#B26A00" stroke-width="4"/>
+
+    <!-- Key Bit (Teeth) at the right end -->
+    <path d="M 172 134 L 172 168 Q 172 174 178 174 L 186 174 Q 192 174 192 168 L 192 152 L 198 152 L 198 168 Q 198 174 204 174 L 210 174 Q 216 174 216 168 L 216 134 Z" fill="url(#key-gold)" stroke="#B26A00" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Key Bow (Head) -->
+    <circle cx="64" cy="128" r="44" fill="url(#key-gold)" stroke="#B26A00" stroke-width="8"/>
+    <!-- Decorative inner cutout ring -->
+    <circle cx="64" cy="128" r="22" fill="#FFF" opacity="0.9" stroke="#B26A00" stroke-width="6"/>
+
+    <!-- Decorative cute heart / flower lobes on bow -->
+    <circle cx="22" cy="128" r="9" fill="#FFE082" stroke="#B26A00" stroke-width="5"/>
+    <circle cx="64" cy="86" r="9" fill="#FFE082" stroke="#B26A00" stroke-width="5"/>
+    <circle cx="64" cy="170" r="9" fill="#FFE082" stroke="#B26A00" stroke-width="5"/>
+
+    <!-- Highlight Arc on Head -->
+    <path d="M 38 102 A 34 34 0 0 1 90 102" fill="none" stroke="#FFFDE7" stroke-width="6" stroke-linecap="round"/>
+    <!-- Highlight on shaft -->
+    <line x1="120" y1="123" x2="190" y2="123" stroke="#FFFDE7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

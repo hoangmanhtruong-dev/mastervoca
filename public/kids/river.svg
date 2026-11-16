@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="river-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81D4FA"/>
+      <stop offset="40%" stop-color="#29B6F6"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <linearGradient id="river-bank-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#4CAF50"/>
+    </linearGradient>
+    <linearGradient id="river-bank-right" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="river-boat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow Base -->
+  <ellipse cx="128" cy="232" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Landscape Backing Base (Pillowy Landscape Plump Container) -->
+  <path d="M 32 190 
+           C 24 100, 52 40, 128 40 
+           C 204 40, 232 100, 224 190 
+           C 220 226, 36 226, 32 190 Z" 
+        fill="#A5D6A7" stroke="#2E7D32" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Distant Blue Mountains in background -->
+  <path d="M 70 80 L 102 46 L 134 80 Z" fill="#90CAF9"/>
+  <path d="M 122 80 L 154 50 L 186 80 Z" fill="#64B5F6"/>
+
+  <!-- Left Green Meadow Bank -->
+  <path d="M 32 190 
+           C 24 100, 52 40, 128 40 
+           C 114 40, 110 60, 118 84 
+           C 126 110, 150 134, 138 166 
+           C 126 196, 92 216, 72 226 
+           C 48 226, 34 214, 32 190 Z" 
+        fill="url(#river-bank-left)" stroke="#2E7D32" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Green Meadow Bank -->
+  <path d="M 128 40 
+           C 142 40, 146 60, 138 84 
+           C 130 110, 106 134, 118 166 
+           C 130 196, 164 216, 184 226 
+           C 208 226, 222 214, 224 190 
+           C 232 100, 204 40, 128 40 Z" 
+        fill="url(#river-bank-right)" stroke="#2E7D32" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- The Winding River Flowing between banks -->
+  <path d="M 118 42 
+           C 110 60, 116 84, 124 106 
+           C 132 128, 142 144, 130 172 
+           C 118 198, 92 216, 74 226 
+           L 182 226 
+           C 162 216, 138 198, 148 172 
+           C 158 144, 150 128, 140 106 
+           C 132 84, 138 60, 136 42 Z" 
+        fill="url(#river-water)" stroke="#01579B" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Water Ripple Currents -->
+  <path d="M 120 72 Q 128 76 132 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 124 122 Q 134 128 142 122" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 108 178 Q 124 186 140 176" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M 96 210 Q 124 220 156 208" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Cute Little Yellow Paper Boat Floating on River -->
+  <g transform="translate(118, 140)">
+    <!-- Boat Hull -->
+    <polygon points="0,18 24,18 20,28 4,28" fill="url(#river-boat)" stroke="#E65100" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Sail -->
+    <polygon points="12,4 12,18 22,18" fill="#FFFFFF" stroke="#E65100" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="12,7 12,18 4,18" fill="#FFE082" stroke="#E65100" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Red Flag -->
+    <polygon points="12,2 17,4 12,6" fill="#F44336"/>
+  </g>
+
+  <!-- River Bank Stones -->
+  <ellipse cx="64" cy="216" rx="9" ry="6" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+  <ellipse cx="76" cy="222" rx="6" ry="4" fill="#CFD8DC" stroke="#455A64" stroke-width="2"/>
+  <ellipse cx="192" cy="218" rx="8" ry="5" fill="#B0BEC5" stroke="#455A64" stroke-width="2.5"/>
+
+  <!-- Cute Little Trees on the Bank -->
+  <!-- Left Tree -->
+  <circle cx="56" cy="148" r="14" fill="#43A047" stroke="#1B5E20" stroke-width="3"/>
+  <rect x="53" y="160" width="6" height="10" rx="2" fill="#6D4C41"/>
+  <!-- Right Tree -->
+  <circle cx="198" cy="132" r="16" fill="#43A047" stroke="#1B5E20" stroke-width="3"/>
+  <rect x="195" y="146" width="6" height="12" rx="2" fill="#6D4C41"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="onion-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="40%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="onion-sprout" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Roots at base -->
+  <g stroke="#8D6E63" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M120 220 Q115 228 112 234"/>
+    <path d="M128 221 Q128 230 128 236"/>
+    <path d="M136 220 Q141 228 144 234"/>
+  </g>
+
+  <!-- Onion Top Tip / Sprout -->
+  <path d="M128 78 C124 55 116 40 108 30 C120 38 128 55 132 78 Z" fill="url(#onion-sprout)" stroke="#2E7D32" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 78 C132 58 138 45 146 36 C140 46 136 60 134 78 Z" fill="#FFA726" stroke="#BF360C" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Onion Body -->
+  <path d="M128 78 C92 78 54 115 54 162 C54 205 92 222 128 222 C164 222 202 205 202 162 C202 115 164 78 128 78 Z" fill="url(#onion-skin)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Onion Vertical Rib Stripes -->
+  <g stroke="#BF360C" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45">
+    <path d="M128 80 Q90 120 86 170 Q84 200 120 221"/>
+    <path d="M128 80 Q66 125 66 165 Q66 195 106 220"/>
+    <path d="M128 80 Q166 120 170 170 Q172 200 136 221"/>
+    <path d="M128 80 Q190 125 190 165 Q190 195 150 220"/>
+  </g>
+
+  <!-- Highlights -->
+  <path d="M80 125 C72 142 72 168 80 188" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="92" cy="112" r="5" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="94" cy="172" rx="8" ry="5.5" fill="#FF5252" opacity="0.4"/>
+  <ellipse cx="162" cy="172" rx="8" ry="5.5" fill="#FF5252" opacity="0.4"/>
+
+  <!-- Cute Face -->
+  <circle cx="110" cy="162" r="4.5" fill="#3E2723"/>
+  <circle cx="112" cy="160" r="1.5" fill="#FFFFFF"/>
+  <circle cx="146" cy="162" r="4.5" fill="#3E2723"/>
+  <circle cx="148" cy="160" r="1.5" fill="#FFFFFF"/>
+  <path d="M123 168 Q128 174 133 168" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

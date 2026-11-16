@@ -1,0 +1,287 @@
+:root {
+  --br-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --br-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sông cuộn sóng nhẹ */
+.br-river-wave-1 {
+  animation: br-wave-drift 6s ease-in-out infinite alternate;
+}
+
+.br-river-wave-2 {
+  animation: br-wave-drift 4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes br-wave-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-18px);
+  }
+}
+
+/* Đặt ván: ván trượt nhẹ vào vị trí với hiệu ứng lò xo */
+.br-plank-placed {
+  animation: br-plank-drop-in 0.35s var(--br-spring);
+}
+
+@keyframes br-plank-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ván gãy: xoay, nứt và rơi xuống sông */
+.br-plank-broken {
+  animation: br-plank-fall-down 0.65s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes br-plank-fall-down {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(10px) rotate(-16deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(50px) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+/* Vòng nước bắn khi ván rơi xuống nước */
+.br-splash-ring {
+  animation: br-splash-expand 0.6s ease-out forwards;
+}
+
+@keyframes br-splash-expand {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Nhân vật di chuyển & nhảy mừng */
+.br-walker {
+  transition: transform 0.4s var(--br-spring), left 0.4s var(--br-spring);
+}
+
+.br-walker-jump {
+  animation: br-char-bounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes br-char-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-12px) scale(1.12);
+  }
+}
+
+/* Tia sáng / pháo hoa ăn mừng sang bờ */
+.br-sparkle-ray {
+  animation: br-sparkle-glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes br-sparkle-glow {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Nút lựa chọn: đúng nảy xanh, sai rung đỏ và đáp án đúng nhấp nháy xanh */
+.br-option-correct {
+  animation: br-opt-pop 0.35s var(--br-spring);
+}
+
+@keyframes br-opt-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.br-option-pulse {
+  animation: br-opt-pulse-green 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes br-opt-pulse-green {
+  from {
+    border-color: rgba(48, 209, 88, 0.4);
+    box-shadow: 0 0 0 rgba(48, 209, 88, 0);
+  }
+  to {
+    border-color: rgba(48, 209, 88, 0.95);
+    box-shadow: 0 0 12px rgba(48, 209, 88, 0.55);
+  }
+}
+
+/* Tắt mọi chuyển động khi người dùng bật giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .br-river-wave-1,
+  .br-river-wave-2,
+  .br-plank-placed,
+  .br-plank-broken,
+  .br-splash-ring,
+  .br-walker-jump,
+  .br-sparkle-ray,
+  .br-option-correct,
+  .br-option-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+  .br-walker {
+    transition: none !important;
+  }
+}
+
+/* ===== Cảnh cầu 3D (BridgeScene) ===== */
+.brs-scene {
+  position: relative;
+  height: clamp(200px, 33vh, 280px);
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #5db4ff 0%, #9bd4ff 48%, #ffe3b0 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 -18px 40px rgba(16, 24, 64, 0.18), 0 10px 30px rgba(16, 24, 64, 0.18);
+  isolation: isolate;
+}
+.brs-scene.brs-danger { box-shadow: inset 0 0 60px rgba(255, 69, 58, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.brs-sky { position: absolute; inset: 0; z-index: 0; }
+.brs-sun {
+  position: absolute; top: 12%; right: 16%; width: 46px; height: 46px; border-radius: 50%;
+  background: radial-gradient(circle, #fff7c2 0%, #ffd60a 55%, rgba(255, 214, 10, 0) 72%);
+  box-shadow: 0 0 40px 12px rgba(255, 214, 10, 0.45);
+}
+.brs-cloud {
+  position: absolute; height: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.85);
+  box-shadow: 14px -7px 0 2px rgba(255, 255, 255, 0.85), 30px 0 0 0 rgba(255, 255, 255, 0.85);
+  animation: brs-drift 38s linear infinite;
+}
+.brs-cloud-a { top: 14%; left: -10%; width: 54px; }
+.brs-cloud-b { top: 28%; left: 30%; width: 40px; animation-duration: 52s; opacity: 0.8; }
+.brs-cloud-c { top: 8%; left: 62%; width: 46px; animation-duration: 64s; opacity: 0.7; }
+@keyframes brs-drift { from { transform: translateX(0); } to { transform: translateX(520px); } }
+.brs-mount { position: absolute; left: 0; width: 100%; height: 34%; bottom: 30%; }
+.brs-mount-far { fill: rgba(120, 150, 210, 0.55); bottom: 34%; animation: brs-parallax 70s ease-in-out infinite alternate; }
+.brs-mount-near { fill: rgba(70, 100, 170, 0.7); bottom: 26%; animation: brs-parallax 46s ease-in-out infinite alternate-reverse; }
+@keyframes brs-parallax { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+
+.brs-canyon { position: absolute; inset: 0; z-index: 1; }
+.brs-cliff { position: absolute; bottom: 0; width: 21%; height: 66%; }
+.brs-cliff-left { left: 0; }
+.brs-cliff-right { right: 0; }
+.brs-grass { position: absolute; top: 0; left: 0; right: 0; height: 18%; background: linear-gradient(180deg, #6fcf5a, #3f9a3a); border-radius: 12px 12px 0 0; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18); z-index: 2; }
+.brs-cliff-left .brs-grass { border-radius: 0 14px 0 0; }
+.brs-cliff-right .brs-grass { border-radius: 14px 0 0 0; }
+.brs-rock {
+  position: absolute; top: 16%; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 22px, rgba(0, 0, 0, 0.16) 22px, rgba(0, 0, 0, 0.16) 24px),
+    linear-gradient(90deg, #8a6a4c, #b38a62 55%, #7a5a3e);
+}
+.brs-cliff-left .brs-rock { border-radius: 0 0 22px 0; clip-path: polygon(0 0, 100% 0, 92% 30%, 100% 62%, 90% 100%, 0 100%); }
+.brs-cliff-right .brs-rock { border-radius: 0 0 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%, 0 62%, 8% 30%); background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 22px, rgba(0, 0, 0, 0.16) 22px, rgba(0, 0, 0, 0.16) 24px), linear-gradient(270deg, #8a6a4c, #b38a62 55%, #7a5a3e); }
+.brs-gap { position: absolute; left: 21%; right: 21%; bottom: 0; height: 64%; background: linear-gradient(180deg, rgba(150, 195, 240, 0) 0%, rgba(110, 150, 205, 0.55) 60%, rgba(40, 70, 130, 0.85) 100%); overflow: hidden; }
+.brs-mist { position: absolute; left: 0; right: 0; bottom: 18%; height: 36%; background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%); animation: brs-mist 7s ease-in-out infinite alternate; }
+@keyframes brs-mist { from { opacity: 0.55; transform: translateX(-6px); } to { opacity: 0.95; transform: translateX(6px); } }
+.brs-river { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, #2a73c9, #174a8f); overflow: hidden; }
+.brs-wave { position: absolute; inset: 0; background-size: 34px 10px; }
+.brs-wave-a { background-image: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.5) 0 20%, transparent 22%); animation: br-wave-drift 5s ease-in-out infinite alternate; }
+.brs-wave-b { background-image: radial-gradient(ellipse at center, rgba(180, 225, 255, 0.4) 0 18%, transparent 20%); background-size: 46px 12px; animation: br-wave-drift 3.4s ease-in-out infinite alternate-reverse; }
+
+.brs-camp { position: absolute; z-index: 4; left: 3%; top: 21%; width: 11%; max-width: 54px; aspect-ratio: 48 / 40; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25)); }
+.brs-goal { position: absolute; z-index: 4; right: 3%; top: 15%; width: 11%; max-width: 58px; aspect-ratio: 48 / 52; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25)); transition: transform 0.5s var(--br-spring); }
+.brs-goal-win { transform: scale(1.18); }
+.brs-flag { transform-origin: 24px 6px; animation: brs-flag 1.2s ease-in-out infinite alternate; }
+@keyframes brs-flag { from { transform: skewY(-6deg); } to { transform: skewY(6deg) scaleX(0.9); } }
+
+.brs-bridge { position: absolute; z-index: 5; left: 19%; right: 19%; top: 34%; height: 56px; }
+.brs-deck { position: absolute; left: 0; right: 0; top: 24px; height: 16px; display: flex; align-items: center; padding: 0 6px; background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.0)); }
+.brs-post { position: absolute; width: 6px; height: 34px; top: -4px; border-radius: 3px; background: linear-gradient(90deg, #5a3a1c, #8b5a2b 50%, #4a2e12); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3); }
+.brs-post-l { left: -2px; }
+.brs-post-r { right: -2px; }
+.brs-rope { position: absolute; left: 3px; right: 3px; height: 16px; border-bottom: 2px solid #6b4a2a; border-radius: 0 0 50% 50% / 0 0 100% 100%; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); }
+.brs-rope-back { top: 2px; opacity: 0.75; }
+.brs-rope-front { top: 6px; }
+
+.brs-plank {
+  position: relative; flex: 1 1 0; min-width: 0; height: 14px; margin: 0 1.5px; border-radius: 3px;
+}
+.brs-plank-placed {
+  background:
+    repeating-linear-gradient(90deg, rgba(60, 30, 8, 0.28) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #e0a862 0%, #c58a45 55%, #8f5a24 100%);
+  box-shadow: 0 5px 0 #6a4017, 0 8px 6px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateZ(0);
+  animation: br-plank-drop-in 0.4s var(--br-spring);
+}
+.brs-plank-empty {
+  border: 1.5px dashed rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+}
+.brs-plank-next { animation: brs-next 1s ease-in-out infinite alternate; border-color: #ffd60a; background: rgba(255, 214, 10, 0.3); }
+@keyframes brs-next { from { transform: translateY(0); box-shadow: 0 0 0 rgba(255, 214, 10, 0); } to { transform: translateY(-3px); box-shadow: 0 0 14px rgba(255, 214, 10, 0.85); } }
+.brs-nail { position: absolute; top: 5px; width: 3px; height: 3px; border-radius: 50%; background: #3a220c; }
+.brs-nail-l { left: 3px; }
+.brs-nail-r { right: 3px; }
+.brs-plank-snap { position: absolute; inset: -2px; z-index: 3; pointer-events: none; }
+.brs-half { position: absolute; top: 0; height: 14px; width: 50%; background: linear-gradient(180deg, #d99a55, #8f5a24); box-shadow: 0 3px 0 #6a4017; }
+.brs-half-l { left: 0; border-radius: 3px 0 0 3px; clip-path: polygon(0 0, 100% 0, 78% 55%, 100% 100%, 0 100%); transform-origin: 0 100%; animation: brs-snap-l 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards; }
+.brs-half-r { right: 0; border-radius: 0 3px 3px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22% 45%); transform-origin: 100% 100%; animation: brs-snap-r 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards; }
+@keyframes brs-snap-l { 0% { transform: rotate(0); opacity: 1; } 100% { transform: translate(-6px, 84px) rotate(-70deg); opacity: 0; } }
+@keyframes brs-snap-r { 0% { transform: rotate(0); opacity: 1; } 100% { transform: translate(6px, 90px) rotate(64deg); opacity: 0; } }
+.brs-splash { position: absolute; left: 50%; top: 82px; width: 30px; height: 10px; margin-left: -15px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); opacity: 0; animation: brs-splash 0.7s 0.55s ease-out forwards; }
+@keyframes brs-splash { 0% { transform: scale(0.3); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
+
+.brs-walker { position: absolute; z-index: 6; bottom: 11px; width: 26px; height: 40px; margin-left: -13px; transition: left 0.7s var(--br-ease); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.3)); }
+.brs-walker-step { animation: brs-bob 0.38s ease-in-out 3; }
+.brs-walker-win { animation: brs-cheer 0.6s ease-in-out infinite alternate; }
+@keyframes brs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes brs-cheer { from { transform: translateY(0) scale(1); } to { transform: translateY(-10px) scale(1.1); } }
+.brs-leg { transform-box: fill-box; transform-origin: top center; }
+.brs-walker-step .brs-leg-a { animation: brs-leg 0.38s ease-in-out 3 alternate; }
+.brs-walker-step .brs-leg-b { animation: brs-leg 0.38s ease-in-out 3 alternate-reverse; }
+@keyframes brs-leg { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+
+.brs-tag { position: absolute; z-index: 7; bottom: 8px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #fff; background: rgba(20, 30, 60, 0.45); border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(10px) saturate(1.4); }
+.brs-tag-start { left: 6px; }
+.brs-tag-end { right: 6px; color: #fff3c4; }
+.brs-broken-note { position: absolute; z-index: 7; top: 8px; left: 50%; transform: translateX(-50%); margin: 0; padding: 3px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; background: rgba(255, 69, 58, 0.8); backdrop-filter: blur(8px); }
+.brs-sparkles { position: absolute; z-index: 8; inset: 0; pointer-events: none; background:
+  radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.95) 0 2px, transparent 3px),
+  radial-gradient(circle at 88% 40%, rgba(255, 214, 10, 0.95) 0 3px, transparent 4px),
+  radial-gradient(circle at 70% 36%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+  radial-gradient(circle at 92% 18%, rgba(255, 214, 10, 0.9) 0 2px, transparent 3px);
+  animation: br-sparkle-glow 0.9s ease-in-out infinite alternate; }
+.brs-shake { animation: brs-shake 0.45s ease-in-out; }
+@keyframes brs-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px) rotate(-0.4deg); } 40% { transform: translateX(5px) rotate(0.4deg); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brs-cloud, .brs-mount, .brs-mist, .brs-wave, .brs-flag, .brs-plank-placed, .brs-plank-next, .brs-half, .brs-splash,
+  .brs-walker-step, .brs-walker-win, .brs-leg, .brs-sparkles, .brs-shake { animation: none !important; }
+  .brs-walker, .brs-goal { transition: none !important; }
+}

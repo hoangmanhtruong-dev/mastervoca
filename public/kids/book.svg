@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="book-cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="book-pages" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="book-ribbon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Open Hardcover Backing (Red Border / Base) -->
+  <path d="M 128 190 
+           C 114 184, 60 178, 30 192 
+           C 24 194, 22 188, 24 182 
+           L 38 68 
+           C 40 60, 48 58, 56 60 
+           C 86 68, 116 76, 128 82 
+           C 140 76, 170 68, 200 60 
+           C 208 58, 216 60, 218 68 
+           L 232 182 
+           C 234 188, 232 194, 226 192 
+           C 196 178, 142 184, 128 190 Z" 
+        fill="url(#book-cover)" stroke="#8E0000" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Thick Pages Stack (Bottom/Sides) -->
+  <path d="M 32 186 C 60 174, 112 180, 126 186 L 126 192 C 112 186, 60 180, 32 192 Z" fill="#CFD8DC"/>
+  <path d="M 224 186 C 196 174, 144 180, 130 186 L 130 192 C 144 186, 196 180, 224 192 Z" fill="#CFD8DC"/>
+
+  <!-- Left Open Page Surface -->
+  <path d="M 126 84 
+           C 112 78, 76 68, 48 64 
+           C 42 64, 38 68, 36 74 
+           L 32 180 
+           C 32 182, 36 184, 40 182 
+           C 68 170, 110 174, 126 182 Z" 
+        fill="url(#book-pages)" stroke="#90A4AE" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Right Open Page Surface -->
+  <path d="M 130 84 
+           C 144 78, 180 68, 208 64 
+           C 214 64, 218 68, 220 74 
+           L 224 180 
+           C 224 182, 220 184, 216 182 
+           C 188 170, 146 174, 130 182 Z" 
+        fill="url(#book-pages)" stroke="#90A4AE" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Center Book Spine Crease -->
+  <line x1="128" y1="82" x2="128" y2="186" stroke="#78909C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Golden Bookmark Ribbon Hanging Down from Spine -->
+  <path d="M 125 82 L 125 212 L 131 204 L 137 212 L 137 82 Z" 
+        fill="url(#book-ribbon)" stroke="#E65100" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Cute Illustrations on the Pages (No letters/words!) -->
+  <!-- Left Page: Cheerful Sun -->
+  <g transform="translate(76, 122)">
+    <circle cx="0" cy="0" r="14" fill="#FFEE58" stroke="#F57F17" stroke-width="2.5"/>
+    <circle cx="-4" cy="-2" r="1.8" fill="#E65100"/>
+    <circle cx="4" cy="-2" r="1.8" fill="#E65100"/>
+    <path d="M -3 3 Q 0 6 3 3" fill="none" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="-6" cy="2" rx="2" ry="1.2" fill="#FF8A80"/>
+    <ellipse cx="6" cy="2" rx="2" ry="1.2" fill="#FF8A80"/>
+  </g>
+
+  <!-- Right Page: Sweet Star -->
+  <g transform="translate(178, 122)">
+    <path d="M 0 -14 L 4 -4 L 14 -4 L 6 3 L 9 13 L 0 7 L -9 13 L -6 3 L -14 -4 L -4 -4 Z" 
+          fill="#FF80AB" stroke="#C2185B" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="-3" cy="0" r="1.5" fill="#880E4F"/>
+    <circle cx="3" cy="0" r="1.5" fill="#880E4F"/>
+    <path d="M -2 4 Q 0 6 2 4" fill="none" stroke="#880E4F" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkles Floating Above Book -->
+  <path d="M 128 42 Q 128 50 134 50 Q 128 50 128 58 Q 128 50 122 50 Q 128 50 128 42 Z" fill="#FFD54F"/>
+  <circle cx="128" cy="50" r="2" fill="#FFFFFF"/>
+</svg>

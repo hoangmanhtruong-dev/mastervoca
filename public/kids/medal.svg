@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="medal-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="40%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="medal-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="medal-ribbon-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF5350"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="medal-ribbon-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Ribbons V-Shape hanging from top -->
+  <!-- Left Ribbon Strip -->
+  <polygon points="78,28 114,28 128,122 104,122" fill="url(#medal-ribbon-red)" stroke="#B71C1C" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="90,28 102,28 120,122 112,122" fill="url(#medal-ribbon-blue)"/>
+
+  <!-- Right Ribbon Strip -->
+  <polygon points="178,28 142,28 128,122 152,122" fill="url(#medal-ribbon-red)" stroke="#B71C1C" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="166,28 154,28 136,122 144,122" fill="url(#medal-ribbon-blue)"/>
+
+  <!-- Medal Attachment Ring on Top -->
+  <rect x="118" y="104" width="20" height="12" rx="4" fill="#FFA000" stroke="#E65100" stroke-width="3"/>
+
+  <!-- Main Golden Medal Outer Disc -->
+  <circle cx="128" cy="156" r="56" fill="url(#medal-gold)" stroke="#E65100" stroke-width="6"/>
+
+  <!-- Embossed Inner Ring -->
+  <circle cx="128" cy="156" r="44" fill="url(#medal-inner)" stroke="#FF8F00" stroke-width="4"/>
+
+  <!-- Beaded dots along inner rim -->
+  <circle cx="128" cy="116" r="2.5" fill="#FFF9C4"/>
+  <circle cx="156" cy="128" r="2.5" fill="#FFF9C4"/>
+  <circle cx="168" cy="156" r="2.5" fill="#FFF9C4"/>
+  <circle cx="156" cy="184" r="2.5" fill="#FFF9C4"/>
+  <circle cx="128" cy="196" r="2.5" fill="#FFF9C4"/>
+  <circle cx="100" cy="184" r="2.5" fill="#FFF9C4"/>
+  <circle cx="88" cy="156" r="2.5" fill="#FFF9C4"/>
+  <circle cx="100" cy="128" r="2.5" fill="#FFF9C4"/>
+
+  <!-- Big 5-Pointed Star in Center -->
+  <polygon points="128,124 135,144 157,144 140,157 146,177 128,165 110,177 116,157 99,144 121,144" 
+           fill="#FFF9C4" stroke="#FFA000" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Medal Highlight Shine -->
+  <path d="M 94 126 A 48 48 0 0 1 148 112" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Sparkles -->
+  <path d="M 198 120 L 201 128 L 209 131 L 201 134 L 198 142 L 195 134 L 187 131 L 195 128 Z" fill="#FFD54F"/>
+  <path d="M 58 138 L 60 142 L 64 144 L 60 146 L 58 150 L 56 146 L 52 144 L 56 142 Z" fill="#FFD54F"/>
+</svg>

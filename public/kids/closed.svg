@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="closed-box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="closed-lid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="closed-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+    <linearGradient id="closed-tag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80DEEA"/>
+      <stop offset="100%" stop-color="#00ACC1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Big Bow Ribbon on top of closed lid -->
+  <!-- Left Bow Loop -->
+  <path d="M 128 106 
+           C 106 72 68 76 82 100 
+           C 92 116 116 110 128 106 Z" 
+        fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right Bow Loop -->
+  <path d="M 128 106 
+           C 150 72 188 76 174 100 
+           C 164 116 140 110 128 106 Z" 
+        fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Upper Left Loop -->
+  <path d="M 128 104 
+           C 114 54 84 56 96 82 
+           C 104 96 118 102 128 104 Z" 
+        fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Upper Right Loop -->
+  <path d="M 128 104 
+           C 142 54 172 56 160 82 
+           C 152 96 138 102 128 104 Z" 
+        fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bow Tails hanging down over lid -->
+  <path d="M 124 108 L 102 144 L 114 144 L 128 114 Z" fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 132 108 L 154 144 L 142 144 L 128 114 Z" fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Center Knot of Bow -->
+  <circle cx="128" cy="106" r="9" fill="url(#closed-ribbon)" stroke="#880E4F" stroke-width="3.5"/>
+
+  <!-- Main Gift Box Body (Base) -->
+  <path d="M 68 130 
+           L 188 130 
+           L 180 216 
+           C 180 220 174 222 168 222 
+           L 88 222 
+           C 82 222 76 220 76 216 Z" 
+        fill="url(#closed-box)" stroke="#E65100" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Vertical Ribbon Stripe on Box Body -->
+  <rect x="117" y="130" width="22" height="92" fill="url(#closed-ribbon)"/>
+  <line x1="117" y1="130" x2="117" y2="222" stroke="#880E4F" stroke-width="2"/>
+  <line x1="139" y1="130" x2="139" y2="222" stroke="#880E4F" stroke-width="2"/>
+
+  <!-- Horizontal Ribbon Stripe on Box Body -->
+  <rect x="70" y="166" width="116" height="20" fill="url(#closed-ribbon)"/>
+  <line x1="70" y1="166" x2="186" y2="166" stroke="#880E4F" stroke-width="2"/>
+  <line x1="72" y1="186" x2="184" y2="186" stroke="#880E4F" stroke-width="2"/>
+
+  <!-- Box Body Highlight -->
+  <path d="M 80 136 L 84 212" stroke="#FFF9C4" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Closed Lid (Fitted tightly over the box) -->
+  <rect x="60" y="112" width="136" height="26" rx="8" fill="url(#closed-lid)" stroke="#E65100" stroke-width="5.5"/>
+  <rect x="117" y="112" width="22" height="26" fill="url(#closed-ribbon)"/>
+  <line x1="117" y1="112" x2="117" y2="138" stroke="#880E4F" stroke-width="2"/>
+  <line x1="139" y1="112" x2="139" y2="138" stroke="#880E4F" stroke-width="2"/>
+
+  <!-- Lid Highlight -->
+  <line x1="68" y1="118" x2="188" y2="118" stroke="#FFF9C4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Cute Little Lock or Gift Tag hanging on ribbon -->
+  <circle cx="150" cy="146" r="4" fill="#00ACC1"/>
+  <path d="M 150 146 L 162 168 L 150 178 L 138 168 Z" fill="url(#closed-tag)" stroke="#00838F" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="150" cy="154" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Sparkles -->
+  <path d="M 48 94 L 50 98 L 54 100 L 50 102 L 48 106 L 46 102 L 42 100 L 46 98 Z" fill="#FFD54F"/>
+  <path d="M 206 94 L 208 98 L 212 100 L 208 102 L 206 106 L 204 102 L 200 100 L 204 98 Z" fill="#FFD54F"/>
+</svg>

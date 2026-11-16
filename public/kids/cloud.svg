@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cloud-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F5FCFF"/>
+      <stop offset="100%" stop-color="#E1F5FE"/>
+    </linearGradient>
+    <linearGradient id="cloud-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#4FC3F7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gentle Breeze Swirls -->
+  <path d="M 28 84 Q 44 76 60 84 Q 52 92 42 88" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 206 178 Q 222 172 234 182 Q 226 190 216 186" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Main Fluffy Cloud Body -->
+  <path d="M 68 180 
+           C 44 180 26 162 26 138 
+           C 26 116 42 98 64 96 
+           C 74 68 102 48 136 48 
+           C 172 48 202 70 210 102 
+           C 226 106 238 120 238 138 
+           C 238 162 218 180 194 180 
+           Z" 
+        fill="url(#cloud-body)" stroke="#29B6F6" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Top Puffs Highlights -->
+  <path d="M 112 56 A 44 44 0 0 1 176 58" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 44 116 A 26 26 0 0 1 66 98" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 198 112 A 26 26 0 0 1 228 130" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute Smiling Eyes -->
+  <circle cx="106" cy="126" r="7.5" fill="#212121"/>
+  <circle cx="108" cy="123" r="2.8" fill="#FFFFFF"/>
+
+  <circle cx="152" cy="126" r="7.5" fill="#212121"/>
+  <circle cx="154" cy="123" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="90" cy="138" rx="9" ry="6" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="168" cy="138" rx="9" ry="6" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Cheerful Smile -->
+  <path d="M 120 136 Q 129 148 138 136" fill="none" stroke="#0288D1" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

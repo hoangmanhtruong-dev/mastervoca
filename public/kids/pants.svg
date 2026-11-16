@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pants-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4B7BEC"/>
+      <stop offset="50%" stop-color="#3867D6"/>
+      <stop offset="100%" stop-color="#2444A0"/>
+    </linearGradient>
+    <linearGradient id="pants-cuff" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5B1C2"/>
+      <stop offset="100%" stop-color="#778CA3"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under cuffs -->
+  <ellipse cx="90" cy="228" rx="28" ry="7" fill="#000" opacity="0.12"/>
+  <ellipse cx="166" cy="228" rx="28" ry="7" fill="#000" opacity="0.12"/>
+
+  <!-- Main Pants Body -->
+  <path d="
+    M 78 46 
+    L 178 46 
+    C 186 78, 190 110, 186 214 
+    L 146 214 
+    C 144 166, 138 126, 128 126 
+    C 118 126, 112 166, 110 214 
+    L 70 214 
+    C 66 110, 70 78, 78 46 
+    Z" 
+    fill="url(#pants-main)" stroke="#182C61" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Waistband -->
+  <path d="M 76 46 L 180 46 L 182 68 L 74 68 Z" fill="#2444A0" stroke="#182C61" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Belt loops -->
+  <line x1="88" y1="46" x2="88" y2="68" stroke="#F7B731" stroke-width="4"/>
+  <line x1="128" y1="46" x2="128" y2="68" stroke="#F7B731" stroke-width="4"/>
+  <line x1="168" y1="46" x2="168" y2="68" stroke="#F7B731" stroke-width="4"/>
+
+  <!-- Metal Rivet / Waist Button -->
+  <circle cx="128" cy="57" r="6" fill="#F1C40F" stroke="#B7950B" stroke-width="2.5"/>
+
+  <!-- Fly Seam (J-stitch) -->
+  <path d="M 128 68 L 128 102 C 128 114, 138 114, 142 108" fill="none" stroke="#F7B731" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Curved Pockets -->
+  <path d="M 76 74 C 92 76, 102 90, 102 106" fill="none" stroke="#F7B731" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 180 74 C 164 76, 154 90, 154 106" fill="none" stroke="#F7B731" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pocket Rivets -->
+  <circle cx="100" cy="104" r="2.5" fill="#F1C40F"/>
+  <circle cx="156" cy="104" r="2.5" fill="#F1C40F"/>
+
+  <!-- Crease/Fold highlights along legs -->
+  <line x1="90" y1="120" x2="90" y2="186" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="166" y1="120" x2="166" y2="186" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Rolled Cuffs at Ankle -->
+  <rect x="68" y="204" width="44" height="14" rx="4" fill="url(#pants-cuff)" stroke="#182C61" stroke-width="5"/>
+  <rect x="144" y="204" width="44" height="14" rx="4" fill="url(#pants-cuff)" stroke="#182C61" stroke-width="5"/>
+</svg>

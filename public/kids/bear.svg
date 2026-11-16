@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bear-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9E6138"/>
+      <stop offset="100%" stop-color="#733F1D"/>
+    </linearGradient>
+    <linearGradient id="bear-tan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2D1A8"/>
+      <stop offset="100%" stop-color="#DEB37E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sitting Hind Paws -->
+  <ellipse cx="78" cy="208" rx="26" ry="18" fill="url(#bear-body)" stroke="#4A250D" stroke-width="5"/>
+  <ellipse cx="78" cy="208" rx="16" ry="10" fill="url(#bear-tan)"/>
+
+  <ellipse cx="178" cy="208" rx="26" ry="18" fill="url(#bear-body)" stroke="#4A250D" stroke-width="5"/>
+  <ellipse cx="178" cy="208" rx="16" ry="10" fill="url(#bear-tan)"/>
+
+  <!-- Body -->
+  <ellipse cx="128" cy="162" rx="55" ry="50" fill="url(#bear-body)" stroke="#4A250D" stroke-width="5"/>
+
+  <!-- Tummy -->
+  <ellipse cx="128" cy="168" rx="36" ry="32" fill="url(#bear-tan)"/>
+
+  <!-- Front Paws resting on tummy -->
+  <circle cx="106" cy="164" r="14" fill="url(#bear-body)" stroke="#4A250D" stroke-width="4"/>
+  <circle cx="150" cy="164" r="14" fill="url(#bear-body)" stroke="#4A250D" stroke-width="4"/>
+
+  <!-- Ears -->
+  <circle cx="82" cy="68" r="20" fill="url(#bear-body)" stroke="#4A250D" stroke-width="5"/>
+  <circle cx="82" cy="68" r="11" fill="url(#bear-tan)"/>
+
+  <circle cx="174" cy="68" r="20" fill="url(#bear-body)" stroke="#4A250D" stroke-width="5"/>
+  <circle cx="174" cy="68" r="11" fill="url(#bear-tan)"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="104" r="52" fill="url(#bear-body)" stroke="#4A250D" stroke-width="5"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="120" rx="26" ry="19" fill="url(#bear-tan)"/>
+
+  <!-- Nose -->
+  <polygon points="121,112 135,112 128,119" fill="#2B1608"/>
+
+  <!-- Mouth -->
+  <path d="M128 119 L128 126" stroke="#2B1608" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 126 Q128 133 136 126" stroke="#2B1608" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="98" r="7.5" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="98" r="7.5" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="88" cy="116" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="168" cy="116" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

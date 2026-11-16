@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="garlic-bulb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F5F5F5"/>
+      <stop offset="85%" stop-color="#EDE7F6"/>
+      <stop offset="100%" stop-color="#D7CCC8"/>
+    </linearGradient>
+    <linearGradient id="garlic-clove" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Roots at base of main bulb -->
+  <g stroke="#8D6E63" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M106 220 Q102 227 100 234"/>
+    <path d="M114 221 Q114 230 114 236"/>
+    <path d="M122 220 Q126 227 128 234"/>
+  </g>
+
+  <!-- Stem Tip on top of bulb -->
+  <path d="M114 75 C112 55 106 42 100 32 C110 40 118 55 120 75 Z" fill="#D7CCC8" stroke="#8D6E63" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Main Bulb Outer Cloves -->
+  <ellipse cx="68" cy="162" rx="30" ry="46" fill="url(#garlic-bulb)" stroke="#8D6E63" stroke-width="5"/>
+  <ellipse cx="160" cy="162" rx="30" ry="46" fill="url(#garlic-bulb)" stroke="#8D6E63" stroke-width="5"/>
+
+  <!-- Mid Cloves -->
+  <ellipse cx="90" cy="158" rx="28" ry="50" fill="url(#garlic-bulb)" stroke="#8D6E63" stroke-width="5"/>
+  <ellipse cx="138" cy="158" rx="28" ry="50" fill="url(#garlic-bulb)" stroke="#8D6E63" stroke-width="5"/>
+
+  <!-- Center Clove (Front) -->
+  <ellipse cx="114" cy="156" rx="26" ry="54" fill="url(#garlic-bulb)" stroke="#8D6E63" stroke-width="5"/>
+
+  <!-- Separate Peeled Clove (Front Right) -->
+  <path d="M175 168 C160 178 158 200 170 216 C182 225 204 222 214 205 C222 192 216 172 192 165 C185 163 178 165 175 168 Z" fill="url(#garlic-clove)" stroke="#8D6E63" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Clove ridge -->
+  <path d="M178 172 Q188 190 206 206" stroke="#FFE082" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Highlights on Main Bulb -->
+  <path d="M60 145 C56 160 58 178 64 190" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <circle cx="66" cy="135" r="4" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="88" cy="172" rx="6" ry="4.5" fill="#FF8A80" opacity="0.45"/>
+  <ellipse cx="140" cy="172" rx="6" ry="4.5" fill="#FF8A80" opacity="0.45"/>
+
+  <!-- Cute Face on Center Clove -->
+  <circle cx="104" cy="164" r="4" fill="#4E342E"/>
+  <circle cx="105.5" cy="162.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="124" cy="164" r="4" fill="#4E342E"/>
+  <circle cx="125.5" cy="162.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M111 170 Q114 174 117 170" stroke="#4E342E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</svg>

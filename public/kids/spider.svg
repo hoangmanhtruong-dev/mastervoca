@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="spider-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8E44AD"/>
+      <stop offset="100%" stop-color="#5B2C6F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Silk Thread -->
+  <line x1="128" y1="0" x2="128" y2="92" stroke="#BDBDBD" stroke-width="3" stroke-dasharray="4 2"/>
+
+  <!-- 8 Spider Legs (Bent cartoon legs) -->
+  <!-- Left Legs -->
+  <path d="M96 122 C65 105 50 115 35 145" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M90 135 C58 128 42 145 36 172" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M92 150 C62 152 48 175 48 202" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M98 162 C74 175 62 198 68 220" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- Right Legs -->
+  <path d="M160 122 C191 105 206 115 221 145" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M166 135 C198 128 214 145 220 172" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M164 150 C194 152 208 175 208 202" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M158 162 C182 175 194 198 188 220" stroke="#3E1A4D" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- Round Plump Spider Body -->
+  <circle cx="128" cy="142" r="50" fill="url(#spider-body)" stroke="#3E1A4D" stroke-width="5"/>
+
+  <!-- Cute Eyes -->
+  <circle cx="106" cy="132" r="9" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="129" r="3.2" fill="#FFFFFF"/>
+  <circle cx="150" cy="132" r="9" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="129" r="3.2" fill="#FFFFFF"/>
+
+  <!-- Extra small cute spider eyes above -->
+  <circle cx="121" cy="118" r="3" fill="#2B2B2B"/>
+  <circle cx="135" cy="118" r="3" fill="#2B2B2B"/>
+
+  <!-- Smile -->
+  <path d="M116 154 Q128 166 140 154" stroke="#3E1A4D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Tiny Cute White Fangs -->
+  <polygon points="120,154 123,160 125,154" fill="#FFFFFF"/>
+  <polygon points="131,154 133,160 136,154" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="92" cy="148" r="8" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="164" cy="148" r="8" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pear-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCE775"/>
+      <stop offset="60%" stop-color="#AED581"/>
+      <stop offset="100%" stop-color="#7CB342"/>
+    </linearGradient>
+    <linearGradient id="pear-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="pear-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="58" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Stem -->
+  <path d="M128 78 C128 50 142 38 152 32 C146 38 140 50 134 78 Z" fill="url(#pear-stem)" stroke="#3E2723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Leaf -->
+  <path d="M136 56 C165 42 188 52 195 72 C172 82 148 70 136 56 Z" fill="url(#pear-leaf)" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 58 Q165 62 188 69" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Pear Body -->
+  <path d="M128 76 C105 76 96 102 92 126 C82 144 64 166 64 190 C64 216 92 225 128 225 C164 225 192 216 192 190 C192 166 174 144 164 126 C160 102 151 76 128 76 Z" fill="url(#pear-grad)" stroke="#558B2F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlight -->
+  <path d="M96 122 C92 134 82 152 82 174 C82 184 85 194 88 198" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="102" cy="110" r="4.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="98" cy="178" rx="8" ry="5" fill="#FF8A80" opacity="0.45"/>
+  <ellipse cx="158" cy="178" rx="8" ry="5" fill="#FF8A80" opacity="0.45"/>
+
+  <!-- Cute Face -->
+  <circle cx="112" cy="168" r="4" fill="#33691E"/>
+  <circle cx="144" cy="168" r="4" fill="#33691E"/>
+  <path d="M123 174 Q128 179 133 174" stroke="#33691E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="arm-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="arm-sleeve" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="100%" stop-color="#FF7F50"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="230" rx="64" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Energy / Power marks around bicep -->
+  <path d="M 124 54 L 128 42" stroke="#FECA57" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 144 64 L 156 56" stroke="#FECA57" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 104 60 L 96 50" stroke="#FECA57" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- T-shirt Sleeve (Shoulder) -->
+  <path d="M 38 140 L 74 96 L 102 120 L 66 164 Z" fill="url(#arm-sleeve)" stroke="#D35400" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="72" y1="98" x2="100" y2="122" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Main Arm (Bicep, Elbow, Forearm, Fist) -->
+  <path d="
+    M 78 108 
+    C 88 88, 112 80, 134 94 
+    C 144 102, 146 114, 154 116 
+    C 162 118, 172 108, 184 102 
+    C 198 94, 212 104, 214 118 
+    C 216 132, 204 148, 190 152 
+    C 176 156, 164 146, 154 150 
+    C 144 154, 132 174, 114 186 
+    C 96 196, 78 190, 72 172 
+    C 66 156, 68 146, 68 146 
+    Z" 
+    fill="url(#arm-skin)" stroke="#8C5332" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Bicep Muscle Curve Definition -->
+  <path d="M 106 102 C 122 96, 134 110, 138 126" fill="none" stroke="#EAA684" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Elbow Crease -->
+  <path d="M 82 168 C 88 174, 98 172, 102 164" fill="none" stroke="#EAA684" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Fist Fingers & Thumb -->
+  <path d="M 182 106 C 188 116, 188 132, 182 142" fill="none" stroke="#8C5332" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 196 110 C 200 120, 200 134, 196 144" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <!-- Thumb curled -->
+  <path d="M 166 122 C 176 120, 184 130, 180 138" fill="none" stroke="#8C5332" stroke-width="6" stroke-linecap="round"/>
+</svg>

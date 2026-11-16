@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="towel-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="50%" stop-color="#26C6DA"/>
+      <stop offset="100%" stop-color="#0097A7"/>
+    </linearGradient>
+    <linearGradient id="towel-rail" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="towel-stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="74" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Towel Bar Mounts (Wall brackets) -->
+  <circle cx="48" cy="48" r="10" fill="#90A4AE" stroke="#455A64" stroke-width="3"/>
+  <circle cx="208" cy="48" r="10" fill="#90A4AE" stroke="#455A64" stroke-width="3"/>
+  <!-- Chrome Towel Rail Rod -->
+  <rect x="44" y="44" width="168" height="8" rx="4" fill="url(#towel-rail)" stroke="#455A64" stroke-width="2.5"/>
+
+  <!-- Towel Back Fold Hanging Behind Rail -->
+  <path d="M 66 48 L 66 120 L 190 120 L 190 48 Z" fill="#00838F"/>
+
+  <!-- Towel Top Roll / Fold over the bar -->
+  <rect x="64" y="38" width="128" height="20" rx="10" fill="url(#towel-body)" stroke="#006064" stroke-width="5.5"/>
+
+  <!-- Towel Front Hanging Main Body -->
+  <path d="M 64 48 L 60 206 C 60 212 196 212 196 206 L 192 48 Z" fill="url(#towel-body)" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Soft Fabric Folds / Creases (Vertical gentle shadow lines) -->
+  <path d="M 104 56 C 104 110 102 160 102 206" stroke="#00838F" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 152 56 C 152 110 154 160 154 206" stroke="#00838F" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Decorative Dobby Border Pattern Stripes near bottom -->
+  <rect x="62" y="162" width="132" height="12" fill="url(#towel-stripe)" stroke="#F57F17" stroke-width="2"/>
+  <!-- Little diamonds or zigzags on stripe -->
+  <line x1="64" y1="182" x2="192" y2="182" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Towel Bottom Fringe / Tassels -->
+  <line x1="68" y1="206" x2="68" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="206" x2="78" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="88" y1="206" x2="88" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="98" y1="206" x2="98" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="108" y1="206" x2="108" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="118" y1="206" x2="118" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="128" y1="206" x2="128" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="138" y1="206" x2="138" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="148" y1="206" x2="148" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="158" y1="206" x2="158" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="168" y1="206" x2="168" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="178" y1="206" x2="178" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+  <line x1="188" y1="206" x2="188" y2="216" stroke="#00838F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Towel Highlights -->
+  <path d="M 72 58 L 72 154" stroke="#B2EBF2" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Clean Scent Sparkles -->
+  <polygon points="198,126 200,131 205,131 201,135 203,140 198,137 193,140 195,135 191,131 196,131" fill="#FFF59D"/>
+  <polygon points="52,142 54,146 58,146 55,149 56,153 52,151 48,153 49,149 46,146 50,146" fill="#FFF59D"/>
+</svg>

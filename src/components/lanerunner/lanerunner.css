@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Lane Runner Game styles (Chạy đường đua)
+   ========================================================================== */
+
+/* Làn đang chọn: viền sáng nhịp thở */
+.lr-lane-active {
+  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.28), inset 0 0 4px rgba(56, 189, 248, 0.55);
+  border-left: 2px solid rgba(56, 189, 248, 0.5);
+  border-right: 2px solid rgba(56, 189, 248, 0.5);
+  animation: lr-breathe 2s ease-in-out infinite;
+}
+
+@keyframes lr-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: inset 0 0 32px rgba(56, 189, 248, 0.45), inset 0 0 8px rgba(125, 211, 252, 0.7);
+  }
+}
+
+/* Vệt mờ khi chuyển làn */
+.lr-lane-trail {
+  animation: lr-trail 0.35s ease-out forwards;
+}
+
+@keyframes lr-trail {
+  0% {
+    background: radial-gradient(ellipse at center bottom, rgba(56, 189, 248, 0.4) 0%, transparent 70%);
+    opacity: 1;
+  }
+  100% {
+    background: radial-gradient(ellipse at center bottom, rgba(56, 189, 248, 0) 0%, transparent 70%);
+    opacity: 0;
+  }
+}
+
+/* Làn được hé lộ (H) */
+.lr-lane-peek {
+  background: radial-gradient(ellipse at center bottom, rgba(251, 191, 36, 0.35) 0%, rgba(251, 191, 36, 0.1) 60%, transparent 100%);
+  border-left: 2px dashed rgba(251, 191, 36, 0.85);
+  border-right: 2px dashed rgba(251, 191, 36, 0.85);
+  animation: lr-peek-pulse 1.5s ease-in-out;
+}
+
+@keyframes lr-peek-pulse {
+  0% {
+    opacity: 0;
+    box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.3);
+  }
+  20%, 80% {
+    opacity: 1;
+    box-shadow: inset 0 0 36px rgba(251, 191, 36, 0.55), inset 0 0 12px rgba(253, 230, 138, 0.85);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: inset 0 0 10px rgba(251, 191, 36, 0);
+  }
+}
+
+/* Phản hồi qua cổng: Lóe xanh khi đúng */
+.lr-flash-ok {
+  background: radial-gradient(ellipse at center bottom, rgba(34, 197, 94, 0.5) 0%, rgba(34, 197, 94, 0.15) 60%, transparent 100%) !important;
+  animation: lr-flash 0.6s ease-out forwards;
+}
+
+/* Phản hồi qua cổng: Lóe đỏ khi sai */
+.lr-flash-bad {
+  background: radial-gradient(ellipse at center bottom, rgba(239, 68, 68, 0.55) 0%, rgba(239, 68, 68, 0.2) 60%, transparent 100%) !important;
+  animation: lr-flash 0.6s ease-out forwards;
+}
+
+@keyframes lr-flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Chip điểm nổi khi qua cổng đúng */
+.lr-delta-chip {
+  position: absolute;
+  pointer-events: none;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #22c55e;
+  text-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+  animation: lr-float-up 0.8s ease-out forwards;
+  z-index: 30;
+  transform: translateX(-50%);
+}
+
+@keyframes lr-float-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(1);
+  }
+}
+
+/* Vignette đỏ nhịp thở khi còn 1 tim */
+.lr-vignette-warn {
+  box-shadow: inset 0 0 80px rgba(239, 68, 68, 0.45);
+  animation: lr-vignette-pulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes lr-vignette-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 60px rgba(239, 68, 68, 0.25);
+  }
+  50% {
+    box-shadow: inset 0 0 110px rgba(239, 68, 68, 0.55);
+  }
+}
+
+/* Tắt chuyển động khi người dùng yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+  .lr-lane-active,
+  .lr-lane-trail,
+  .lr-lane-peek,
+  .lr-flash-ok,
+  .lr-flash-bad,
+  .lr-delta-chip,
+  .lr-vignette-warn {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="coconut-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="60%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="coconut-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#B2EBF2"/>
+    </linearGradient>
+    <linearGradient id="coconut-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Palm Leaf background -->
+  <path d="M70 120 C42 80 50 42 78 30 C76 46 84 68 102 85" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M52 56 C70 54 85 64 94 76" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M42 75 C60 74 76 84 84 96" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Whole Coconut (Left / Back) -->
+  <circle cx="102" cy="148" r="54" fill="url(#coconut-shell)" stroke="#3E2723" stroke-width="6"/>
+
+  <!-- Fiber hairs on whole coconut -->
+  <path d="M52 142 Q46 148 48 156" stroke="#3E2723" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M60 115 Q54 118 56 126" stroke="#3E2723" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M82 98 Q80 92 84 86" stroke="#3E2723" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Three Eyes on Whole Coconut -->
+  <ellipse cx="82" cy="130" rx="4.5" ry="5.5" fill="#2D1500"/>
+  <ellipse cx="96" cy="122" rx="4.5" ry="5.5" fill="#2D1500"/>
+  <ellipse cx="98" cy="138" rx="4" ry="5" fill="#2D1500"/>
+
+  <!-- Half Coconut (Front Right) -->
+  <!-- Shell rim -->
+  <ellipse cx="162" cy="162" rx="48" ry="46" fill="url(#coconut-shell)" stroke="#3E2723" stroke-width="6"/>
+  <!-- White Flesh -->
+  <ellipse cx="162" cy="162" rx="40" ry="38" fill="#FFFFFF" stroke="#D7CCC8" stroke-width="3"/>
+  <!-- Coconut Water -->
+  <ellipse cx="162" cy="164" rx="28" ry="26" fill="url(#coconut-water)"/>
+
+  <!-- Water Gleam & Details -->
+  <ellipse cx="156" cy="158" rx="14" ry="8" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Cute Face on the Half Coconut -->
+  <circle cx="150" cy="172" r="3.5" fill="#006064"/>
+  <circle cx="174" cy="172" r="3.5" fill="#006064"/>
+  <path d="M158 178 Q162 182 166 178" stroke="#006064" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="144" cy="174" r="5" fill="#FF8A80" opacity="0.4"/>
+  <circle cx="180" cy="174" r="5" fill="#FF8A80" opacity="0.4"/>
+
+  <!-- Straw in Coconut -->
+  <path d="M174 155 L198 100 L212 94" stroke="#FF5252" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M174 155 L198 100 L212 94" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8" fill="none"/>
+</svg>

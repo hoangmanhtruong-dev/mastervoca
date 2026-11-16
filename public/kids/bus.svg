@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bus-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="50%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="bus-window" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+    <linearGradient id="bus-tire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#455A64"/>
+      <stop offset="100%" stop-color="#263238"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="98" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Exhaust Smoke -->
+  <circle cx="24" cy="184" r="6" fill="#CFD8DC" opacity="0.7"/>
+  <circle cx="14" cy="178" r="9" fill="#ECEFF1" opacity="0.6"/>
+
+  <!-- Bus Main Body -->
+  <path d="M 32 86 
+           C 32 72 44 64 60 64 
+           L 204 64 
+           C 218 64 228 74 230 90 
+           L 230 178 
+           Q 230 186 220 186 
+           L 194 186 
+           A 26 26 0 0 0 144 186 
+           L 106 186 
+           A 26 26 0 0 0 56 186 
+           L 32 186 
+           Q 26 186 26 178 
+           L 26 96 
+           C 26 90 28 86 32 86 Z" 
+        fill="url(#bus-body)" stroke="#B26A00" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Roof Warning Flashers -->
+  <rect x="52" y="58" width="14" height="7" rx="3" fill="#FF5252" stroke="#B71C1C" stroke-width="2"/>
+  <rect x="204" y="58" width="14" height="7" rx="3" fill="#FF5252" stroke="#B71C1C" stroke-width="2"/>
+
+  <!-- Black Mid-Body Trim Stripe -->
+  <rect x="28" y="146" width="200" height="12" fill="#37474F"/>
+
+  <!-- Windows Row -->
+  <!-- Window 1 (Back) -->
+  <rect x="40" y="80" width="30" height="48" rx="6" fill="url(#bus-window)" stroke="#B26A00" stroke-width="3.5"/>
+  <polygon points="44,84 56,84 44,116" fill="#FFF" opacity="0.5"/>
+
+  <!-- Window 2 -->
+  <rect x="78" y="80" width="30" height="48" rx="6" fill="url(#bus-window)" stroke="#B26A00" stroke-width="3.5"/>
+  <polygon points="82,84 94,84 82,116" fill="#FFF" opacity="0.5"/>
+
+  <!-- Window 3 -->
+  <rect x="116" y="80" width="30" height="48" rx="6" fill="url(#bus-window)" stroke="#B26A00" stroke-width="3.5"/>
+  <polygon points="120,84 132,84 120,116" fill="#FFF" opacity="0.5"/>
+
+  <!-- Passenger Folding Door -->
+  <rect x="154" y="80" width="32" height="102" rx="4" fill="#FFE082" stroke="#B26A00" stroke-width="3.5"/>
+  <line x1="170" y1="80" x2="170" y2="182" stroke="#B26A00" stroke-width="3"/>
+  <rect x="157" y="84" width="11" height="38" rx="3" fill="url(#bus-window)"/>
+  <rect x="173" y="84" width="11" height="38" rx="3" fill="url(#bus-window)"/>
+
+  <!-- Front Windshield (Driver) -->
+  <path d="M 194 80 L 222 80 C 224 80 226 84 226 88 L 226 128 L 194 128 Z" fill="url(#bus-window)" stroke="#B26A00" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="198,84 212,84 198,118" fill="#FFF" opacity="0.5"/>
+
+  <!-- Front Headlight -->
+  <circle cx="226" cy="154" r="7" fill="#FFF59D" stroke="#FFA000" stroke-width="3"/>
+  <!-- Front Bumper -->
+  <rect x="222" y="176" width="14" height="10" rx="4" fill="#ECEFF1" stroke="#455A64" stroke-width="3"/>
+  <!-- Rear Bumper -->
+  <rect x="20" y="176" width="14" height="10" rx="4" fill="#ECEFF1" stroke="#455A64" stroke-width="3"/>
+
+  <!-- Rear Wheel -->
+  <circle cx="81" cy="186" r="23" fill="url(#bus-tire)" stroke="#212121" stroke-width="6"/>
+  <circle cx="81" cy="186" r="10" fill="#ECEFF1" stroke="#78909C" stroke-width="3"/>
+  <circle cx="81" cy="186" r="3.5" fill="#455A64"/>
+
+  <!-- Front Wheel -->
+  <circle cx="169" cy="186" r="23" fill="url(#bus-tire)" stroke="#212121" stroke-width="6"/>
+  <circle cx="169" cy="186" r="10" fill="#ECEFF1" stroke="#78909C" stroke-width="3"/>
+  <circle cx="169" cy="186" r="3.5" fill="#455A64"/>
+</svg>

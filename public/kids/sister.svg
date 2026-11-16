@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sister-sis-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="sister-sis-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="sister-sis-dress" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+    <linearGradient id="sister-sis-bow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Pigtails (Side Ponytails) -->
+  <!-- Left Pigtail -->
+  <path d="M 84 76 C 58 66, 44 94, 52 116 C 60 134, 76 114, 82 96 Z" fill="url(#sister-sis-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Left Hair Bow -->
+  <circle cx="80" cy="84" r="7" fill="url(#sister-sis-bow)" stroke="#B71540" stroke-width="3"/>
+
+  <!-- Right Pigtail -->
+  <path d="M 172 76 C 198 66, 212 94, 204 116 C 196 134, 180 114, 174 96 Z" fill="url(#sister-sis-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Right Hair Bow -->
+  <circle cx="176" cy="84" r="7" fill="url(#sister-sis-bow)" stroke="#B71540" stroke-width="3"/>
+
+  <!-- Dress Body -->
+  <path d="
+    M 104 140 
+    L 86 210 
+    L 170 210 
+    L 152 140 
+    Z" 
+    fill="url(#sister-sis-dress)" stroke="#E67E22" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Scalloped Hem & Pocket -->
+  <path d="M 88 206 C 96 212, 112 212, 128 206 C 144 212, 160 212, 168 206" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="136" y="166" width="18" height="18" rx="4" fill="#FF7675" stroke="#B71540" stroke-width="2.5"/>
+
+  <!-- Shoes -->
+  <ellipse cx="112" cy="216" rx="14" ry="6" fill="#D63031"/>
+  <ellipse cx="144" cy="216" rx="14" ry="6" fill="#D63031"/>
+
+  <!-- Arms -->
+  <path d="M 98 146 C 84 158, 86 174, 98 184" fill="none" stroke="url(#sister-sis-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 146 C 84 158, 86 174, 98 184" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Right Arm waving -->
+  <path d="M 158 146 C 172 144, 182 132, 184 118" fill="none" stroke="url(#sister-sis-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 146 C 172 144, 182 132, 184 118" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="186" cy="114" r="7.5" fill="url(#sister-sis-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="120" y="128" width="16" height="16" rx="4" fill="url(#sister-sis-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="42" fill="url(#sister-sis-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Bangs & Hairline -->
+  <path d="
+    M 86 94 
+    C 86 52, 104 46, 128 46 
+    C 152 46, 170 52, 170 94 
+    C 164 74, 148 70, 128 72 
+    C 108 70, 92 74, 86 94 
+    Z" 
+    fill="url(#sister-sis-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="86" cy="96" r="8" fill="url(#sister-sis-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="170" cy="96" r="8" fill="url(#sister-sis-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Eyes -->
+  <circle cx="114" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="112.5" cy="92" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="140.5" cy="92" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="104" cy="104" r="7.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="104" r="7.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Sweet Smile -->
+  <path d="M 120 106 C 124 114, 132 114, 136 106" fill="none" stroke="#8C5332" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

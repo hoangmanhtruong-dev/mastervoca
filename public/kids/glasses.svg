@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="glasses-gl-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2D3"/>
+      <stop offset="50%" stop-color="#0ABDE3"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="glasses-gl-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F1F2F6"/>
+      <stop offset="100%" stop-color="#DFE4EA"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="80" cy="226" rx="42" ry="7" fill="#000" opacity="0.12"/>
+  <ellipse cx="176" cy="226" rx="42" ry="7" fill="#000" opacity="0.12"/>
+
+  <!-- Left Temple (Arm) extending back -->
+  <path d="M 40 120 C 30 110, 22 92, 22 76" fill="none" stroke="#054B78" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 40 120 C 30 110, 22 92, 22 76" fill="none" stroke="url(#glasses-gl-rim)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Temple (Arm) extending back -->
+  <path d="M 216 120 C 226 110, 234 92, 234 76" fill="none" stroke="#054B78" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 216 120 C 226 110, 234 92, 234 76" fill="none" stroke="url(#glasses-gl-rim)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Nose Bridge -->
+  <path d="M 120 124 C 122 110, 134 110, 136 124" fill="none" stroke="#054B78" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 120 124 C 122 110, 134 110, 136 124" fill="none" stroke="url(#glasses-gl-rim)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Left Lens Glass (Inside) -->
+  <circle cx="80" cy="132" r="42" fill="url(#glasses-gl-glass)" stroke="#054B78" stroke-width="12"/>
+  <!-- Left Frame Outer Ring -->
+  <circle cx="80" cy="132" r="42" fill="none" stroke="url(#glasses-gl-rim)" stroke-width="8"/>
+  <!-- Left Lens Glare Reflections -->
+  <path d="M 60 102 L 92 102 L 64 162 L 50 144 Z" fill="#FFFFFF" opacity="0.55"/>
+  <line x1="86" y1="112" x2="68" y2="152" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Right Lens Glass (Inside) -->
+  <circle cx="176" cy="132" r="42" fill="url(#glasses-gl-glass)" stroke="#054B78" stroke-width="12"/>
+  <!-- Right Frame Outer Ring -->
+  <circle cx="176" cy="132" r="42" fill="none" stroke="url(#glasses-gl-rim)" stroke-width="8"/>
+  <!-- Right Lens Glare Reflections -->
+  <path d="M 156 102 L 188 102 L 160 162 L 146 144 Z" fill="#FFFFFF" opacity="0.55"/>
+  <line x1="182" y1="112" x2="164" y2="152" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Frame Shine Highlights on Rims -->
+  <path d="M 52 104 C 64 94, 94 94, 106 104" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 148 104 C 160 94, 190 94, 202 104" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

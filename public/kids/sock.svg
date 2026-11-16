@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sock-cuff" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+    <linearGradient id="sock-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="sock-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF78CB"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under sole -->
+  <ellipse cx="138" cy="228" rx="66" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Main Sock Silhouette -->
+  <path d="
+    M 92 56 
+    L 92 148 
+    C 80 156, 68 174, 76 196 
+    C 84 216, 110 216, 134 214 
+    L 174 210 
+    C 198 208, 208 190, 204 174 
+    C 200 158, 184 150, 160 154 
+    L 144 156 
+    L 144 56 
+    Z" 
+    fill="url(#sock-main)" stroke="#085A9B" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Horizontal Colorful Stripes -->
+  <!-- Stripe 1 (White) -->
+  <path d="M 92 78 L 144 78 L 144 94 L 92 94 Z" fill="#FFFFFF"/>
+  <!-- Stripe 2 (Coral Red) -->
+  <path d="M 92 110 L 144 110 L 144 126 L 92 126 Z" fill="#FF7675"/>
+  <!-- Stripe 3 (White on foot) -->
+  <path d="M 112 176 L 126 156 L 140 156 L 126 186 Z" fill="#FFFFFF"/>
+  <!-- Stripe 4 (Yellow on foot) -->
+  <path d="M 136 192 L 150 155 L 164 155 L 150 200 Z" fill="#FFEAA7"/>
+
+  <!-- Heel Cap (Pink) -->
+  <path d="
+    M 92 148 
+    C 78 158, 68 176, 76 196 
+    C 84 216, 106 216, 116 212 
+    C 106 194, 100 170, 92 148 
+    Z" 
+    fill="url(#sock-pink)" stroke="#085A9B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Toe Cap (Pink) -->
+  <path d="
+    M 174 210 
+    C 198 208, 208 190, 204 174 
+    C 200 158, 184 152, 172 154 
+    C 176 172, 174 192, 174 210 
+    Z" 
+    fill="url(#sock-pink)" stroke="#085A9B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Top Ribbed Cuff (Yellow) -->
+  <rect x="86" y="38" width="64" height="24" rx="6" fill="url(#sock-cuff)" stroke="#085A9B" stroke-width="7"/>
+  <!-- Ribbed lines on cuff -->
+  <line x1="98" y1="42" x2="98" y2="58" stroke="#D35400" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="42" x2="110" y2="58" stroke="#D35400" stroke-width="3" stroke-linecap="round"/>
+  <line x1="122" y1="42" x2="122" y2="58" stroke="#D35400" stroke-width="3" stroke-linecap="round"/>
+  <line x1="134" y1="42" x2="134" y2="58" stroke="#D35400" stroke-width="3" stroke-linecap="round"/>
+</svg>

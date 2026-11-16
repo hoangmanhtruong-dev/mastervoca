@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bike-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="bike-tire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#455A64"/>
+      <stop offset="100%" stop-color="#263238"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="94" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Rear Wheel (Left) -->
+  <circle cx="68" cy="168" r="38" fill="none" stroke="url(#bike-tire)" stroke-width="12"/>
+  <circle cx="68" cy="168" r="32" fill="none" stroke="#CFD8DC" stroke-width="4"/>
+  <circle cx="68" cy="168" r="8" fill="#78909C"/>
+  <!-- Spokes -->
+  <line x1="68" y1="136" x2="68" y2="200" stroke="#90A4AE" stroke-width="2.5"/>
+  <line x1="36" y1="168" x2="100" y2="168" stroke="#90A4AE" stroke-width="2.5"/>
+  <line x1="45" y1="145" x2="91" y2="191" stroke="#90A4AE" stroke-width="2.5"/>
+  <line x1="45" y1="191" x2="91" y2="145" stroke="#90A4AE" stroke-width="2.5"/>
+
+  <!-- Front Wheel (Right) -->
+  <circle cx="188" cy="168" r="38" fill="none" stroke="url(#bike-tire)" stroke-width="12"/>
+  <circle cx="188" cy="168" r="32" fill="none" stroke="#CFD8DC" stroke-width="4"/>
+  <circle cx="188" cy="168" r="8" fill="#78909C"/>
+  <!-- Spokes -->
+  <line x1="188" y1="136" x2="188" y2="200" stroke="#90A4AE" stroke-width="2.5"/>
+  <line x1="156" y1="168" x2="220" y2="168" stroke="#90A4AE" stroke-width="2.5"/>
+  <line x1="165" y1="145" x2="211" y2="191" stroke="#90A4AE" stroke-width="2.5"/>
+  <line x1="165" y1="191" x2="211" y2="145" stroke="#90A4AE" stroke-width="2.5"/>
+
+  <!-- Bike Frame Tubes -->
+  <!-- Chain stay & Seat stay (Rear to pedal & seat) -->
+  <line x1="68" y1="168" x2="124" y2="168" stroke="url(#bike-frame)" stroke-width="7" stroke-linecap="round"/>
+  <line x1="68" y1="168" x2="108" y2="108" stroke="url(#bike-frame)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Seat Tube (Pedal hub to Seat) -->
+  <line x1="124" y1="168" x2="104" y2="96" stroke="url(#bike-frame)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Down Tube (Pedal hub to Head tube) -->
+  <line x1="124" y1="168" x2="168" y2="98" stroke="url(#bike-frame)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Top Tube (Seat junction to Head tube) -->
+  <line x1="108" y1="108" x2="168" y2="98" stroke="url(#bike-frame)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Front Fork (Head tube to front wheel hub) -->
+  <line x1="172" y1="84" x2="188" y2="168" stroke="url(#bike-frame)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Handlebars -->
+  <path d="M 172 84 L 168 64 Q 168 56 160 56 L 152 56" fill="none" stroke="#455A64" stroke-width="6" stroke-linecap="round"/>
+  <!-- Handle Grip -->
+  <rect x="146" y="52" width="10" height="8" rx="4" fill="#263238"/>
+
+  <!-- Bicycle Bell on Handlebar -->
+  <circle cx="168" cy="58" r="5" fill="#FFD54F" stroke="#FFA000" stroke-width="1.5"/>
+
+  <!-- Seat Post & Saddle -->
+  <line x1="106" y1="100" x2="104" y2="86" stroke="#455A64" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 88 84 Q 104 80 122 84 Q 120 90 108 90 Q 94 90 88 84 Z" fill="#263238" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Pedal Hub & Chain Wheel -->
+  <circle cx="124" cy="168" r="14" fill="#ECEFF1" stroke="#455A64" stroke-width="4"/>
+  <circle cx="124" cy="168" r="5" fill="#37474F"/>
+
+  <!-- Pedal Crank & Pedal -->
+  <line x1="124" y1="168" x2="136" y2="184" stroke="#455A64" stroke-width="5" stroke-linecap="round"/>
+  <rect x="130" y="182" width="14" height="6" rx="3" fill="#263238"/>
+</svg>

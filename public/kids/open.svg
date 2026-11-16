@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="open-box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="open-lid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="open-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+    <radialGradient id="open-star" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Motion open swoop lines -->
+  <path d="M 66 122 C 58 100 70 78 86 64" fill="none" stroke="#FFA000" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <path d="M 178 72 C 190 84 196 102 192 120" fill="none" stroke="#FFA000" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>
+
+  <!-- Light Beams emerging from open box -->
+  <polygon points="128,142 68,60 92,54" fill="#FFF9C4" opacity="0.4"/>
+  <polygon points="128,142 108,44 136,40" fill="#FFF9C4" opacity="0.4"/>
+  <polygon points="128,142 154,46 178,56" fill="#FFF9C4" opacity="0.4"/>
+
+  <!-- Surprise Star popping out of box -->
+  <polygon points="128,68 135,88 156,88 139,101 145,121 128,109 111,121 117,101 100,88 121,88" 
+           fill="url(#open-star)" stroke="#E65100" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Star cute happy eyes -->
+  <circle cx="123" cy="94" r="2.5" fill="#212121"/>
+  <circle cx="133" cy="94" r="2.5" fill="#212121"/>
+  <path d="M 125 100 Q 128 103 131 100" fill="none" stroke="#212121" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Flying Lid (Popped open tilted -26 deg) -->
+  <g transform="translate(86, 68) rotate(-26)">
+    <!-- Lid Bow Ribbon on top -->
+    <path d="M 0 -12 C -14 -28 -28 -12 -12 -6 C -4 -4 0 -10 0 -12 Z" fill="url(#open-ribbon)" stroke="#880E4F" stroke-width="2.5"/>
+    <path d="M 0 -12 C 14 -28 28 -12 12 -6 C 4 -4 0 -10 0 -12 Z" fill="url(#open-ribbon)" stroke="#880E4F" stroke-width="2.5"/>
+    <circle cx="0" cy="-10" r="5" fill="url(#open-ribbon)" stroke="#880E4F" stroke-width="2"/>
+    <!-- Lid Cap -->
+    <rect x="-62" y="-10" width="124" height="24" rx="7" fill="url(#open-lid)" stroke="#E65100" stroke-width="4.5"/>
+    <rect x="-10" y="-10" width="20" height="24" fill="url(#open-ribbon)"/>
+  </g>
+
+  <!-- Box Interior (Dark depth) -->
+  <ellipse cx="128" cy="144" rx="58" ry="14" fill="#4A148C" stroke="#311B92" stroke-width="4"/>
+
+  <!-- Main Gift Box Body -->
+  <path d="M 68 144 
+           L 188 144 
+           L 180 216 
+           C 180 220 174 222 168 222 
+           L 88 222 
+           C 82 222 76 220 76 216 Z" 
+        fill="url(#open-box)" stroke="#E65100" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Vertical Ribbon Stripe on Box Body -->
+  <rect x="117" y="146" width="22" height="76" fill="url(#open-ribbon)"/>
+  <line x1="117" y1="146" x2="117" y2="222" stroke="#880E4F" stroke-width="2"/>
+  <line x1="139" y1="146" x2="139" y2="222" stroke="#880E4F" stroke-width="2"/>
+
+  <!-- Box Front Highlight -->
+  <path d="M 80 152 L 84 212" stroke="#FFF9C4" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Sparkles -->
+  <path d="M 60 48 L 62 52 L 66 54 L 62 56 L 60 60 L 58 56 L 54 54 L 58 52 Z" fill="#FFD54F"/>
+  <path d="M 198 52 L 200 56 L 204 58 L 200 60 L 198 64 L 196 60 L 192 58 L 196 56 Z" fill="#FFD54F"/>
+  <path d="M 212 96 L 214 100 L 218 102 L 214 104 L 212 108 L 210 104 L 206 102 L 210 100 Z" fill="#FFD54F"/>
+</svg>

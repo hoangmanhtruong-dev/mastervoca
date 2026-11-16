@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="puzzle-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="puzzle-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="puzzle-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="puzzle-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="84" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles -->
+  <path d="M 44 48 Q 44 56 52 56 Q 44 56 44 64 Q 44 56 36 56 Q 44 56 44 48 Z" fill="#FFD54F"/>
+  <path d="M 212 48 Q 212 56 220 56 Q 212 56 212 64 Q 212 56 204 56 Q 212 56 212 48 Z" fill="#FFD54F"/>
+
+  <!-- Top-Left Piece (Red) -->
+  <!-- Outer edges: top 50..128, left 50..128. Right edge has outie tab, bottom edge has innie blank -->
+  <path d="M 52 52 L 128 52 
+           L 128 76 C 142 76 148 88 142 96 C 136 104 142 116 128 116 L 128 128
+           L 116 128 C 116 114 104 108 96 114 C 88 120 76 114 76 128 L 52 128
+           Z" fill="url(#puzzle-red)" stroke="#B71C1C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top-Right Piece (Blue) -->
+  <!-- Top 128..204, right 52..128. Left edge has innie matching Red's tab, bottom edge has outie tab -->
+  <path d="M 128 52 L 204 52 L 204 128
+           L 180 128 C 180 142 168 148 160 142 C 152 136 140 142 140 128 L 128 128
+           L 128 116 C 142 116 136 104 142 96 C 148 88 142 76 128 76
+           Z" fill="url(#puzzle-blue)" stroke="#0D47A1" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bottom-Left Piece (Green) -->
+  <!-- Left 52..128, bottom 128..204. Top edge has outie matching Red's innie, right edge has innie -->
+  <path d="M 52 128 L 76 128 C 76 114 88 120 96 114 C 104 108 116 114 116 128 L 128 128
+           L 128 152 C 114 152 108 164 114 172 C 120 180 114 192 128 192 L 128 204
+           L 52 204
+           Z" fill="url(#puzzle-green)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bottom-Right Piece (Yellow) -->
+  <!-- Right 128..204, bottom 128..204. Top edge has innie matching Blue's tab, left edge has outie matching Green's innie -->
+  <path d="M 140 128 C 140 142 152 136 160 142 C 168 148 180 142 180 128 L 204 128
+           L 204 204 L 128 204
+           L 128 192 C 114 192 120 180 114 172 C 108 164 114 152 128 152 L 128 128
+           Z" fill="url(#puzzle-yellow)" stroke="#F57F17" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Highlights on pieces -->
+  <path d="M 60 60 L 100 60" stroke="#FFCDD2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 140 60 L 180 60" stroke="#BBDEFB" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 60 138 L 60 178" stroke="#C8E6C9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 196 148 L 196 188" stroke="#FFF9C4" stroke-width="4" stroke-linecap="round"/>
+</svg>

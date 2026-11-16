@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sleepy-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="sleepy-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="sleepy-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+    <linearGradient id="sleepy-pj" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81ECEC"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- "z z z" sleepy marks drawn with path (No text tags!) -->
+  <!-- Small z -->
+  <path d="M 188 64 L 198 64 L 188 74 L 198 74" fill="none" stroke="#6C5CE7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Medium z -->
+  <path d="M 204 46 L 216 46 L 204 58 L 216 58" fill="none" stroke="#6C5CE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Big z -->
+  <path d="M 218 24 L 232 24 L 218 38 L 232 38" fill="none" stroke="#6C5CE7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Body / Pajamas -->
+  <path d="M 88 174 C 88 164, 168 164, 168 174 L 178 220 L 78 220 Z" fill="url(#sleepy-pj)" stroke="#009688" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Hand brought up to cover yawning mouth -->
+  <circle cx="140" cy="144" r="9" fill="url(#sleepy-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Neck -->
+  <rect x="118" y="152" width="20" height="20" rx="4" fill="url(#sleepy-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="110" r="54" fill="url(#sleepy-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair under nightcap -->
+  <path d="M 76 104 C 76 68, 92 56, 128 56 C 164 56, 180 68, 180 104 C 172 80, 150 76, 128 76 C 106 76, 84 80, 76 104 Z" fill="url(#sleepy-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Drooping Nightcap -->
+  <path d="M 74 76 C 74 46, 110 38, 136 38 C 170 38, 206 50, 196 90 L 178 86 C 178 58, 150 52, 132 52 C 104 52, 92 64, 88 76 Z" fill="url(#sleepy-cap)" stroke="#4834D4" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Nightcap Brim Band -->
+  <path d="M 74 76 C 90 70, 166 70, 182 76" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <!-- Nightcap Pompom -->
+  <circle cx="200" cy="94" r="9" fill="#FFFFFF" stroke="#BDC581" stroke-width="2.5"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="114" r="10" fill="url(#sleepy-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="114" r="10" fill="url(#sleepy-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Drowsy Eyebrows -->
+  <path d="M 98 96 C 104 94, 112 94, 118 96" fill="none" stroke="#5A3A22" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 136 96 C 142 94, 150 94, 156 96" fill="none" stroke="#5A3A22" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Heavy Sleepy Eyes Drooping Shut -->
+  <!-- Left Eye -->
+  <path d="M 100 112 Q 110 118 120 112" fill="none" stroke="#2D3436" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Right Eye -->
+  <path d="M 136 112 Q 146 118 156 112" fill="none" stroke="#2D3436" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="92" cy="120" r="10" fill="#FF7675" opacity="0.45"/>
+  <circle cx="164" cy="120" r="10" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Yawning Mouth (Open oval yawn) -->
+  <ellipse cx="126" cy="132" rx="10" ry="14" fill="#D63031" stroke="#8C5332" stroke-width="3"/>
+  <path d="M 120 138 Q 126 142 132 138" fill="#FF7675"/>
+
+  <!-- Sleepy teardrop from yawning -->
+  <circle cx="96" cy="114" r="2.5" fill="#74B9FF"/>
+</svg>

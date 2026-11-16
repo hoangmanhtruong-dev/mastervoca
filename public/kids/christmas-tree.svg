@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="christmas-tree-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CAF50"/>
+      <stop offset="50%" stop-color="#2E7D32"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <linearGradient id="christmas-tree-trunk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <radialGradient id="christmas-tree-star" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="60%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </radialGradient>
+    <radialGradient id="christmas-tree-red" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF8A80"/>
+      <stop offset="60%" stop-color="#FF1744"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </radialGradient>
+    <radialGradient id="christmas-tree-blue" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="60%" stop-color="#00B0FF"/>
+      <stop offset="100%" stop-color="#01579B"/>
+    </radialGradient>
+    <radialGradient id="christmas-tree-yellow" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="60%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tree Trunk -->
+  <rect x="114" y="196" width="28" height="26" rx="4" fill="url(#christmas-tree-trunk)" stroke="#271202" stroke-width="4"/>
+
+  <!-- Gift Box under tree (Right) -->
+  <rect x="152" y="198" width="28" height="24" rx="4" fill="#FF5252" stroke="#B71C1C" stroke-width="3"/>
+  <rect x="162" y="198" width="8" height="24" fill="#FFD54F"/>
+  <rect x="148" y="194" width="36" height="8" rx="2" fill="#FF5252" stroke="#B71C1C" stroke-width="2.5"/>
+  <circle cx="166" cy="192" r="3" fill="#FFD54F"/>
+
+  <!-- Tree Tier 3 (Bottom) -->
+  <path d="M 128 136 
+           L 156 136 
+           L 198 196 
+           C 202 202 196 206 186 202 
+           L 162 192 
+           L 128 202 
+           L 94 192 
+           L 70 202 
+           C 60 206 54 202 58 196 
+           L 100 136 Z" 
+        fill="url(#christmas-tree-leaf)" stroke="#0E3D12" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tree Tier 2 (Middle) -->
+  <path d="M 128 94 
+           L 152 94 
+           L 184 148 
+           C 188 154 182 158 174 154 
+           L 150 146 
+           L 128 154 
+           L 106 146 
+           L 82 154 
+           C 74 158 68 154 72 148 
+           L 104 94 Z" 
+        fill="url(#christmas-tree-leaf)" stroke="#0E3D12" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tree Tier 1 (Top) -->
+  <path d="M 128 48 
+           L 168 106 
+           C 172 112 166 116 158 112 
+           L 142 106 
+           L 128 112 
+           L 114 106 
+           L 98 112 
+           C 90 116 84 112 88 106 Z" 
+        fill="url(#christmas-tree-leaf)" stroke="#0E3D12" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Garland Beads (Strings of pearls) -->
+  <path d="M 104 92 Q 128 106 152 92" fill="none" stroke="#FFE082" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path d="M 88 136 Q 128 154 168 136" fill="none" stroke="#FFE082" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path d="M 76 182 Q 128 202 180 182" fill="none" stroke="#FFE082" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+
+  <!-- Bauble Ornaments (Colorful Hanging Balls) -->
+  <!-- Red baubles -->
+  <circle cx="94" cy="116" r="8" fill="url(#christmas-tree-red)" stroke="#7F0000" stroke-width="2"/>
+  <circle cx="96" cy="114" r="2" fill="#FFFFFF"/>
+  <circle cx="162" cy="158" r="8.5" fill="url(#christmas-tree-red)" stroke="#7F0000" stroke-width="2"/>
+  <circle cx="164" cy="156" r="2" fill="#FFFFFF"/>
+
+  <!-- Blue baubles -->
+  <circle cx="162" cy="116" r="8" fill="url(#christmas-tree-blue)" stroke="#0D47A1" stroke-width="2"/>
+  <circle cx="164" cy="114" r="2" fill="#FFFFFF"/>
+  <circle cx="86" cy="160" r="8.5" fill="url(#christmas-tree-blue)" stroke="#0D47A1" stroke-width="2"/>
+  <circle cx="88" cy="158" r="2" fill="#FFFFFF"/>
+
+  <!-- Yellow/Gold baubles -->
+  <circle cx="128" cy="136" r="8.5" fill="url(#christmas-tree-yellow)" stroke="#E65100" stroke-width="2"/>
+  <circle cx="130" cy="134" r="2" fill="#FFFFFF"/>
+  <circle cx="128" cy="180" r="9" fill="url(#christmas-tree-yellow)" stroke="#E65100" stroke-width="2"/>
+  <circle cx="130" cy="178" r="2" fill="#FFFFFF"/>
+
+  <!-- Additional baubles on sides -->
+  <circle cx="68" cy="200" r="7.5" fill="url(#christmas-tree-red)" stroke="#7F0000" stroke-width="1.8"/>
+  <circle cx="188" cy="200" r="7.5" fill="url(#christmas-tree-blue)" stroke="#0D47A1" stroke-width="1.8"/>
+
+  <!-- Big Shining Golden Star on Top -->
+  <polygon points="128,20 135,38 154,38 139,50 145,68 128,57 111,68 117,50 102,38 121,38" 
+           fill="url(#christmas-tree-star)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Sparkles -->
+  <path d="M 46 72 L 48 76 L 52 78 L 48 80 L 46 84 L 44 80 L 40 78 L 44 76 Z" fill="#FFD54F"/>
+  <path d="M 212 72 L 214 76 L 218 78 L 214 80 L 212 84 L 210 80 L 206 78 L 210 76 Z" fill="#FFD54F"/>
+</svg>

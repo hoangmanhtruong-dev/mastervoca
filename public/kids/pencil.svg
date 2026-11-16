@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="pencil-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="40%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="pencil-eraser" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF80AB"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+    <linearGradient id="pencil-ferrule" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="60%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+    <linearGradient id="pencil-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#FFCC80"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Swirly Doodled Line from Pencil Tip -->
+  <path d="M 52 196 C 40 216, 70 226, 92 216 C 114 206, 116 226, 134 220" 
+        fill="none" stroke="#78909C" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Doodle Sparkle Star -->
+  <path d="M 144 216 Q 144 222 148 222 Q 144 222 144 228 Q 144 222 140 222 Q 144 222 144 216 Z" fill="#FFCA28"/>
+
+  <!-- Plump Diagonal Pencil (Group rotated 45 deg around center) -->
+  <g transform="translate(128, 118) rotate(-45)">
+    <!-- Pink Eraser at the top -->
+    <path d="M -18 -88 C -18 -104, 18 -104, 18 -88 L 18 -74 L -18 -74 Z" 
+          fill="url(#pencil-eraser)" stroke="#C2185B" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Metal Ferrule (Collar) -->
+    <rect x="-19" y="-74" width="38" height="22" rx="2" 
+          fill="url(#pencil-ferrule)" stroke="#546E7A" stroke-width="4.5"/>
+    <line x1="-18" y1="-64" x2="18" y2="-64" stroke="#78909C" stroke-width="2.5"/>
+
+    <!-- Main Yellow Hexagonal Shaft -->
+    <rect x="-18" y="-52" width="36" height="110" 
+          fill="url(#pencil-body)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Pencil Facet Lines -->
+    <line x1="-6" y1="-52" x2="-6" y2="58" stroke="#FFA000" stroke-width="3"/>
+    <line x1="6" y1="-52" x2="6" y2="58" stroke="#E65100" stroke-width="3"/>
+
+    <!-- Cute Smiling Face on Shaft -->
+    <circle cx="-7" cy="6" r="3.5" fill="#212121"/>
+    <circle cx="-8" cy="4.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="7" cy="6" r="3.5" fill="#212121"/>
+    <circle cx="6" cy="4.5" r="1.2" fill="#FFFFFF"/>
+    <ellipse cx="-13" cy="11" rx="3.5" ry="2.2" fill="#FF8A80"/>
+    <ellipse cx="13" cy="11" rx="3.5" ry="2.2" fill="#FF8A80"/>
+    <path d="M -3 11 Q 0 15 3 11" fill="none" stroke="#212121" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Sharpened Wooden Tip -->
+    <path d="M -18 58 Q -9 54 0 58 Q 9 54 18 58 L 0 102 Z" 
+          fill="url(#pencil-wood)" stroke="#E65100" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Graphite Lead Tip -->
+    <polygon points="-8,84 8,84 0,102" fill="#37474F" stroke="#263238" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="-1" cy="90" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+</svg>

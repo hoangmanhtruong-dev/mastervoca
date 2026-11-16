@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="brother-bro-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="brother-bro-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="brother-bro-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="brother-bro-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="brother-bro-shorts" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Shorts -->
+  <path d="M 104 182 L 98 206 L 122 206 L 128 194 L 134 206 L 158 206 L 152 182 Z" fill="url(#brother-bro-shorts)" stroke="#085A9B" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Legs & Sneakers -->
+  <rect x="106" y="206" width="12" height="10" fill="url(#brother-bro-skin)"/>
+  <rect x="138" y="206" width="12" height="10" fill="url(#brother-bro-skin)"/>
+  <ellipse cx="112" cy="220" rx="14" ry="6" fill="#D63031"/>
+  <ellipse cx="144" cy="220" rx="14" ry="6" fill="#D63031"/>
+  <!-- White sneaker sole -->
+  <path d="M 98 222 L 126 222" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 130 222 L 158 222" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Striped T-Shirt -->
+  <path d="M 98 140 L 96 182 L 160 182 L 158 140 Z" fill="url(#brother-bro-shirt)" stroke="#D35400" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Stripes on shirt -->
+  <line x1="97" y1="154" x2="159" y2="154" stroke="#FFFFFF" stroke-width="6" opacity="0.6"/>
+  <line x1="96" y1="168" x2="160" y2="168" stroke="#FFFFFF" stroke-width="6" opacity="0.6"/>
+
+  <!-- Left Arm (Waving up high) -->
+  <path d="M 98 146 C 80 140, 70 120, 74 104" fill="none" stroke="url(#brother-bro-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 98 146 C 80 140, 70 120, 74 104" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="74" cy="100" r="7.5" fill="url(#brother-bro-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm (Holding soccer ball or cheering) -->
+  <path d="M 158 146 C 172 152, 184 166, 178 180" fill="none" stroke="url(#brother-bro-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 158 146 C 172 152, 184 166, 178 180" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="120" y="128" width="16" height="16" rx="4" fill="url(#brother-bro-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="42" fill="url(#brother-bro-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair under cap -->
+  <path d="M 88 88 C 88 64, 106 58, 128 58 C 150 58, 168 64, 168 88" fill="url(#brother-bro-hair)"/>
+  <!-- Hair tufts sticking out -->
+  <path d="M 90 88 C 96 98, 102 98, 106 90" fill="url(#brother-bro-hair)" stroke="#3D2314" stroke-width="3"/>
+  <path d="M 150 90 C 154 98, 160 98, 166 88" fill="url(#brother-bro-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Cap (Backwards Cap) -->
+  <path d="M 86 78 C 86 50, 104 42, 128 42 C 152 42, 170 50, 170 78 Z" fill="url(#brother-bro-cap)" stroke="#B71540" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Cap brim reversed backwards -->
+  <ellipse cx="128" cy="42" rx="20" ry="7" fill="url(#brother-bro-cap)" stroke="#B71540" stroke-width="4"/>
+  <circle cx="128" cy="40" r="3.5" fill="#FFEAA7"/>
+
+  <!-- Ears -->
+  <circle cx="86" cy="96" r="8" fill="url(#brother-bro-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="170" cy="96" r="8" fill="url(#brother-bro-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Eyes (Cheery dots with shine) -->
+  <circle cx="114" cy="96" r="4.5" fill="#2D3436"/>
+  <circle cx="112.5" cy="94" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="96" r="4.5" fill="#2D3436"/>
+  <circle cx="140.5" cy="94" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush -->
+  <circle cx="104" cy="106" r="7" fill="#FF7675" opacity="0.4"/>
+  <circle cx="152" cy="106" r="7" fill="#FF7675" opacity="0.4"/>
+
+  <!-- Big Grin / Smile with teeth -->
+  <path d="M 116 108 C 118 122, 138 122, 140 108 Z" fill="#D63031" stroke="#8C5332" stroke-width="3"/>
+  <path d="M 119 110 L 137 110" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>

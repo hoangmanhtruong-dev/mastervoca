@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="run-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="run-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="run-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="run-shorts" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow below running child -->
+  <ellipse cx="140" cy="226" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Speed Dust puffs behind runner -->
+  <circle cx="52" cy="216" r="10" fill="#E2E8F0"/>
+  <circle cx="40" cy="212" r="7" fill="#CBD5E1"/>
+  <circle cx="46" cy="204" r="5" fill="#E2E8F0"/>
+  <!-- Speed lines -->
+  <path d="M 32 176 L 68 176" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 22 190 L 54 190" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Back Arm (Swinging backward) -->
+  <path d="M 120 144 C 98 148, 76 136, 70 120" fill="none" stroke="url(#run-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 120 144 C 98 148, 76 136, 70 120" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="68" cy="116" r="7" fill="url(#run-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Back Leg (Trailing back, bent knee) -->
+  <path d="M 124 186 C 104 194, 82 196, 76 190 L 64 200" fill="none" stroke="url(#run-shorts)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 76 190 L 64 202" fill="none" stroke="url(#run-skin)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Back Sneaker -->
+  <ellipse cx="58" cy="204" rx="14" ry="7" transform="rotate(-25 58 204)" fill="#0984E3"/>
+  <path d="M 48 210 L 68 200" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Torso / Leaning Forward T-Shirt -->
+  <path d="M 116 134 L 110 186 L 158 180 L 160 134 Z" fill="url(#run-shirt)" stroke="#B71540" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Sport number/star on shirt -->
+  <circle cx="138" cy="158" r="6" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Front Leg (Stepping forward dynamically) -->
+  <path d="M 148 182 C 162 194, 172 208, 178 220" fill="none" stroke="url(#run-shorts)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 172 210 L 180 220" fill="none" stroke="url(#run-skin)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Front Sneaker touching ground -->
+  <ellipse cx="188" cy="222" rx="16" ry="7" fill="#0984E3"/>
+  <path d="M 174 224 L 202 224" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Front Arm (Swinging forward, fist clenched) -->
+  <path d="M 152 144 C 174 146, 186 134, 184 118" fill="none" stroke="url(#run-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 152 144 C 174 146, 186 134, 184 118" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="184" cy="114" r="7.5" fill="url(#run-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="134" y="122" width="16" height="16" rx="4" fill="url(#run-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head (Tilted forward in fast motion) -->
+  <circle cx="146" cy="90" r="38" fill="url(#run-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair (Blowing back in the wind) -->
+  <path d="M 108 92 C 108 56, 130 46, 148 46 C 170 46, 184 54, 184 88 C 176 72, 160 70, 146 70 C 128 70, 114 74, 108 92 Z" fill="url(#run-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hair blowing trailing tips -->
+  <path d="M 112 70 C 96 68, 92 78, 104 84 Z" fill="url(#run-hair)" stroke="#3D2314" stroke-width="3"/>
+  <path d="M 118 56 C 102 52, 100 62, 112 66 Z" fill="url(#run-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ear -->
+  <circle cx="114" cy="94" r="7" fill="url(#run-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cheerful Energetic Eye looking ahead -->
+  <circle cx="152" cy="88" r="4.5" fill="#2D3436"/>
+  <circle cx="153.5" cy="86.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="174" cy="88" r="4.5" fill="#2D3436"/>
+  <circle cx="175.5" cy="86.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks Blush & Sweat dot of exertion -->
+  <circle cx="144" cy="98" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="182" cy="98" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <!-- Tiny cute sweat bead -->
+  <path d="M 130 76 C 128 72, 132 68, 134 72 C 135 74, 133 78, 130 76 Z" fill="#74B9FF"/>
+
+  <!-- Determined Happy Smile -->
+  <path d="M 156 100 C 160 110, 172 110, 176 100" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

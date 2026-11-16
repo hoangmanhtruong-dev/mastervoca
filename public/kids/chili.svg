@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="chili-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="40%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="chili-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="60" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Stem at top -->
+  <path d="M125 72 C125 45 142 32 155 24 C148 34 142 48 135 72 Z" fill="url(#chili-stem)" stroke="#1B5E20" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Green Calyx / Cap on chili -->
+  <g fill="url(#chili-stem)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round">
+    <path d="M96 74 C112 68 144 68 160 74 C162 88 152 96 148 94 C140 85 136 92 128 92 C120 92 116 85 108 94 C104 96 94 88 96 74 Z"/>
+  </g>
+
+  <!-- Chili Body (Sweeping crescent curve) -->
+  <path d="M98 78 C95 115 104 150 128 185 C146 210 178 228 206 226 C190 220 174 200 162 176 C144 140 156 100 158 78 Z" fill="url(#chili-body)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlights -->
+  <path d="M106 100 C108 128 118 156 138 184 C152 204 172 216 186 218" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="110" cy="94" r="4" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Cute Face -->
+  <circle cx="118" cy="136" r="4.5" fill="#3E2723"/>
+  <circle cx="119.5" cy="134.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="138" cy="142" r="4.5" fill="#3E2723"/>
+  <circle cx="139.5" cy="140.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 145 Q129 150 133 147" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="112" cy="142" rx="4.5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="145" cy="148" rx="4.5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+</svg>

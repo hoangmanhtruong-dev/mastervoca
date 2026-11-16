@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="door-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="door-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DB6AC"/>
+      <stop offset="100%" stop-color="#00796B"/>
+    </linearGradient>
+    <linearGradient id="door-panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#00695C"/>
+    </linearGradient>
+    <linearGradient id="door-knob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </linearGradient>
+    <linearGradient id="door-mat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="230" rx="82" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Welcome Mat -->
+  <rect x="74" y="214" width="108" height="16" rx="8" fill="url(#door-mat)" stroke="#BF360C" stroke-width="5"/>
+  <line x1="88" y1="222" x2="168" y2="222" stroke="#FFE082" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Outer Door Frame -->
+  <path d="M 64 220 L 64 42 Q 64 32 74 32 L 182 32 Q 192 32 192 42 L 192 220 Z" fill="url(#door-frame)" stroke="#78909C" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Door Threshold Base -->
+  <rect x="56" y="212" width="144" height="10" rx="3" fill="#B0BEC5" stroke="#78909C" stroke-width="4"/>
+
+  <!-- Door Leaf -->
+  <rect x="74" y="42" width="108" height="170" rx="6" fill="url(#door-body)" stroke="#004D40" stroke-width="6"/>
+
+  <!-- Upper Inset Panels -->
+  <rect x="86" y="54" width="38" height="64" rx="6" fill="url(#door-panel)" stroke="#004D40" stroke-width="4"/>
+  <rect x="132" y="54" width="38" height="64" rx="6" fill="url(#door-panel)" stroke="#004D40" stroke-width="4"/>
+
+  <!-- Lower Inset Panels -->
+  <rect x="86" y="132" width="38" height="68" rx="6" fill="url(#door-panel)" stroke="#004D40" stroke-width="4"/>
+  <rect x="132" y="132" width="38" height="68" rx="6" fill="url(#door-panel)" stroke="#004D40" stroke-width="4"/>
+
+  <!-- Mail Slot -->
+  <rect x="94" y="121" width="32" height="7" rx="3.5" fill="#FFE082" stroke="#B26A00" stroke-width="2"/>
+
+  <!-- Door Knob & Plate -->
+  <rect x="156" y="128" width="12" height="24" rx="5" fill="#FFD54F" stroke="#B26A00" stroke-width="3"/>
+  <circle cx="162" cy="136" r="7" fill="url(#door-knob)" stroke="#B26A00" stroke-width="3"/>
+  <circle cx="160" cy="134" r="2" fill="#FFF9C4"/>
+  <!-- Keyhole -->
+  <circle cx="162" cy="144" r="1.5" fill="#5D4037"/>
+  <polygon points="161,144 163,144 162.5,147 161.5,147" fill="#5D4037"/>
+</svg>

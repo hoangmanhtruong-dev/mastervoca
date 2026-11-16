@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="slow-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="45%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="slow-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="60%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#66BB6A"/>
+    </linearGradient>
+    <linearGradient id="slow-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="80" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Slow Little Footprint trail on left -->
+  <circle cx="36" cy="220" r="3.5" fill="#A5D6A7" opacity="0.6"/>
+  <circle cx="50" cy="222" r="3.5" fill="#A5D6A7" opacity="0.6"/>
+  <circle cx="64" cy="220" r="3.5" fill="#A5D6A7" opacity="0.7"/>
+
+  <!-- Turtle Tail (Tiny triangle on left) -->
+  <polygon points="56,170 38,174 54,180" fill="url(#slow-skin)" stroke="#2E7D32" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Back Left Foot (Behind) -->
+  <ellipse cx="74" cy="204" rx="14" ry="16" fill="#81C784" stroke="#1B5E20" stroke-width="4.5"/>
+
+  <!-- Back Right Foot (Behind) -->
+  <ellipse cx="158" cy="204" rx="14" ry="16" fill="#81C784" stroke="#1B5E20" stroke-width="4.5"/>
+
+  <!-- Turtle Underbelly (Plastron) -->
+  <path d="M 64 186 C 64 200 174 200 174 186 Z" fill="url(#slow-belly)" stroke="#2E7D32" stroke-width="4"/>
+
+  <!-- Big Round Dome Shell (Carapace) -->
+  <path d="M 52 184 
+           C 46 114 96 74 142 74 
+           C 182 74 198 124 186 184 Z" 
+        fill="url(#slow-shell)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Shell Scute Patterns (Hexagonal / round geometric plates) -->
+  <!-- Center Top Scute -->
+  <polygon points="126,86 148,96 144,120 120,122 108,104" fill="#A5D6A7" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Front Scute -->
+  <polygon points="148,96 172,112 168,138 144,120" fill="#A5D6A7" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bottom Center Scute -->
+  <polygon points="120,122 144,120 152,154 126,164 104,148" fill="#A5D6A7" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Rear Scute -->
+  <polygon points="108,104 120,122 104,148 78,142 84,116" fill="#A5D6A7" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Bottom Front Scute -->
+  <polygon points="144,120 168,138 174,166 152,154" fill="#A5D6A7" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Shell Rim Band (Marginal scutes) -->
+  <path d="M 48 184 C 64 178 174 178 190 184 C 184 192 56 192 48 184 Z" fill="#388E3C" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Front Left Foot (Stepping slowly) -->
+  <ellipse cx="88" cy="208" rx="16" ry="14" fill="url(#slow-skin)" stroke="#1B5E20" stroke-width="4.5"/>
+  <circle cx="82" cy="216" r="2.5" fill="#FFFFFF"/>
+  <circle cx="88" cy="217" r="2.5" fill="#FFFFFF"/>
+  <circle cx="94" cy="216" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Front Right Foot (Lifting foot slowly) -->
+  <ellipse cx="170" cy="206" rx="16" ry="14" fill="url(#slow-skin)" stroke="#1B5E20" stroke-width="4.5"/>
+  <circle cx="164" cy="214" r="2.5" fill="#FFFFFF"/>
+  <circle cx="170" cy="215" r="2.5" fill="#FFFFFF"/>
+  <circle cx="176" cy="214" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Turtle Head & Neck (Poking forward right) -->
+  <path d="M 172 168 
+           C 186 168 194 158 198 148 
+           C 204 136 216 136 226 144 
+           C 234 152 232 166 222 174 
+           C 210 184 196 182 176 182 Z" 
+        fill="url(#slow-skin)" stroke="#1B5E20" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Turtle Eye -->
+  <circle cx="218" cy="154" r="6" fill="#212121"/>
+  <circle cx="220" cy="152" r="2" fill="#FFFFFF"/>
+
+  <!-- Friendly Gentle Smile -->
+  <path d="M 216 166 Q 222 170 228 164" fill="none" stroke="#1B5E20" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Rosy Pink Cheek -->
+  <circle cx="208" cy="164" r="5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Gentle sweat / peaceful z-drops or slow leaf -->
+  <path d="M 218 106 C 210 102 208 94 212 90 C 220 90 224 100 218 106 Z" fill="#81C784" stroke="#2E7D32" stroke-width="2"/>
+</svg>

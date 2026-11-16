@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="crocodile-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55BA2C"/>
+      <stop offset="100%" stop-color="#307D11"/>
+    </linearGradient>
+    <linearGradient id="crocodile-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8B8"/>
+      <stop offset="100%" stop-color="#F2E680"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="75" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Back Scutes/Spikes -->
+  <polygon points="56,155 46,140 60,144" fill="#205E07" stroke="#205E07" stroke-width="2"/>
+  <polygon points="76,140 68,122 84,128" fill="#205E07" stroke="#205E07" stroke-width="2"/>
+  <polygon points="102,130 96,112 110,118" fill="#205E07" stroke="#205E07" stroke-width="2"/>
+  <polygon points="130,126 126,108 140,114" fill="#205E07" stroke="#205E07" stroke-width="2"/>
+
+  <!-- Tail & Body -->
+  <path d="M38 185 C22 175 16 160 22 154 C28 152 48 165 65 165 C85 135 150 135 180 155 C225 155 235 170 230 185 C222 195 200 196 175 190 C165 212 110 224 65 205 C48 198 40 190 38 185 Z" fill="url(#crocodile-body)" stroke="#205E07" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Belly -->
+  <path d="M78 185 C95 165 140 165 160 185 C150 208 100 216 78 185 Z" fill="url(#crocodile-belly)"/>
+  <!-- Belly segment lines -->
+  <path d="M96 178 L92 200 M116 174 L114 205 M136 176 L136 200" stroke="#C7B848" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Feet -->
+  <rect x="76" y="200" width="20" height="24" rx="8" fill="url(#crocodile-body)" stroke="#205E07" stroke-width="4"/>
+  <circle cx="78" cy="222" r="3" fill="#FFFFFF"/>
+  <circle cx="86" cy="223" r="3" fill="#FFFFFF"/>
+  <circle cx="94" cy="222" r="3" fill="#FFFFFF"/>
+
+  <rect x="144" y="200" width="20" height="24" rx="8" fill="url(#crocodile-body)" stroke="#205E07" stroke-width="4"/>
+  <circle cx="146" cy="222" r="3" fill="#FFFFFF"/>
+  <circle cx="154" cy="223" r="3" fill="#FFFFFF"/>
+  <circle cx="162" cy="222" r="3" fill="#FFFFFF"/>
+
+  <!-- Bulging Eye Ridge -->
+  <circle cx="168" cy="116" r="22" fill="url(#crocodile-body)" stroke="#205E07" stroke-width="5"/>
+  <circle cx="168" cy="116" r="14" fill="#FFFFFF"/>
+  <circle cx="170" cy="116" r="8" fill="#2B2B2B"/>
+  <circle cx="172.5" cy="113.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Nostril on snout tip -->
+  <circle cx="218" cy="160" r="3" fill="#205E07"/>
+
+  <!-- Snout Smile Line -->
+  <path d="M152 172 Q185 180 228 170" stroke="#205E07" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute Little White Teeth -->
+  <polygon points="180,176 185,185 190,176" fill="#FFFFFF" stroke="#205E07" stroke-width="1.5"/>
+  <polygon points="198,175 203,184 208,175" fill="#FFFFFF" stroke="#205E07" stroke-width="1.5"/>
+  <polygon points="168,174 172,166 176,174" fill="#FFFFFF" stroke="#205E07" stroke-width="1.5"/>
+
+  <!-- Cheek -->
+  <circle cx="150" cy="155" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="teacher-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="teacher-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A3A22"/>
+      <stop offset="100%" stop-color="#3D2314"/>
+    </linearGradient>
+    <linearGradient id="teacher-dress" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80CBC4"/>
+      <stop offset="100%" stop-color="#00897B"/>
+    </linearGradient>
+    <linearGradient id="teacher-board" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#263238"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Classroom Green Chalkboard on Easel (Right) -->
+  <g>
+    <!-- Easel legs -->
+    <line x1="176" y1="130" x2="166" y2="222" stroke="#8D6E63" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="220" y1="130" x2="230" y2="222" stroke="#8D6E63" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Board Frame & Surface -->
+    <rect x="162" y="68" width="74" height="78" rx="8" fill="#A1887F" stroke="#5D4037" stroke-width="3.5"/>
+    <rect x="167" y="73" width="64" height="68" rx="5" fill="url(#teacher-board)"/>
+
+    <!-- Cute Drawings on Board with Chalk (No Letters!) -->
+    <!-- Chalk Star -->
+    <path d="M 199 86 L 201 92 L 207 92 L 202 96 L 204 102 L 199 98 L 194 102 L 196 96 L 191 92 L 197 92 Z" 
+          fill="#FFEE58"/>
+    <!-- Chalk Smiley Face -->
+    <circle cx="199" cy="120" r="10" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="196" cy="118" r="1.5" fill="#FFFFFF"/>
+    <circle cx="202" cy="118" r="1.5" fill="#FFFFFF"/>
+    <path d="M 196 122 Q 199 126 202 122" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Teacher Character (Left/Center) -->
+  <!-- Feet -->
+  <ellipse cx="94" cy="222" rx="12" ry="7" fill="#37474F" stroke="#212121" stroke-width="3"/>
+  <ellipse cx="126" cy="222" rx="12" ry="7" fill="#37474F" stroke="#212121" stroke-width="3"/>
+
+  <!-- Body / Dress -->
+  <path d="M 88 152 L 76 214 C 76 218, 144 218, 144 214 L 132 152 Z" 
+        fill="url(#teacher-dress)" stroke="#004D40" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- White Peter Pan Collar -->
+  <path d="M 98 152 C 94 162, 110 166, 110 152 Z" fill="#FFFFFF" stroke="#004D40" stroke-width="2"/>
+  <path d="M 122 152 C 126 162, 110 166, 110 152 Z" fill="#FFFFFF" stroke="#004D40" stroke-width="2"/>
+
+  <!-- Left Arm (Resting at side) -->
+  <path d="M 88 154 C 74 166, 70 186, 78 196" fill="none" stroke="url(#teacher-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 88 154 C 74 166, 70 186, 78 196" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Arm (Holding Pointer Stick to Board) -->
+  <path d="M 132 156 C 146 164, 158 160, 166 148" fill="none" stroke="url(#teacher-skin)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 132 156 C 146 164, 158 160, 166 148" fill="none" stroke="#8C5332" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Pointer Stick in Right Hand -->
+  <line x1="164" y1="150" x2="190" y2="108" stroke="#FF7043" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="190" cy="108" r="3.5" fill="#FFD54F" stroke="#E65100" stroke-width="1.5"/>
+
+  <!-- Hair Bun behind head -->
+  <circle cx="110" cy="46" r="16" fill="url(#teacher-hair)" stroke="#3D2314" stroke-width="4"/>
+  <!-- Red Hair Ribbon on bun -->
+  <circle cx="110" cy="54" r="5" fill="#FF5252" stroke="#B71C1C" stroke-width="1.8"/>
+
+  <!-- Chubby Round Head -->
+  <circle cx="110" cy="98" r="44" fill="url(#teacher-skin)" stroke="#8C5332" stroke-width="6.5"/>
+
+  <!-- Cute Hair / Bangs -->
+  <path d="M 68 94 
+           C 68 64, 82 56, 110 56 
+           C 138 56, 152 64, 152 94 
+           C 142 86, 134 88, 126 84 
+           C 118 80, 110 84, 102 82 
+           C 92 86, 80 84, 68 94 Z" 
+        fill="url(#teacher-hair)" stroke="#3D2314" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="68" cy="104" r="7" fill="url(#teacher-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="152" cy="104" r="7" fill="url(#teacher-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cute Red Teacher Glasses -->
+  <!-- Left frame -->
+  <circle cx="94" cy="102" r="13" fill="#FFFFFF" opacity="0.3"/>
+  <circle cx="94" cy="102" r="13" fill="none" stroke="#E53935" stroke-width="3.5"/>
+  <!-- Right frame -->
+  <circle cx="126" cy="102" r="13" fill="#FFFFFF" opacity="0.3"/>
+  <circle cx="126" cy="102" r="13" fill="none" stroke="#E53935" stroke-width="3.5"/>
+  <!-- Bridge -->
+  <line x1="107" y1="102" x2="113" y2="102" stroke="#E53935" stroke-width="3.5"/>
+
+  <!-- Big Friendly Eyes Behind Glasses -->
+  <circle cx="94" cy="102" r="5" fill="#212121"/>
+  <circle cx="92" cy="100" r="2" fill="#FFFFFF"/>
+  <circle cx="126" cy="102" r="5" fill="#212121"/>
+  <circle cx="124" cy="100" r="2" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <circle cx="82" cy="114" r="8" fill="#FF7675" opacity="0.5"/>
+  <circle cx="138" cy="114" r="8" fill="#FF7675" opacity="0.5"/>
+
+  <!-- Cheerful Warm Smile -->
+  <path d="M 104 116 Q 110 126 116 116 Z" fill="#D32F2F" stroke="#8C5332" stroke-width="2"/>
+  <circle cx="110" cy="122" r="2.5" fill="#FF80AB"/>
+</svg>

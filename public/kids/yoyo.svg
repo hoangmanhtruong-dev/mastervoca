@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="yoyo-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4081"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+    <linearGradient id="yoyo-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E91E63"/>
+      <stop offset="100%" stop-color="#880E4F"/>
+    </linearGradient>
+    <linearGradient id="yoyo-star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="140" cy="226" rx="64" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Yo-yo Finger Loop at Top -->
+  <ellipse cx="78" cy="36" rx="12" ry="14" fill="none" stroke="#90A4AE" stroke-width="4.5"/>
+  <!-- Knot on loop -->
+  <circle cx="78" cy="50" r="3.5" fill="#78909C"/>
+
+  <!-- Yo-yo String running down and curling into axle -->
+  <path d="M 78 50 C 78 90 92 110 94 140" fill="none" stroke="#B0BEC5" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Spin Motion Lines -->
+  <path d="M 68 144 A 74 74 0 0 1 128 92" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <path d="M 212 168 A 74 74 0 0 1 154 220" fill="none" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+
+  <!-- Back Half of Yo-yo (3/4 perspective) -->
+  <ellipse cx="132" cy="156" rx="64" ry="60" fill="url(#yoyo-rim)" stroke="#880E4F" stroke-width="6"/>
+
+  <!-- Axle Groove between halves -->
+  <path d="M 94 140 C 98 152 108 156 120 156" fill="none" stroke="#ECEFF1" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Front Half of Yo-yo -->
+  <ellipse cx="144" cy="156" rx="58" ry="54" fill="url(#yoyo-body)" stroke="#880E4F" stroke-width="7"/>
+
+  <!-- Outer Ring Inset -->
+  <ellipse cx="144" cy="156" rx="46" ry="42" fill="none" stroke="#FF80AB" stroke-width="3.5"/>
+
+  <!-- Center Decorative Yellow Star -->
+  <path d="M 144 126 
+           L 149 144 L 168 144 L 152 155 L 158 174 
+           L 144 162 L 130 174 L 136 155 L 120 144 
+           L 139 144 Z" fill="url(#yoyo-star)" stroke="#F57F17" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Center Hub Bead -->
+  <circle cx="144" cy="156" r="6" fill="#FFF9C4" stroke="#FFA000" stroke-width="2"/>
+
+  <!-- Glossy Reflection Highlight -->
+  <path d="M 112 130 A 42 38 0 0 1 158 114" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="106" cy="144" r="3" fill="#FFFFFF" opacity="0.7"/>
+</svg>

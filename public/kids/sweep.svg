@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sweep-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="sweep-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="sweep-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="sweep-pants" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#54A0FF"/>
+      <stop offset="100%" stop-color="#2E86DE"/>
+    </linearGradient>
+    <linearGradient id="sweep-straw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under child and broom -->
+  <ellipse cx="120" cy="228" rx="72" ry="9" fill="#000" opacity="0.12"/>
+
+  <!-- Broom Handle (Long wooden stick going behind/across child) -->
+  <line x1="162" y1="78" x2="182" y2="192" stroke="#A0522D" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Broom Bristles Head -->
+  <path d="M 172 184 L 194 186 L 206 222 C 200 225, 170 225, 160 222 Z" fill="url(#sweep-straw)" stroke="#C67D0A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Broom band binding -->
+  <path d="M 170 188 L 196 190" stroke="#E74C3C" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bristle grooves -->
+  <line x1="172" y1="198" x2="170" y2="220" stroke="#C67D0A" stroke-width="2.5"/>
+  <line x1="184" y1="198" x2="184" y2="222" stroke="#C67D0A" stroke-width="2.5"/>
+  <line x1="196" y1="198" x2="198" y2="220" stroke="#C67D0A" stroke-width="2.5"/>
+
+  <!-- Dust / Sweeping motion lines -->
+  <path d="M 198 226 C 208 226, 218 222, 222 216" fill="none" stroke="#BDC3C7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 204 220 C 212 218, 218 212, 216 206" fill="none" stroke="#BDC3C7" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Little colorful leaves being swept -->
+  <ellipse cx="216" cy="222" rx="7" ry="4" transform="rotate(-15 216 222)" fill="#FF7675"/>
+  <ellipse cx="204" cy="214" rx="6" ry="3.5" transform="rotate(25 204 214)" fill="#2ECC71"/>
+
+  <!-- Child Legs & Shoes -->
+  <path d="M 88 184 L 84 214 L 102 214 L 106 194 L 112 214 L 130 214 L 126 184 Z" fill="url(#sweep-pants)" stroke="#1B4F72" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="92" cy="218" rx="12" ry="6" fill="#D63031"/>
+  <ellipse cx="122" cy="218" rx="12" ry="6" fill="#D63031"/>
+
+  <!-- Shirt -->
+  <path d="M 82 140 L 78 186 L 134 186 L 132 140 Z" fill="url(#sweep-shirt)" stroke="#D35400" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Left Arm (Holding upper handle) -->
+  <path d="M 86 148 C 110 148, 148 136, 160 124" fill="none" stroke="url(#sweep-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 86 148 C 110 148, 148 136, 160 124" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="162" cy="122" r="7" fill="url(#sweep-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Right Arm (Holding lower handle) -->
+  <path d="M 128 150 C 146 156, 166 166, 172 170" fill="none" stroke="url(#sweep-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 128 150 C 146 156, 166 166, 172 170" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="174" cy="172" r="7" fill="url(#sweep-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="100" y="124" width="16" height="16" rx="4" fill="url(#sweep-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="108" cy="92" r="38" fill="url(#sweep-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 70 90 C 70 54, 90 48, 108 48 C 126 48, 146 54, 146 90 C 140 72, 124 70, 108 70 C 92 70, 78 74, 70 90 Z" fill="url(#sweep-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 94 48 C 98 38, 108 38, 110 48" fill="url(#sweep-hair)" stroke="#3D2314" stroke-width="3"/>
+
+  <!-- Ears -->
+  <circle cx="70" cy="94" r="7" fill="url(#sweep-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="146" cy="94" r="7" fill="url(#sweep-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cheerful eyes looking at work -->
+  <circle cx="100" cy="92" r="4.5" fill="#2D3436"/>
+  <circle cx="101.5" cy="90.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="124" cy="92" r="4.5" fill="#2D3436"/>
+  <circle cx="125.5" cy="90.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="92" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="134" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Sweet smile -->
+  <path d="M 106 104 C 110 112, 118 112, 122 104" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

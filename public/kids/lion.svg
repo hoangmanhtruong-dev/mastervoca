@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="lion-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC247"/>
+      <stop offset="100%" stop-color="#F2930D"/>
+    </linearGradient>
+    <linearGradient id="lion-mane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E86C15"/>
+      <stop offset="100%" stop-color="#B84400"/>
+    </linearGradient>
+    <linearGradient id="lion-muzzle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2D6"/>
+      <stop offset="100%" stop-color="#FCE0AB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tail -->
+  <path d="M172 175 C208 175 224 140 210 115 C200 102 190 115 194 130 C198 145 182 165 165 168 Z" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="4.5"/>
+  <!-- Bushy Tail Tip -->
+  <ellipse cx="214" cy="115" rx="14" ry="18" transform="rotate(30 214 115)" fill="url(#lion-mane)" stroke="#8A3E00" stroke-width="4"/>
+
+  <!-- Body -->
+  <path d="M86 142 C86 125 170 125 170 142 C176 172 176 198 168 218 C148 224 108 224 88 218 C80 198 80 172 86 142 Z" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Front Paws -->
+  <rect x="98" y="172" width="24" height="48" rx="12" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="5"/>
+  <rect x="134" y="172" width="24" height="48" rx="12" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="5"/>
+
+  <!-- Fluffy Mane -->
+  <path d="M128 26 C144 26 156 34 168 32 C180 30 194 40 200 52 C206 64 218 78 218 92 C218 106 226 122 220 134 C214 146 216 162 206 172 C196 182 190 198 178 202 C166 206 152 216 138 216 C124 216 110 206 98 202 C86 198 80 182 70 172 C60 162 62 146 56 134 C50 122 58 106 58 92 C58 78 70 64 76 52 C82 40 96 30 108 32 C120 34 132 26 128 26 Z" fill="url(#lion-mane)" stroke="#782900" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Round Ears -->
+  <circle cx="88" cy="80" r="18" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="4.5"/>
+  <circle cx="88" cy="80" r="10" fill="#FFF2D6"/>
+
+  <circle cx="168" cy="80" r="18" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="4.5"/>
+  <circle cx="168" cy="80" r="10" fill="#FFF2D6"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="118" r="50" fill="url(#lion-body)" stroke="#8A3E00" stroke-width="5"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="132" rx="26" ry="18" fill="url(#lion-muzzle)"/>
+
+  <!-- Nose -->
+  <polygon points="121,122 135,122 128,130" fill="#542300"/>
+
+  <!-- Mouth -->
+  <path d="M128 130 L128 136" stroke="#542300" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 136 Q128 143 136 136" stroke="#542300" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Whiskers -->
+  <circle cx="116" cy="132" r="1.5" fill="#542300"/>
+  <circle cx="112" cy="136" r="1.5" fill="#542300"/>
+  <circle cx="140" cy="132" r="1.5" fill="#542300"/>
+  <circle cx="144" cy="136" r="1.5" fill="#542300"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="108" r="7.5" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="105.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="108" r="7.5" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="105.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="90" cy="126" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="166" cy="126" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

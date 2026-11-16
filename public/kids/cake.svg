@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cake-sponge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFCA28"/>
+    </linearGradient>
+    <linearGradient id="cake-frosting" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF80AB"/>
+      <stop offset="60%" stop-color="#F06292"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+    <linearGradient id="cake-flame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="60%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#FF3D00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Candle Flame -->
+  <path d="M128 20 C120 32 118 42 128 52 C138 42 136 32 128 20 Z" fill="url(#cake-flame)"/>
+  <ellipse cx="128" cy="45" rx="3.5" ry="5" fill="#FFFFFF"/>
+
+  <!-- Candle -->
+  <rect x="122" y="52" width="12" height="36" rx="4" fill="#40C4FF" stroke="#0277BD" stroke-width="3"/>
+  <!-- Candle stripes -->
+  <path d="M122 62 L134 58" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M122 74 L134 70" stroke="#FFFFFF" stroke-width="2.5"/>
+
+  <!-- Strawberry on top (next to candle) -->
+  <path d="M152 75 C142 75 140 88 148 98 C154 105 162 105 168 98 C176 88 174 75 164 75 Z" fill="#E53935" stroke="#B71C1C" stroke-width="3"/>
+  <path d="M156 74 Q158 68 160 74" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="152" cy="85" r="1" fill="#FFFFFF"/>
+  <circle cx="162" cy="85" r="1" fill="#FFFFFF"/>
+  <circle cx="157" cy="92" r="1" fill="#FFFFFF"/>
+
+  <!-- Cake Slice / Cake Base (Double layered) -->
+  <!-- Bottom Sponge Layer -->
+  <path d="M48 160 L48 210 C48 220 208 220 208 210 L208 160 Z" fill="url(#cake-sponge)" stroke="#5D4037" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Middle Cream Filling -->
+  <rect x="48" y="152" width="160" height="15" fill="#FFFFFF" stroke="#5D4037" stroke-width="3"/>
+
+  <!-- Top Sponge Layer -->
+  <rect x="48" y="105" width="160" height="50" fill="url(#cake-sponge)" stroke="#5D4037" stroke-width="5"/>
+
+  <!-- Dripping Pink Frosting Top -->
+  <path d="M46 102 C46 95 55 88 68 88 L188 88 C201 88 210 95 210 102 L210 120 C202 120 198 132 190 132 C182 132 178 120 170 120 C162 120 158 135 150 135 C142 135 138 120 130 120 C122 120 118 136 108 136 C98 136 94 120 86 120 C78 120 74 130 66 130 C58 130 54 120 46 120 Z" fill="url(#cake-frosting)" stroke="#880E4F" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sprinkles on Frosting -->
+  <rect x="75" y="96" width="7" height="3" rx="1.5" transform="rotate(30 75 96)" fill="#FFEB3B"/>
+  <rect x="100" y="98" width="7" height="3" rx="1.5" transform="rotate(-40 100 98)" fill="#00E676"/>
+  <rect x="122" y="102" width="7" height="3" rx="1.5" transform="rotate(15 122 102)" fill="#FFFFFF"/>
+  <rect x="175" y="98" width="7" height="3" rx="1.5" transform="rotate(-30 175 98)" fill="#00E5FF"/>
+  <rect x="192" y="104" width="7" height="3" rx="1.5" transform="rotate(45 192 104)" fill="#FFEB3B"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="88" cy="188" rx="8" ry="5.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="168" cy="188" rx="8" ry="5.5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Cute Face on Cake -->
+  <circle cx="106" cy="180" r="4.5" fill="#4E342E"/>
+  <circle cx="107.5" cy="178.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="150" cy="180" r="4.5" fill="#4E342E"/>
+  <circle cx="151.5" cy="178.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 186 Q128 192 132 186" stroke="#4E342E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

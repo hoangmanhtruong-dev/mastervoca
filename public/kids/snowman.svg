@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="snowman-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="snowman-scarf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D50000"/>
+    </linearGradient>
+    <linearGradient id="snowman-carrot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="50%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="snowman-hat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#546E7A"/>
+      <stop offset="100%" stop-color="#263238"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Snow Patch Base -->
+  <ellipse cx="128" cy="222" rx="66" ry="12" fill="#E1F5FE" stroke="#B0BEC5" stroke-width="3"/>
+
+  <!-- Left Twig Arm -->
+  <path d="M 84 150 L 48 132" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 64 140 L 56 122" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Right Twig Arm (Waving) -->
+  <path d="M 172 150 L 208 128" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 194 136 L 204 118" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Bottom Snowball (Body) -->
+  <circle cx="128" cy="168" r="48" fill="url(#snowman-body)" stroke="#78909C" stroke-width="5.5"/>
+  <path d="M 94 142 A 40 40 0 0 1 144 126" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Charcoal Buttons on Belly -->
+  <circle cx="128" cy="154" r="5" fill="#263238"/>
+  <circle cx="126" cy="152" r="1.5" fill="#FFFFFF"/>
+  <circle cx="128" cy="172" r="5" fill="#263238"/>
+  <circle cx="126" cy="170" r="1.5" fill="#FFFFFF"/>
+  <circle cx="128" cy="190" r="5" fill="#263238"/>
+  <circle cx="126" cy="188" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Head Snowball -->
+  <circle cx="128" cy="94" r="36" fill="url(#snowman-body)" stroke="#78909C" stroke-width="5.5"/>
+  <path d="M 102 74 A 30 30 0 0 1 142 64" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Red Scarf Tail (Dangling down on right) -->
+  <path d="M 142 128 C 146 148 155 165 158 178 L 140 178 C 136 164 132 148 130 128 Z" 
+        fill="url(#snowman-scarf)" stroke="#B71C1C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Scarf Yellow Stripes on Tail -->
+  <rect x="135" y="148" width="16" height="5" rx="1.5" fill="#FFEB3B"/>
+  <rect x="138" y="166" width="16" height="5" rx="1.5" fill="#FFEB3B"/>
+  <!-- Scarf Fringes -->
+  <line x1="142" y1="178" x2="142" y2="185" stroke="#B71C1C" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="149" y1="178" x2="149" y2="185" stroke="#B71C1C" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="156" y1="178" x2="156" y2="185" stroke="#B71C1C" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Red Scarf Wrap (Around Neck) -->
+  <path d="M 94 120 C 114 132 142 132 162 120 C 166 128 158 138 148 140 C 124 144 104 140 94 120 Z" 
+        fill="url(#snowman-scarf)" stroke="#B71C1C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Snowman Eyes -->
+  <circle cx="114" cy="88" r="5" fill="#212121"/>
+  <circle cx="116" cy="86" r="1.8" fill="#FFFFFF"/>
+  <circle cx="142" cy="88" r="5" fill="#212121"/>
+  <circle cx="144" cy="86" r="1.8" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="102" cy="99" rx="7" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="154" cy="99" rx="7" ry="4.5" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Carrot Nose -->
+  <path d="M 124 93 Q 140 94 154 97 Q 138 102 124 101 Z" 
+        fill="url(#snowman-carrot)" stroke="#D84315" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Carrot ridges -->
+  <line x1="133" y1="94" x2="134" y2="99" stroke="#BF360C" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="142" y1="95" x2="143" y2="98" stroke="#BF360C" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Cheerful Smile -->
+  <path d="M 118 106 Q 128 116 138 106" fill="none" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Classic Black Top Hat -->
+  <!-- Hat Brim -->
+  <ellipse cx="128" cy="62" rx="34" ry="7" fill="#37474F" stroke="#212121" stroke-width="4"/>
+  <!-- Hat Crown -->
+  <path d="M 106 62 L 109 26 L 147 26 L 150 62 Z" 
+        fill="url(#snowman-hat)" stroke="#212121" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Red Hat Ribbon Band -->
+  <path d="M 107 53 L 149 53 L 148 62 L 108 62 Z" fill="#E53935"/>
+  <!-- Holly Leaf & Berries -->
+  <circle cx="144" cy="53" r="3" fill="#D50000"/>
+  <circle cx="149" cy="51" r="2.5" fill="#D50000"/>
+  <path d="M 148 48 C 153 44 155 46 153 51 Z" fill="#2E7D32"/>
+
+  <!-- Falling Snowflakes Around -->
+  <!-- Top-Left -->
+  <circle cx="52" cy="60" r="3" fill="#B3E5FC"/>
+  <path d="M 52 54 L 52 66 M 46 60 L 58 60" stroke="#81D4FA" stroke-width="2" stroke-linecap="round"/>
+  <!-- Top-Right -->
+  <circle cx="204" cy="64" r="3" fill="#B3E5FC"/>
+  <path d="M 204 58 L 204 70 M 198 64 L 210 64" stroke="#81D4FA" stroke-width="2" stroke-linecap="round"/>
+  <!-- Bottom dots -->
+  <circle cx="42" cy="100" r="2.5" fill="#E1F5FE"/>
+  <circle cx="214" cy="98" r="2.5" fill="#E1F5FE"/>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="boots-boot-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="50%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#F39C12"/>
+    </linearGradient>
+    <linearGradient id="boots-boot-sole" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#576574"/>
+      <stop offset="100%" stop-color="#222F3E"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under boots -->
+  <ellipse cx="80" cy="228" rx="46" ry="8" fill="#000" opacity="0.12"/>
+  <ellipse cx="174" cy="228" rx="46" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Water Droplets / Puddle Splash -->
+  <circle cx="26" cy="214" r="5" fill="#74B9FF"/>
+  <circle cx="36" cy="198" r="3.5" fill="#74B9FF"/>
+  <circle cx="228" cy="214" r="5" fill="#74B9FF"/>
+  <circle cx="218" cy="198" r="3.5" fill="#74B9FF"/>
+
+  <!-- LEFT BOOT -->
+  <!-- Left Pull Handle -->
+  <path d="M 66 52 C 66 40, 86 40, 86 52" fill="none" stroke="#D35400" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Left Boot Upper Body -->
+  <path d="
+    M 54 52 
+    L 98 52 
+    L 98 144 
+    C 106 148, 122 158, 120 178 
+    C 118 196, 114 206, 114 206 
+    L 42 206 
+    C 42 186, 44 168, 54 144 
+    Z" 
+    fill="url(#boots-boot-main)" stroke="#D35400" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Left Boot Top Rim -->
+  <rect x="50" y="50" width="52" height="12" rx="4" fill="#D35400"/>
+
+  <!-- Left Boot Thick Rubber Sole -->
+  <rect x="38" y="206" width="82" height="16" rx="4" fill="url(#boots-boot-sole)" stroke="#222F3E" stroke-width="4"/>
+  <!-- Sole tread cuts -->
+  <line x1="56" y1="216" x2="56" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="76" y1="216" x2="76" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="96" y1="216" x2="96" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+
+  <!-- Left Boot Gloss Highlight -->
+  <path d="M 62 70 L 62 142 C 60 160, 56 180, 50 196" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- RIGHT BOOT -->
+  <!-- Right Pull Handle -->
+  <path d="M 160 52 C 160 40, 180 40, 180 52" fill="none" stroke="#D35400" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Right Boot Upper Body -->
+  <path d="
+    M 148 52 
+    L 192 52 
+    L 192 144 
+    C 200 148, 216 158, 214 178 
+    C 212 196, 208 206, 208 206 
+    L 136 206 
+    C 136 186, 138 168, 148 144 
+    Z" 
+    fill="url(#boots-boot-main)" stroke="#D35400" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Right Boot Top Rim -->
+  <rect x="144" y="50" width="52" height="12" rx="4" fill="#D35400"/>
+
+  <!-- Right Boot Thick Rubber Sole -->
+  <rect x="132" y="206" width="82" height="16" rx="4" fill="url(#boots-boot-sole)" stroke="#222F3E" stroke-width="4"/>
+  <!-- Sole tread cuts -->
+  <line x1="150" y1="216" x2="150" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="170" y1="216" x2="170" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="190" y1="216" x2="190" y2="222" stroke="#FFFFFF" stroke-width="2.5"/>
+
+  <!-- Right Boot Gloss Highlight -->
+  <path d="M 156 70 L 156 142 C 154 160, 150 180, 144 196" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rocket-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="rocket-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="rocket-fire-out" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9100"/>
+      <stop offset="100%" stop-color="#FF3D00"/>
+    </linearGradient>
+    <linearGradient id="rocket-fire-in" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFF00"/>
+      <stop offset="100%" stop-color="#FF9100"/>
+    </linearGradient>
+    <linearGradient id="rocket-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#26C6DA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stars in Background -->
+  <path d="M 46 44 Q 46 52 54 52 Q 46 52 46 60 Q 46 52 38 52 Q 46 52 46 44 Z" fill="#FFE082"/>
+  <path d="M 212 90 Q 212 98 220 98 Q 212 98 212 106 Q 212 98 204 98 Q 212 98 212 90 Z" fill="#FFE082"/>
+  <circle cx="196" cy="40" r="3" fill="#FFF59D"/>
+  <circle cx="34" cy="120" r="3" fill="#FFF59D"/>
+
+  <!-- Smoke Puffs at base of blast -->
+  <circle cx="98" cy="228" r="14" fill="#ECEFF1" opacity="0.8"/>
+  <circle cx="158" cy="228" r="14" fill="#ECEFF1" opacity="0.8"/>
+  <circle cx="128" cy="236" r="16" fill="#F5F5F5" opacity="0.9"/>
+
+  <!-- Outer Exhaust Fire -->
+  <path d="M 108 174 C 98 200 114 224 128 238 C 142 224 158 200 148 174 Z" fill="url(#rocket-fire-out)" stroke="#D84315" stroke-width="3"/>
+
+  <!-- Inner Hot Fire -->
+  <path d="M 116 174 C 110 192 120 210 128 220 C 136 210 146 192 140 174 Z" fill="url(#rocket-fire-in)"/>
+
+  <!-- Left Fin -->
+  <path d="M 94 140 C 64 150 48 184 56 196 C 76 196 90 186 98 170 Z" fill="url(#rocket-red)" stroke="#8E0000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right Fin -->
+  <path d="M 162 140 C 192 150 208 184 200 196 C 180 196 166 186 158 170 Z" fill="url(#rocket-red)" stroke="#8E0000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rocket Thruster Nozzle -->
+  <polygon points="106,170 150,170 142,180 114,180" fill="#455A64" stroke="#263238" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Rocket Main Fuselage -->
+  <path d="M 128 32 
+           C 152 74 166 124 164 172 
+           L 92 172 
+           C 90 124 104 74 128 32 Z" 
+        fill="url(#rocket-body)" stroke="#455A64" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Nosecone (Red Top) -->
+  <path d="M 128 32 
+           C 138 52 144 68 148 80 
+           L 108 80 
+           C 112 68 118 52 128 32 Z" 
+        fill="url(#rocket-red)" stroke="#8E0000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Center Fin (Front spine) -->
+  <path d="M 124 136 L 132 136 L 134 180 L 122 180 Z" fill="url(#rocket-red)" stroke="#8E0000" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Porthole Window Outer Ring -->
+  <circle cx="128" cy="116" r="22" fill="#ECEFF1" stroke="#37474F" stroke-width="5"/>
+  <circle cx="128" cy="116" r="16" fill="url(#rocket-glass)"/>
+  <!-- Window Glass Glare -->
+  <polygon points="120,104 132,104 122,126 116,126" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Fuselage Shine Highlight -->
+  <path d="M 106 88 C 102 110 102 140 106 164" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

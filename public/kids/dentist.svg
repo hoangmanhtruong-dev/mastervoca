@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="dentist-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="dentist-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="dentist-scrub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="dentist-tooth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadows under character and giant tooth -->
+  <ellipse cx="106" cy="228" rx="46" ry="8" fill="#000" opacity="0.12"/>
+  <ellipse cx="188" cy="228" rx="36" ry="7" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles of clean teeth -->
+  <polygon points="214,136 217,142 224,142 219,146 221,152 214,148 208,152 210,146 205,142 212,142" fill="#F1C40F"/>
+  <polygon points="160,118 162,122 168,122 163,126 165,130 160,128 156,130 157,126 153,122 158,122" fill="#F1C40F"/>
+
+  <!-- Giant Cute Smiling White Tooth (Beside dentist) -->
+  <!-- Tooth Body & Roots -->
+  <path d="M 164 148 C 158 132, 172 122, 188 126 C 204 122, 218 132, 212 148 C 210 166, 216 196, 204 218 C 196 220, 192 196, 188 184 C 184 196, 180 220, 172 218 C 160 196, 166 166, 164 148 Z" fill="url(#dentist-tooth)" stroke="#0984E3" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Tooth glossy shine -->
+  <path d="M 172 136 C 178 132, 188 132, 194 136" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cute Happy Face on Tooth -->
+  <circle cx="180" cy="154" r="3" fill="#2D3436"/>
+  <circle cx="196" cy="154" r="3" fill="#2D3436"/>
+  <circle cx="174" cy="160" r="4" fill="#FF7675" opacity="0.5"/>
+  <circle cx="202" cy="160" r="4" fill="#FF7675" opacity="0.5"/>
+  <path d="M 184 162 Q 188 168 192 162" fill="none" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Dentist Child Body & Trousers -->
+  <path d="M 88 182 L 84 216 L 104 216 L 108 196 L 114 216 L 134 216 L 130 182 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="94" cy="220" rx="12" ry="6" fill="#00B894"/>
+  <ellipse cx="124" cy="220" rx="12" ry="6" fill="#00B894"/>
+
+  <!-- Dentist Scrub Top -->
+  <path d="M 80 138 L 76 188 L 140 188 L 138 138 Z" fill="url(#dentist-scrub)" stroke="#00796B" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="100,138 110,152 120,138" fill="#FFFFFF"/>
+
+  <!-- Left Arm (Holding Dental Inspection Mirror Tool) -->
+  <path d="M 80 144 C 66 156, 68 174, 80 186" fill="none" stroke="url(#dentist-scrub)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 80 144 C 66 156, 68 174, 80 186" fill="none" stroke="#00796B" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="80" cy="186" r="6.5" fill="url(#dentist-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Dental Mirror Tool pointing towards giant tooth -->
+  <line x1="80" y1="188" x2="136" y2="152" stroke="#BDC3C7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Angled circular mirror head -->
+  <circle cx="142" cy="148" r="9" fill="#E0F7FA" stroke="#00838F" stroke-width="2.5"/>
+  <ellipse cx="141" cy="147" rx="6" ry="6" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Right Arm (Resting fondly on top of giant tooth) -->
+  <path d="M 136 144 C 148 150, 160 146, 168 140" fill="none" stroke="url(#dentist-scrub)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 136 144 C 148 150, 160 146, 168 140" fill="none" stroke="#00796B" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="168" cy="140" r="6.5" fill="url(#dentist-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Neck -->
+  <rect x="102" y="124" width="16" height="16" rx="4" fill="url(#dentist-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="110" cy="92" r="38" fill="url(#dentist-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 72 90 C 72 54, 92 48, 110 48 C 128 48, 148 54, 148 90 C 142 72, 126 70, 110 70 C 94 70, 80 72, 72 90 Z" fill="url(#dentist-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="72" cy="94" r="7" fill="url(#dentist-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="148" cy="94" r="7" fill="url(#dentist-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Friendly Eyes -->
+  <circle cx="96" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="97.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="124" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="125.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush -->
+  <circle cx="86" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="134" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Friendly Sparkling Clean Smile (Showing clean white teeth!) -->
+  <path d="M 102 104 C 104 116, 118 116, 120 104 Z" fill="#D63031" stroke="#8C5332" stroke-width="2.5"/>
+  <path d="M 104 105 L 118 105" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>

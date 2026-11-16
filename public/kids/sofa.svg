@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sofa-back" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7986CB"/>
+      <stop offset="100%" stop-color="#3949AB"/>
+    </linearGradient>
+    <linearGradient id="sofa-seat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#283593"/>
+    </linearGradient>
+    <linearGradient id="sofa-arm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9FA8DA"/>
+      <stop offset="100%" stop-color="#3F51B5"/>
+    </linearGradient>
+    <linearGradient id="sofa-pillow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAB91"/>
+      <stop offset="100%" stop-color="#E64A19"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="98" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Wooden Feet -->
+  <polygon points="46,206 58,206 52,224 40,224" fill="#8D6E63" stroke="#4E342E" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="198,206 210,206 216,224 204,224" fill="#8D6E63" stroke="#4E342E" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Sofa Backrest Outer -->
+  <path d="M 44 116 Q 44 80 80 80 L 176 80 Q 212 80 212 116 L 212 180 L 44 180 Z" fill="url(#sofa-back)" stroke="#1A237E" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Backrest Left Cushion -->
+  <rect x="54" y="90" width="70" height="66" rx="16" fill="#7986CB" stroke="#283593" stroke-width="5"/>
+  <line x1="89" y1="102" x2="89" y2="140" stroke="#3949AB" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Backrest Right Cushion -->
+  <rect x="132" y="90" width="70" height="66" rx="16" fill="#7986CB" stroke="#283593" stroke-width="5"/>
+  <line x1="167" y1="102" x2="167" y2="140" stroke="#3949AB" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Throw Pillow on Left -->
+  <rect x="58" y="128" width="34" height="34" rx="10" transform="rotate(-12 75 145)" fill="url(#sofa-pillow)" stroke="#BF360C" stroke-width="4"/>
+  <circle cx="73" cy="143" r="4" fill="#FFE0B2"/>
+
+  <!-- Main Seat Base -->
+  <rect x="36" y="184" width="184" height="26" rx="8" fill="#303F9F" stroke="#1A237E" stroke-width="6"/>
+
+  <!-- Left Seat Cushion -->
+  <rect x="52" y="152" width="72" height="38" rx="12" fill="url(#sofa-seat)" stroke="#1A237E" stroke-width="5"/>
+  <!-- Right Seat Cushion -->
+  <rect x="132" y="152" width="72" height="38" rx="12" fill="url(#sofa-seat)" stroke="#1A237E" stroke-width="5"/>
+
+  <!-- Left Armrest -->
+  <rect x="28" y="132" width="32" height="68" rx="16" fill="url(#sofa-arm)" stroke="#1A237E" stroke-width="6"/>
+  <ellipse cx="44" cy="144" rx="10" ry="6" fill="#C5CAE9" opacity="0.6"/>
+
+  <!-- Right Armrest -->
+  <rect x="196" y="132" width="32" height="68" rx="16" fill="url(#sofa-arm)" stroke="#1A237E" stroke-width="6"/>
+  <ellipse cx="212" cy="144" rx="10" ry="6" fill="#C5CAE9" opacity="0.6"/>
+</svg>

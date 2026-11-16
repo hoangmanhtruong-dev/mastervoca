@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="grass-blade-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="40%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="grass-blade-center" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8E6C9"/>
+      <stop offset="30%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <linearGradient id="grass-blade-right" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="40%" stop-color="#43A047"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <linearGradient id="grass-dirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="232" rx="76" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Earth Mound -->
+  <path d="M 44 230 C 58 214, 198 214, 212 230 Z" fill="url(#grass-dirt)" stroke="#3E2723" stroke-width="4"/>
+
+  <!-- Grass Blades Clump -->
+  <!-- Far Left blade bending outwards -->
+  <path d="M 68 226 C 54 186, 28 152, 22 136 C 36 142, 68 174, 82 226 Z" 
+        fill="url(#grass-blade-left)" stroke="#1B5E20" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Mid Left blade -->
+  <path d="M 80 226 C 72 170, 52 118, 48 94 C 64 114, 94 164, 104 226 Z" 
+        fill="url(#grass-blade-left)" stroke="#1B5E20" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Inner Left blade -->
+  <path d="M 96 226 C 96 156, 86 100, 84 68 C 104 96, 118 150, 122 226 Z" 
+        fill="url(#grass-blade-left)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Center Tallest blade standing proud -->
+  <path d="M 116 226 C 120 140, 124 84, 128 46 C 132 84, 136 140, 140 226 Z" 
+        fill="url(#grass-blade-center)" stroke="#1B5E20" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Inner Right blade -->
+  <path d="M 134 226 C 138 150, 152 96, 172 68 C 170 100, 160 156, 160 226 Z" 
+        fill="url(#grass-blade-right)" stroke="#1B5E20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Mid Right blade -->
+  <path d="M 152 226 C 162 164, 192 114, 208 94 C 204 118, 184 170, 176 226 Z" 
+        fill="url(#grass-blade-right)" stroke="#1B5E20" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Far Right blade bending outwards -->
+  <path d="M 174 226 C 188 174, 220 142, 234 136 C 228 152, 202 186, 188 226 Z" 
+        fill="url(#grass-blade-right)" stroke="#1B5E20" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Front Short Sprouting Blades -->
+  <path d="M 98 228 C 94 200, 86 182, 80 172 C 92 186, 108 206, 114 228 Z" 
+        fill="#81C784" stroke="#1B5E20" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 142 228 C 148 206, 164 186, 176 172 C 170 182, 162 200, 158 228 Z" 
+        fill="#81C784" stroke="#1B5E20" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Morning Dewdrops on Grass -->
+  <circle cx="82" cy="116" r="4.5" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1.8"/>
+  <circle cx="80" cy="114" r="1.5" fill="#FFFFFF"/>
+  <circle cx="178" cy="128" r="4" fill="#E1F5FE" stroke="#81D4FA" stroke-width="1.8"/>
+  <circle cx="176" cy="126" r="1.3" fill="#FFFFFF"/>
+
+  <!-- Cute Little Wildflower nestled in grass (Left) -->
+  <g>
+    <!-- Petals -->
+    <circle cx="70" cy="186" r="5" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+    <circle cx="78" cy="186" r="5" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+    <circle cx="74" cy="182" r="5" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+    <circle cx="74" cy="190" r="5" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.5"/>
+    <!-- Center -->
+    <circle cx="74" cy="186" r="4" fill="#FFCA28" stroke="#F57F17" stroke-width="1.5"/>
+  </g>
+
+  <!-- Cute Little Yellow Flower (Right) -->
+  <g>
+    <circle cx="186" cy="194" r="4.5" fill="#FFEE58" stroke="#FBC02D" stroke-width="1.5"/>
+    <circle cx="194" cy="194" r="4.5" fill="#FFEE58" stroke="#FBC02D" stroke-width="1.5"/>
+    <circle cx="190" cy="190" r="4.5" fill="#FFEE58" stroke="#FBC02D" stroke-width="1.5"/>
+    <circle cx="190" cy="198" r="4.5" fill="#FFEE58" stroke="#FBC02D" stroke-width="1.5"/>
+    <circle cx="190" cy="194" r="3.5" fill="#FF7043" stroke="#D84315" stroke-width="1.5"/>
+  </g>
+</svg>

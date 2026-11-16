@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mechanic-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="mechanic-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="mechanic-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3498DB"/>
+      <stop offset="100%" stop-color="#2980B9"/>
+    </linearGradient>
+    <linearGradient id="mechanic-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E67E22"/>
+      <stop offset="100%" stop-color="#D35400"/>
+    </linearGradient>
+    <linearGradient id="mechanic-wrench" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BDC3C7"/>
+      <stop offset="100%" stop-color="#7F8C8D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Work Boots & Jumpsuit legs -->
+  <path d="M 104 182 L 100 216 L 122 216 L 128 196 L 134 216 L 156 216 L 152 182 Z" fill="url(#mechanic-suit)" stroke="#962D00" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="220" rx="14" ry="6" fill="#2D3436"/>
+  <ellipse cx="146" cy="220" rx="14" ry="6" fill="#2D3436"/>
+
+  <!-- Mechanic Jumpsuit / Overalls -->
+  <path d="M 96 138 L 92 188 L 164 188 L 160 138 Z" fill="url(#mechanic-suit)" stroke="#962D00" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Front Zipper -->
+  <line x1="128" y1="138" x2="128" y2="188" stroke="#F1C40F" stroke-width="3"/>
+  <!-- Chest pockets -->
+  <rect x="102" y="150" width="16" height="14" rx="2" fill="none" stroke="#962D00" stroke-width="2"/>
+  <rect x="138" y="150" width="16" height="14" rx="2" fill="none" stroke="#962D00" stroke-width="2"/>
+
+  <!-- Left Arm (Holding big adjustable wrench) -->
+  <path d="M 96 144 C 82 156, 78 174, 86 186" fill="none" stroke="url(#mechanic-suit)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 96 144 C 82 156, 78 174, 86 186" fill="none" stroke="#962D00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="86" cy="186" r="7" fill="url(#mechanic-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Metal Wrench tool held upright in left hand -->
+  <g transform="translate(64, 126) rotate(-20)">
+    <!-- Wrench Shaft -->
+    <rect x="14" y="24" width="8" height="48" rx="2" fill="url(#mechanic-wrench)" stroke="#2D3436" stroke-width="2.5"/>
+    <!-- Wrench Head (Open-ended jaw) -->
+    <path d="M 6 18 C 6 6, 30 6, 30 18 L 24 22 C 22 14, 14 14, 12 22 Z" fill="url(#mechanic-wrench)" stroke="#2D3436" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Wrench bottom ring -->
+    <circle cx="18" cy="74" r="7" fill="url(#mechanic-wrench)" stroke="#2D3436" stroke-width="2.5"/>
+    <circle cx="18" cy="74" r="3" fill="#FFE4D2"/>
+  </g>
+
+  <!-- Right Arm (Thumbs up / friendly hand) -->
+  <path d="M 160 144 C 174 154, 180 166, 176 180" fill="none" stroke="url(#mechanic-suit)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 160 144 C 174 154, 180 166, 176 180" fill="none" stroke="#962D00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="176" cy="180" r="7.5" fill="url(#mechanic-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="120" y="124" width="16" height="16" rx="4" fill="url(#mechanic-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="92" r="38" fill="url(#mechanic-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 90 90 C 90 70, 96 66, 128 66 C 160 66, 166 70, 166 90 C 160 76, 144 74, 128 74 C 112 74, 96 76, 90 90 Z" fill="url(#mechanic-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Mechanic Baseball Cap (Backwards or peaked to side) -->
+  <path d="M 88 64 C 88 38, 110 32, 130 32 C 150 32, 166 38, 166 64 Z" fill="url(#mechanic-cap)" stroke="#1B4F72" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Cap Visor pointing to side -->
+  <path d="M 88 64 C 70 66, 64 74, 76 80 C 88 80, 94 72, 94 64 Z" fill="#1B4F72"/>
+  <circle cx="130" cy="32" r="3" fill="#F1C40F"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="94" r="7" fill="url(#mechanic-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="94" r="7" fill="url(#mechanic-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cheerful Eyes -->
+  <circle cx="114" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="115.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="143.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush & Cute Grease Smudge on Cheek -->
+  <circle cx="104" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <!-- Grey grease smudge mark -->
+  <path d="M 148 98 Q 156 96 158 102" fill="none" stroke="#636E72" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Confident Cheerful Smile -->
+  <path d="M 120 104 C 124 112, 132 112, 136 104" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

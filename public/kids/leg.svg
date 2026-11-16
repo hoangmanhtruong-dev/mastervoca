@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="leg-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="leg-shorts" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="leg-shoe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="132" cy="230" rx="58" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Shorts Leg Cuff (Top) -->
+  <path d="M 88 32 L 168 32 L 174 72 L 82 72 Z" fill="url(#leg-shorts)" stroke="#085A9B" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Cuff Hem -->
+  <path d="M 80 72 L 176 72" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- The Leg (Thigh, Knee, Calf, Ankle) -->
+  <path d="
+    M 94 72 
+    C 94 96, 102 114, 102 126 
+    C 102 144, 94 162, 98 184 
+    L 108 194 
+    L 144 194 
+    L 150 184 
+    C 156 162, 148 144, 148 126 
+    C 148 114, 156 96, 156 72 
+    Z" 
+    fill="url(#leg-skin)" stroke="#8C5332" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Knee Blush & Contour -->
+  <circle cx="125" cy="126" r="16" fill="#FF7675" opacity="0.3"/>
+  <path d="M 112 120 C 120 114, 132 114, 138 120" fill="none" stroke="#D38E6A" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Cute Adhesive Bandage / Plaster on Knee -->
+  <rect x="110" y="128" width="30" height="12" rx="6" fill="#FFEAA7" stroke="#D38E6A" stroke-width="3" transform="rotate(-10 125 134)"/>
+  <circle cx="125" cy="134" r="1.5" fill="#E17055"/>
+
+  <!-- White Sock -->
+  <path d="M 104 184 L 148 184 L 146 200 L 102 200 Z" fill="#FFFFFF" stroke="#8C5332" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="104" y1="188" x2="146" y2="188" stroke="#0984E3" stroke-width="3"/>
+
+  <!-- Sneaker (Foot) -->
+  <path d="
+    M 96 200 
+    C 96 196, 128 196, 144 200 
+    C 160 200, 184 208, 184 218 
+    C 184 224, 88 224, 88 218 
+    C 88 208, 96 200, 96 200 
+    Z" 
+    fill="url(#leg-shoe)" stroke="#B71540" stroke-width="7" stroke-linejoin="round"/>
+  <!-- White Rubber Sole -->
+  <path d="M 86 218 L 186 218 C 186 226, 86 226, 86 218 Z" fill="#FFFFFF" stroke="#8C5332" stroke-width="5" stroke-linejoin="round"/>
+  <!-- White Toe Cap -->
+  <path d="M 166 204 C 178 206, 184 214, 184 218 L 162 218 Z" fill="#FFFFFF"/>
+</svg>

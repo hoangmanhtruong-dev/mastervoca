@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="queen-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="queen-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#5A3A22"/>
+    </linearGradient>
+    <linearGradient id="queen-robe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AB47BC"/>
+      <stop offset="60%" stop-color="#8E24AA"/>
+      <stop offset="100%" stop-color="#4A148C"/>
+    </linearGradient>
+    <linearGradient id="queen-crown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="74" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Back Hair (Regal Updo / Flowing Mantle) -->
+  <path d="M 72 84 C 54 116 56 166 84 176 C 90 176 92 164 92 148 C 92 126 84 94 88 84 Z" fill="url(#queen-hair)" stroke="#3E2723" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 184 84 C 202 116 200 166 172 176 C 166 176 164 164 164 148 C 164 126 172 94 168 84 Z" fill="url(#queen-hair)" stroke="#3E2723" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Royal Purple Gown Skirt -->
+  <path d="M 104 148 L 56 218 C 56 224 200 224 200 218 L 152 148 Z" fill="url(#queen-robe)" stroke="#311B92" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Golden Center Panel on Gown -->
+  <path d="M 116 148 L 98 220 L 158 220 L 140 148 Z" fill="#FFE082" stroke="#FFA000" stroke-width="2.5"/>
+  <line x1="128" y1="152" x2="128" y2="218" stroke="#FFB300" stroke-width="2" stroke-dasharray="4,4"/>
+
+  <!-- Standing High Fan Collar (Elizabethan lace collar behind neck) -->
+  <path d="M 88 126 C 88 96 168 96 168 126 Z" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="3"/>
+  <line x1="104" y1="106" x2="114" y2="126" stroke="#B0BEC5" stroke-width="1.5"/>
+  <line x1="128" y1="100" x2="128" y2="126" stroke="#B0BEC5" stroke-width="1.5"/>
+  <line x1="152" y1="106" x2="142" y2="126" stroke="#B0BEC5" stroke-width="1.5"/>
+
+  <!-- Bodice -->
+  <path d="M 102 128 L 100 152 L 156 152 L 154 128 Z" fill="url(#queen-robe)" stroke="#311B92" stroke-width="4.5"/>
+
+  <!-- Golden Pearl Necklace -->
+  <circle cx="116" cy="132" r="3" fill="#FFF9C4" stroke="#FFA000" stroke-width="1"/>
+  <circle cx="122" cy="136" r="3.5" fill="#FFF9C4" stroke="#FFA000" stroke-width="1"/>
+  <circle cx="128" cy="138" r="4" fill="#FF5252" stroke="#D32F2F" stroke-width="1"/>
+  <circle cx="134" cy="136" r="3.5" fill="#FFF9C4" stroke="#FFA000" stroke-width="1"/>
+  <circle cx="140" cy="132" r="3" fill="#FFF9C4" stroke="#FFA000" stroke-width="1"/>
+
+  <!-- Arms and Hands (Gracefully holding golden rose/fan) -->
+  <circle cx="94" cy="148" r="8" fill="url(#queen-skin)" stroke="#D7A17A" stroke-width="3"/>
+  <circle cx="162" cy="148" r="8" fill="url(#queen-skin)" stroke="#D7A17A" stroke-width="3"/>
+  <!-- Velvet Bell Sleeves -->
+  <path d="M 102 128 L 86 148 L 100 154 Z" fill="url(#queen-robe)" stroke="#311B92" stroke-width="3"/>
+  <path d="M 154 128 L 170 148 L 156 154 Z" fill="url(#queen-robe)" stroke="#311B92" stroke-width="3"/>
+
+  <!-- Neck -->
+  <rect x="120" y="112" width="16" height="18" rx="6" fill="url(#queen-skin)"/>
+
+  <!-- Big Round Head (Em bé đầu tròn to) -->
+  <circle cx="128" cy="84" r="46" fill="url(#queen-skin)" stroke="#D7A17A" stroke-width="5"/>
+
+  <!-- Queen's Elegant Hair -->
+  <path d="M 82 82 C 82 50 102 46 128 46 C 154 46 174 50 174 82 C 166 70 148 64 128 66 C 108 64 90 70 82 82 Z" fill="url(#queen-hair)" stroke="#3E2723" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Elegant hair bun on top under crown -->
+  <ellipse cx="128" cy="46" rx="24" ry="14" fill="url(#queen-hair)" stroke="#3E2723" stroke-width="3.5"/>
+
+  <!-- Queen's Tall Ornate Crown -->
+  <path d="M 104 44 L 102 24 L 114 34 L 128 14 L 142 34 L 154 24 L 152 44 Z" fill="url(#queen-crown)" stroke="#E65100" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Jewels on Queen Crown -->
+  <circle cx="128" cy="26" r="4" fill="#7C4DFF" stroke="#512DA8" stroke-width="1.5"/>
+  <circle cx="114" cy="38" r="3" fill="#E53935"/>
+  <circle cx="142" cy="38" r="3" fill="#E53935"/>
+
+  <!-- Eyes (Big round black dots with white sparkles) -->
+  <circle cx="112" cy="88" r="7.5" fill="#212121"/>
+  <circle cx="114.5" cy="85.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="144" cy="88" r="7.5" fill="#212121"/>
+  <circle cx="146.5" cy="85.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Kind Sweet Smile -->
+  <path d="M 120 102 Q 128 108 136 102" fill="none" stroke="#D81B60" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="98" cy="98" r="8" fill="#FF8A8A" opacity="0.55"/>
+  <circle cx="158" cy="98" r="8" fill="#FF8A8A" opacity="0.55"/>
+
+  <!-- Sparkle Stars -->
+  <polygon points="196,44 198,49 203,49 199,52 201,57 196,54 191,57 193,52 189,49 194,49" fill="#FFF59D"/>
+</svg>

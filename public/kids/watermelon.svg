@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="watermelon-flesh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D5E"/>
+      <stop offset="100%" stop-color="#D6182D"/>
+    </linearGradient>
+    <linearGradient id="watermelon-rind" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Outer Dark Green Rind (Curved bottom cradle) -->
+  <path d="M32 120 C32 195 75 224 128 224 C181 224 224 195 224 120 C224 135 220 150 208 170 C190 205 160 224 128 224 C96 224 66 205 48 170 C36 150 32 135 32 120 Z" fill="#1B5E20"/>
+  <path d="M30 120 C30 198 74 226 128 226 C182 226 226 198 226 120 C220 190 178 214 128 214 C78 214 36 190 30 120 Z" fill="url(#watermelon-rind)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Light Green/White Inner Rind -->
+  <path d="M38 120 C44 186 82 208 128 208 C174 208 212 186 218 120 C212 180 174 200 128 200 C82 200 44 180 38 120 Z" fill="#E8F5E9"/>
+
+  <!-- Juicy Red Flesh Wedge / Slice -->
+  <path d="M42 122 C48 178 84 198 128 198 C172 198 208 178 214 122 C185 85 145 42 128 28 C111 42 71 85 42 122 Z" fill="url(#watermelon-flesh)" stroke="#A30D1E" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Teardrop Black Seeds -->
+  <g fill="#2B2B2B">
+    <!-- Top seed -->
+    <path d="M128 72 C125 76 123 82 128 86 C133 82 131 76 128 72 Z"/>
+
+    <!-- Middle row -->
+    <path d="M106 105 C102 110 101 116 106 119 C110 116 111 110 106 105 Z" transform="rotate(-15 106 112)"/>
+    <path d="M150 105 C146 110 145 116 150 119 C154 116 155 110 150 105 Z" transform="rotate(15 150 112)"/>
+
+    <!-- Lower middle row -->
+    <path d="M88 138 C84 142 83 148 88 151 C92 148 93 142 88 138 Z" transform="rotate(-25 88 144)"/>
+    <path d="M128 132 C125 136 123 142 128 146 C133 142 131 136 128 132 Z"/>
+    <path d="M168 138 C164 142 163 148 168 151 C172 148 173 142 168 138 Z" transform="rotate(25 168 144)"/>
+
+    <!-- Bottom row -->
+    <path d="M108 168 C104 172 103 178 108 181 C112 178 113 172 108 168 Z" transform="rotate(-10 108 174)"/>
+    <path d="M148 168 C144 172 143 178 148 181 C152 178 153 172 148 168 Z" transform="rotate(10 148 174)"/>
+  </g>
+
+  <!-- Glossy Highlight on Slice Edge -->
+  <path d="M125 36 L60 115 C65 115 72 110 80 100 L125 45 Z" fill="#FFFFFF" opacity="0.35"/>
+</svg>

@@ -1,0 +1,209 @@
+import { LEGAL } from '@/config/legal';
+
+export type LegalDocId = 'privacy' | 'terms';
+export type LegalLocale = 'vi' | 'en';
+
+export interface LegalSection {
+  heading: string;
+  /** Mỗi phần tử là một đoạn; dòng bắt đầu bằng "- " được hiển thị dạng gạch đầu dòng */
+  body: string[];
+}
+
+export interface LegalDoc {
+  title: string;
+  intro: string;
+  sections: LegalSection[];
+}
+
+const { supportEmail, minAge } = LEGAL;
+
+const PRIVACY_VI: LegalDoc = {
+  title: 'Chính sách quyền riêng tư',
+  intro: 'MasterVoca là ứng dụng học từ vựng tiếng Anh. Chúng tôi thu thập ít dữ liệu nhất có thể: bạn dùng đầy đủ ứng dụng mà không cần tài khoản.',
+  sections: [
+    {
+      heading: '1. Khi bạn không đăng nhập (chế độ khách)',
+      body: [
+        'Tiến độ học, điểm, cài đặt và các bộ từ bạn tự nạp chỉ được lưu trên chính máy của bạn (bộ nhớ cục bộ của ứng dụng). Chúng tôi không nhận được các dữ liệu này.',
+        'Ứng dụng không chứa quảng cáo, không dùng công cụ theo dõi hành vi và không gửi dữ liệu phân tích ra bên ngoài.',
+      ],
+    },
+    {
+      heading: '2. Khi bạn tạo tài khoản (tuỳ chọn)',
+      body: [
+        'Chỉ dùng khi bạn muốn đồng bộ giữa các máy và lên bảng xếp hạng. Chúng tôi lưu:',
+        '- Địa chỉ email (để gửi mã đăng nhập 6 số; không có mật khẩu).',
+        '- Tên hiển thị tự sinh từ danh sách có sẵn (ví dụ "Swift Fox"); bạn không thể nhập tên tự do.',
+        '- Tiến độ học: trạng thái từng từ, thống kê, lịch sử theo ngày, bộ từ tự nạp, điểm các trò chơi.',
+        'Tên hiển thị và điểm là thông tin công khai trên bảng xếp hạng. Email không bao giờ hiển thị cho người khác.',
+      ],
+    },
+    {
+      heading: '3. Mục đích và cơ sở sử dụng',
+      body: [
+        'Dữ liệu chỉ dùng để cung cấp tính năng bạn yêu cầu: đăng nhập, đồng bộ tiến độ, xếp hạng, và mở khoá gói Pro. Chúng tôi không bán dữ liệu và không dùng dữ liệu để quảng cáo.',
+      ],
+    },
+    {
+      heading: '4. Nơi lưu trữ và bên xử lý',
+      body: [
+        'Dữ liệu tài khoản được lưu trên Supabase (nhà cung cấp hạ tầng cơ sở dữ liệu và đăng nhập). Giao dịch mua Pro do Microsoft Store xử lý; chúng tôi không nhận số thẻ hay thông tin thanh toán của bạn.',
+      ],
+    },
+    {
+      heading: '5. Quyền của bạn và cách xoá dữ liệu',
+      body: [
+        'Xoá tài khoản: mở Tài khoản trong ứng dụng, chọn "Xoá tài khoản". Toàn bộ dữ liệu của bạn trên máy chủ (hồ sơ, tiến độ, điểm xếp hạng) bị xoá vĩnh viễn và không thể hoàn tác.',
+        'Dữ liệu trên máy của bạn: xoá bằng cách gỡ cài đặt ứng dụng, hoặc dùng chức năng Sao lưu / Khôi phục để xuất trước khi gỡ.',
+        `Bạn cũng có thể yêu cầu truy cập, chỉnh sửa hoặc xoá dữ liệu qua ${supportEmail}. Chúng tôi phản hồi trong vòng 30 ngày.`,
+      ],
+    },
+    {
+      heading: '6. Độ tuổi',
+      body: [
+        `Tài khoản dành cho người từ ${minAge} tuổi trở lên. Người dưới 16 tuổi chỉ được tạo tài khoản khi có cha mẹ hoặc người giám hộ đồng ý: khi đăng ký, app hỏi năm sinh và yêu cầu email cùng xác nhận của phụ huynh; năm sinh, email phụ huynh và thời điểm đồng ý được lưu kèm tài khoản làm bằng chứng. Chế độ khách và Bé học không thu thập dữ liệu cá nhân nên mọi lứa tuổi đều dùng được. Cha mẹ có thể yêu cầu xem hoặc xoá tài khoản của con bất cứ lúc nào qua email hỗ trợ.`,
+      ],
+    },
+    {
+      heading: '7. Bảo mật và thay đổi chính sách',
+      body: [
+        'Dữ liệu được truyền qua kết nối mã hoá và được bảo vệ bằng quy tắc truy cập theo từng người dùng. Khi chính sách thay đổi, chúng tôi cập nhật ngày hiệu lực ở đầu trang.',
+        `Liên hệ: ${supportEmail}`,
+      ],
+    },
+  ],
+};
+
+const PRIVACY_EN: LegalDoc = {
+  title: 'Privacy Policy',
+  intro: 'MasterVoca is an English vocabulary app. We collect as little data as possible: you can use the whole app without an account.',
+  sections: [
+    {
+      heading: '1. When you are not signed in (guest mode)',
+      body: [
+        'Your learning progress, scores, settings and any word sets you import are stored only on your own device (the app’s local storage). We never receive this data.',
+        'The app has no ads, uses no behavioural tracking and sends no analytics to third parties.',
+      ],
+    },
+    {
+      heading: '2. When you create an account (optional)',
+      body: [
+        'Only needed if you want to sync between devices and appear on leaderboards. We store:',
+        '- Your email address (to send a 6-digit sign-in code; there is no password).',
+        '- A display name generated from a fixed list (for example "Swift Fox"); you cannot enter a free-text name.',
+        '- Learning progress: per-word status, statistics, daily history, imported word sets and game scores.',
+        'Your display name and scores are public on leaderboards. Your email is never shown to other users.',
+      ],
+    },
+    {
+      heading: '3. Purpose of use',
+      body: [
+        'Data is used only to provide features you ask for: signing in, syncing progress, leaderboards and unlocking Pro. We do not sell data and do not use it for advertising.',
+      ],
+    },
+    {
+      heading: '4. Where data is stored and who processes it',
+      body: [
+        'Account data is stored with Supabase (database and authentication provider). Pro purchases are handled by the Microsoft Store; we never receive your card or payment details.',
+      ],
+    },
+    {
+      heading: '5. Your rights and how to delete your data',
+      body: [
+        'Delete your account: open Account in the app and choose "Delete account". All of your server-side data (profile, progress, leaderboard scores) is permanently erased and cannot be recovered.',
+        'Data on your device: remove it by uninstalling the app, or use Backup / Restore to export it first.',
+        `You can also request access, correction or deletion at ${supportEmail}. We reply within 30 days.`,
+      ],
+    },
+    {
+      heading: '6. Age',
+      body: [
+        `Accounts are for people aged ${minAge} or older. Users under 16 can only create an account with the consent of a parent or guardian: at sign-up the app asks for the birth year and requires a parent's email and confirmation; the birth year, parent email and time of consent are stored with the account as a record. Guest mode and Kids mode collect no personal data, so they can be used at any age. Parents may ask to view or delete their child's account at any time via the support email.`,
+      ],
+    },
+    {
+      heading: '7. Security and changes',
+      body: [
+        'Data is sent over encrypted connections and protected by per-user access rules. If this policy changes we will update the effective date at the top of the page.',
+        `Contact: ${supportEmail}`,
+      ],
+    },
+  ],
+};
+
+const TERMS_VI: LegalDoc = {
+  title: 'Điều khoản sử dụng',
+  intro: 'Bằng việc cài đặt hoặc sử dụng MasterVoca, bạn đồng ý với các điều khoản dưới đây.',
+  sections: [
+    {
+      heading: '1. Sử dụng ứng dụng',
+      body: ['Bạn được dùng ứng dụng cho mục đích học tập cá nhân. Không được sao chép, bán lại, dịch ngược hoặc dùng nội dung từ vựng để phân phối lại.'],
+    },
+    {
+      heading: '2. Tài khoản và bảng xếp hạng',
+      body: [
+        `Bạn phải từ ${minAge} tuổi trở lên để tạo tài khoản (dưới 16 tuổi cần cha mẹ đồng ý). Không được gian lận điểm (dùng công cụ tự động, can thiệp dữ liệu). Chúng tôi có thể loại điểm hoặc khoá tài khoản vi phạm.`,
+      ],
+    },
+    {
+      heading: '3. Gói Pro và thanh toán',
+      body: [
+        'Gói Pro mở khoá thêm chủ đề và trò chơi. Thanh toán, gia hạn, huỷ và hoàn tiền do Microsoft Store xử lý theo chính sách của Microsoft. Gói trọn đời có hiệu lực trong thời gian ứng dụng còn được cung cấp.',
+      ],
+    },
+    {
+      heading: '4. Nội dung học tập và giới hạn trách nhiệm',
+      body: [
+        'Nội dung từ vựng, phiên âm và nghĩa được biên soạn với sự cẩn trọng nhưng có thể còn sai sót. Các cấp độ "Band" chỉ là quy ước tham khảo; ứng dụng không liên kết với và không được chứng nhận bởi bất kỳ kỳ thi hay tổ chức khảo thí nào.',
+        'Ứng dụng được cung cấp "như hiện có". Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về thiệt hại gián tiếp phát sinh từ việc sử dụng.',
+      ],
+    },
+    {
+      heading: '5. Thay đổi và liên hệ',
+      body: ['Chúng tôi có thể cập nhật điều khoản; bản mới có hiệu lực từ ngày ghi ở đầu trang.', `Liên hệ: ${supportEmail}`],
+    },
+  ],
+};
+
+const TERMS_EN: LegalDoc = {
+  title: 'Terms of Use',
+  intro: 'By installing or using MasterVoca you agree to the terms below.',
+  sections: [
+    {
+      heading: '1. Using the app',
+      body: ['You may use the app for personal learning. You may not copy, resell, reverse-engineer or redistribute the vocabulary content.'],
+    },
+    {
+      heading: '2. Accounts and leaderboards',
+      body: [
+        `You must be ${minAge} or older to create an account (under 16 requires parental consent). Cheating (automation tools, tampering with data) is not allowed. We may remove scores or suspend accounts that break this rule.`,
+      ],
+    },
+    {
+      heading: '3. Pro plan and payments',
+      body: [
+        'Pro unlocks extra topics and games. Payment, renewal, cancellation and refunds are handled by the Microsoft Store under Microsoft’s policies. The lifetime plan lasts for as long as the app is offered.',
+      ],
+    },
+    {
+      heading: '4. Learning content and liability',
+      body: [
+        'Vocabulary, pronunciation and meanings are prepared with care but may contain errors. "Band" levels are a reference convention only; the app is not affiliated with or endorsed by any exam or testing organisation.',
+        'The app is provided "as is". To the extent permitted by law, we are not liable for indirect damages arising from its use.',
+      ],
+    },
+    {
+      heading: '5. Changes and contact',
+      body: ['We may update these terms; the new version applies from the date shown at the top of the page.', `Contact: ${supportEmail}`],
+    },
+  ],
+};
+
+const DOCS: Record<LegalDocId, Record<LegalLocale, LegalDoc>> = {
+  privacy: { vi: PRIVACY_VI, en: PRIVACY_EN },
+  terms: { vi: TERMS_VI, en: TERMS_EN },
+};
+
+export function getLegalDoc(id: LegalDocId, locale: LegalLocale): LegalDoc {
+  return DOCS[id][locale];
+}

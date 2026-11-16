@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="baby-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="baby-onesie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="baby-bib" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="56" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Chubby Body / Onesie (Sitting) -->
+  <path d="
+    M 92 152 
+    C 80 180, 80 216, 104 220 
+    C 114 222, 142 222, 152 220 
+    C 176 216, 176 180, 164 152 
+    Z" 
+    fill="url(#baby-onesie)" stroke="#085A9B" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Baby Bib -->
+  <path d="M 106 142 C 106 172, 150 172, 150 142 Z" fill="url(#baby-bib)" stroke="#D35400" stroke-width="4"/>
+  <!-- Duckling on bib -->
+  <circle cx="128" cy="154" r="5" fill="#F1C40F"/>
+  <circle cx="132" cy="151" r="3.5" fill="#F1C40F"/>
+  <polygon points="135,151 139,152 135,154" fill="#E67E22"/>
+
+  <!-- Chubby Feet -->
+  <ellipse cx="98" cy="216" rx="14" ry="10" fill="url(#baby-skin)" stroke="#8C5332" stroke-width="5"/>
+  <ellipse cx="158" cy="216" rx="14" ry="10" fill="url(#baby-skin)" stroke="#8C5332" stroke-width="5"/>
+
+  <!-- Left Arm holding rattle -->
+  <path d="M 94 152 C 78 158, 68 174, 76 184" fill="none" stroke="url(#baby-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 94 152 C 78 158, 68 174, 76 184" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+  <!-- Baby Rattle -->
+  <line x1="72" y1="184" x2="62" y2="204" stroke="#F39C12" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="74" cy="178" r="10" fill="#FF7675" stroke="#B71540" stroke-width="3"/>
+  <circle cx="74" cy="178" r="4" fill="#FFEAA7"/>
+
+  <!-- Right Arm -->
+  <path d="M 162 152 C 178 158, 186 172, 180 184" fill="none" stroke="url(#baby-skin)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 162 152 C 178 158, 186 172, 180 184" fill="none" stroke="#8C5332" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Head (Large, Chubby) -->
+  <circle cx="128" cy="94" r="46" fill="url(#baby-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Chubby Cheeks contour expansion -->
+  <ellipse cx="90" cy="106" rx="12" ry="10" fill="url(#baby-skin)"/>
+  <ellipse cx="166" cy="106" rx="12" ry="10" fill="url(#baby-skin)"/>
+
+  <!-- Ears -->
+  <circle cx="82" cy="98" r="8" fill="url(#baby-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="174" cy="98" r="8" fill="url(#baby-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Baby Hair Sprout & Tiny Bow on Top -->
+  <path d="M 128 48 C 122 34, 136 24, 142 32 C 146 38, 138 46, 128 48 Z" fill="#5A3A22" stroke="#3D2314" stroke-width="3"/>
+  <circle cx="128" cy="46" r="4.5" fill="#FF7675" stroke="#B71540" stroke-width="2"/>
+
+  <!-- Big Sparkly Baby Eyes -->
+  <circle cx="112" cy="94" r="6" fill="#2D3436"/>
+  <circle cx="110" cy="91.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="114" cy="96" r="1" fill="#FFFFFF"/>
+
+  <circle cx="144" cy="94" r="6" fill="#2D3436"/>
+  <circle cx="142" cy="91.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="146" cy="96" r="1" fill="#FFFFFF"/>
+
+  <!-- Huge Pink Cheeks -->
+  <circle cx="98" cy="106" r="10" fill="#FF7675" opacity="0.45"/>
+  <circle cx="158" cy="106" r="10" fill="#FF7675" opacity="0.45"/>
+
+  <!-- Cute Gummy Open Smile -->
+  <path d="M 120 108 C 120 120, 136 120, 136 108 Z" fill="#D63031" stroke="#8C5332" stroke-width="3"/>
+  <circle cx="128" cy="116" r="3.5" fill="#FF7675"/>
+</svg>

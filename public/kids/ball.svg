@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ball-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+    <linearGradient id="ball-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="ball-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="ball-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="ball-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="224" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Ball Base Circle Outer Border -->
+  <circle cx="128" cy="128" r="86" fill="#1565C0" stroke="#0D47A1" stroke-width="7"/>
+
+  <!-- Ball Segments -->
+  <!-- Left Blue Segment -->
+  <path d="M 128 42 A 86 86 0 0 0 46 102 C 60 110 88 120 128 128 Z" fill="url(#ball-blue)"/>
+
+  <!-- Lower Left Green Segment -->
+  <path d="M 46 102 A 86 86 0 0 0 74 186 C 88 164 104 144 128 128 Z" fill="url(#ball-green)"/>
+
+  <!-- Bottom Yellow Segment -->
+  <path d="M 74 186 A 86 86 0 0 0 178 194 C 158 170 144 148 128 128 Z" fill="url(#ball-yellow)"/>
+
+  <!-- Lower Right Orange Segment -->
+  <path d="M 178 194 A 86 86 0 0 0 212 118 C 182 120 154 124 128 128 Z" fill="url(#ball-orange)"/>
+
+  <!-- Top Right Red Segment -->
+  <path d="M 212 118 A 86 86 0 0 0 158 46 C 146 72 136 100 128 128 Z" fill="url(#ball-red)"/>
+
+  <!-- Top Segment White/Cyan -->
+  <path d="M 158 46 A 86 86 0 0 0 128 42 C 128 72 128 100 128 128 Z" fill="#ECEFF1"/>
+
+  <!-- Seam Lines separating segments -->
+  <path d="M 128 42 C 128 72 128 100 128 128" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 46 102 C 60 110 88 120 128 128" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 74 186 C 88 164 104 144 128 128" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 178 194 C 158 170 144 148 128 128" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 212 118 C 182 120 154 124 128 128" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 158 46 C 146 72 136 100 128 128" stroke="#37474F" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Center Top Cap / Hub -->
+  <circle cx="128" cy="128" r="18" fill="#FFFFFF" stroke="#37474F" stroke-width="4.5"/>
+  <circle cx="128" cy="128" r="8" fill="#E0E0E0"/>
+
+  <!-- Outer Rim Stroke -->
+  <circle cx="128" cy="128" r="86" fill="none" stroke="#263238" stroke-width="7"/>
+
+  <!-- Glossy Reflection Highlight -->
+  <path d="M 76 74 A 66 66 0 0 1 118 56" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="66" cy="90" r="4" fill="#FFFFFF" opacity="0.6"/>
+</svg>

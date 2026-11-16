@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="baseball-bat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="baseball-grip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78909C"/>
+      <stop offset="100%" stop-color="#455A64"/>
+    </linearGradient>
+    <radialGradient id="baseball-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Motion line for ball -->
+  <path d="M 125 150 C 135 130 150 120 168 126" fill="none" stroke="#FFA726" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+  <!-- Wooden Baseball Bat (tilted -38 deg) -->
+  <g transform="rotate(-38 108 140)">
+    <!-- Knob at bottom of handle -->
+    <ellipse cx="108" cy="220" rx="11" ry="6" fill="#BF360C"/>
+
+    <!-- Grip Handle (narrow) -->
+    <rect x="103" y="156" width="10" height="62" rx="4" fill="url(#baseball-grip)" stroke="#37474F" stroke-width="3"/>
+    <!-- Grip tape lines -->
+    <line x1="103" y1="170" x2="113" y2="167" stroke="#90A4AE" stroke-width="2"/>
+    <line x1="103" y1="184" x2="113" y2="181" stroke="#90A4AE" stroke-width="2"/>
+    <line x1="103" y1="198" x2="113" y2="195" stroke="#90A4AE" stroke-width="2"/>
+
+    <!-- Taper & Barrel (thick upper body) -->
+    <path d="M 103 158 
+             C 102 140 98 100 96 52 
+             C 96 38 120 38 120 52 
+             C 118 100 114 140 113 158 Z" 
+          fill="url(#baseball-bat)" stroke="#BF360C" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Barrel highlight -->
+    <path d="M 100 55 C 102 85 106 125 106 148" fill="none" stroke="#FFF9C4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Baseball (Front Right) -->
+  <g transform="translate(164, 150)">
+    <circle cx="0" cy="0" r="38" fill="url(#baseball-ball)" stroke="#37474F" stroke-width="5"/>
+
+    <!-- Left Red Seam -->
+    <path d="M -18 -32 C -8 -20 -8 20 -18 32" fill="none" stroke="#E53935" stroke-width="4" stroke-linecap="round"/>
+    <!-- Stitches left -->
+    <line x1="-22" y1="-26" x2="-14" y2="-22" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-18" y1="-14" x2="-10" y2="-12" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-15" y1="0" x2="-7" y2="0" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-18" y1="14" x2="-10" y2="12" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-22" y1="26" x2="-14" y2="22" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Right Red Seam -->
+    <path d="M 18 -32 C 8 -20 8 20 18 32" fill="none" stroke="#E53935" stroke-width="4" stroke-linecap="round"/>
+    <!-- Stitches right -->
+    <line x1="14" y1="-22" x2="22" y2="-26" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="10" y1="-12" x2="18" y2="-14" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="7" y1="0" x2="15" y2="0" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="10" y1="12" x2="18" y2="14" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+    <line x1="14" y1="22" x2="22" y2="26" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Highlight -->
+    <circle cx="-12" cy="-18" r="6" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M 216 112 L 218 116 L 222 118 L 218 120 L 216 124 L 214 120 L 210 118 L 214 116 Z" fill="#FFD54F"/>
+  <path d="M 46 54 L 48 58 L 52 60 L 48 62 L 46 66 L 44 62 L 40 60 L 44 58 Z" fill="#FFD54F"/>
+</svg>

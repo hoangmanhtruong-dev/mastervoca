@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="park-grass1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8E6CF"/>
+      <stop offset="100%" stop-color="#55EFC4"/>
+    </linearGradient>
+    <linearGradient id="park-grass2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2ECC71"/>
+      <stop offset="100%" stop-color="#27AE60"/>
+    </linearGradient>
+    <linearGradient id="park-tree" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ED573"/>
+      <stop offset="100%" stop-color="#10AC84"/>
+    </linearGradient>
+    <linearGradient id="park-trunk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A0522D"/>
+      <stop offset="100%" stop-color="#6E2C00"/>
+    </linearGradient>
+    <linearGradient id="park-slide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="park-bench" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E17055"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under park elements -->
+  <ellipse cx="128" cy="228" rx="86" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Background Rolling Green Hills -->
+  <path d="M 24 220 C 40 180, 110 170, 150 190 C 190 170, 230 180, 236 220 Z" fill="url(#park-grass1)" stroke="#27AE60" stroke-width="4"/>
+
+  <!-- Foreground Green Lawn Hill -->
+  <path d="M 20 226 C 60 190, 160 190, 236 226 Z" fill="url(#park-grass2)" stroke="#1E8449" stroke-width="5"/>
+
+  <!-- Winding Park Stone Path -->
+  <path d="M 110 226 C 114 206, 126 196, 134 190 L 146 190 C 140 198, 132 208, 140 226 Z" fill="#FFEAA7" stroke="#D4A017" stroke-width="3"/>
+
+  <!-- Big Fluffy Park Tree (Left side) -->
+  <!-- Tree Trunk -->
+  <path d="M 68 140 C 68 170, 60 196, 52 206 L 84 206 C 76 196, 74 170, 74 140 Z" fill="url(#park-trunk)" stroke="#4A2810" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Branch splits -->
+  <path d="M 68 148 L 56 132 M 72 144 L 84 132" stroke="#4A2810" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Fluffy Tree Foliage Canopy -->
+  <circle cx="70" cy="94" r="32" fill="url(#park-tree)" stroke="#1B4D3E" stroke-width="6"/>
+  <circle cx="48" cy="112" r="24" fill="url(#park-tree)" stroke="#1B4D3E" stroke-width="6"/>
+  <circle cx="92" cy="112" r="24" fill="url(#park-tree)" stroke="#1B4D3E" stroke-width="6"/>
+  <circle cx="70" cy="74" r="24" fill="url(#park-tree)"/>
+  <!-- Highlight foliage puff inside -->
+  <circle cx="64" cy="88" r="14" fill="#A8E6CF" opacity="0.4"/>
+  <!-- Red apples on tree -->
+  <circle cx="56" cy="100" r="4.5" fill="#E74C3C"/>
+  <circle cx="82" cy="86" r="4.5" fill="#E74C3C"/>
+  <circle cx="88" cy="116" r="4.5" fill="#E74C3C"/>
+
+  <!-- Children's Playground Slide (Right side) -->
+  <!-- Slide Ladder / Steps -->
+  <line x1="160" y1="130" x2="160" y2="210" stroke="#E74C3C" stroke-width="5" stroke-linecap="round"/>
+  <line x1="152" y1="152" x2="160" y2="152" stroke="#E74C3C" stroke-width="3" stroke-linecap="round"/>
+  <line x1="152" y1="172" x2="160" y2="172" stroke="#E74C3C" stroke-width="3" stroke-linecap="round"/>
+  <line x1="152" y1="192" x2="160" y2="192" stroke="#E74C3C" stroke-width="3" stroke-linecap="round"/>
+  <!-- Slide Top Platform / Handrail -->
+  <rect x="156" y="126" width="14" height="6" rx="2" fill="#E74C3C"/>
+  <path d="M 158 126 C 158 116, 170 116, 170 126" fill="none" stroke="#E74C3C" stroke-width="3.5"/>
+
+  <!-- Curved Yellow Slide Chute -->
+  <path d="M 166 130 C 172 154, 186 194, 214 206 L 222 208" fill="none" stroke="url(#park-slide)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 166 130 C 172 154, 186 194, 214 206 L 222 208" fill="none" stroke="#D35400" stroke-width="3" stroke-linecap="round"/>
+  <!-- Slide Chute Support Leg -->
+  <line x1="194" y1="178" x2="194" y2="214" stroke="#7F8C8D" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cute Colorful Flowers in the grass -->
+  <!-- Flower 1 (Pink) -->
+  <circle cx="44" cy="216" r="4" fill="#FF7675"/>
+  <circle cx="44" cy="216" r="1.5" fill="#F1C40F"/>
+  <!-- Flower 2 (Yellow) -->
+  <circle cx="94" cy="218" r="4" fill="#F1C40F"/>
+  <circle cx="94" cy="218" r="1.5" fill="#E67E22"/>
+  <!-- Flower 3 (Blue) -->
+  <circle cx="152" cy="222" r="4" fill="#74B9FF"/>
+  <circle cx="152" cy="222" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Butterfly fluttering in the sky -->
+  <ellipse cx="120" cy="116" rx="6" ry="4" transform="rotate(-30 120 116)" fill="#FF7675"/>
+  <ellipse cx="128" cy="116" rx="6" ry="4" transform="rotate(30 128 116)" fill="#FF7675"/>
+  <line x1="124" y1="112" x2="124" y2="122" stroke="#2D3436" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Sun sparkle in sky -->
+  <circle cx="198" cy="46" r="10" fill="#F1C40F"/>
+  <circle cx="198" cy="46" r="14" fill="#FFEAA7" opacity="0.4"/>
+</svg>

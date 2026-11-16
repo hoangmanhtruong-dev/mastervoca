@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sun-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="sun-ray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 8 Chunky Rounded Sun Rays -->
+  <!-- Top (0 deg) -->
+  <path d="M 118 64 C 118 40 128 26 128 26 C 128 26 138 40 138 64 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Top-Right (45 deg) -->
+  <path d="M 168 84 C 186 68 198 60 198 60 C 198 60 190 74 174 92 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Right (90 deg) -->
+  <path d="M 192 118 C 216 118 230 128 230 128 C 230 128 216 138 192 138 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bottom-Right (135 deg) -->
+  <path d="M 174 164 C 190 182 198 196 198 196 C 198 196 186 188 168 172 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bottom (180 deg) -->
+  <path d="M 138 192 C 138 216 128 230 128 230 C 128 230 118 216 118 192 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bottom-Left (225 deg) -->
+  <path d="M 88 172 C 70 188 58 196 58 196 C 58 196 66 182 82 164 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Left (270 deg) -->
+  <path d="M 64 138 C 40 138 26 128 26 128 C 26 128 40 118 64 118 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Top-Left (315 deg) -->
+  <path d="M 82 92 C 66 74 58 60 58 60 C 58 60 70 68 88 84 Z" fill="url(#sun-ray)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sun Center Core Circle -->
+  <circle cx="128" cy="128" r="66" fill="url(#sun-body)" stroke="#E65100" stroke-width="7"/>
+
+  <!-- Sun Face Highlight Arc -->
+  <path d="M 80 100 A 54 54 0 0 1 148 76" fill="none" stroke="#FFFDE7" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Cute Eyes -->
+  <circle cx="106" cy="120" r="7.5" fill="#212121"/>
+  <circle cx="108" cy="117" r="2.8" fill="#FFFFFF"/>
+
+  <circle cx="150" cy="120" r="7.5" fill="#212121"/>
+  <circle cx="152" cy="117" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="92" cy="134" rx="9" ry="6" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="164" cy="134" rx="9" ry="6" fill="#FF8A80" opacity="0.6"/>
+
+  <!-- Happy Smiling Mouth with Pink Tongue -->
+  <path d="M 116 134 Q 128 152 140 134 Z" fill="#E53935" stroke="#B71C1C" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="128" cy="142" r="4" fill="#FF80AB"/>
+</svg>

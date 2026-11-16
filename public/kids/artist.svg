@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="artist-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="artist-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="artist-beret" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="artist-smock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFE6E9"/>
+      <stop offset="100%" stop-color="#B2BEC3"/>
+    </linearGradient>
+    <linearGradient id="artist-palette" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5CD79"/>
+      <stop offset="100%" stop-color="#E15F41"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="54" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Trousers & Shoes -->
+  <path d="M 104 182 L 100 216 L 122 216 L 128 196 L 134 216 L 156 216 L 152 182 Z" fill="#2D3436" stroke="#1E272C" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="110" cy="220" rx="14" ry="6" fill="#D63031"/>
+  <ellipse cx="146" cy="220" rx="14" ry="6" fill="#D63031"/>
+
+  <!-- Artist Smock -->
+  <path d="M 96 140 L 92 190 L 164 190 L 160 140 Z" fill="url(#artist-smock)" stroke="#636E72" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Colorful Paint Splatters on smock -->
+  <circle cx="116" cy="156" r="4.5" fill="#FF7675"/>
+  <circle cx="138" cy="164" r="5" fill="#0984E3"/>
+  <circle cx="124" cy="178" r="4" fill="#2ECC71"/>
+  <circle cx="144" cy="180" r="3.5" fill="#F1C40F"/>
+
+  <!-- Left Arm (Holding Wooden Artist Palette) -->
+  <path d="M 96 144 C 84 156, 78 174, 86 186" fill="none" stroke="url(#artist-smock)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 96 144 C 84 156, 78 174, 86 186" fill="none" stroke="#636E72" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="86" cy="186" r="7" fill="url(#artist-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Artist Paint Palette -->
+  <path d="M 52 168 C 42 188, 64 212, 92 208 C 104 206, 114 192, 106 182 C 100 174, 96 166, 88 162 C 72 154, 58 156, 52 168 Z" fill="url(#artist-palette)" stroke="#A0522D" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Palette thumb hole -->
+  <circle cx="94" cy="192" r="5" fill="#2D3436" opacity="0.6"/>
+  <!-- Paint dollops on palette -->
+  <circle cx="60" cy="172" r="4" fill="#E74C3C"/>
+  <circle cx="70" cy="164" r="4" fill="#3498DB"/>
+  <circle cx="82" cy="166" r="4" fill="#2ECC71"/>
+  <circle cx="68" cy="194" r="4" fill="#F1C40F"/>
+  <circle cx="80" cy="198" r="4" fill="#9B59B6"/>
+
+  <!-- Right Arm (Holding Paintbrush) -->
+  <path d="M 160 144 C 174 154, 182 166, 178 180" fill="none" stroke="url(#artist-smock)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 160 144 C 174 154, 182 166, 178 180" fill="none" stroke="#636E72" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="178" cy="180" r="7" fill="url(#artist-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Paintbrush held in right hand pointing up -->
+  <line x1="178" y1="186" x2="194" y2="138" stroke="#873600" stroke-width="4" stroke-linecap="round"/>
+  <rect x="190" y="132" width="6" height="8" rx="1" transform="rotate(-18 190 132)" fill="#BDC3C7" stroke="#7F8C8D" stroke-width="1.5"/>
+  <polygon points="194,132 198,120 203,130" fill="#E74C3C"/>
+  <!-- Wet paint drop near brush tip -->
+  <circle cx="204" cy="116" r="2.5" fill="#E74C3C"/>
+
+  <!-- Neck -->
+  <rect x="120" y="124" width="16" height="16" rx="4" fill="url(#artist-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="92" r="38" fill="url(#artist-skin)" stroke="#8C5332" stroke-width="6"/>
+
+  <!-- Hair -->
+  <path d="M 90 90 C 90 70, 96 66, 128 66 C 160 66, 166 70, 166 90 C 160 76, 144 74, 128 74 C 112 74, 96 76, 90 90 Z" fill="url(#artist-hair)" stroke="#3D2314" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Tilted French Artist Beret (Tilted cute to the right) -->
+  <path d="M 84 62 C 80 44, 114 36, 146 36 C 174 36, 186 48, 176 66 C 166 78, 92 78, 84 62 Z" fill="url(#artist-beret)" stroke="#B71540" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Beret stalk on top -->
+  <line x1="140" y1="36" x2="142" y2="28" stroke="#B71540" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <circle cx="90" cy="94" r="7" fill="url(#artist-skin)" stroke="#8C5332" stroke-width="3.5"/>
+  <circle cx="166" cy="94" r="7" fill="url(#artist-skin)" stroke="#8C5332" stroke-width="3.5"/>
+
+  <!-- Cheerful Creative Eyes -->
+  <circle cx="114" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="115.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="94" r="4.5" fill="#2D3436"/>
+  <circle cx="143.5" cy="92.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Blush & cute paint dot on cheek -->
+  <circle cx="104" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="152" cy="102" r="6.5" fill="#FF7675" opacity="0.45"/>
+  <circle cx="158" cy="104" r="2.5" fill="#0984E3"/>
+
+  <!-- Creative Happy Smile -->
+  <path d="M 120 104 C 124 112, 132 112, 136 104" fill="none" stroke="#8C5332" stroke-width="3" stroke-linecap="round"/>
+</svg>

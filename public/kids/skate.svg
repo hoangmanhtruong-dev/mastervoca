@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="skate-boot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="60%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+    <linearGradient id="skate-sole" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4E342E"/>
+      <stop offset="100%" stop-color="#271202"/>
+    </linearGradient>
+    <linearGradient id="skate-blade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#B0BEC5"/>
+    </linearGradient>
+    <linearGradient id="skate-lace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D32F2F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ice Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="80" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Ice skate scratch curve under blade -->
+  <path d="M 32 220 C 70 216 160 216 224 220" fill="none" stroke="#80DEEA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 44 225 C 80 223 150 223 206 225" fill="none" stroke="#B2EBF2" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Metal Blade Assembly -->
+  <!-- Blade Mount Pillars (Front & Back Stanchions) -->
+  <rect x="76" y="186" width="14" height="24" rx="3" fill="#CFD8DC" stroke="#546E7A" stroke-width="3"/>
+  <rect x="156" y="186" width="14" height="24" rx="3" fill="#CFD8DC" stroke="#546E7A" stroke-width="3"/>
+
+  <!-- Steel Ice Blade Runner -->
+  <!-- Curved blade with front toe pick curl -->
+  <path d="M 48 214 
+           L 194 214 
+           C 208 214 216 204 214 194 
+           C 212 186 206 186 206 192 
+           C 206 202 196 206 186 206 
+           L 54 206 
+           C 42 206 38 210 38 212 
+           C 38 214 42 214 48 214 Z" 
+        fill="url(#skate-blade)" stroke="#455A64" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Blade Toe picks teeth notches -->
+  <polygon points="208,198 212,194 210,202" fill="#455A64"/>
+  <polygon points="204,204 208,201 206,207" fill="#455A64"/>
+
+  <!-- Boot Heel & Sole -->
+  <path d="M 62 178 L 62 188 L 98 188 L 98 182 L 188 182 L 194 174 L 62 174 Z" fill="url(#skate-sole)" stroke="#271202" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="62" y="178" width="34" height="10" fill="url(#skate-sole)" stroke="#271202" stroke-width="3"/>
+
+  <!-- Skate Boot Main Body -->
+  <path d="M 66 174 
+           L 66 84 
+           C 66 76 72 74 80 74 
+           L 124 74 
+           C 130 74 134 80 134 88 
+           L 132 120 
+           C 134 132 148 140 166 148 
+           C 188 156 198 162 194 174 Z" 
+        fill="url(#skate-boot)" stroke="#0277BD" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- White Fluffy Fur Collar on top -->
+  <path d="M 68 76 C 68 64 78 60 88 62 C 94 58 106 58 112 62 C 122 58 134 64 134 76 C 134 84 126 86 120 84 C 114 86 102 86 96 84 C 88 86 68 86 68 76 Z" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="3"/>
+
+  <!-- Red Laces (Crossed Pattern) -->
+  <g stroke="url(#skate-lace)" stroke-width="4" stroke-linecap="round">
+    <line x1="116" y1="94" x2="132" y2="98"/>
+    <line x1="116" y1="108" x2="132" y2="112"/>
+    <line x1="118" y1="122" x2="134" y2="126"/>
+    <line x1="122" y1="136" x2="142" y2="140"/>
+    <line x1="130" y1="148" x2="154" y2="152"/>
+  </g>
+
+  <!-- Laces Bow knot at top -->
+  <circle cx="124" cy="90" r="5" fill="#FF5252"/>
+  <path d="M 124 90 C 114 80 106 90 120 92 Z" fill="#FF5252"/>
+  <path d="M 124 90 C 134 80 142 90 128 92 Z" fill="#FF5252"/>
+
+  <!-- Boot Stitching detail -->
+  <path d="M 78 174 L 78 98" stroke="#0277BD" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <path d="M 78 170 C 102 166 130 166 182 170" stroke="#0277BD" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+
+  <!-- Sparkles -->
+  <path d="M 216 150 L 218 154 L 222 156 L 218 158 L 216 162 L 214 158 L 210 156 L 214 154 Z" fill="#4DD0E1"/>
+  <path d="M 38 188 L 40 192 L 44 194 L 40 196 L 38 200 L 36 196 L 32 194 L 36 192 Z" fill="#4DD0E1"/>
+</svg>

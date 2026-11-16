@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="shoe-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B81"/>
+      <stop offset="50%" stop-color="#FF4757"/>
+      <stop offset="100%" stop-color="#C0392B"/>
+    </linearGradient>
+    <linearGradient id="shoe-sole" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="230" rx="84" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Shoe Upper Body -->
+  <path d="
+    M 52 148 
+    C 46 116, 76 96, 98 100 
+    C 106 102, 114 116, 126 122 
+    C 142 130, 172 134, 204 150 
+    C 218 158, 224 174, 222 192 
+    L 38 192 
+    C 36 178, 42 162, 52 148 
+    Z" 
+    fill="url(#shoe-main)" stroke="#961B28" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Ankle Collar Padding -->
+  <path d="M 50 144 C 62 136, 82 136, 96 142" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Tongue -->
+  <path d="M 98 100 C 104 88, 118 88, 126 98 L 136 128" fill="#D63031" stroke="#961B28" stroke-width="4"/>
+
+  <!-- White Rubber Toe Cap -->
+  <path d="M 186 160 C 204 162, 220 174, 222 192 L 180 192 Z" fill="#FFFFFF" stroke="#961B28" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Thick White Rubber Sole -->
+  <rect x="34" y="192" width="192" height="26" rx="8" fill="url(#shoe-sole)" stroke="#961B28" stroke-width="7"/>
+  <!-- Sole tread stripes -->
+  <line x1="56" y1="205" x2="204" y2="205" stroke="#FF4757" stroke-width="3" stroke-linecap="round"/>
+  <line x1="80" y1="218" x2="80" y2="212" stroke="#961B28" stroke-width="3"/>
+  <line x1="120" y1="218" x2="120" y2="212" stroke="#961B28" stroke-width="3"/>
+  <line x1="160" y1="218" x2="160" y2="212" stroke="#961B28" stroke-width="3"/>
+
+  <!-- Star Badge on Side -->
+  <circle cx="86" cy="162" r="16" fill="#FFFFFF" stroke="#961B28" stroke-width="3"/>
+  <!-- Little 5-point Star -->
+  <polygon points="86,151 89,158 97,159 91,164 93,171 86,167 79,171 81,164 75,159 83,158" fill="#FF4757"/>
+
+  <!-- Shoe Laces (Criss-Cross) -->
+  <line x1="122" y1="128" x2="148" y2="144" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <line x1="138" y1="140" x2="166" y2="154" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <line x1="156" y1="152" x2="184" y2="164" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Shoelace Bow at Top -->
+  <path d="M 122 126 C 110 114, 114 104, 126 116 Z" fill="#FFFFFF" stroke="#961B28" stroke-width="3"/>
+  <path d="M 122 126 C 132 110, 142 116, 128 126 Z" fill="#FFFFFF" stroke="#961B28" stroke-width="3"/>
+  <circle cx="124" cy="124" r="3.5" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tomato-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="45%" stop-color="#F44336"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="tomato-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Tomato Body -->
+  <path d="M128 88 C88 88 56 112 56 154 C56 200 90 225 128 225 C166 225 200 200 200 154 C200 112 168 88 128 88 Z" fill="url(#tomato-body)" stroke="#880E4F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Top Stem (Woody stalk) -->
+  <path d="M128 88 C128 62 136 48 146 42 C140 52 136 68 134 88 Z" fill="url(#tomato-stem)" stroke="#1B5E20" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Star Sepals / Calyx -->
+  <g fill="url(#tomato-stem)" stroke="#1B5E20" stroke-width="4" stroke-linejoin="round">
+    <!-- Center Pointing Up-Left -->
+    <path d="M128 88 Q118 70 102 62 Q112 78 124 88 Z"/>
+    <!-- Pointing Left -->
+    <path d="M128 88 Q100 82 82 88 Q105 95 124 90 Z"/>
+    <!-- Pointing Down-Left -->
+    <path d="M128 88 Q110 102 100 114 Q116 102 126 92 Z"/>
+    <!-- Pointing Down-Right -->
+    <path d="M128 88 Q146 102 156 114 Q140 102 130 92 Z"/>
+    <!-- Pointing Right -->
+    <path d="M128 88 Q156 82 174 88 Q151 95 132 90 Z"/>
+    <!-- Pointing Up-Right -->
+    <path d="M128 88 Q138 70 154 62 Q144 78 132 88 Z"/>
+  </g>
+  <circle cx="128" cy="88" r="5" fill="#2E7D32"/>
+
+  <!-- Highlights -->
+  <path d="M78 116 C68 132 68 156 74 176" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <circle cx="86" cy="110" r="4.5" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="88" cy="168" rx="8" ry="5.5" fill="#FF8A80" opacity="0.45"/>
+  <ellipse cx="168" cy="168" rx="8" ry="5.5" fill="#FF8A80" opacity="0.45"/>
+
+  <!-- Cute Face -->
+  <circle cx="106" cy="156" r="4.5" fill="#3E2723"/>
+  <circle cx="108" cy="154" r="1.5" fill="#FFFFFF"/>
+  <circle cx="150" cy="156" r="4.5" fill="#3E2723"/>
+  <circle cx="152" cy="154" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 164 Q128 170 132 164" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sad-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4D2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="sad-hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#734327"/>
+      <stop offset="100%" stop-color="#4A2B19"/>
+    </linearGradient>
+    <linearGradient id="sad-shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="sad-tear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81ECEC"/>
+      <stop offset="100%" stop-color="#00CEC9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under character -->
+  <ellipse cx="128" cy="228" rx="60" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Body / Shoulders (Hunched slightly in sadness) -->
+  <path d="M 88 174 C 88 164, 168 164, 168 174 L 178 220 L 78 220 Z" fill="url(#sad-shirt)" stroke="#085A9B" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="118" y="152" width="20" height="20" rx="4" fill="url(#sad-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Big Round Face -->
+  <circle cx="128" cy="110" r="54" fill="url(#sad-skin)" stroke="#8C5332" stroke-width="7"/>
+
+  <!-- Hair (Drooping slightly) -->
+  <path d="M 76 104 C 76 54, 102 46, 128 46 C 154 46, 180 54, 180 104 C 172 80, 150 76, 128 76 C 106 76, 84 80, 76 104 Z" fill="url(#sad-hair)" stroke="#3D2314" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <circle cx="74" cy="114" r="10" fill="url(#sad-skin)" stroke="#8C5332" stroke-width="4"/>
+  <circle cx="182" cy="114" r="10" fill="url(#sad-skin)" stroke="#8C5332" stroke-width="4"/>
+
+  <!-- Sad Slanted Drooping Eyebrows -->
+  <path d="M 96 86 C 104 90, 114 94, 118 96" fill="none" stroke="#5A3A22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 160 86 C 152 90, 142 94, 138 96" fill="none" stroke="#5A3A22" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Big Watery Sad Eyes Looking Down -->
+  <ellipse cx="110" cy="110" rx="9" ry="11" fill="#2D3436"/>
+  <!-- Highlight reflections -->
+  <circle cx="107" cy="106" r="3.5" fill="#FFFFFF"/>
+  <circle cx="112" cy="114" r="2" fill="#FFFFFF" opacity="0.8"/>
+
+  <ellipse cx="146" cy="110" rx="9" ry="11" fill="#2D3436"/>
+  <circle cx="143" cy="106" r="3.5" fill="#FFFFFF"/>
+  <circle cx="148" cy="114" r="2" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Tear Drops Falling from Eye -->
+  <path d="M 158 118 C 152 128, 154 136, 160 136 C 166 136, 168 128, 158 118 Z" fill="url(#sad-tear)" stroke="#0984E3" stroke-width="2"/>
+  <circle cx="162" cy="146" r="3.5" fill="#74B9FF"/>
+
+  <!-- Soft Blueish Sad Cheeks -->
+  <circle cx="94" cy="122" r="9" fill="#74B9FF" opacity="0.3"/>
+  <circle cx="162" cy="122" r="9" fill="#74B9FF" opacity="0.3"/>
+
+  <!-- Downturned Sad Mouth (Trembling curve) -->
+  <path d="M 112 136 C 120 126, 136 126, 144 136" fill="none" stroke="#8C5332" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

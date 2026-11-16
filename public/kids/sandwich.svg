@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sandwich-crust" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="40%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+    <linearGradient id="sandwich-bread" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Top Bread Slice -->
+  <path d="M52 88 C52 64 74 54 100 54 C114 54 124 60 128 64 C132 60 142 54 156 54 C182 54 204 64 204 88 C204 102 188 108 178 108 L78 108 C68 108 52 102 52 88 Z" fill="url(#sandwich-bread)" stroke="#5D4037" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Top Bread Crust edge -->
+  <path d="M52 88 C52 64 74 54 100 54 C114 54 124 60 128 64 C132 60 142 54 156 54 C182 54 204 64 204 88" stroke="url(#sandwich-crust)" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Tomato Slices (Red peeking out) -->
+  <path d="M60 108 L196 108 C204 108 206 122 198 122 L58 122 C50 122 52 108 60 108 Z" fill="#E53935" stroke="#B71C1C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Cheese Slice (Yellow with corner drooping down) -->
+  <polygon points="65,122 195,122 185,142 145,138 128,155 110,138 75,142" fill="#FFD54F" stroke="#E65100" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Ham Slice (Pink) -->
+  <path d="M62 135 L194 135 C200 135 202 148 194 148 L62 148 C54 148 56 135 62 135 Z" fill="#F48FB1" stroke="#C2185B" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Lettuce Leaf (Wavy green folds) -->
+  <path d="M48 152 C42 142 58 142 66 148 C74 154 84 144 94 150 C104 156 114 144 124 150 C134 156 144 144 154 150 C164 156 174 144 184 150 C194 156 208 142 208 152 C208 162 196 166 186 162 C176 158 166 168 156 162 C146 156 136 168 126 162 C116 156 106 168 96 162 C86 156 76 168 66 162 C56 156 48 162 48 152 Z" fill="#81C784" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bottom Bread Slice -->
+  <path d="M54 165 L202 165 C206 178 204 195 194 206 C178 218 156 220 128 220 C100 220 78 218 62 206 C52 195 50 178 54 165 Z" fill="url(#sandwich-bread)" stroke="#5D4037" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Bottom Bread Crust edge -->
+  <path d="M202 175 C206 188 204 198 194 206 C178 218 156 220 128 220 C100 220 78 218 62 206 C52 198 50 188 54 175" stroke="url(#sandwich-crust)" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute Face on Top Bread -->
+  <circle cx="110" cy="84" r="4.5" fill="#4E342E"/>
+  <circle cx="111.5" cy="82.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="146" cy="84" r="4.5" fill="#4E342E"/>
+  <circle cx="147.5" cy="82.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M124 90 Q128 95 132 90" stroke="#4E342E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="94" cy="88" rx="6" ry="4" fill="#FF8A80" opacity="0.6"/>
+  <ellipse cx="162" cy="88" rx="6" ry="4" fill="#FF8A80" opacity="0.6"/>
+</svg>

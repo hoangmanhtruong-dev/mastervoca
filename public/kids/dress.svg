@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="dress-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9FF3"/>
+      <stop offset="50%" stop-color="#FF78CB"/>
+      <stop offset="100%" stop-color="#E84393"/>
+    </linearGradient>
+    <linearGradient id="dress-bow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="100%" stop-color="#FDCB6E"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="230" rx="74" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Puffy Sleeves -->
+  <circle cx="76" cy="80" r="22" fill="url(#dress-main)" stroke="#880E4F" stroke-width="7"/>
+  <circle cx="180" cy="80" r="22" fill="url(#dress-main)" stroke="#880E4F" stroke-width="7"/>
+
+  <!-- Main Dress (Bodice + Flared Skirt) -->
+  <path d="
+    M 98 62 
+    L 94 116 
+    C 84 140, 52 178, 42 208 
+    C 40 216, 48 220, 58 220 
+    C 80 214, 104 220, 128 214 
+    C 152 220, 176 214, 198 220 
+    C 208 220, 216 216, 214 208 
+    C 204 178, 172 140, 162 116 
+    L 158 62 
+    Z" 
+    fill="url(#dress-main)" stroke="#880E4F" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- White Polka Dots on Skirt -->
+  <circle cx="76" cy="192" r="7" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="112" cy="180" r="7" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="144" cy="180" r="7" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="180" cy="192" r="7" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="92" cy="154" r="6" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="128" cy="150" r="6" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="164" cy="154" r="6" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- White Collar / Neckline -->
+  <path d="M 98 62 C 108 78, 122 78, 128 70 C 134 78, 148 78, 158 62 Z" fill="#FFFFFF" stroke="#880E4F" stroke-width="4"/>
+
+  <!-- Waistband / Sash -->
+  <path d="M 94 116 L 162 116 L 164 128 L 92 128 Z" fill="#FDCB6E" stroke="#880E4F" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Sweet Bow at Waist -->
+  <path d="M 128 122 C 114 110, 108 126, 122 128 Z" fill="url(#dress-bow)" stroke="#D35400" stroke-width="3"/>
+  <path d="M 128 122 C 142 110, 148 126, 134 128 Z" fill="url(#dress-bow)" stroke="#D35400" stroke-width="3"/>
+  <circle cx="128" cy="122" r="5" fill="#FFEAA7" stroke="#D35400" stroke-width="2"/>
+
+  <!-- Scalloped Hem Line at bottom -->
+  <path d="M 54 212 C 72 206, 92 216, 108 208 C 124 216, 144 206, 162 212 C 178 206, 196 216, 204 212" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

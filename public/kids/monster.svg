@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="monster-mon-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="50%" stop-color="#00BCD4"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="monster-mon-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#B2EBF2"/>
+    </linearGradient>
+    <linearGradient id="monster-mon-horn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <linearGradient id="monster-mon-spot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA68C8"/>
+      <stop offset="100%" stop-color="#7B1FA2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Cute Striped Horns on Top of Head -->
+  <!-- Left Horn -->
+  <path d="M 86 64 C 76 34 52 38 48 48 C 48 64 74 76 86 80 Z" fill="url(#monster-mon-horn)" stroke="#E65100" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 64 48 Q 72 58 76 68" stroke="#E65100" stroke-width="3" fill="none"/>
+  <!-- Right Horn -->
+  <path d="M 170 64 C 180 34 204 38 208 48 C 208 64 182 76 170 80 Z" fill="url(#monster-mon-horn)" stroke="#E65100" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M 192 48 Q 184 58 180 68" stroke="#E65100" stroke-width="3" fill="none"/>
+
+  <!-- Chubby Monster Legs / Feet -->
+  <rect x="88" y="196" width="28" height="26" rx="13" fill="url(#monster-mon-body)" stroke="#006064" stroke-width="5"/>
+  <circle cx="94" cy="220" r="3.5" fill="#FFFFFF"/>
+  <circle cx="102" cy="220" r="3.5" fill="#FFFFFF"/>
+  <circle cx="110" cy="220" r="3.5" fill="#FFFFFF"/>
+
+  <rect x="140" y="196" width="28" height="26" rx="13" fill="url(#monster-mon-body)" stroke="#006064" stroke-width="5"/>
+  <circle cx="146" cy="220" r="3.5" fill="#FFFFFF"/>
+  <circle cx="154" cy="220" r="3.5" fill="#FFFFFF"/>
+  <circle cx="162" cy="220" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Chubby Fluffy Monster Body (Pear / Gumdrop shape) -->
+  <path d="M 72 136 C 72 74 184 74 184 136 C 184 188 196 210 166 212 C 142 214 114 214 90 212 C 60 210 72 188 72 136 Z" fill="url(#monster-mon-body)" stroke="#006064" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cute Purple Spots on Monster -->
+  <circle cx="82" cy="116" r="8" fill="url(#monster-mon-spot)" opacity="0.8"/>
+  <circle cx="76" cy="144" r="6" fill="url(#monster-mon-spot)" opacity="0.8"/>
+  <circle cx="178" cy="120" r="9" fill="url(#monster-mon-spot)" opacity="0.8"/>
+  <circle cx="172" cy="154" r="7" fill="url(#monster-mon-spot)" opacity="0.8"/>
+
+  <!-- Monster Fluffy Belly -->
+  <ellipse cx="128" cy="164" rx="42" ry="36" fill="url(#monster-mon-belly)"/>
+
+  <!-- Little Chubby Monster Arms -->
+  <path d="M 74 140 C 52 144 48 168 66 172 C 78 174 84 162 82 148 Z" fill="url(#monster-mon-body)" stroke="#006064" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="56" cy="158" r="2.5" fill="#FFFFFF"/>
+  <circle cx="58" cy="166" r="2.5" fill="#FFFFFF"/>
+
+  <path d="M 182 140 C 204 144 208 168 190 172 C 178 174 172 162 174 148 Z" fill="url(#monster-mon-body)" stroke="#006064" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="200" cy="158" r="2.5" fill="#FFFFFF"/>
+  <circle cx="198" cy="166" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Cute Big Friendly Eyes -->
+  <circle cx="110" cy="108" r="16" fill="#FFFFFF" stroke="#006064" stroke-width="4"/>
+  <circle cx="112" cy="108" r="8" fill="#212121"/>
+  <circle cx="114.5" cy="105.5" r="3" fill="#FFFFFF"/>
+  <circle cx="110" cy="111" r="1.3" fill="#FFFFFF"/>
+
+  <circle cx="146" cy="108" r="16" fill="#FFFFFF" stroke="#006064" stroke-width="4"/>
+  <circle cx="144" cy="108" r="8" fill="#212121"/>
+  <circle cx="146.5" cy="105.5" r="3" fill="#FFFFFF"/>
+  <circle cx="142" cy="111" r="1.3" fill="#FFFFFF"/>
+
+  <!-- Big Happy Open Smile with Cute Little Fangs -->
+  <path d="M 108 136 C 108 156 148 156 148 136 Z" fill="#D81B60" stroke="#006064" stroke-width="3.5"/>
+  <ellipse cx="128" cy="148" rx="10" ry="5" fill="#FF80AB"/>
+  <!-- Little cute white snaggle tooth / fangs pointing up -->
+  <polygon points="114,136 118,142 122,136" fill="#FFFFFF"/>
+  <polygon points="134,136 138,142 142,136" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="92" cy="130" r="8" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="164" cy="130" r="8" fill="#FF8A8A" opacity="0.6"/>
+</svg>

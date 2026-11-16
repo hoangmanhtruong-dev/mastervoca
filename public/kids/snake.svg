@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="snake-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#72D636"/>
+      <stop offset="100%" stop-color="#469E13"/>
+    </linearGradient>
+    <linearGradient id="snake-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5A6"/>
+      <stop offset="100%" stop-color="#FCE565"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Coiled Body Loops -->
+  <!-- Bottom coil -->
+  <path d="M64 212 C50 195 65 175 105 175 C155 175 205 180 200 205 C195 225 155 228 110 228 C75 228 68 222 64 212 Z" fill="url(#snake-body)" stroke="#2D6B0A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Belly band on bottom coil -->
+  <path d="M75 210 C80 195 105 190 145 190 C180 190 188 202 185 212 C165 220 120 222 75 210 Z" fill="url(#snake-belly)"/>
+
+  <!-- Middle coil/neck -->
+  <path d="M110 185 C85 185 75 160 88 135 C100 110 148 115 155 140 C162 165 135 185 110 185 Z" fill="url(#snake-body)" stroke="#2D6B0A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tail tip (curling on right) -->
+  <path d="M198 195 C215 185 225 165 215 155 C205 145 192 160 198 175" fill="none" stroke="#2D6B0A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M198 195 C215 185 225 165 215 155 C205 145 192 160 198 175" fill="none" stroke="url(#snake-body)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Spots on body -->
+  <circle cx="85" cy="148" r="6" fill="#3B850F"/>
+  <circle cx="140" cy="135" r="7" fill="#3B850F"/>
+  <circle cx="168" cy="188" r="6.5" fill="#3B850F"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="85" rx="46" ry="38" fill="url(#snake-body)" stroke="#2D6B0A" stroke-width="5"/>
+
+  <!-- Red Forked Tongue -->
+  <path d="M128 120 L128 138 M128 138 L122 146 M128 138 L134 146" stroke="#E61E1E" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Mouth -->
+  <path d="M114 112 Q128 124 142 112" stroke="#2D6B0A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="78" r="8" fill="#2B2B2B"/>
+  <circle cx="109" cy="75" r="3" fill="#FFFFFF"/>
+  <circle cx="150" cy="78" r="8" fill="#2B2B2B"/>
+  <circle cx="153" cy="75" r="3" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="92" cy="95" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="164" cy="95" r="7" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Cute decorative spots on head -->
+  <circle cx="128" cy="56" r="4.5" fill="#3B850F"/>
+  <circle cx="118" cy="62" r="3" fill="#3B850F"/>
+  <circle cx="138" cy="62" r="3" fill="#3B850F"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="lucky-money-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5A4E"/>
+      <stop offset="1" stop-color="#D62828"/>
+    </linearGradient>
+    <linearGradient id="lucky-money-flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7A6E"/>
+      <stop offset="1" stop-color="#E63946"/>
+    </linearGradient>
+    <radialGradient id="lucky-money-gold" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#FFF3B0"/>
+      <stop offset="1" stop-color="#F4B400"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="62" ry="9" fill="#000" opacity="0.12"/>
+  <rect x="70" y="38" width="116" height="178" rx="18" fill="url(#lucky-money-body)" stroke="#A61E1E" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M77 52 Q128 112 179 52 L179 46 Q179 45 172 45 L84 45 Q77 45 77 52 Z" fill="url(#lucky-money-flap)" stroke="#A61E1E" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="128" cy="98" r="22" fill="url(#lucky-money-gold)" stroke="#C98A00" stroke-width="5"/>
+  <path d="M128 84 L132 94 L143 94 L134 101 L137 112 L128 105 L119 112 L122 101 L113 94 L124 94 Z" fill="#E63946"/>
+  <path d="M92 150 Q110 136 128 150 Q146 164 164 150" fill="none" stroke="#FFD24A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M92 172 Q110 158 128 172 Q146 186 164 172" fill="none" stroke="#FFD24A" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="100" cy="196" r="6" fill="#FFD24A"/>
+  <circle cx="128" cy="196" r="6" fill="#FFD24A"/>
+  <circle cx="156" cy="196" r="6" fill="#FFD24A"/>
+  <path d="M84 60 Q86 52 94 50" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+</svg>

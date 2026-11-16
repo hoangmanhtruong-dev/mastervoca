@@ -1,0 +1,191 @@
+/* Hiệu ứng game Chính tả 3D (TypingLauncherArena) */
+
+/* 1. Vignette nhịp thở khi combo cao (ngọn lửa / fever mode) */
+@keyframes cl-vignette-fever-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 60px rgba(245, 158, 11, 0.25), inset 0 0 120px rgba(244, 63, 94, 0.15);
+  }
+  50% {
+    box-shadow: inset 0 0 100px rgba(245, 158, 11, 0.45), inset 0 0 200px rgba(244, 63, 94, 0.25);
+  }
+}
+
+.cl-vignette-fever {
+  box-shadow: inset 0 0 60px rgba(245, 158, 11, 0.25), inset 0 0 120px rgba(244, 63, 94, 0.15);
+  animation: cl-vignette-fever-pulse 1.8s ease-in-out infinite;
+}
+
+/* 2. Nháy sáng viền khi xong từ */
+@keyframes cl-complete-border-glow {
+  0% {
+    box-shadow: inset 0 0 50px rgba(52, 211, 153, 0.45), 0 0 35px rgba(56, 189, 248, 0.4);
+  }
+  100% {
+    box-shadow: inset 0 0 0 transparent, 0 0 0 transparent;
+  }
+}
+
+.cl-complete-flash {
+  animation: cl-complete-border-glow 600ms ease-out forwards;
+}
+
+/* 3. Chip thông số 'Combo tốt nhất' nháy sáng khi phá kỷ lục combo */
+@keyframes cl-combo-glow-anim {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.8);
+    border-color: rgba(255, 214, 10, 0.9);
+    background-color: rgba(255, 214, 10, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 16px 3px rgba(255, 214, 10, 0.6);
+    border-color: #ffd60a;
+    background-color: rgba(255, 214, 10, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.cl-combo-flash {
+  animation: cl-combo-glow-anim 700ms ease-out forwards;
+}
+
+/* 4. Rung lắc đỏ khi gõ sai chữ hoặc ô trống */
+@keyframes cl-shake-anim {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.cl-slot-error-shake {
+  animation: cl-shake-anim 0.35s ease-in-out;
+  border-color: #f43f5e !important;
+  background-color: rgba(244, 63, 94, 0.25) !important;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.6) !important;
+}
+
+.cl-key-error-shake {
+  animation: cl-shake-anim 0.35s ease-in-out;
+  border-color: #f43f5e !important;
+  background-color: rgba(244, 63, 94, 0.35) !important;
+  color: #fff !important;
+}
+
+/* 5. Nảy viên gạch kính khi điền chữ đúng */
+@keyframes cl-brick-pop-anim {
+  0% {
+    transform: scale(0.85) translateZ(-10px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) translateZ(20px);
+    box-shadow: 0 0 30px rgba(52, 211, 153, 0.8), 0 10px 25px rgba(0, 0, 0, 0.4);
+  }
+  100% {
+    transform: scale(1) translateZ(0);
+    opacity: 1;
+  }
+}
+
+.cl-brick-pop {
+  animation: cl-brick-pop-anim 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 6. Toàn bộ hàng ô nảy lên khi xong từ */
+@keyframes cl-word-complete-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-12px) scale(1.05);
+  }
+  60% {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+.cl-word-completed-spring {
+  animation: cl-word-complete-bounce 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* 7. Phím phát sáng khi gợi ý */
+@keyframes cl-hint-pulse-anim {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.5), inset 0 0 8px rgba(251, 191, 36, 0.3);
+    border-color: #fbbf24;
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.9), inset 0 0 14px rgba(251, 191, 36, 0.6);
+    border-color: #fde047;
+  }
+}
+
+.cl-key-hint-pulse {
+  animation: cl-hint-pulse-anim 1.2s ease-in-out infinite;
+}
+
+/* 8. Bàn phím kính 3D nổi nghiêng (Perspective 3D) */
+.cl-keyboard-perspective {
+  perspective: 1100px;
+  perspective-origin: center 40%;
+}
+
+.cl-keyboard-plate {
+  transform: rotateX(24deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(56, 189, 248, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cl-key-cap {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 4px 0 rgba(15, 23, 42, 0.8),
+    0 6px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.cl-key-cap:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 rgba(15, 23, 42, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* 9. Viên gạch kính 3D nổi cho các ô chữ */
+.cl-slots-perspective {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.cl-glass-brick {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 12px 25px -4px rgba(0, 0, 0, 0.5),
+    0 4px 6px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Tắt mọi hiệu ứng chuyển động khi người dùng yêu cầu giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .cl-vignette-fever,
+  .cl-complete-flash,
+  .cl-combo-flash,
+  .cl-slot-error-shake,
+  .cl-key-error-shake,
+  .cl-brick-pop,
+  .cl-word-completed-spring,
+  .cl-key-hint-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}

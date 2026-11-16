@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cross-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAB91"/>
+      <stop offset="35%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="128" cy="228" rx="64" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Sparkles around cross -->
+  <path d="M 42 56 Q 42 64 48 64 Q 42 64 42 72 Q 42 64 36 64 Q 42 64 42 56 Z" fill="#FFAB91"/>
+  <circle cx="214" cy="62" r="3.5" fill="#FFAB91"/>
+  <circle cx="40" cy="184" r="3" fill="#FFAB91"/>
+  <path d="M 216 186 Q 216 192 222 192 Q 216 192 216 198 Q 216 192 210 192 Q 216 192 216 186 Z" fill="#FFAB91"/>
+
+  <!-- Plump Rounded Multiplication 'X' Cross Shape -->
+  <path d="M 88 44 
+           C 96 36, 110 36, 118 44 
+           L 128 54 
+           L 138 44 
+           C 146 36, 160 36, 168 44 
+           L 182 58 
+           C 190 66, 190 80, 182 88 
+           L 172 98 
+           L 182 108 
+           C 190 116, 190 130, 182 138 
+           L 168 152 
+           C 160 160, 146 160, 138 152 
+           L 128 142 
+           L 118 152 
+           C 110 160, 96 160, 88 152 
+           L 74 138 
+           C 66 130, 66 116, 74 108 
+           L 84 98 
+           L 74 88 
+           C 66 80, 66 66, 74 58 Z" 
+        fill="none"/>
+
+  <!-- Precise plump X-shape path (4 diagonal limbs) -->
+  <path d="M 92 46 
+           C 100 38, 112 38, 120 46 
+           L 128 54 
+           L 136 46 
+           C 144 38, 156 38, 164 46 
+           L 210 92 
+           C 218 100, 218 112, 210 120 
+           L 202 128 
+           L 210 136 
+           C 218 144, 218 156, 210 164 
+           L 164 210 
+           C 156 218, 144 218, 136 210 
+           L 128 202 
+           L 120 210 
+           C 112 218, 100 218, 92 210 
+           L 46 164 
+           C 38 156, 38 144, 46 136 
+           L 54 128 
+           L 46 120 
+           C 38 112, 38 100, 46 92 Z" 
+        fill="url(#cross-body)" stroke="#BF360C" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlight on Top-Left Limb -->
+  <path d="M 94 56 L 60 90" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="98" cy="52" r="3" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Big Sparkling Black Eyes in Center Intersection -->
+  <circle cx="106" cy="120" r="7.5" fill="#212121"/>
+  <circle cx="103" cy="117" r="2.8" fill="#FFFFFF"/>
+  <circle cx="108" cy="122" r="1.2" fill="#FFFFFF"/>
+
+  <circle cx="150" cy="120" r="7.5" fill="#212121"/>
+  <circle cx="147" cy="117" r="2.8" fill="#FFFFFF"/>
+  <circle cx="152" cy="122" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="92" cy="132" rx="8" ry="5.5" fill="#FFFFFF" opacity="0.4"/>
+  <ellipse cx="92" cy="132" rx="6" ry="4.5" fill="#D84315" opacity="0.6"/>
+
+  <ellipse cx="164" cy="132" rx="8" ry="5.5" fill="#FFFFFF" opacity="0.4"/>
+  <ellipse cx="164" cy="132" rx="6" ry="4.5" fill="#D84315" opacity="0.6"/>
+
+  <!-- Cheerful Open Smile with Tongue -->
+  <path d="M 116 134 Q 128 152 140 134 Z" fill="#B71C1C" stroke="#7F0000" stroke-width="2"/>
+  <circle cx="128" cy="143" r="3.5" fill="#FF80AB"/>
+</svg>

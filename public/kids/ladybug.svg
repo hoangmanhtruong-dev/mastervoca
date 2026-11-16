@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ladybug-shell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D4D"/>
+      <stop offset="100%" stop-color="#C61A1A"/>
+    </linearGradient>
+    <linearGradient id="ladybug-black" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3C4048"/>
+      <stop offset="100%" stop-color="#1A1C20"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- 6 Legs -->
+  <!-- Left legs -->
+  <path d="M78 135 C52 130 42 142 36 156" stroke="#1A1C20" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M72 165 C48 168 40 185 38 202" stroke="#1A1C20" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M82 195 C62 208 55 218 52 226" stroke="#1A1C20" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- Right legs -->
+  <path d="M178 135 C204 130 214 142 220 156" stroke="#1A1C20" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M184 165 C208 168 216 185 218 202" stroke="#1A1C20" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M174 195 C194 208 201 218 204 226" stroke="#1A1C20" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- Antennae -->
+  <path d="M118 72 C112 45 92 38 84 45" stroke="#1A1C20" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="84" cy="45" r="4.5" fill="#1A1C20"/>
+
+  <path d="M138 72 C144 45 164 38 172 45" stroke="#1A1C20" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="172" cy="45" r="4.5" fill="#1A1C20"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="85" rx="36" ry="28" fill="url(#ladybug-black)" stroke="#0D0E10" stroke-width="4.5"/>
+
+  <!-- Eyes on Head -->
+  <circle cx="114" cy="82" r="6.5" fill="#FFFFFF"/>
+  <circle cx="115" cy="82" r="4" fill="#1A1C20"/>
+  <circle cx="116" cy="80.5" r="1.5" fill="#FFFFFF"/>
+
+  <circle cx="142" cy="82" r="6.5" fill="#FFFFFF"/>
+  <circle cx="141" cy="82" r="4" fill="#1A1C20"/>
+  <circle cx="142" cy="80.5" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="104" cy="92" r="5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="152" cy="92" r="5" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Smile on Head -->
+  <path d="M122 92 Q128 97 134 92" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Round Red Dome Body / Elytra -->
+  <ellipse cx="128" cy="162" rx="64" ry="56" fill="url(#ladybug-shell)" stroke="#8A0C0C" stroke-width="5.5"/>
+
+  <!-- Center Wing Division Line -->
+  <line x1="128" y1="106" x2="128" y2="218" stroke="#1A1C20" stroke-width="4.5"/>
+
+  <!-- Characteristic Black Spots -->
+  <!-- Left wing spots -->
+  <circle cx="102" cy="132" r="10" fill="#1A1C20"/>
+  <circle cx="85" cy="166" r="12" fill="#1A1C20"/>
+  <circle cx="106" cy="195" r="9" fill="#1A1C20"/>
+
+  <!-- Right wing spots -->
+  <circle cx="154" cy="132" r="10" fill="#1A1C20"/>
+  <circle cx="171" cy="166" r="12" fill="#1A1C20"/>
+  <circle cx="150" cy="195" r="9" fill="#1A1C20"/>
+
+  <!-- Glossy Highlight on shell -->
+  <ellipse cx="94" cy="125" rx="14" ry="7" transform="rotate(-30 94 125)" fill="#FFFFFF" opacity="0.4"/>
+</svg>

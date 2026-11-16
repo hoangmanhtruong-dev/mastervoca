@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sea-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+    <linearGradient id="sea-sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="sea-wave-back" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <linearGradient id="sea-wave-main" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26C6DA"/>
+      <stop offset="100%" stop-color="#00695C"/>
+    </linearGradient>
+    <linearGradient id="sea-fish" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow Base -->
+  <ellipse cx="128" cy="232" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Plump Circular Sea Frame / Ocean Mass -->
+  <path d="M 28 150 
+           C 28 80, 80 40, 128 40 
+           C 176 40, 228 80, 228 150 
+           C 228 200, 190 228, 128 228 
+           C 66 228, 28 200, 28 150 Z" 
+        fill="url(#sea-sky)" stroke="#01579B" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Smiling Sun in Sky -->
+  <g transform="translate(182, 70)">
+    <!-- Sun Rays -->
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#FFE082" stroke-width="4" stroke-dasharray="6 8"/>
+    <!-- Sun Body -->
+    <circle cx="0" cy="0" r="16" fill="url(#sea-sun)" stroke="#F57F17" stroke-width="2.5"/>
+    <!-- Cute Eyes & Smile -->
+    <circle cx="-5" cy="-2" r="2" fill="#E65100"/>
+    <circle cx="5" cy="-2" r="2" fill="#E65100"/>
+    <path d="M -4 4 Q 0 8 4 4" fill="none" stroke="#E65100" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Distant Fluffy Cloud -->
+  <ellipse cx="76" cy="84" rx="20" ry="10" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="68" cy="80" r="9" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="82" cy="78" r="11" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Background Ocean Waves -->
+  <path d="M 28 140 
+           C 54 130, 84 148, 114 138 
+           C 144 128, 174 148, 204 136 
+           C 216 132, 224 136, 228 140 
+           L 228 200 C 190 228, 128 228, 128 228 C 66 228, 28 200, 28 200 Z" 
+        fill="url(#sea-wave-back)"/>
+
+  <!-- White Foam on Background Wave Crests -->
+  <path d="M 30 142 C 54 132, 84 150, 114 140 C 144 130, 174 150, 204 138" 
+        fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Foreground Big Rolling Swell / Huge Chubby Wave -->
+  <path d="M 28 184 
+           C 50 162, 80 162, 106 174 
+           C 134 186, 160 166, 176 150 
+           C 192 134, 186 112, 168 114 
+           C 152 116, 146 130, 154 138 
+           C 138 142, 116 160, 96 174 
+           C 72 190, 48 194, 28 184 Z" 
+        fill="#FFFFFF"/>
+
+  <!-- Main Wave Body Filling Bottom -->
+  <path d="M 28 184 
+           C 56 168, 86 172, 114 186 
+           C 146 200, 178 186, 206 170 
+           C 220 162, 226 166, 228 172 
+           C 224 212, 184 228, 128 228 
+           C 72 228, 32 212, 28 184 Z" 
+        fill="url(#sea-wave-main)" stroke="#004D40" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Big Wave Curling Crest -->
+  <path d="M 94 186 
+           C 120 172, 150 156, 174 136 
+           C 188 124, 184 112, 170 114 
+           C 156 116, 150 128, 158 136 
+           C 140 142, 120 160, 102 176 Z" 
+        fill="url(#sea-wave-main)" stroke="#004D40" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Chubby Wave Foam Bubbles (Crest) -->
+  <circle cx="170" cy="114" r="7" fill="#FFFFFF" stroke="#004D40" stroke-width="2.5"/>
+  <circle cx="158" cy="122" r="6" fill="#FFFFFF" stroke="#004D40" stroke-width="2.5"/>
+  <circle cx="180" cy="124" r="6.5" fill="#FFFFFF" stroke="#004D40" stroke-width="2.5"/>
+  <circle cx="166" cy="132" r="5" fill="#FFFFFF"/>
+  <circle cx="148" cy="138" r="5" fill="#FFFFFF"/>
+  <circle cx="134" cy="148" r="5.5" fill="#FFFFFF"/>
+
+  <!-- Wave Spray Drops -->
+  <circle cx="190" cy="106" r="3.5" fill="#E0F7FA"/>
+  <circle cx="176" cy="98" r="3" fill="#E0F7FA"/>
+  <circle cx="154" cy="106" r="2.5" fill="#E0F7FA"/>
+
+  <!-- Little Joyful Fish Leaping from Sea (Left) -->
+  <g transform="translate(68, 128) rotate(-25)">
+    <!-- Tail Fin -->
+    <polygon points="-16,-6 -16,6 -6,0" fill="#FF5722"/>
+    <!-- Fish Body -->
+    <ellipse cx="2" cy="0" rx="14" ry="9" fill="url(#sea-fish)" stroke="#BF360C" stroke-width="2.5"/>
+    <!-- White Stripe -->
+    <path d="M 2 -9 C 4 -4, 4 4, 2 9" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <!-- Eye -->
+    <circle cx="10" cy="-3" r="2.5" fill="#212121"/>
+    <circle cx="10.8" cy="-3.8" r="1" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Water Splash Under Fish -->
+  <circle cx="62" cy="144" r="3" fill="#E0F7FA"/>
+  <circle cx="76" cy="146" r="2.5" fill="#E0F7FA"/>
+</svg>

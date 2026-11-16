@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="day-sun" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="45%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </radialGradient>
+    <linearGradient id="day-cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+    <linearGradient id="day-ray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow under cloud -->
+  <ellipse cx="128" cy="228" rx="76" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sun Rays (12 rounded rays surrounding sun) -->
+  <g fill="url(#day-ray)" stroke="#F57C00" stroke-width="3">
+    <!-- Top -->
+    <path d="M 124 22 L 132 22 L 130 42 L 126 42 Z"/>
+    <!-- Bottom -->
+    <path d="M 124 178 L 132 178 L 130 198 L 126 198 Z"/>
+    <!-- Left -->
+    <path d="M 22 106 L 22 114 L 42 112 L 42 108 Z"/>
+    <!-- Right -->
+    <path d="M 178 106 L 178 114 L 198 112 L 198 108 Z"/>
+    <!-- Diagonals -->
+    <path d="M 52 44 L 60 40 L 72 56 L 66 60 Z"/>
+    <path d="M 168 40 L 176 44 L 162 60 L 156 56 Z"/>
+    <path d="M 52 176 L 60 180 L 66 160 L 72 164 Z"/>
+    <path d="M 168 180 L 176 176 L 156 164 L 162 160 Z"/>
+    <!-- Intermediate -->
+    <path d="M 84 28 L 92 26 L 98 44 L 92 46 Z"/>
+    <path d="M 164 26 L 172 28 L 164 46 L 158 44 Z"/>
+    <path d="M 32 72 L 34 80 L 52 82 L 50 76 Z"/>
+    <path d="M 186 80 L 188 72 L 170 76 L 168 82 Z"/>
+  </g>
+
+  <!-- Happy Smiling Sun Disc -->
+  <circle cx="110" cy="110" r="54" fill="url(#day-sun)" stroke="#E65100" stroke-width="5.5"/>
+
+  <!-- Sun Face -->
+  <!-- Left Eye -->
+  <circle cx="94" cy="104" r="6" fill="#212121"/>
+  <circle cx="96" cy="102" r="2" fill="#FFFFFF"/>
+  <!-- Right Eye -->
+  <circle cx="126" cy="104" r="6" fill="#212121"/>
+  <circle cx="128" cy="102" r="2" fill="#FFFFFF"/>
+  <!-- Rosy Cheeks -->
+  <circle cx="84" cy="114" r="6" fill="#FF8A80" opacity="0.6"/>
+  <circle cx="136" cy="114" r="6" fill="#FF8A80" opacity="0.6"/>
+  <!-- Smile -->
+  <path d="M 102 114 Q 110 126 118 114" fill="none" stroke="#BF360C" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Flying Birds in background sky -->
+  <path d="M 184 56 Q 192 48 200 56 Q 208 48 216 56" fill="none" stroke="#0288D1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 38 68 Q 44 62 50 68 Q 56 62 62 68" fill="none" stroke="#0288D1" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Big Fluffy Cloud at bottom foreground -->
+  <path d="M 72 216 
+           C 54 216 40 202 40 184 
+           C 40 168 52 156 68 154 
+           C 72 136 90 122 112 122 
+           C 126 122 138 128 146 138 
+           C 154 130 166 126 180 126 
+           C 202 126 220 144 220 166 
+           C 220 170 218 174 216 178 
+           C 224 186 226 200 220 210 
+           C 214 216 204 216 196 216 Z" 
+        fill="url(#day-cloud)" stroke="#0288D1" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cloud cute friendly eyes -->
+  <circle cx="116" cy="174" r="4.5" fill="#01579B"/>
+  <circle cx="117.5" cy="172.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="148" cy="174" r="4.5" fill="#01579B"/>
+  <circle cx="149.5" cy="172.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M 126 180 Q 132 186 138 180" fill="none" stroke="#01579B" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="108" cy="180" rx="4" ry="3" fill="#81D4FA" opacity="0.6"/>
+  <ellipse cx="156" cy="180" rx="4" ry="3" fill="#81D4FA" opacity="0.6"/>
+</svg>

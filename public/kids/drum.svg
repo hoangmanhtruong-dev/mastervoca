@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="drum-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="drum-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="drum-head" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="drum-stick" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="100%" stop-color="#8D6E63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="226" rx="84" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Sound Vibration Stars / Beats -->
+  <path d="M 68 56 Q 68 64 76 64 Q 68 64 68 72 Q 68 64 60 64 Q 68 64 68 56 Z" fill="#FFD54F"/>
+  <path d="M 188 56 Q 188 64 196 64 Q 188 64 188 72 Q 188 64 180 64 Q 188 64 188 56 Z" fill="#FFD54F"/>
+
+  <!-- Lower Drum Rim -->
+  <ellipse cx="128" cy="200" rx="82" ry="18" fill="url(#drum-rim)" stroke="#B26A00" stroke-width="6"/>
+
+  <!-- Drum Cylinder Body -->
+  <path d="M 46 112 L 46 200 C 46 210 82 218 128 218 C 174 218 210 210 210 200 L 210 112 Z" fill="url(#drum-body)" stroke="#8E0000" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Zig-zag String / Chevron Pattern on Drum Body -->
+  <polyline points="48,118 76,206 104,124 132,208 160,124 188,206 208,118" fill="none" stroke="#FFE082" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Tension Beads on Zigzag points -->
+  <circle cx="76" cy="204" r="4.5" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
+  <circle cx="104" cy="126" r="4.5" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
+  <circle cx="132" cy="206" r="4.5" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
+  <circle cx="160" cy="126" r="4.5" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
+  <circle cx="188" cy="204" r="4.5" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
+
+  <!-- Top Drum Rim -->
+  <ellipse cx="128" cy="112" rx="84" ry="20" fill="url(#drum-rim)" stroke="#B26A00" stroke-width="6"/>
+
+  <!-- Top Drum Head (Skin) -->
+  <ellipse cx="128" cy="110" rx="74" ry="16" fill="url(#drum-head)" stroke="#90A4AE" stroke-width="4"/>
+
+  <!-- Drumsticks -->
+  <!-- Left Drumstick -->
+  <g transform="rotate(-30 110 100)">
+    <line x1="50" y1="98" x2="116" y2="98" stroke="url(#drum-stick)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="50" y1="98" x2="116" y2="98" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+    <!-- Round Tip -->
+    <circle cx="120" cy="98" r="7.5" fill="#FFE082" stroke="#B26A00" stroke-width="3"/>
+  </g>
+
+  <!-- Right Drumstick -->
+  <g transform="rotate(30 146 100)">
+    <line x1="206" y1="98" x2="140" y2="98" stroke="url(#drum-stick)" stroke-width="7" stroke-linecap="round"/>
+    <line x1="206" y1="98" x2="140" y2="98" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+    <!-- Round Tip -->
+    <circle cx="136" cy="98" r="7.5" fill="#FFE082" stroke="#B26A00" stroke-width="3"/>
+  </g>
+</svg>

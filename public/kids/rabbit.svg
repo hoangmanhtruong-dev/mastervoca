@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rabbit-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EBECEE"/>
+    </linearGradient>
+    <linearGradient id="rabbit-pink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFC0CB"/>
+      <stop offset="100%" stop-color="#FFA4B4"/>
+    </linearGradient>
+    <linearGradient id="rabbit-carrot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA133"/>
+      <stop offset="100%" stop-color="#E8590C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Fluffy Tail -->
+  <circle cx="62" cy="186" r="18" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5"/>
+
+  <!-- Back Foot / Leg -->
+  <ellipse cx="82" cy="214" rx="26" ry="14" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5"/>
+  <ellipse cx="174" cy="214" rx="26" ry="14" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5"/>
+
+  <!-- Body -->
+  <ellipse cx="128" cy="168" rx="54" ry="48" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5"/>
+
+  <!-- Ears (behind head) -->
+  <g>
+    <!-- Left Ear -->
+    <path d="M102 95 C90 60 76 25 94 20 C112 16 118 55 116 90 Z" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M99 82 C91 58 84 32 94 28 C104 25 109 52 108 78 Z" fill="url(#rabbit-pink)"/>
+
+    <!-- Right Ear -->
+    <path d="M154 95 C166 60 180 25 162 20 C144 16 138 55 140 90 Z" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M157 82 C165 58 172 32 162 28 C152 25 147 52 148 78 Z" fill="url(#rabbit-pink)"/>
+  </g>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="116" rx="52" ry="44" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="5"/>
+
+  <!-- Cheeks -->
+  <circle cx="92" cy="128" r="8" fill="#FFA4B4" opacity="0.6"/>
+  <circle cx="164" cy="128" r="8" fill="#FFA4B4" opacity="0.6"/>
+
+  <!-- Eyes -->
+  <circle cx="106" cy="110" r="7.5" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="107.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="150" cy="110" r="7.5" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="107.5" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Nose & Mouth -->
+  <polygon points="123,121 133,121 128,127" fill="#FF708F"/>
+  <path d="M128 127 L128 132" stroke="#6C757D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 132 Q128 138 136 132" stroke="#6C757D" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Carrot held in paws -->
+  <g>
+    <!-- Carrot tops/leaves -->
+    <path d="M140 162 C150 152 160 152 165 156 C158 162 148 165 140 162 Z" fill="#40C057" stroke="#2B8A3E" stroke-width="2"/>
+    <path d="M142 160 C146 148 154 146 156 152 C152 156 148 160 142 160 Z" fill="#51CF66" stroke="#2B8A3E" stroke-width="2"/>
+    <!-- Carrot root -->
+    <path d="M142 166 L112 188 C108 191 106 186 109 183 L134 162 Z" fill="url(#rabbit-carrot)" stroke="#D9480F" stroke-width="3"/>
+  </g>
+
+  <!-- Front Paws -->
+  <ellipse cx="114" cy="172" rx="11" ry="8" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="4"/>
+  <ellipse cx="142" cy="172" rx="11" ry="8" fill="url(#rabbit-body)" stroke="#9DA3A8" stroke-width="4"/>
+</svg>

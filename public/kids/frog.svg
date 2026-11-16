@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="frog-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7ADB38"/>
+      <stop offset="100%" stop-color="#4EAA15"/>
+    </linearGradient>
+    <linearGradient id="frog-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDC9"/>
+      <stop offset="100%" stop-color="#F7F08B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="66" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Crouched Back Legs -->
+  <ellipse cx="64" cy="188" rx="26" ry="24" transform="rotate(-20 64 188)" fill="url(#frog-body)" stroke="#2C6909" stroke-width="5"/>
+  <ellipse cx="192" cy="188" rx="26" ry="24" transform="rotate(20 192 188)" fill="url(#frog-body)" stroke="#2C6909" stroke-width="5"/>
+
+  <!-- Back Webbed Feet -->
+  <path d="M52 216 C38 212 36 226 50 226 C64 226 78 226 82 218 Z" fill="url(#frog-body)" stroke="#2C6909" stroke-width="4"/>
+  <path d="M204 216 C218 212 220 226 206 226 C192 226 178 226 174 218 Z" fill="url(#frog-body)" stroke="#2C6909" stroke-width="4"/>
+
+  <!-- Body -->
+  <ellipse cx="128" cy="172" rx="55" ry="46" fill="url(#frog-body)" stroke="#2C6909" stroke-width="5"/>
+
+  <!-- Belly -->
+  <ellipse cx="128" cy="182" rx="38" ry="30" fill="url(#frog-belly)"/>
+
+  <!-- Front Arms & Webbed Hands -->
+  <rect x="94" y="180" width="16" height="38" rx="8" fill="url(#frog-body)" stroke="#2C6909" stroke-width="4.5"/>
+  <rect x="146" y="180" width="16" height="38" rx="8" fill="url(#frog-body)" stroke="#2C6909" stroke-width="4.5"/>
+  <circle cx="94" cy="218" r="5" fill="url(#frog-body)" stroke="#2C6909" stroke-width="3"/>
+  <circle cx="102" cy="221" r="5" fill="url(#frog-body)" stroke="#2C6909" stroke-width="3"/>
+  <circle cx="110" cy="218" r="5" fill="url(#frog-body)" stroke="#2C6909" stroke-width="3"/>
+  <circle cx="146" cy="218" r="5" fill="url(#frog-body)" stroke="#2C6909" stroke-width="3"/>
+  <circle cx="154" cy="221" r="5" fill="url(#frog-body)" stroke="#2C6909" stroke-width="3"/>
+  <circle cx="162" cy="218" r="5" fill="url(#frog-body)" stroke="#2C6909" stroke-width="3"/>
+
+  <!-- Bulging Eye Sockets on Top -->
+  <circle cx="92" cy="80" r="28" fill="url(#frog-body)" stroke="#2C6909" stroke-width="5"/>
+  <circle cx="164" cy="80" r="28" fill="url(#frog-body)" stroke="#2C6909" stroke-width="5"/>
+
+  <!-- Head / Face -->
+  <ellipse cx="128" cy="116" rx="58" ry="44" fill="url(#frog-body)" stroke="#2C6909" stroke-width="5"/>
+
+  <!-- Eyes Inside Sockets -->
+  <circle cx="94" cy="80" r="14" fill="#FFFFFF"/>
+  <circle cx="95" cy="80" r="9" fill="#2B2B2B"/>
+  <circle cx="97.5" cy="77" r="3.2" fill="#FFFFFF"/>
+
+  <circle cx="162" cy="80" r="14" fill="#FFFFFF"/>
+  <circle cx="161" cy="80" r="9" fill="#2B2B2B"/>
+  <circle cx="163.5" cy="77" r="3.2" fill="#FFFFFF"/>
+
+  <!-- Nostrils -->
+  <circle cx="122" cy="112" r="2" fill="#2C6909"/>
+  <circle cx="134" cy="112" r="2" fill="#2C6909"/>
+
+  <!-- Huge Happy Smiling Mouth -->
+  <path d="M96 128 Q128 152 160 128" stroke="#2C6909" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks -->
+  <circle cx="86" cy="130" r="8.5" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="170" cy="130" r="8.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

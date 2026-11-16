@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="potato-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="45%" stop-color="#D4A373"/>
+      <stop offset="100%" stop-color="#A9714B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Potato Body (Organic potato curve) -->
+  <path d="M78 88 C115 72 165 74 195 95 C222 114 225 156 210 188 C192 222 145 228 105 224 C68 220 40 185 45 142 C48 112 60 96 78 88 Z" fill="url(#potato-body)" stroke="#5D4037" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Dimple Eyes / Potato Texture -->
+  <g stroke="#5D4037" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6">
+    <!-- Top-left dimple -->
+    <path d="M82 108 Q88 112 94 108"/>
+    <!-- Top-right dimple -->
+    <path d="M168 112 Q174 116 180 112"/>
+    <!-- Far-right dimple -->
+    <path d="M192 152 Q198 156 202 150"/>
+    <!-- Bottom dimples -->
+    <path d="M85 195 Q91 199 97 195"/>
+    <path d="M142 205 Q148 209 154 205"/>
+  </g>
+
+  <!-- Freckle Spots on Skin -->
+  <circle cx="75" cy="125" r="2.5" fill="#5D4037" opacity="0.45"/>
+  <circle cx="92" cy="98" r="2" fill="#5D4037" opacity="0.45"/>
+  <circle cx="185" cy="132" r="2.5" fill="#5D4037" opacity="0.45"/>
+  <circle cx="160" cy="188" r="2.5" fill="#5D4037" opacity="0.45"/>
+  <circle cx="118" cy="212" r="2" fill="#5D4037" opacity="0.45"/>
+
+  <!-- Highlights -->
+  <path d="M68 118 C64 135 68 160 80 178" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <circle cx="82" cy="104" r="5" fill="#FFFFFF" opacity="0.55"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="88" cy="162" rx="8" ry="5.5" fill="#FF8A80" opacity="0.45"/>
+  <ellipse cx="165" cy="162" rx="8" ry="5.5" fill="#FF8A80" opacity="0.45"/>
+
+  <!-- Cute Face -->
+  <circle cx="106" cy="150" r="4.5" fill="#3E2723"/>
+  <circle cx="108" cy="148" r="1.5" fill="#FFFFFF"/>
+  <circle cx="148" cy="150" r="4.5" fill="#3E2723"/>
+  <circle cx="150" cy="148" r="1.5" fill="#FFFFFF"/>
+  <path d="M123 158 Q127 165 131 158" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

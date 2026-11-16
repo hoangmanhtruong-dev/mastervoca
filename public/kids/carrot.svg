@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="carrot-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="45%" stop-color="#FF7043"/>
+      <stop offset="100%" stop-color="#E64A19"/>
+    </linearGradient>
+    <linearGradient id="carrot-leaves" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="46" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Green Top Leaves -->
+  <g stroke="#1B5E20" stroke-width="4" stroke-linejoin="round">
+    <!-- Left Leaf -->
+    <path d="M124 95 C110 65 85 45 60 42 C70 65 92 85 116 98 Z" fill="url(#carrot-leaves)"/>
+    <!-- Center Leaf -->
+    <path d="M128 92 C120 52 118 25 128 16 C138 25 136 52 128 92 Z" fill="url(#carrot-leaves)"/>
+    <!-- Right Leaf -->
+    <path d="M132 95 C146 65 171 45 196 42 C186 65 164 85 140 98 Z" fill="url(#carrot-leaves)"/>
+  </g>
+
+  <!-- Carrot Body -->
+  <path d="M92 100 C74 100 78 122 84 145 C94 182 116 220 125 226 C127 228 129 228 131 226 C140 220 162 182 172 145 C178 122 182 100 164 100 C144 103 112 103 92 100 Z" fill="url(#carrot-body)" stroke="#BF360C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Texture Ridges -->
+  <g stroke="#BF360C" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+    <path d="M96 118 Q108 122 118 118"/>
+    <path d="M142 128 Q152 132 160 128"/>
+    <path d="M98 142 Q108 146 116 142"/>
+    <path d="M138 155 Q146 159 154 155"/>
+    <path d="M106 172 Q114 176 122 172"/>
+    <path d="M130 188 Q138 191 144 188"/>
+    <path d="M116 205 Q122 208 128 205"/>
+  </g>
+
+  <!-- Highlights -->
+  <path d="M92 118 C88 132 92 155 98 175" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <circle cx="98" cy="110" r="4" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="106" cy="148" rx="7" ry="4.5" fill="#FF1744" opacity="0.4"/>
+  <ellipse cx="150" cy="148" rx="7" ry="4.5" fill="#FF1744" opacity="0.4"/>
+
+  <!-- Cute Face -->
+  <circle cx="116" cy="142" r="4.5" fill="#3E2723"/>
+  <circle cx="117.5" cy="140.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="140" cy="142" r="4.5" fill="#3E2723"/>
+  <circle cx="141.5" cy="140.5" r="1.5" fill="#FFFFFF"/>
+  <path d="M125 147 Q128 152 131 147" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="zoo-arch" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+    <linearGradient id="zoo-pillar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </linearGradient>
+    <linearGradient id="zoo-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="zoo-giraffe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FDD835"/>
+    </linearGradient>
+    <linearGradient id="zoo-gate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="98" ry="13" fill="#000" opacity="0.12"/>
+
+  <!-- Background foliage -->
+  <circle cx="44" cy="110" r="28" fill="url(#zoo-leaf)" opacity="0.9"/>
+  <circle cx="212" cy="110" r="28" fill="url(#zoo-leaf)" opacity="0.9"/>
+
+  <!-- Cute Giraffe peeking behind the top arch -->
+  <g>
+    <!-- Giraffe neck -->
+    <path d="M 152 75 L 160 38 Q 162 28 174 28 Q 186 28 186 42 L 182 75 Z" fill="url(#zoo-giraffe)" stroke="#E65100" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Giraffe horns / ossicones -->
+    <line x1="168" y1="28" x2="166" y2="18" stroke="#E65100" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="166" cy="17" r="3.5" fill="#BF360C"/>
+    <line x1="178" y1="28" x2="180" y2="18" stroke="#E65100" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="180" cy="17" r="3.5" fill="#BF360C"/>
+    <!-- Giraffe ears -->
+    <ellipse cx="158" cy="33" rx="5" ry="3" fill="#FFEE58" stroke="#E65100" stroke-width="2.5" transform="rotate(-30 158 33)"/>
+    <ellipse cx="190" cy="33" rx="5" ry="3" fill="#FFEE58" stroke="#E65100" stroke-width="2.5" transform="rotate(30 190 33)"/>
+    <!-- Giraffe head & muzzle -->
+    <ellipse cx="174" cy="38" rx="14" ry="12" fill="url(#zoo-giraffe)" stroke="#E65100" stroke-width="3"/>
+    <ellipse cx="174" cy="44" rx="9" ry="6" fill="#FFF9C4"/>
+    <!-- Nostrils & smile -->
+    <circle cx="171" cy="43" r="1.5" fill="#BF360C"/>
+    <circle cx="177" cy="43" r="1.5" fill="#BF360C"/>
+    <!-- Giraffe eyes -->
+    <circle cx="168" cy="34" r="2.5" fill="#212121"/>
+    <circle cx="179" cy="34" r="2.5" fill="#212121"/>
+    <!-- Spots -->
+    <ellipse cx="166" cy="56" rx="4" ry="3" fill="#E65100"/>
+    <ellipse cx="177" cy="62" rx="4" ry="3.5" fill="#E65100"/>
+  </g>
+
+  <!-- Left Gate Pillar -->
+  <rect x="36" y="96" width="36" height="124" rx="6" fill="url(#zoo-pillar)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="32" y="88" width="44" height="12" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="4"/>
+  <rect x="30" y="212" width="48" height="12" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="4"/>
+
+  <!-- Right Gate Pillar -->
+  <rect x="184" y="96" width="36" height="124" rx="6" fill="url(#zoo-pillar)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="180" y="88" width="44" height="12" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="4"/>
+  <rect x="178" y="212" width="48" height="12" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="4"/>
+
+  <!-- Stone brick details on pillars -->
+  <line x1="42" y1="126" x2="66" y2="126" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <line x1="42" y1="158" x2="66" y2="158" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <line x1="42" y1="190" x2="66" y2="190" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <line x1="190" y1="126" x2="214" y2="126" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <line x1="190" y1="158" x2="214" y2="158" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+  <line x1="190" y1="190" x2="214" y2="190" stroke="#FFA726" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Grand Zoo Arch Over Top -->
+  <path d="M 46 90 Q 128 35 210 90 L 210 108 Q 128 55 46 108 Z" fill="url(#zoo-arch)" stroke="#BF360C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Center Arch Badge: Cute Lion Face (Iconic Zoo Emblem) -->
+  <circle cx="128" cy="72" r="24" fill="#FF7043" stroke="#BF360C" stroke-width="4"/>
+  <!-- Lion mane bumps -->
+  <circle cx="128" cy="46" r="6" fill="#F4511E"/>
+  <circle cx="145" cy="52" r="6" fill="#F4511E"/>
+  <circle cx="152" cy="68" r="6" fill="#F4511E"/>
+  <circle cx="147" cy="85" r="6" fill="#F4511E"/>
+  <circle cx="109" cy="85" r="6" fill="#F4511E"/>
+  <circle cx="104" cy="68" r="6" fill="#F4511E"/>
+  <circle cx="111" cy="52" r="6" fill="#F4511E"/>
+  <!-- Lion face inner circle -->
+  <circle cx="128" cy="72" r="16" fill="#FFE082"/>
+  <!-- Lion eyes -->
+  <circle cx="122" cy="68" r="2.5" fill="#212121"/>
+  <circle cx="134" cy="68" r="2.5" fill="#212121"/>
+  <!-- Lion nose & mouth -->
+  <polygon points="126,73 130,73 128,76" fill="#BF360C"/>
+  <path d="M 124 78 Q 128 81 132 78" stroke="#BF360C" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Wooden Gate Doors (slanted / partly open to reveal path) -->
+  <!-- Left Gate -->
+  <path d="M 72 136 L 112 148 L 112 216 L 72 216 Z" fill="url(#zoo-gate)" stroke="#3E2723" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="72" y1="156" x2="112" y2="168" stroke="#D7CCC8" stroke-width="2.5"/>
+  <line x1="72" y1="196" x2="112" y2="204" stroke="#D7CCC8" stroke-width="2.5"/>
+  <!-- Right Gate -->
+  <path d="M 184 136 L 144 148 L 144 216 L 184 216 Z" fill="url(#zoo-gate)" stroke="#3E2723" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="184" y1="156" x2="144" y2="168" stroke="#D7CCC8" stroke-width="2.5"/>
+  <line x1="184" y1="196" x2="144" y2="204" stroke="#D7CCC8" stroke-width="2.5"/>
+
+  <!-- Tropical Vines / Plants at Base of Pillars -->
+  <ellipse cx="36" cy="216" rx="16" ry="10" fill="url(#zoo-leaf)" stroke="#1B5E20" stroke-width="3"/>
+  <ellipse cx="220" cy="216" rx="16" ry="10" fill="url(#zoo-leaf)" stroke="#1B5E20" stroke-width="3"/>
+</svg>

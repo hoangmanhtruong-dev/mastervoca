@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="shop-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E6"/>
+      <stop offset="100%" stop-color="#FFEAA7"/>
+    </linearGradient>
+    <linearGradient id="shop-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="shop-door" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="shop-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow under storefront -->
+  <ellipse cx="128" cy="226" rx="90" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Shop Front Wall -->
+  <rect x="44" y="96" width="168" height="122" rx="8" fill="url(#shop-wall)" stroke="#D35400" stroke-width="6"/>
+
+  <!-- Decorative Top Parapet / Cornice -->
+  <rect x="38" y="86" width="180" height="14" rx="4" fill="#E17055" stroke="#B71540" stroke-width="4"/>
+  <circle cx="128" cy="74" r="8" fill="#F1C40F" stroke="#B7950B" stroke-width="2.5"/>
+
+  <!-- Large Display Window (Left side) -->
+  <rect x="56" y="140" width="82" height="64" rx="6" fill="url(#shop-glass)" stroke="#00838F" stroke-width="5"/>
+  <!-- Window shine reflection lines -->
+  <line x1="64" y1="146" x2="74" y2="196" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <line x1="74" y1="146" x2="80" y2="176" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Cute items in window display: Pie / Cake & Cupcake -->
+  <!-- Cake on stand -->
+  <ellipse cx="96" cy="188" rx="16" ry="6" fill="#FFFFFF" stroke="#BDC3C7" stroke-width="2"/>
+  <rect x="84" y="170" width="24" height="16" rx="3" fill="#FAB1A0" stroke="#E17055" stroke-width="2"/>
+  <circle cx="96" cy="168" r="3.5" fill="#E74C3C"/>
+
+  <!-- Shop Entrance Door (Right side) -->
+  <rect x="150" y="136" width="48" height="82" rx="4" fill="url(#shop-door)" stroke="#085A9B" stroke-width="5"/>
+  <!-- Door window pane -->
+  <rect x="158" y="146" width="32" height="34" rx="3" fill="url(#shop-glass)" stroke="#085A9B" stroke-width="3"/>
+  <line x1="174" y1="146" x2="174" y2="180" stroke="#085A9B" stroke-width="2"/>
+  <!-- Door knob -->
+  <circle cx="158" cy="188" r="3.5" fill="#F1C40F" stroke="#B7950B" stroke-width="1.5"/>
+
+  <!-- Big Striped Awning / Canopy (Red and White Stripes with scalloped edge) -->
+  <!-- Canopy base polygon -->
+  <polygon points="34,136 46,98 210,98 222,136" fill="#FFFFFF" stroke="#B71540" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Red Awning Stripes -->
+  <polygon points="34,136 46,98 64,98 52,136" fill="url(#shop-red)"/>
+  <polygon points="70,136 82,98 100,98 88,136" fill="url(#shop-red)"/>
+  <polygon points="106,136 118,98 136,98 124,136" fill="url(#shop-red)"/>
+  <polygon points="142,136 154,98 172,98 160,136" fill="url(#shop-red)"/>
+  <polygon points="178,136 190,98 208,98 196,136" fill="url(#shop-red)"/>
+
+  <!-- Scalloped Awning Frill Edges (Round bottom tabs) -->
+  <path d="M 34 136 Q 43 146 52 136 Q 61 146 70 136 Q 79 146 88 136 Q 97 146 106 136 Q 115 146 124 136 Q 133 146 142 136 Q 151 146 160 136 Q 169 146 178 136 Q 187 146 196 136 Q 205 146 214 136 Q 218 142 222 136" fill="none" stroke="#B71540" stroke-width="4"/>
+
+  <!-- Potted Flower Plant outside near door -->
+  <polygon points="208,218 210,204 222,204 224,218" fill="#E67E22" stroke="#B9770E" stroke-width="2"/>
+  <circle cx="216" cy="198" r="6" fill="#FF7675"/>
+  <circle cx="216" cy="198" r="2.5" fill="#F1C40F"/>
+  <line x1="216" y1="204" x2="216" y2="198" stroke="#27AE60" stroke-width="2"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="comb-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BA68C8"/>
+      <stop offset="50%" stop-color="#AB47BC"/>
+      <stop offset="100%" stop-color="#7B1FA2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="86" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Comb angled diagonally for friendly presentation -->
+  <g transform="rotate(-15 128 128)">
+    <!-- Main Spine and Handle as a continuous sleek body -->
+    <!-- Handle (Left part) -->
+    <path d="M 28 116 C 28 102 46 96 66 98 L 108 102 L 222 102 C 232 102 238 110 238 120 L 238 134 C 238 142 230 148 222 148 L 108 148 L 64 142 C 44 140 28 134 28 116 Z" fill="url(#comb-body)" stroke="#4A148C" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Handle Hanging Hole -->
+    <circle cx="44" cy="120" r="6" fill="#FFFFFF" stroke="#4A148C" stroke-width="2.5"/>
+
+    <!-- Comb Teeth (Spanning from x=100 to x=228, extending downwards) -->
+    <!-- 15 evenly spaced teeth with rounded tips -->
+    <rect x="104" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="113" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="122" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="131" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="140" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="149" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="158" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="167" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="176" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="185" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="194" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="203" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="212" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+    <rect x="221" y="146" width="5" height="52" rx="2.5" fill="url(#comb-body)" stroke="#4A148C" stroke-width="2"/>
+
+    <!-- Spine Upper Highlight Curve -->
+    <path d="M 64 108 L 224 108" stroke="#E1BEE7" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 38 116 Q 52 110 68 112" stroke="#E1BEE7" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Clean Sparkle Stars -->
+  <polygon points="196,56 198,61 204,61 199,65 201,71 196,67 191,71 193,65 188,61 194,61" fill="#FFF59D"/>
+  <polygon points="62,182 64,186 68,186 65,189 66,194 62,191 58,194 59,189 56,186 60,186" fill="#FFF59D"/>
+</svg>

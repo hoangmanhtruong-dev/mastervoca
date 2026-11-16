@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="kangaroo-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DE8C43"/>
+      <stop offset="100%" stop-color="#B8621A"/>
+    </linearGradient>
+    <linearGradient id="kangaroo-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2DE"/>
+      <stop offset="100%" stop-color="#FCDDB3"/>
+    </linearGradient>
+    <linearGradient id="kangaroo-pink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCCD5"/>
+      <stop offset="100%" stop-color="#FFA4B4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="70" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Thick Balance Tail -->
+  <path d="M72 195 C45 200 25 212 18 224 C40 226 75 220 95 210 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Large Hind Feet -->
+  <ellipse cx="88" cy="220" rx="30" ry="11" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="4.5"/>
+  <ellipse cx="168" cy="220" rx="30" ry="11" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="4.5"/>
+
+  <!-- Strong Thighs / Body Base -->
+  <path d="M82 150 C82 125 174 125 174 150 C182 180 182 205 170 216 C150 222 106 222 86 216 C74 205 74 180 82 150 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Belly -->
+  <ellipse cx="128" cy="172" rx="36" ry="34" fill="url(#kangaroo-belly)"/>
+
+  <!-- Pouch with Baby Joey Peeking Out -->
+  <path d="M104 176 C104 198 152 198 152 176 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="4"/>
+
+  <!-- Baby Joey in Pouch -->
+  <g>
+    <!-- Joey Ears -->
+    <ellipse cx="120" cy="155" rx="4" ry="9" transform="rotate(-15 120 155)" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="2"/>
+    <ellipse cx="136" cy="155" rx="4" ry="9" transform="rotate(15 136 155)" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="2"/>
+    <!-- Joey Head -->
+    <ellipse cx="128" cy="166" rx="14" ry="12" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="3"/>
+    <!-- Joey Eyes -->
+    <circle cx="123" cy="165" r="2" fill="#2B2B2B"/>
+    <circle cx="133" cy="165" r="2" fill="#2B2B2B"/>
+    <!-- Joey Nose & Smile -->
+    <circle cx="128" cy="170" r="1.5" fill="#2B2B2B"/>
+    <circle cx="120" cy="170" r="2" fill="#FF8A8A" opacity="0.6"/>
+    <circle cx="136" cy="170" r="2" fill="#FF8A8A" opacity="0.6"/>
+  </g>
+
+  <!-- Pouch Front Rim -->
+  <path d="M104 176 Q128 184 152 176" stroke="#783A09" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- Front Short Arms/Paws -->
+  <path d="M100 148 C94 158 92 168 104 168 C110 168 112 160 110 150 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="3.5"/>
+  <path d="M156 148 C162 158 164 168 152 168 C146 168 144 160 146 150 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="3.5"/>
+
+  <!-- Long Upright Ears -->
+  <path d="M106 75 C94 40 82 15 100 12 C118 10 120 45 118 72 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M104 68 C96 42 88 22 99 20 C108 18 111 40 110 65 Z" fill="url(#kangaroo-pink)"/>
+
+  <path d="M150 75 C162 40 174 15 156 12 C138 10 136 45 138 72 Z" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M152 68 C160 42 168 22 157 20 C148 18 145 40 146 65 Z" fill="url(#kangaroo-pink)"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="95" rx="46" ry="38" fill="url(#kangaroo-body)" stroke="#783A09" stroke-width="5"/>
+
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="110" rx="24" ry="16" fill="url(#kangaroo-belly)"/>
+
+  <!-- Nose -->
+  <ellipse cx="128" cy="104" rx="5.5" ry="4" fill="#3D1C03"/>
+
+  <!-- Smile -->
+  <path d="M128 108 L128 113" stroke="#3D1C03" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M122 113 Q128 118 134 113" stroke="#3D1C03" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <circle cx="108" cy="90" r="7" fill="#2B2B2B"/>
+  <circle cx="110.5" cy="87.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="148" cy="90" r="7" fill="#2B2B2B"/>
+  <circle cx="150.5" cy="87.5" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <circle cx="94" cy="104" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="162" cy="104" r="7" fill="#FF8A8A" opacity="0.6"/>
+</svg>

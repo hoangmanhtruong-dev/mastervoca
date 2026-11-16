@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="whale-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4AA8FF"/>
+      <stop offset="100%" stop-color="#1B6FD1"/>
+    </linearGradient>
+    <linearGradient id="whale-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E1F0FF"/>
+    </linearGradient>
+    <linearGradient id="whale-spout" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B3E5FC"/>
+      <stop offset="100%" stop-color="#4FC3F7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="72" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Water Spout -->
+  <path d="M110 88 C105 50 78 40 70 48 C75 60 95 62 104 85" fill="none" stroke="url(#whale-spout)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M116 88 C116 42 120 28 126 30 C132 32 128 50 124 85" fill="none" stroke="url(#whale-spout)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M122 88 C128 50 152 40 160 48 C155 60 135 62 126 85" fill="none" stroke="url(#whale-spout)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="68" cy="42" r="4.5" fill="#81D4FA"/>
+  <circle cx="126" cy="22" r="5" fill="#81D4FA"/>
+  <circle cx="162" cy="42" r="4.5" fill="#81D4FA"/>
+
+  <!-- Tail Flukes (raised) -->
+  <path d="M42 152 C26 125 10 115 15 132 C20 148 40 155 46 160 C40 165 20 172 15 188 C10 205 26 195 42 168 Z" fill="url(#whale-body)" stroke="#0E488F" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Whale Main Body -->
+  <path d="M42 160 C42 125 78 88 135 88 C198 88 234 125 234 165 C234 205 180 220 120 220 C75 220 42 190 42 160 Z" fill="url(#whale-body)" stroke="#0E488F" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- White Underbelly with Grooves -->
+  <path d="M85 195 C115 178 185 178 222 170 C222 195 180 220 120 220 C96 220 86 210 85 195 Z" fill="url(#whale-belly)"/>
+  <!-- Belly Pleats/Grooves -->
+  <path d="M120 196 L120 219 M142 194 L142 217 M164 192 L164 213 M186 188 L186 207" stroke="#90CAF9" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Side Flipper -->
+  <path d="M124 168 C124 150 148 152 154 168 C158 185 138 195 125 188 Z" fill="url(#whale-body)" stroke="#0E488F" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Mouth -->
+  <path d="M182 162 Q200 172 216 160" stroke="#0E488F" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Eye -->
+  <circle cx="184" cy="138" r="8" fill="#2B2B2B"/>
+  <circle cx="186.5" cy="135.5" r="3" fill="#FFFFFF"/>
+
+  <!-- Cheek -->
+  <circle cx="174" cy="154" r="7.5" fill="#FF8A8A" opacity="0.6"/>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fast-car" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="50%" stop-color="#F44336"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+    <linearGradient id="fast-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="fast-wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#455A64"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <linearGradient id="fast-lightning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="140" cy="228" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Speed Motion Wind Lines on Left -->
+  <line x1="16" y1="95" x2="65" y2="95" stroke="#FFA726" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="28" y1="120" x2="72" y2="120" stroke="#FF7043" stroke-width="5" stroke-linecap="round"/>
+  <line x1="12" y1="145" x2="60" y2="145" stroke="#FFA726" stroke-width="4" stroke-linecap="round"/>
+  <line x1="24" y1="170" x2="68" y2="170" stroke="#FF7043" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="36" y1="195" x2="76" y2="195" stroke="#FFA726" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Exhaust Smoke Puffs behind car -->
+  <circle cx="58" cy="184" r="14" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="3"/>
+  <circle cx="44" cy="180" r="10" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="2.5"/>
+  <circle cx="34" cy="174" r="6" fill="#ECEFF1"/>
+
+  <!-- Rear Spoiler Wing -->
+  <polygon points="68,114 74,114 82,142 74,142" fill="#B71C1C" stroke="#7F0000" stroke-width="2.5"/>
+  <rect x="62" y="106" width="28" height="9" rx="4" fill="url(#fast-car)" stroke="#7F0000" stroke-width="3"/>
+
+  <!-- Main Race Car Chassis Body -->
+  <path d="M 72 152 
+           C 72 142 80 134 94 134 
+           L 112 134 
+           L 128 102 
+           C 134 90 146 88 168 90 
+           L 182 108 
+           L 214 140 
+           C 230 148 234 162 230 176 
+           C 226 186 216 188 206 188 
+           L 78 188 
+           C 72 188 72 170 72 152 Z" 
+        fill="url(#fast-car)" stroke="#7F0000" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cockpit Windshield (Glass) -->
+  <path d="M 132 106 
+           C 136 98 144 96 162 98 
+           L 174 114 
+           L 138 132 
+           L 126 132 Z" 
+        fill="url(#fast-glass)" stroke="#00838F" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 136 104 L 144 126" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Lightning Bolt Symbol on Door -->
+  <polygon points="152,140 136,156 146,156 138,172 158,154 148,154" fill="url(#fast-lightning)" stroke="#E65100" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Front Headlight -->
+  <path d="M 224 154 C 230 156 232 164 228 170 L 220 166 Z" fill="#FFF59D" stroke="#F57F17" stroke-width="2"/>
+  <!-- Headlight beam rays -->
+  <path d="M 234 156 L 246 152 M 236 164 L 250 164 M 234 172 L 246 176" stroke="#FFEE58" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Rear Wheel (Big & Chunky) -->
+  <circle cx="102" cy="188" r="26" fill="url(#fast-wheel)" stroke="#212121" stroke-width="5"/>
+  <circle cx="102" cy="188" r="14" fill="#B0BEC5" stroke="#37474F" stroke-width="3"/>
+  <circle cx="102" cy="188" r="5" fill="#212121"/>
+  <!-- Wheel spin blur line -->
+  <line x1="94" y1="188" x2="110" y2="188" stroke="#ECEFF1" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="102" y1="180" x2="102" y2="196" stroke="#ECEFF1" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Front Wheel (Big & Chunky) -->
+  <circle cx="192" cy="188" r="26" fill="url(#fast-wheel)" stroke="#212121" stroke-width="5"/>
+  <circle cx="192" cy="188" r="14" fill="#B0BEC5" stroke="#37474F" stroke-width="3"/>
+  <circle cx="192" cy="188" r="5" fill="#212121"/>
+  <!-- Wheel spin blur line -->
+  <line x1="184" y1="188" x2="200" y2="188" stroke="#ECEFF1" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="192" y1="180" x2="192" y2="196" stroke="#ECEFF1" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Upper Body Highlight line -->
+  <path d="M 122 138 L 194 146" stroke="#FFCDD2" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

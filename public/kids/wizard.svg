@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="wizard-wiz-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#F6C9A0"/>
+    </linearGradient>
+    <linearGradient id="wizard-wiz-robe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3F51B5"/>
+      <stop offset="60%" stop-color="#283593"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <linearGradient id="wizard-wiz-beard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </linearGradient>
+    <linearGradient id="wizard-wiz-staff" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <linearGradient id="wizard-wiz-orb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="50%" stop-color="#00B0FF"/>
+      <stop offset="100%" stop-color="#0091EA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="74" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Wizard Magic Staff (Held on Left) -->
+  <rect x="58" y="74" width="8" height="146" rx="4" fill="url(#wizard-wiz-staff)" stroke="#3E2723" stroke-width="2.5"/>
+  <!-- Glowing Crystal Orb atop Staff -->
+  <circle cx="62" cy="64" r="14" fill="url(#wizard-wiz-orb)" stroke="#0091EA" stroke-width="3"/>
+  <circle cx="62" cy="64" r="20" fill="#80D8FF" opacity="0.3"/>
+  <circle cx="58" cy="60" r="3.5" fill="#FFFFFF"/>
+
+  <!-- Sparkles around orb -->
+  <polygon points="44,48 46,53 51,53 47,56 49,61 44,58 39,61 41,56 37,53 42,53" fill="#FFF59D"/>
+  <polygon points="80,52 81,55 84,55 82,57 83,60 80,58 77,60 78,57 76,55 79,55" fill="#FFF59D"/>
+
+  <!-- Wizard Robe (Wide A-line flowing gown) -->
+  <path d="M 104 142 L 68 218 C 68 224 188 224 188 218 L 152 142 Z" fill="url(#wizard-wiz-robe)" stroke="#0D47A1" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Stars and Crescent Moon on Wizard Robe -->
+  <path d="M 152 178 C 158 178 164 182 166 188 C 160 188 152 184 150 178 Z" fill="#FFD54F"/>
+  <polygon points="106,182 108,187 113,187 109,190 111,195 106,192 101,195 103,190 99,187 104,187" fill="#FFD54F"/>
+  <polygon points="144,196 145,199 148,199 146,201 147,204 144,202 141,204 142,201 140,199 143,199" fill="#FFD54F"/>
+
+  <!-- Left Hand gripping staff -->
+  <circle cx="62" cy="154" r="8" fill="url(#wizard-wiz-skin)" stroke="#D7A17A" stroke-width="2.5"/>
+  <path d="M 98 140 L 64 154" stroke="#1A237E" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Right Hand waving wand/spell -->
+  <circle cx="178" cy="156" r="8" fill="url(#wizard-wiz-skin)" stroke="#D7A17A" stroke-width="2.5"/>
+  <path d="M 154 140 L 176 154" stroke="#1A237E" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Head (Em bé đầu tròn to) -->
+  <circle cx="128" cy="88" r="44" fill="url(#wizard-wiz-skin)" stroke="#D7A17A" stroke-width="5"/>
+
+  <!-- Long Wizard Beard (Flowing down onto chest) -->
+  <path d="M 98 96 C 94 136 112 174 128 178 C 144 174 162 136 158 96 C 146 106 138 108 128 108 C 118 108 110 106 98 96 Z" fill="url(#wizard-wiz-beard)" stroke="#90A4AE" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Mustache -->
+  <path d="M 112 98 C 120 106 126 106 128 102 C 130 106 136 106 144 98 C 136 94 128 98 128 98 C 128 98 120 94 112 98 Z" fill="url(#wizard-wiz-beard)" stroke="#90A4AE" stroke-width="2.5"/>
+
+  <!-- Eyes (Cheerfully smiling behind cheeks) -->
+  <circle cx="112" cy="84" r="7" fill="#212121"/>
+  <circle cx="114.5" cy="81.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="144" cy="84" r="7" fill="#212121"/>
+  <circle cx="146.5" cy="81.5" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="102" cy="90" r="7" fill="#FF8A8A" opacity="0.6"/>
+  <circle cx="154" cy="90" r="7" fill="#FF8A8A" opacity="0.6"/>
+
+  <!-- Wizard Pointed Hat -->
+  <!-- Wide Brim -->
+  <ellipse cx="128" cy="58" rx="64" ry="16" fill="url(#wizard-wiz-robe)" stroke="#0D47A1" stroke-width="5"/>
+  <!-- Tall Cone Body with curled crooked tip -->
+  <path d="M 88 56 C 104 28 136 18 162 18 C 172 18 178 26 172 32 C 164 36 156 34 150 42 L 168 56 Z" fill="url(#wizard-wiz-robe)" stroke="#0D47A1" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Hat Band -->
+  <path d="M 94 56 C 114 50 142 50 162 56" stroke="#FFD54F" stroke-width="7" stroke-linecap="round"/>
+  <!-- Star on Hat Peak -->
+  <polygon points="174,18 176,23 181,23 177,26 179,31 174,28 169,31 171,26 167,23 172,23" fill="#FFF59D"/>
+</svg>

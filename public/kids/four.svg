@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="four-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA502"/>
+      <stop offset="100%" stop-color="#FF7F50"/>
+    </linearGradient>
+    <linearGradient id="four-b1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B9FF"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <linearGradient id="four-b2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="four-b3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="four-b4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A29BFE"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="128" cy="232" rx="76" ry="10" fill="#000" opacity="0.12"/>
+  
+  <!-- Digit 4 -->
+  <path d="M 148 42 L 86 118 L 174 118 M 148 42 L 148 160" fill="none" stroke="#C0392B" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 42 L 86 118 L 174 118 M 148 42 L 148 160" fill="none" stroke="url(#four-g1)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="144" y1="54" x2="144" y2="148" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <line x1="134" y1="56" x2="98" y2="112" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- 4 Balls -->
+  <circle cx="64" cy="202" r="12" fill="url(#four-b1)" stroke="#0984E3" stroke-width="3"/>
+  <circle cx="60" cy="198" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="106" cy="202" r="12" fill="url(#four-b2)" stroke="#007965" stroke-width="3"/>
+  <circle cx="102" cy="198" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="150" cy="202" r="12" fill="url(#four-b3)" stroke="#B71540" stroke-width="3"/>
+  <circle cx="146" cy="198" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="192" cy="202" r="12" fill="url(#four-b4)" stroke="#4834D4" stroke-width="3"/>
+  <circle cx="188" cy="198" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

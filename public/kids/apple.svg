@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="apple-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D4D"/>
+      <stop offset="100%" stop-color="#C61313"/>
+    </linearGradient>
+    <linearGradient id="apple-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ADB38"/>
+      <stop offset="100%" stop-color="#469E15"/>
+    </linearGradient>
+    <linearGradient id="apple-stem" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D5524"/>
+      <stop offset="100%" stop-color="#5C3310"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="65" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Stem -->
+  <path d="M128 85 C128 55 142 35 152 28 C148 38 140 55 135 85 Z" fill="url(#apple-stem)" stroke="#42210B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Green Leaf -->
+  <path d="M132 58 C160 40 185 50 190 62 C178 78 152 78 132 58 Z" fill="url(#apple-leaf)" stroke="#23520A" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Leaf Vein -->
+  <path d="M134 60 Q160 62 186 63" stroke="#23520A" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Apple Body (Plump two-lobed silhouette) -->
+  <path d="M128 88 C110 70 60 68 45 105 C30 145 42 195 95 218 C115 226 124 222 128 220 C132 222 141 226 161 218 C214 195 226 145 211 105 C196 68 146 70 128 88 Z" fill="url(#apple-body)" stroke="#8A0C0C" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Glossy Highlights -->
+  <path d="M68 105 C60 125 62 155 72 172 C66 160 66 130 76 112 C82 102 92 95 100 92 C90 92 75 96 68 105 Z" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="86" cy="98" r="4.5" fill="#FFFFFF" opacity="0.6"/>
+</svg>

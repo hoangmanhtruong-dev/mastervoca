@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="scarf-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+    <linearGradient id="scarf-white" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="scarf-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#55EFC4"/>
+      <stop offset="100%" stop-color="#00B894"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under tassels -->
+  <ellipse cx="128" cy="228" rx="58" ry="8" fill="#000" opacity="0.12"/>
+
+  <!-- Right Hanging Tail (Longer) -->
+  <path d="M 124 116 L 164 122 L 158 206 L 120 206 Z" fill="url(#scarf-red)" stroke="#961B28" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Stripes on Right Tail -->
+  <path d="M 123 140 L 163 144 L 161 160 L 122 156 Z" fill="url(#scarf-white)"/>
+  <path d="M 121 176 L 160 178 L 159 194 L 120 192 Z" fill="url(#scarf-green)"/>
+  <!-- Tassels on Right Tail -->
+  <line x1="126" y1="206" x2="126" y2="222" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+  <line x1="136" y1="206" x2="136" y2="222" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+  <line x1="146" y1="206" x2="146" y2="222" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+  <line x1="154" y1="206" x2="154" y2="222" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left Hanging Tail (Shorter) -->
+  <path d="M 88 116 L 128 120 L 122 186 L 82 186 Z" fill="url(#scarf-red)" stroke="#961B28" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Stripes on Left Tail -->
+  <path d="M 86 136 L 126 138 L 125 152 L 85 150 Z" fill="url(#scarf-green)"/>
+  <path d="M 83 166 L 123 168 L 122 180 L 82 178 Z" fill="url(#scarf-white)"/>
+  <!-- Tassels on Left Tail -->
+  <line x1="88" y1="186" x2="88" y2="202" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+  <line x1="98" y1="186" x2="98" y2="202" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+  <line x1="108" y1="186" x2="108" y2="202" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+  <line x1="118" y1="186" x2="118" y2="202" stroke="#D63031" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Main Neck Loop (Wrapped around neck) -->
+  <path d="
+    M 56 100 
+    C 46 64, 82 42, 128 42 
+    C 174 42, 210 64, 200 100 
+    C 192 124, 168 136, 128 136 
+    C 88 136, 64 124, 56 100 
+    Z" 
+    fill="url(#scarf-red)" stroke="#961B28" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Wrapped loop stripes -->
+  <path d="M 72 66 C 80 58, 92 54, 98 52 L 96 118 C 90 116, 78 112, 72 104 Z" fill="url(#scarf-white)"/>
+  <path d="M 120 44 C 124 43, 132 43, 136 44 L 138 126 C 132 127, 124 127, 120 126 Z" fill="url(#scarf-green)"/>
+  <path d="M 158 52 C 164 54, 176 58, 184 66 L 184 104 C 178 112, 166 116, 160 118 Z" fill="url(#scarf-white)"/>
+
+  <!-- Center Knot Overlap -->
+  <ellipse cx="126" cy="118" rx="22" ry="16" fill="url(#scarf-red)" stroke="#961B28" stroke-width="6"/>
+  <path d="M 112 118 C 120 124, 132 124, 140 118" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+</svg>

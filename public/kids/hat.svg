@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hat-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA7"/>
+      <stop offset="50%" stop-color="#FECA57"/>
+      <stop offset="100%" stop-color="#FF9F43"/>
+    </linearGradient>
+    <linearGradient id="hat-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7675"/>
+      <stop offset="100%" stop-color="#D63031"/>
+    </linearGradient>
+  </defs>
+  <!-- Shadow under brim -->
+  <ellipse cx="128" cy="226" rx="84" ry="10" fill="#000" opacity="0.12"/>
+
+  <!-- Wide Hat Brim (Lower Part) -->
+  <path d="
+    M 28 174 
+    C 28 140, 68 134, 128 134 
+    C 188 134, 228 140, 228 174 
+    C 228 208, 188 214, 128 214 
+    C 68 214, 28 208, 28 174 
+    Z" 
+    fill="url(#hat-main)" stroke="#D35400" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Hat Crown (Top Dome) -->
+  <path d="
+    M 70 148 
+    C 66 84, 86 52, 128 52 
+    C 170 52, 190 84, 186 148 
+    C 166 156, 90 156, 70 148 
+    Z" 
+    fill="url(#hat-main)" stroke="#D35400" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Ribbon Band around the base of the crown -->
+  <path d="
+    M 69 138 
+    C 86 146, 170 146, 187 138 
+    L 186 154 
+    C 168 162, 88 162, 70 154 
+    Z" 
+    fill="url(#hat-ribbon)" stroke="#B71540" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Cute Daisy Flower on Ribbon -->
+  <circle cx="94" cy="144" r="6" fill="#FFFFFF" stroke="#D35400" stroke-width="2"/>
+  <circle cx="86" cy="138" r="6" fill="#FFFFFF" stroke="#D35400" stroke-width="2"/>
+  <circle cx="84" cy="148" r="6" fill="#FFFFFF" stroke="#D35400" stroke-width="2"/>
+  <circle cx="90" cy="156" r="6" fill="#FFFFFF" stroke="#D35400" stroke-width="2"/>
+  <circle cx="100" cy="152" r="6" fill="#FFFFFF" stroke="#D35400" stroke-width="2"/>
+  <circle cx="91" cy="146" r="5" fill="#FFEAA7" stroke="#D35400" stroke-width="2"/>
+
+  <!-- Highlights on Crown and Brim -->
+  <path d="M 98 76 C 114 66, 142 66, 158 76" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 52 180 C 80 196, 176 196, 204 180" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.4"/>
+</svg>

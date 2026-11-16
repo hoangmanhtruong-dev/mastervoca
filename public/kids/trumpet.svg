@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="trumpet-tpt-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="35%" stop-color="#FFD54F"/>
+      <stop offset="80%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="trumpet-tpt-bell-inner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB300"/>
+      <stop offset="60%" stop-color="#E65100"/>
+      <stop offset="100%" stop-color="#BF360C"/>
+    </linearGradient>
+    <linearGradient id="trumpet-tpt-silver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+    <linearGradient id="trumpet-tpt-note" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AB47BC"/>
+      <stop offset="100%" stop-color="#6A1B9A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="86" ry="12" fill="#000" opacity="0.12"/>
+
+  <!-- Trumpet Group slightly tilted ~15 degrees -->
+  <g transform="rotate(-15 128 128)">
+    <!-- Mouthpiece (Left) -->
+    <path d="M 28 124 L 40 130 L 40 138 L 28 144 Z" fill="url(#trumpet-tpt-silver)" stroke="#455A64" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="24" y="123" width="5" height="22" rx="2.5" fill="url(#trumpet-tpt-silver)" stroke="#455A64" stroke-width="2"/>
+
+    <!-- Leadpipe & Main Tuning Slide (Outer brass tube loop) -->
+    <path d="M 40 134 L 140 134 C 158 134 168 158 140 158 L 86 158 C 70 158 70 144 86 144 L 140 144" fill="none" stroke="url(#trumpet-tpt-gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 40 134 L 140 134 C 158 134 168 158 140 158 L 86 158 C 70 158 70 144 86 144 L 140 144" fill="none" stroke="#E65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 3 Valve Casings (Vertical cylinders) -->
+    <!-- Valve 1 -->
+    <rect x="96" y="112" width="12" height="42" rx="3" fill="url(#trumpet-tpt-gold)" stroke="#E65100" stroke-width="3"/>
+    <line x1="102" y1="112" x2="102" y2="100" stroke="#CFD8DC" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="102" cy="99" rx="6" ry="3.5" fill="#FFFFFF" stroke="#455A64" stroke-width="1.5"/>
+
+    <!-- Valve 2 -->
+    <rect x="114" y="112" width="12" height="42" rx="3" fill="url(#trumpet-tpt-gold)" stroke="#E65100" stroke-width="3"/>
+    <line x1="120" y1="112" x2="120" y2="96" stroke="#CFD8DC" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="120" cy="95" rx="6" ry="3.5" fill="#FFFFFF" stroke="#455A64" stroke-width="1.5"/>
+
+    <!-- Valve 3 -->
+    <rect x="132" y="112" width="12" height="42" rx="3" fill="url(#trumpet-tpt-gold)" stroke="#E65100" stroke-width="3"/>
+    <line x1="138" y1="112" x2="138" y2="100" stroke="#CFD8DC" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="138" cy="99" rx="6" ry="3.5" fill="#FFFFFF" stroke="#455A64" stroke-width="1.5"/>
+
+    <!-- Upper Bell Pipe branching out to flared bell -->
+    <path d="M 144 134 L 174 134 C 188 134 204 122 222 108 L 222 160 C 204 146 188 134 174 134 Z" fill="url(#trumpet-tpt-gold)" stroke="#E65100" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Flared Bell Flare Opening (Wide vertical ellipse) -->
+    <ellipse cx="222" cy="134" rx="10" ry="28" fill="url(#trumpet-tpt-bell-inner)" stroke="#BF360C" stroke-width="4"/>
+    <ellipse cx="224" cy="134" rx="5" ry="18" fill="#4E342E"/>
+
+    <!-- Golden Highlight Reflections -->
+    <path d="M 44 132 L 140 132" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 180 132 C 192 130 206 122 216 114" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sound Waves & Musical Notes coming from Trumpet Bell -->
+  <!-- Sound Wave Arcs -->
+  <path d="M 204 76 C 218 86 226 102 226 116" fill="none" stroke="#FFB300" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 218 64 C 236 78 244 98 244 118" fill="none" stroke="#FFB300" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Musical Note 1 (Eighth note) -->
+  <g transform="translate(196, 26)">
+    <circle cx="8" cy="20" r="6" fill="url(#trumpet-tpt-note)"/>
+    <rect x="11" y="4" width="3" height="16" fill="#6A1B9A"/>
+    <path d="M 14 4 C 20 4 22 10 24 14" fill="none" stroke="#6A1B9A" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Musical Note 2 (Double eighth notes) -->
+  <g transform="translate(132, 28)">
+    <circle cx="6" cy="18" r="5" fill="#00BCD4"/>
+    <circle cx="20" cy="15" r="5" fill="#00BCD4"/>
+    <rect x="9" y="4" width="2.5" height="14" fill="#00838F"/>
+    <rect x="23" y="1" width="2.5" height="14" fill="#00838F"/>
+    <polygon points="9,4 25,1 25,5 9,8" fill="#00838F"/>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <polygon points="96,52 98,57 103,57 99,60 101,65 96,62 91,65 93,60 89,57 94,57" fill="#FFF59D"/>
+</svg>
