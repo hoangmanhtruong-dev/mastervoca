@@ -5248,6 +5248,7 @@ dependencies = [
  "tauri-plugin-global-shortcut",
  "tauri-plugin-log",
  "tauri-plugin-notification",
+ "windows",
 ]
 
 [[package]]

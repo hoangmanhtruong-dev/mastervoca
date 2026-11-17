@@ -16,6 +16,7 @@ import { applyAccent, applyScene } from '@/lib/accent';
 import { shopItem } from '@/config/shop';
 import { soundService } from '@/services/soundService';
 import { useKeySound } from '@/hooks/useKeySound';
+import { registerStoreProvider } from '@/services/storeService';
 import { MiniWidget } from '@/components/MiniWidget';
 import { clipboardQuery } from '@/lib/miniQuiz';
 import { isDesktop, readClipboardOnce, registerHotkey, showMainWindow } from '@/services/desktopService';
@@ -157,6 +158,12 @@ export default function Home() {
   useEffect(() => applyAccent(stats.equipped?.accent), [stats.equipped?.accent]);
   useEffect(() => applyScene(stats.equipped?.scene), [stats.equipped?.scene]);
   useKeySound(stats.keySound);
+  // Mua hàng Microsoft Store (chỉ app Windows đã điền Store ID): gắn nhà cung cấp rồi khôi phục giao dịch đã mua một lần lúc mở app
+  useEffect(() => {
+    void registerStoreProvider((p) => EntitlementService.registerPurchaseProvider(p)).then((ok) => {
+      if (ok) void EntitlementService.restorePurchases();
+    });
+  }, []);
   // Nhạc nền đã trang bị (mưa nhẹ / lofi): chỉ phát khi bật âm thanh; trình duyệt cần một lần bấm trước khi phát được
   useEffect(() => {
     const kind = shopItem(stats.equipped?.music)?.music;
