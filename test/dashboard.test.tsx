@@ -140,7 +140,7 @@ describe('Dashboard (lưới widget)', () => {
 
   it('có đủ 13 widget theo bố cục: 1 chính, 4 chỉ số, 2 cỡ 2×1, nhiệm vụ, chơi nhanh, 4 cấp độ', () => {
     wrap(<Dashboard {...props(emptyStats())} />);
-    for (const id of ['w-continue', 'w-streak', 'w-today', 'w-accuracy', 'w-learned', 'w-hard', 'w-week', 'w-quests', 'w-quick']) expect(screen.getByTestId(id)).toBeTruthy();
+    for (const id of ['w-continue', 'w-streak', 'w-today', 'w-accuracy', 'w-learned', 'w-memory', 'w-hard', 'w-week', 'w-quests', 'w-quick']) expect(screen.getByTestId(id)).toBeTruthy();
     expect(screen.getAllByTestId('w-band')).toHaveLength(4);
     expect(screen.getByTestId('w-continue').className).toContain('c2');
     expect(screen.getByTestId('w-continue').className).toContain('r2');
@@ -158,6 +158,38 @@ describe('Dashboard (lưới widget)', () => {
     u2.unmount();
     wrap(<Dashboard {...props(emptyStats({ daily: daily(20, true) }))} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Mục tiêu hôm nay đã xong. Giỏi lắm!');
+  });
+
+  it('widget Trí nhớ: số từ đang thực sự nhớ, số từ sắp quên, nút Ôn 3 phút gọi đúng hành động', () => {
+    const srs = {
+      a: { box: 3, due: '2026-03-17', wrong: 0, seen: 3, last: TODAY }, // vừa ôn: nhớ
+      b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' }, // t = 3 ngày: sắp quên
+      c: { box: 1, due: '2026-01-02', wrong: 1, seen: 2, last: '2026-01-01' }, // đã quên
+    };
+    const onRescue = vi.fn();
+    const a = props(emptyStats({ srs }), { onRescue });
+    wrap(<Dashboard {...a} />);
+    const mem = w('w-memory');
+    expect(mem.getByText('Bạn đang thực sự nhớ')).toBeTruthy();
+    expect(screen.getByTestId('memory-sub').textContent).toBe('Đã học 3 từ · 2 từ sắp quên');
+    const btn = screen.getByTestId('rescue') as HTMLButtonElement;
+    expect(btn.textContent).toContain('2 từ');
+    fireEvent.click(btn);
+    expect(onRescue).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('memory-forecast').textContent).toBe('Miễn phí: 1 lượt ôn mỗi ngày');
+  });
+
+  it('widget Trí nhớ: chưa học từ nào thì nút Ôn bị tắt; hết lượt miễn phí thì báo; Pro thấy dự báo nghỉ 7 ngày', () => {
+    const r = wrap(<Dashboard {...props(emptyStats())} />);
+    expect((screen.getByTestId('rescue') as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByTestId('memory-sub').textContent).toBe('Học vài từ để bắt đầu theo dõi độ nhớ.');
+    r.unmount();
+    const srs = { b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' } };
+    const used = wrap(<Dashboard {...props(emptyStats({ srs, rescue: { date: TODAY, n: 1 } }), { onRescue: vi.fn() })} />);
+    expect(screen.getByTestId('memory-forecast').textContent).toBe('Hôm nay bạn đã dùng lượt ôn miễn phí');
+    used.unmount();
+    wrap(<Dashboard {...props(emptyStats({ srs, rescue: { date: TODAY, n: 1 } }), { onRescue: vi.fn(), isPro: true })} />);
+    expect(screen.getByTestId('memory-forecast').textContent).toContain('Nếu nghỉ 7 ngày');
   });
 
   it('"Từ đã thuộc" tính từ một nguồn: chỉ từ của chủ đề hệ thống, bỏ qua chủ đề tự nạp', () => {

@@ -50,3 +50,6 @@ tools/license-private.jwk
 
 # Bản chụp + báo cáo của tools/agy-run.ps1
 .agy-runs/
+
+# dữ liệu nguồn tải về (giai đoạn A, không commit)
+/data-raw/

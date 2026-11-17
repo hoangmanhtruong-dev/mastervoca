@@ -66,3 +66,11 @@ App chạy **local-first**: không cấu hình backend hoặc không đăng nh�
 - Edge Function `activate-license`: kích hoạt khoá trường/trung tâm có giới hạn số máy (cần máy chủ để đếm thiết bị).
   Khoá cá nhân vẫn kích hoạt offline qua chữ ký số (xem `docs/MONETIZATION.md`).
 - Kiểm thử RLS với người dùng đăng nhập thật (pgTAP hoặc script có tài khoản thử). Hiện `tools/supabase-smoke.mjs` chỉ kiểm tra phía khách.
+
+## Giải đấu tuần (migration `20261117000000_leagues.sql`)
+
+- **Không cần thao tác mỗi tuần.** Tuần chạy thứ Hai 00:00 → Chủ nhật 23:59 giờ Việt Nam. Người kiếm XP đầu tiên của tuần được tự xếp vào nhóm ~30 người cùng hạng; sang tuần mới, lần đầu có người gọi RPC thì kết quả nhóm của họ được chốt (lười, một lần, không cần cron).
+- Luật: top `min(7, ceil(size/4))` lên hạng; 5 người cuối xuống hạng nếu nhóm ≥ 15 người; Đồng không xuống, Kim cương không lên.
+- Chống gian lận: mỗi lần gửi ≤ 500 XP, mỗi ngày ≤ 3.000 XP, cách nhau ≥ 2 giây; client không truy cập thẳng bảng (không có policy), chỉ qua `add_league_xp` / `get_my_league`.
+- Cách áp dụng: SQL Editor → dán và Run file migration. Kiểm tra: dán và Run `supabase/tests/leagues_test.sql` (40 người dùng giả, tự rollback, đọc dòng `KẾT QUẢ: x/y ĐẠT`).
+- Chỉ hồ sơ người lớn của chủ máy đã đăng nhập tham gia; hồ sơ của trẻ không.

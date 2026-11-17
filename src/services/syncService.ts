@@ -1,6 +1,7 @@
 import { DayHistory, SrsEntry, Topic, UserStats } from '@/types/vocab';
 import { StorageService } from '@/services/storageService';
 import { isDailyGoal, isSpeechRate } from '@/lib/prefs';
+import { sanitizeGoal } from '@/lib/roadmap';
 
 /**
  * Đồng bộ local-first: kéo thay đổi từ máy chủ, gộp vào dữ liệu cục bộ, rồi đẩy thay đổi cục bộ lên.
@@ -122,6 +123,7 @@ export function buildStatsRow(stats: UserStats): StatsRow {
       ...(stats.speechRate !== undefined ? { speechRate: stats.speechRate } : {}),
       ...(stats.autoSpeak !== undefined ? { autoSpeak: stats.autoSpeak } : {}),
       ...(stats.reduceMotion !== undefined ? { reduceMotion: stats.reduceMotion } : {}),
+      ...(stats.goal ? { goal: stats.goal } : {}),
     },
     updated_at: toIso(stats.updatedAt ?? Date.now()),
   };
@@ -179,6 +181,8 @@ export function mergePulled(local: UserStats, localTopics: Topic[], pulled: Pull
       if (typeof st.speechRate === 'number' && isSpeechRate(st.speechRate)) stats.speechRate = st.speechRate;
       if (typeof st.autoSpeak === 'boolean') stats.autoSpeak = st.autoSpeak;
       if (typeof st.reduceMotion === 'boolean') stats.reduceMotion = st.reduceMotion;
+      const goal = sanitizeGoal((s.settings as { goal?: unknown }).goal);
+      if (goal) stats.goal = goal;
       stats.updatedAt = toMs(s.updated_at);
     }
   }

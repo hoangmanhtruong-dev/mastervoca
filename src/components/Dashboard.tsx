@@ -12,9 +12,17 @@ import { ACCURACY_TARGET } from '@/lib/dashboardStats';
 import { formatInt } from '@/lib/format';
 import { buildDashboardModel, dashboardHeadline } from '@/lib/dashboardModel';
 import { BAND_COLOR, BAND_LABEL } from '@/config/bandColors';
-import { FREE_DAILY_WORDS } from '@/config/pricing';
+import { FREE_DAILY_WORDS, FREE_RESCUE_PER_DAY, SHIELD_COST_XP } from '@/config/pricing';
+import { TIER_NAMES, type LeagueData, zoneOf } from '@/services/leagueService';
+import { TierBadge } from '@/components/LeagueModal';
+import { Mascot } from '@/components/Mascot';
+import { fadingWordIds, forecastRemembered, memorySnapshot, rescueMinutes } from '@/lib/memory';
+import { buildRoadmap, todayPlan } from '@/lib/roadmap';
+import { EntitlementService } from '@/services/entitlementService';
+import { shopItem } from '@/config/shop';
+import { TodayPlanCard } from '@/components/roadmap/TodayPlanCard';
 import { Bar, CountUp, Ring, Widget, WidgetLabel } from '@/components/widgets/primitives';
-import { ArrowRight, Check, Flame, Lock, Play, Plus, Volume2 } from 'lucide-react';
+import { ArrowRight, Brain, Check, Flame, Lock, Play, Plus, Share2, Shield, Trophy, Volume2 } from 'lucide-react';
 
 export interface DashboardProps {
   stats: UserStats;
@@ -27,6 +35,16 @@ export interface DashboardProps {
   onStatsUpdate: (stats: UserStats) => void;
   onStudySuggestion: () => void;
   onReview: () => void;
+  /** Bắt đầu phiên "Ôn 3 phút" (các từ sắp quên) */
+  onRescue?: () => void;
+  /** Mở báo cáo trí nhớ tuần (Pro; Free sẽ thấy hộp nâng cấp) */
+  onOpenReport?: () => void;
+  /** Mở hộp đặt / đổi mục tiêu học */
+  onSetGoal?: () => void;
+  /** Mở lộ trình theo tuần */
+  onOpenRoadmap?: () => void;
+  /** Học chủ đề nên học tiếp của lộ trình */
+  onStudyTopic?: (topic: Topic) => void;
   onPlayGameOfDay: () => void;
   onOpenNotebook: () => void;
   onOpenStats: () => void;
@@ -39,6 +57,22 @@ export interface DashboardProps {
   onOpenGames: () => void;
   onUpgrade: () => void;
   onOpenLeaderboard?: () => void;
+  /** Tên hồ sơ đang học (hiện trong lời chào) */
+  profileName?: string;
+  /** Giải đấu tuần: 'off' (không có máy chủ / hồ sơ trẻ), 'signin' (chưa đăng nhập), 'ready' */
+  leagueMode?: 'off' | 'signin' | 'ready';
+  league?: LeagueData | null;
+  onOpenLeague?: () => void;
+  onSignIn?: () => void;
+  /** Mua khiên giữ chuỗi bằng XP */
+  onBuyShield?: () => void;
+  /** Mở cửa hàng vật phẩm trang trí */
+  onOpenShop?: () => void;
+  /** Mở thẻ khoe thành tích (không có cho hồ sơ Bé học) */
+  onShare?: () => void;
+  /** Chưa có hồ sơ nào: mời tạo hồ sơ (chọn tên, độ tuổi) */
+  showWelcome?: boolean;
+  onOpenProfiles?: () => void;
 }
 
 /** Game không gắn với chủ đề: bấm là chơi ngay. Màu đặc, icon trắng (trừ vàng dùng icon tối) */
@@ -58,10 +92,20 @@ const ghostPill = 'inline-flex h-11 items-center justify-center gap-1.5 rounded-
 
 /** Tổng quan: lưới widget bento 4 cột, mỗi widget một con số hoặc một tiêu đề lớn */
 export const Dashboard: React.FC<DashboardProps> = (props) => {
-  const { stats, topics, isPro, remaining, dueCount, suggestion, gameOfDay, onStatsUpdate, onStudySuggestion, onReview, onPlayGameOfDay, onOpenNotebook, onOpenCustomVocab, onOpenGame, onOpenBand, onBrowseLevels, onOpenGames, onUpgrade, onOpenLeaderboard } = props;
+  const { stats, topics, isPro, remaining, dueCount, suggestion, gameOfDay, onStatsUpdate, onStudySuggestion, onReview, onRescue, onOpenReport, onSetGoal, onOpenRoadmap, onStudyTopic, onPlayGameOfDay, onOpenNotebook, onOpenCustomVocab, onOpenGame, onOpenBand, onBrowseLevels, onOpenGames, onUpgrade, onOpenLeaderboard, profileName, showWelcome, onOpenProfiles, leagueMode = 'off', league, onOpenLeague, onSignIn, onBuyShield, onShare, onOpenShop } = props;
   const { t, locale, meaning } = useLocale();
   const m = buildDashboardModel(stats, topics, dueCount);
   const [hardIdx, setHardIdx] = useState(0);
+
+  // Trí nhớ: số từ thực sự còn nhớ (giảm dần theo thời gian), từ sắp quên cần cứu
+  const mem = memorySnapshot(stats.srs, m.today);
+  const rescueCount = fadingWordIds(stats.srs, m.today).length;
+  const rescueLeft = isPro ? Infinity : Math.max(0, FREE_RESCUE_PER_DAY - StorageService.getRescueToday(stats));
+  const forecast7 = forecastRemembered(stats.srs, m.today, 7);
+
+  // Lộ trình theo mục tiêu: tính lại từ tiến độ thật mỗi lần mở
+  const plan = stats.goal ? buildRoadmap(topics, stats.goal, stats.completedWordIds, m.today, EntitlementService.getLockedTopicIds(topics, isPro)) : undefined;
+  const todayItems = todayPlan({ rescueCount, daily: plan?.daily ?? 0, killsToday: m.kills, keysToday: stats.history?.[m.today]?.keys ?? 0 });
 
   const head = dashboardHeadline(m, dueCount);
   const dateLabel = new Date(`${m.today}T12:00:00`).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -109,14 +153,28 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
     return { title: t('Đạt độ chính xác {n}% hôm nay', { n: ACCURACY_TARGET }), status: q.value === null ? t('Cần thêm lượt chơi') : `${q.value}%` };
   };
   const allDone = m.quests.every((q) => q.done);
+  const titleItem = shopItem(stats.equipped?.title);
   const dayNum = (ymd: string) => ymd.slice(8);
 
   return (
     <div>
       <div className="mb-7 mt-2">
-        <p className="widget-label">{dateLabel}</p>
+        <p className="widget-label">{profileName ? `${t('Chào {name}', { name: profileName })}${titleItem ? ` · ${titleItem.emoji} ${t(titleItem.nameKey)}` : ''} · ${dateLabel}` : dateLabel}</p>
         <h1 className="mt-2 max-w-4xl text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[48px]">{t(head.key, head.vars)}</h1>
       </div>
+
+      {showWelcome && onOpenProfiles && (
+        <div data-testid="welcome-card" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[26px] bg-surface p-5">
+          <div className="min-w-0">
+            <p className="text-[16px] font-extrabold tracking-[-0.01em]">{t('Tạo hồ sơ học tập')}</p>
+            <p className="mt-0.5 text-[13px] font-medium text-muted">{t('Cho mình biết tên và độ tuổi để chọn đúng cách học. Bố mẹ và con có thể dùng chung một máy.')}</p>
+          </div>
+          <button type="button" data-testid="welcome-start" onClick={onOpenProfiles} className={`${ghostPill} h-12 bg-[var(--pill-on-bg)] px-6 text-[15px] font-bold text-[var(--pill-on-fg)]`}>
+            {t('Bắt đầu')}
+            <ArrowRight aria-hidden className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       <div className="bento">
         {/* Tiếp tục học (2×2, xanh chủ đạo) */}
@@ -161,7 +219,15 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
         <Widget tone="yellow" i={1} label={t('Chuỗi ngày')} testId="w-streak">
           <div className="flex items-center justify-between">
             <WidgetLabel>{t('Chuỗi ngày')}</WidgetLabel>
-            <Flame aria-hidden className="flame h-6 w-6 fill-[#FF9F0A] text-[#FF9F0A]" />
+            <span className="flex items-center gap-1">
+              {onShare && (
+                <button type="button" data-testid="share-open" onClick={onShare} aria-label={t('Chia sẻ thành tích')} title={t('Chia sẻ thành tích')} className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1C1400]/10 transition hover:bg-[#1C1400]/20 active:scale-95">
+                  <Share2 aria-hidden className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <Mascot mood={m.claimed ? 'cheer' : m.todayWords > 0 ? 'happy' : 'sleep'} size={40} />
+              <Flame aria-hidden className="flame h-6 w-6 fill-[#FF9F0A] text-[#FF9F0A]" />
+            </span>
           </div>
           <div className="mt-4 flex items-end gap-2">
             <CountUp value={m.streak} className="widget-num text-[64px]" />
@@ -181,6 +247,33 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               </li>
             ))}
           </ul>
+          <div data-testid="shield-row" className="mt-4 flex items-center justify-between gap-2 text-[12px] font-semibold">
+            <span className="inline-flex items-center gap-1.5" title={t('Khiên tự giữ chuỗi khi bạn lỡ một ngày')}>
+              <Shield aria-hidden className="h-4 w-4" />
+              {t('Khiên {n}/{max}', { n: stats.shields ?? 0, max: StorageService.maxShields(isPro) })}
+            </span>
+            {onBuyShield && (
+              <button
+                type="button"
+                data-testid="buy-shield"
+                onClick={onBuyShield}
+                disabled={(stats.shields ?? 0) >= StorageService.maxShields(isPro) || StorageService.spendable(stats) < SHIELD_COST_XP}
+                className="rounded-full bg-[#1C1400]/10 px-2.5 py-1 text-[11px] font-bold transition hover:bg-[#1C1400]/20 disabled:opacity-40"
+              >
+                {t('Mua ({n} XP)', { n: SHIELD_COST_XP })}
+              </button>
+            )}
+          </div>
+          {onOpenShop && (
+            <button type="button" data-testid="shop-open" onClick={onOpenShop} className="mt-3 w-full rounded-full bg-[#1C1400]/10 px-3 py-2 text-[12px] font-bold transition hover:bg-[#1C1400]/20 active:scale-[0.98]">
+              {t('Cửa hàng')} · {t('{n} XP', { n: StorageService.spendable(stats) })}
+            </button>
+          )}
+          {stats.shieldUsed?.date === m.today && (
+            <p data-testid="shield-used" className="mt-2 text-[11px] font-bold">
+              {t('Khiên đã giữ chuỗi giúp bạn hôm nay')}
+            </p>
+          )}
         </Widget>
 
         {/* Hôm nay (1×1) */}
@@ -227,6 +320,120 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
           </div>
           <p className="mt-2.5 text-[12px] font-medium text-muted">{t('Đang ôn: {n} từ', { n: m.mastery.learning })}</p>
         </Widget>
+
+        {/* Kế hoạch hôm nay từ lộ trình (4×1), hoặc lời mời đặt mục tiêu */}
+        <TodayPlanCard
+          goal={stats.goal}
+          plan={plan}
+          items={todayItems.items}
+          allDone={todayItems.allDone}
+          topicTitle={plan?.nextTopic?.title}
+          minutesToday={Math.floor((stats.history?.[m.today]?.ms ?? 0) / 60000)}
+          onSetGoal={onSetGoal}
+          onOpenRoadmap={onOpenRoadmap}
+          onReview={onRescue}
+          onLearn={plan?.nextTopic && onStudyTopic ? () => onStudyTopic(plan.nextTopic!) : undefined}
+          onPlay={onPlayGameOfDay}
+          i={4}
+        />
+
+        {/* Trí nhớ (4×1): số từ đang thực sự nhớ, tụt dần nếu bỏ học */}
+        <Widget className="c4" i={5} label={t('Trí nhớ')} testId="w-memory">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <div className="min-w-0">
+              <WidgetLabel>
+                <Brain aria-hidden className="mr-1.5 inline h-4 w-4 align-[-2px]" />
+                {t('Bạn đang thực sự nhớ')}
+              </WidgetLabel>
+              <p className="mt-2 flex items-baseline gap-2">
+                <CountUp value={mem.remembered} className="widget-num text-[56px]" />
+                <span className="text-[16px] font-bold text-muted">{t('từ')}</span>
+              </p>
+              <p className="mt-1 text-[13px] font-medium text-muted" data-testid="memory-sub">
+                {mem.total === 0 ? t('Học vài từ để bắt đầu theo dõi độ nhớ.') : t('Đã học {n} từ · {m} từ sắp quên', { n: mem.total, m: mem.fading + mem.forgotten })}
+              </p>
+            </div>
+            <div className="flex min-w-0 flex-col items-start gap-2 sm:items-end">
+              <button
+                type="button"
+                data-testid="rescue"
+                onClick={onRescue}
+                disabled={!onRescue || rescueCount === 0}
+                className={`${ghostPill} h-12 bg-[var(--pill-on-bg)] px-6 text-[15px] font-bold text-[var(--pill-on-fg)] disabled:opacity-40`}
+              >
+                {rescueLeft === 0 ? <Lock aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
+                {rescueCount === 0 ? t('Chưa có từ sắp quên') : t('Ôn {m} phút · {n} từ', { m: rescueMinutes(rescueCount), n: rescueCount })}
+              </button>
+              {onOpenReport && mem.total > 0 && (
+                <button type="button" data-testid="open-report" onClick={onOpenReport} className={linkBtn}>
+                  {isPro ? t('Báo cáo tuần') : t('Báo cáo tuần (Pro)')} →
+                </button>
+              )}
+              <p className="text-[12px] font-medium text-muted" data-testid="memory-forecast">
+                {mem.total === 0
+                  ? ''
+                  : isPro
+                  ? t('Nếu nghỉ 7 ngày, bạn còn nhớ khoảng {n} từ', { n: forecast7 })
+                  : rescueLeft === 0
+                  ? t('Hôm nay bạn đã dùng lượt ôn miễn phí')
+                  : t('Miễn phí: {n} lượt ôn mỗi ngày', { n: FREE_RESCUE_PER_DAY })}
+              </p>
+            </div>
+          </div>
+        </Widget>
+
+        {/* Giải đấu tuần (4×1) */}
+        {leagueMode !== 'off' && (
+          <Widget className="c4" i={6} label={t('Giải đấu tuần')} testId="w-league">
+            {leagueMode === 'signin' || !league ? (
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-4">
+                  <Mascot mood="wave" size={64} />
+                  <div className="min-w-0">
+                    <WidgetLabel>
+                      <Trophy aria-hidden className="mr-1.5 inline h-4 w-4 align-[-2px]" />
+                      {t('Giải đấu tuần')}
+                    </WidgetLabel>
+                    <p className="mt-1 text-[18px] font-extrabold tracking-[-0.02em]">{t('Thi đua XP với khoảng 30 người cùng hạng')}</p>
+                    <p className="mt-0.5 text-[13px] font-medium text-muted">{t('Top đầu lên hạng: Đồng, Bạc, Vàng, Kim cương. Tự chốt mỗi tuần.')}</p>
+                  </div>
+                </div>
+                {leagueMode === 'signin' ? (
+                  <button type="button" data-testid="league-signin" onClick={onSignIn} className={`${ghostPill} h-12 bg-[var(--pill-on-bg)] px-6 text-[15px] font-bold text-[var(--pill-on-fg)]`}>
+                    {t('Đăng nhập để tham gia')}
+                  </button>
+                ) : (
+                  <button type="button" data-testid="league-open" onClick={onOpenLeague} className={`${ghostPill} bg-soft text-ink`}>
+                    {t('Xem giải đấu')}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <WidgetLabel>
+                    <Trophy aria-hidden className="mr-1.5 inline h-4 w-4 align-[-2px]" />
+                    {t('Giải đấu tuần')}
+                  </WidgetLabel>
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    <TierBadge tier={league.tier} />
+                    {league.joined && league.me ? (
+                      <span data-testid="league-rank" data-zone={zoneOf(league.me.rank, league)} className="text-[22px] font-extrabold tabular-nums tracking-[-0.02em]">
+                        {t('Hạng {r}/{n}', { r: league.me.rank, n: league.size })}
+                      </span>
+                    ) : (
+                      <span className="text-[14px] font-semibold text-muted">{t('Kiếm XP để vào giải đấu tuần này')}</span>
+                    )}
+                  </div>
+                  {league.joined && league.me && <p className="mt-1 text-[12px] font-medium text-muted">{t('{xp} XP tuần này · {tier}', { xp: league.me.xp, tier: t(TIER_NAMES[league.tier]) })}</p>}
+                </div>
+                <button type="button" data-testid="league-open" onClick={onOpenLeague} className={`${ghostPill} bg-soft text-ink`}>
+                  {t('Xem bảng xếp hạng')}
+                </button>
+              </div>
+            )}
+          </Widget>
+        )}
 
         {/* Từ khó cần ôn (2×1) */}
         <Widget className="c2" i={5} label={t('Từ khó cần ôn')} testId="w-hard">

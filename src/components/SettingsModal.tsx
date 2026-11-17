@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { REMINDER_TIMES, reminderPrefs } from '@/lib/reminders';
+import { notifyPermission, requestNotifyPermission, type NotifyPermission } from '@/services/notifyService';
 import { useDialog } from '@/hooks/useDialog';
 import type { UserStats } from '@/types/vocab';
 import { StorageService } from '@/services/storageService';
@@ -45,6 +47,8 @@ interface SettingsModalProps {
   /** Mục mở sẵn (ví dụ bấm hồ sơ thì mở Tài khoản) */
   initialSection?: SettingsSection;
   auth: AuthState;
+  /** Hồ sơ của trẻ: không đăng nhập, không đồng bộ */
+  accountLocked?: boolean;
   syncStatus: SyncStatus;
   lastSyncedAt: number | null;
   onSyncNow: () => void;
@@ -109,6 +113,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
   initialSection = 'account',
   auth,
+  accountLocked = false,
   syncStatus,
   lastSyncedAt,
   onSyncNow,
@@ -121,6 +126,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [theme, setThemeState] = useState<ThemePref>(() => getThemePref());
   const [showLegal, setShowLegal] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  const reminder = reminderPrefs(stats);
+  const [notifyPerm, setNotifyPerm] = useState<NotifyPermission>('default');
+  useEffect(() => {
+    let alive = true;
+    void notifyPermission().then((p) => {
+      if (alive) setNotifyPerm(p);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const reminderHint =
+    notifyPerm === 'denied'
+      ? t('Thông báo đang bị chặn. Hãy cho phép thông báo của MasterVoca trong cài đặt Windows hoặc trình duyệt.')
+      : notifyPerm === 'unsupported'
+      ? t('Thiết bị này chưa hỗ trợ thông báo.')
+      : t('Thông báo từ sắp quên khi app đang mở hoặc thu nhỏ. Hồ sơ của trẻ không nhận thông báo.');
 
   const save = (patch: Partial<UserStats>) => {
     const updated = { ...stats, ...patch };
@@ -144,6 +167,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     const kept: UserStats = {
       ...fresh,
       soundEnabled: stats.soundEnabled,
+      keySound: stats.keySound,
       dailyGoal: stats.dailyGoal,
       voiceAccent: stats.voiceAccent,
       speechRate: stats.speechRate,
@@ -177,7 +201,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Cài đặt')} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 outline-none backdrop-blur-md sm:p-6">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Cài đặt')} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 outline-none backdrop-blur-sm sm:p-6">
         <div className="relative flex h-[min(720px,94vh)] w-full max-w-4xl flex-col overflow-hidden rounded-[32px] border border-white/15 bg-surface/95 text-ink shadow-2xl backdrop-blur-xl sm:flex-row">
           {/* Cột mục bên trái (điện thoại: dải chip cuộn ngang) */}
           <nav aria-label={t('Mục cài đặt')} className="shrink-0 border-line/60 bg-soft/70 sm:w-60 sm:border-r">
@@ -216,7 +240,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
 
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-6 pt-2 sm:px-6">
-              {section === 'account' && (
+              {section === 'account' && accountLocked && (
+                <p role="status" className="rounded-[22px] bg-surface p-5 text-[14px] font-medium text-muted">
+                  {t('Hồ sơ này chỉ lưu trên máy, không đăng nhập và không đồng bộ. Hãy chuyển sang hồ sơ của bố mẹ để quản lý tài khoản.')}
+                </p>
+              )}
+              {section === 'account' && !accountLocked && (
                 <AccountPanel auth={auth} syncStatus={syncStatus} lastSyncedAt={lastSyncedAt} onSyncNow={onSyncNow} onOpenLegal={() => setShowLegal(true)} />
               )}
 
@@ -234,6 +263,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       options={DAILY_GOAL_OPTIONS.map((g) => ({ id: g as number, label: t('{n} từ', { n: g }) }))}
                     />
                   </Row>
+                  <Row label={t('Nhắc ôn mỗi ngày')} hint={reminderHint}>
+                    <Toggle
+                      label={t('Nhắc ôn mỗi ngày')}
+                      checked={reminder.enabled}
+                      onChange={async (v) => {
+                        save({ reminder: { ...reminder, enabled: v } });
+                        if (v) setNotifyPerm(await requestNotifyPermission());
+                      }}
+                    />
+                  </Row>
+                  {reminder.enabled && (
+                    <>
+                      <Row label={t('Giờ nhắc')}>
+                        <Segmented label={t('Giờ nhắc')} value={reminder.time} onChange={(v) => save({ reminder: { ...reminder, time: v } })} options={REMINDER_TIMES.map((h) => ({ id: h as string, label: h }))} />
+                      </Row>
+                      <Row label={t('Nhắc xem báo cáo tuần (Chủ nhật)')} hint={t('Dành cho gói Pro.')}>
+                        <Toggle label={t('Nhắc xem báo cáo tuần (Chủ nhật)')} checked={reminder.weekly} onChange={(v) => save({ reminder: { ...reminder, weekly: v } })} />
+                      </Row>
+                    </>
+                  )}
                   <Row label={t('Tự phát âm khi xem thẻ')} hint={t('Đọc to từ mới mỗi khi chuyển thẻ flashcard.')}>
                     <Toggle label={t('Tự phát âm khi xem thẻ')} checked={stats.autoSpeak !== false} onChange={(v) => save({ autoSpeak: v })} />
                   </Row>
@@ -250,6 +299,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       options={[
                         { id: 'on', label: <><Volume2 className="h-4 w-4" />{t('Bật')}</> },
                         { id: 'off', label: <><VolumeX className="h-4 w-4" />{t('Tắt')}</> },
+                      ]}
+                    />
+                  </Row>
+                  <Row label={t('Âm gõ phím')} hint={t('Tiếng tách khi gõ trong các trò chơi, như bàn phím cơ.')}>
+                    <Segmented
+                      label={t('Âm gõ phím')}
+                      value={stats.keySound ?? 'off'}
+                      onChange={(v) => {
+                        save({ keySound: v });
+                        if (v !== 'off') soundService.playKeyClick(v);
+                      }}
+                      options={[
+                        { id: 'off', label: t('Không') },
+                        { id: 'soft', label: t('Êm') },
+                        { id: 'clicky', label: t('Bàn phím cơ') },
                       ]}
                     />
                   </Row>

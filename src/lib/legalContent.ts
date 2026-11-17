@@ -1,6 +1,6 @@
 import { LEGAL } from '@/config/legal';
 
-export type LegalDocId = 'privacy' | 'terms';
+export type LegalDocId = 'privacy' | 'terms' | 'credits';
 export type LegalLocale = 'vi' | 'en';
 
 export interface LegalSection {
@@ -199,7 +199,72 @@ const TERMS_EN: LegalDoc = {
   ],
 };
 
+const CREDITS_VI: LegalDoc = {
+  title: 'Nguồn dữ liệu và giấy phép',
+  intro: 'Danh sách từ theo kỳ thi và cấp độ trong MasterVoca được chọn từ các bộ dữ liệu mở dưới đây. Nghĩa tiếng Việt, ví dụ và định nghĩa do chúng tôi biên soạn.',
+  sections: [
+    {
+      heading: '1. Danh sách từ tần suất (CC BY-SA 4.0)',
+      body: [
+        '- NGSL (New General Service List) 1.2, TSL (TOEIC Service List) 1.2, NAWL (New Academic Word List) 1.2, BSL (Business Service List) 1.2: Charles Browne, Brent Culligan, Joseph Phillips và cộng sự, newgeneralservicelist.org.',
+        'Các bộ từ theo kỳ thi trong ứng dụng là phần chọn lọc và sắp xếp lại từ những danh sách này, được chia sẻ theo cùng giấy phép CC BY-SA 4.0.',
+      ],
+    },
+    {
+      heading: '2. Cấp độ CEFR',
+      body: [
+        '- CEFR-J Vocabulary Profile 1.5: Tono Laboratory, Đại học Ngoại ngữ Tokyo (TUFS).',
+        '- Octanove Vocabulary Profile (cấp C1, C2): Octanove Labs, CC BY-SA 4.0.',
+      ],
+    },
+    {
+      heading: '3. Từ điển và phiên âm',
+      body: ['- ECDICT: skywind3000, giấy phép MIT. Dùng để đối chiếu từ loại, tần suất, dạng biến đổi của từ.'],
+    },
+    {
+      heading: '4. Lưu ý',
+      body: [
+        'MasterVoca không dùng nội dung có bản quyền của các kỳ thi (TOEIC, IELTS, VSTEP) hay của nhà xuất bản. Tên kỳ thi chỉ dùng để mô tả mục đích học và không có liên kết hay chứng nhận nào. Các bài "luyện đề từ vựng" tự sinh từ dữ liệu của chúng tôi, không phải đề thật.',
+        `Nếu bạn là chủ sở hữu dữ liệu và muốn bổ sung ghi công hoặc gỡ nội dung, hãy liên hệ ${supportEmail}.`,
+      ],
+    },
+  ],
+};
+
+const CREDITS_EN: LegalDoc = {
+  title: 'Data sources and licences',
+  intro: 'The exam and level word lists in MasterVoca are selected from the open datasets below. Vietnamese meanings, examples and definitions are written by us.',
+  sections: [
+    {
+      heading: '1. Frequency word lists (CC BY-SA 4.0)',
+      body: [
+        '- NGSL (New General Service List) 1.2, TSL (TOEIC Service List) 1.2, NAWL (New Academic Word List) 1.2, BSL (Business Service List) 1.2: Charles Browne, Brent Culligan, Joseph Phillips and colleagues, newgeneralservicelist.org.',
+        'The exam word sets in the app are a selection and rearrangement of these lists, shared under the same CC BY-SA 4.0 licence.',
+      ],
+    },
+    {
+      heading: '2. CEFR levels',
+      body: [
+        '- CEFR-J Vocabulary Profile 1.5: Tono Laboratory, Tokyo University of Foreign Studies (TUFS).',
+        '- Octanove Vocabulary Profile (levels C1, C2): Octanove Labs, CC BY-SA 4.0.',
+      ],
+    },
+    {
+      heading: '3. Dictionary and pronunciation',
+      body: ['- ECDICT: skywind3000, MIT licence. Used to cross-check parts of speech, frequency and word forms.'],
+    },
+    {
+      heading: '4. Notes',
+      body: [
+        'MasterVoca does not use copyrighted exam or publisher content. Exam names (TOEIC, IELTS, VSTEP) only describe the study goal and imply no affiliation or endorsement. The "vocabulary practice tests" are generated from our own data and are not real exam papers.',
+        `If you own any of this data and want attribution added or content removed, contact ${supportEmail}.`,
+      ],
+    },
+  ],
+};
+
 const DOCS: Record<LegalDocId, Record<LegalLocale, LegalDoc>> = {
+  credits: { vi: CREDITS_VI, en: CREDITS_EN },
   privacy: { vi: PRIVACY_VI, en: PRIVACY_EN },
   terms: { vi: TERMS_VI, en: TERMS_EN },
 };

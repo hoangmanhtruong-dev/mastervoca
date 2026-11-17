@@ -150,7 +150,7 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
   };
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Nạp bộ từ vựng mới')} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-brand/60 backdrop-blur-sm p-4 outline-none">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Nạp bộ từ vựng mới')} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 outline-none">
       <div className="relative flex max-h-[90vh] w-full max-w-2xl flex-col rounded-3xl border border-line bg-surface shadow-card p-6 sm:p-8">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-line pb-4">

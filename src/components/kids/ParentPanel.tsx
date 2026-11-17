@@ -36,7 +36,7 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({ stats, onStatsUpdate, 
     `h-10 rounded-full px-4 text-sm font-bold transition active:scale-95 ${active ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'}`;
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Góc phụ huynh')} tabIndex={-1} className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/60 p-3 outline-none backdrop-blur-sm">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Góc phụ huynh')} tabIndex={-1} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-3 outline-none backdrop-blur-sm">
       <div className="relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-slate-50 text-slate-800 shadow-2xl">
         <div className="flex items-center justify-between px-6 pb-2 pt-5">
           <h2 className="text-xl font-extrabold">{t('Góc phụ huynh')}</h2>

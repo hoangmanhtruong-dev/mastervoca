@@ -1,11 +1,15 @@
 import { DayHistory, Topic, UserStats, VocabWord } from '@/types/vocab';
 import { addDays, dayNumber, isoWeekKey, localDateString } from '@/lib/dates';
+import { LAPSE_ELAPSED_DAYS, memorySnapshot, SRS_DAYS } from '@/lib/memory';
+import { sanitizeGoal, type LearningGoal } from '@/lib/roadmap';
+import { activeCustomKey, activeStatsKey } from '@/lib/profiles';
+import { sanitizeReminder } from '@/lib/reminders';
+import { FREE_MAX_SHIELDS, PRO_MAX_SHIELDS, PRO_MONTHLY_SHIELDS, SHIELD_COST_XP } from '@/config/pricing';
+import { EntitlementService } from '@/services/entitlementService';
+import { BOOST_HOUR_MS, BOOST_MAX_MS, isEquippable, isPermanent, priceOf, shopItem, type EquipCategory } from '@/config/shop';
 
-const STORAGE_KEY = 'study_voca_stats_v1';
-const CUSTOM_TOPICS_KEY = 'study_voca_custom_topics_v1';
+// Khoá lưu theo hồ sơ đang dùng (hồ sơ chính giữ khoá cũ): xem src/lib/profiles.ts
 
-// Khoảng cách ôn tập (ngày) theo hộp Leitner 1..5
-const SRS_DAYS = [1, 3, 7, 14, 30];
 export const DAILY_GOAL = 20;
 export const DAILY_BONUS_XP = 50;
 const HISTORY_KEEP_DAYS = 90;
@@ -81,7 +85,7 @@ export class StorageService {
     if (typeof window === 'undefined') return getDefaultStats();
 
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(activeStatsKey());
       if (!raw) {
         const initial = getDefaultStats();
         this.saveStats(initial);
@@ -94,6 +98,12 @@ export class StorageService {
         const diffDays = dayNumber(today) - dayNumber(parsed.lastActiveDate);
 
         if (diffDays === 1) {
+          parsed.streak += 1;
+        } else if (diffDays >= 2 && diffDays - 1 <= (parsed.shields ?? 0)) {
+          // Lỡ ngày nào thì mỗi ngày dùng một khiên: chuỗi được giữ
+          const used = diffDays - 1;
+          parsed.shields = (parsed.shields ?? 0) - used;
+          parsed.shieldUsed = { date: today, n: used };
           parsed.streak += 1;
         } else if (diffDays !== 0) {
           parsed.streak = 1; // reset nếu nghỉ quá 1 ngày (hoặc dữ liệu ngày không hợp lệ)
@@ -113,11 +123,107 @@ export class StorageService {
   public static saveStats(stats: UserStats, opts: { touch?: boolean } = {}): void {
     if (typeof window === 'undefined') return;
     if (opts.touch !== false) stats.updatedAt = Date.now();
+    // Chụp số từ đang nhớ của hôm nay (chỉ khi hôm nay đã có hoạt động), để báo cáo tuần so sánh được
+    const todayEntry = stats.history?.[localDateString()];
+    if (todayEntry && stats.srs) todayEntry.remembered = memorySnapshot(stats.srs, localDateString()).remembered;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      localStorage.setItem(activeStatsKey(), JSON.stringify(stats));
     } catch (e) {
       console.error('Failed to save stats to LocalStorage', e);
     }
+  }
+
+  /** XP khả dụng để tiêu = tổng XP kiếm được trừ XP đã tiêu. Tổng XP (và cấp độ) không bao giờ giảm vì mua đồ */
+  public static spendable(stats: UserStats): number {
+    return Math.max(0, stats.xp - (stats.spent ?? 0));
+  }
+
+  /** Có đang trong thời gian x2 XP không */
+  public static boostActive(stats: UserStats, now: number = Date.now()): boolean {
+    return (stats.xpBoostUntil ?? 0) > now;
+  }
+
+  /**
+   * Mua một vật phẩm bằng XP khả dụng (giá sau giảm). Đồ trang trí mua một lần; vé đóng băng chuỗi tăng số khiên
+   * (theo giới hạn của gói); x2 XP cộng thêm 1 giờ (tối đa 3 giờ). Null nếu không mua được.
+   */
+  public static buyItem(id: string, pro: boolean = EntitlementService.isPro(), now: number = Date.now()): UserStats | null {
+    const item = shopItem(id);
+    if (!item || item.soon || item.price <= 0) return null;
+    if (item.power === 'freeze') return this.buyShield(pro);
+    const stats = this.getStats();
+    const price = priceOf(item);
+    if (this.spendable(stats) < price) return null;
+    if (item.power === 'boost') {
+      const left = Math.max(0, (stats.xpBoostUntil ?? 0) - now);
+      if (left + BOOST_HOUR_MS > BOOST_MAX_MS) return null;
+      stats.xpBoostUntil = now + left + BOOST_HOUR_MS;
+    } else if (isPermanent(item)) {
+      if ((stats.owned ?? []).includes(id)) return null;
+      stats.owned = [...(stats.owned ?? []), id];
+    } else {
+      return null;
+    }
+    stats.spent = (stats.spent ?? 0) + price;
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /** Dùng một vật phẩm trang trí đã sở hữu hoặc có sẵn (màu nhấn, khung, danh hiệu, nền thẻ, hình nền, nhạc). Ảnh đại diện nằm trong hồ sơ nên xử lý riêng */
+  public static equipItem(id: string): UserStats | null {
+    const item = shopItem(id);
+    const stats = this.getStats();
+    if (!item || !isEquippable(item.category)) return null;
+    if (item.price > 0 && !(stats.owned ?? []).includes(id)) return null;
+    stats.equipped = { ...(stats.equipped ?? {}), [item.category]: id };
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /** Gỡ vật phẩm đang dùng của một loại (khung, danh hiệu, hình nền, nhạc về mặc định) */
+  public static unequipCategory(category: EquipCategory): UserStats {
+    const stats = this.getStats();
+    const eq = { ...(stats.equipped ?? {}) };
+    delete eq[category];
+    stats.equipped = eq;
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /** Ghi nhận một lượt chơi (để trò hay chơi lên ô lớn) */
+  public static recordGamePlay(gameId: string): UserStats {
+    const stats = this.getStats();
+    const plays = { ...(stats.gamePlays ?? {}) };
+    plays[gameId] = Math.min(100000, (plays[gameId] ?? 0) + 1);
+    stats.gamePlays = plays;
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /** Số khiên tối đa được giữ theo gói */
+  public static maxShields(pro: boolean): number {
+    return pro ? PRO_MAX_SHIELDS : FREE_MAX_SHIELDS;
+  }
+
+  /** Mua một khiên giữ chuỗi bằng XP. Trả về null nếu không đủ XP hoặc đã đạt số khiên tối đa */
+  public static buyShield(pro: boolean = EntitlementService.isPro()): UserStats | null {
+    const stats = this.getStats();
+    if ((stats.shields ?? 0) >= this.maxShields(pro) || this.spendable(stats) < SHIELD_COST_XP) return null;
+    stats.spent = (stats.spent ?? 0) + SHIELD_COST_XP;
+    stats.shields = (stats.shields ?? 0) + 1;
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /** Gói Pro: mỗi tháng tặng 2 khiên (không vượt số tối đa). Gọi khi mở app */
+  public static grantMonthlyShields(pro: boolean = EntitlementService.isPro()): UserStats {
+    const stats = this.getStats();
+    const month = localDateString().slice(0, 7);
+    if (!pro || stats.shieldMonth === month) return stats;
+    stats.shieldMonth = month;
+    stats.shields = Math.min(PRO_MAX_SHIELDS, (stats.shields ?? 0) + PRO_MONTHLY_SHIELDS);
+    this.saveStats(stats);
+    return stats;
   }
 
   public static addXP(amount: number): UserStats {
@@ -141,6 +247,11 @@ export class StorageService {
       stats.highestCombo = combo;
     }
     let gained = this.getWordXp(combo);
+    // Bổ trợ x2 XP: nhân đôi XP của từ; phần thưởng thêm được ghi riêng để không tính vào giải đấu
+    if (this.boostActive(stats)) {
+      stats.boostXp = (stats.boostXp ?? 0) + gained;
+      gained *= 2;
+    }
 
     // Ôn tập ngắt quãng: chỉ lên hộp khi từ mới học hoặc đã đến hạn
     const srs = stats.srs!;
@@ -150,6 +261,7 @@ export class StorageService {
       entry.due = addDays(today, SRS_DAYS[entry.box - 1]);
     }
     entry.seen += 1;
+    entry.last = today;
     entry.u = Date.now();
     srs[wordId] = entry;
 
@@ -163,6 +275,8 @@ export class StorageService {
       }
     }
     stats.xp += gained;
+    // Báo cho giao diện biết để chạy hiệu ứng "+N XP" bay lên (không ảnh hưởng dữ liệu)
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('mastervoca:xp', { detail: { amount: gained, combo } }));
 
     const day = (stats.history![today] ??= emptyDay());
     day.words += 1;
@@ -180,6 +294,7 @@ export class StorageService {
     entry.box = 1;
     entry.due = localDateString(); // sai => ôn lại ngay hôm nay
     entry.wrong += 1;
+    entry.last = addDays(localDateString(), -LAPSE_ELAPSED_DAYS); // sai: độ nhớ rơi vào vùng sắp quên
     entry.u = Date.now();
     stats.srs![wordId] = entry;
     // Thống kê từ sai theo tuần: nguồn câu hỏi của Trùm cuối tuần
@@ -210,6 +325,29 @@ export class StorageService {
       return true;
     }
     return false;
+  }
+
+  /** Đặt (hoặc xoá bằng null) mục tiêu học */
+  public static setGoal(goal: LearningGoal | null): UserStats {
+    const stats = this.getStats();
+    if (goal) stats.goal = goal;
+    else delete stats.goal;
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /** Số phiên "Ôn 3 phút" đã làm hôm nay */
+  public static getRescueToday(stats: UserStats): number {
+    return stats.rescue && stats.rescue.date === localDateString() ? stats.rescue.n : 0;
+  }
+
+  /** Ghi nhận bắt đầu một phiên "Ôn 3 phút" (để giới hạn gói Free) */
+  public static recordRescueStart(): UserStats {
+    const stats = this.getStats();
+    const today = localDateString();
+    stats.rescue = { date: today, n: (stats.rescue?.date === today ? stats.rescue.n : 0) + 1 };
+    this.saveStats(stats);
+    return stats;
   }
 
   /** ID các từ đã đến hạn ôn tập hôm nay */
@@ -380,7 +518,7 @@ export class StorageService {
   public static getCustomTopics(): Topic[] {
     if (typeof window === 'undefined') return [];
     try {
-      const raw = localStorage.getItem(CUSTOM_TOPICS_KEY);
+      const raw = localStorage.getItem(activeCustomKey());
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
@@ -392,7 +530,7 @@ export class StorageService {
   public static saveCustomTopics(topics: Topic[]): void {
     if (typeof window === 'undefined') return;
     try {
-      localStorage.setItem(CUSTOM_TOPICS_KEY, JSON.stringify(topics));
+      localStorage.setItem(activeCustomKey(), JSON.stringify(topics));
     } catch (e) {
       console.warn('Failed to save custom topics', e);
     }
@@ -420,6 +558,26 @@ export class StorageService {
       rest.streak = num(rest.streak, 100_000) || 1;
       rest.highestCombo = num(rest.highestCombo, 1_000_000);
       rest.bestEndless = num(rest.bestEndless, 10_000_000);
+      rest.shields = num(rest.shields, PRO_MAX_SHIELDS);
+      if (!['off', 'soft', 'clicky'].includes(rest.keySound)) delete rest.keySound;
+      rest.spent = Math.min(num(rest.spent, 100_000_000), rest.xp);
+      // Chỉ nhận vật phẩm có thật trong cửa hàng; đang dùng thì phải đã sở hữu (hoặc có sẵn)
+      const ownedList = (Array.isArray(rest.owned) ? rest.owned : []).filter((x: unknown): x is string => typeof x === 'string' && !!shopItem(x) && (shopItem(x)?.price ?? 0) > 0 && isPermanent(shopItem(x)!));
+      rest.owned = [...new Set<string>(ownedList)];
+      const eq = (rest.equipped ?? {}) as Record<string, unknown>;
+      const okEq = (v: unknown, cat: string) => (typeof v === 'string' && shopItem(v)?.category === cat && ((shopItem(v)?.price ?? 0) === 0 || rest.owned.includes(v)) ? v : undefined);
+      rest.equipped = { accent: okEq(eq.accent, 'accent'), card: okEq(eq.card, 'card'), frame: okEq(eq.frame, 'frame'), title: okEq(eq.title, 'title'), scene: okEq(eq.scene, 'scene'), music: okEq(eq.music, 'music') };
+      rest.boostXp = num(rest.boostXp, 100_000_000);
+      rest.xpBoostUntil = typeof rest.xpBoostUntil === 'number' && Number.isFinite(rest.xpBoostUntil) ? Math.min(Math.max(0, rest.xpBoostUntil), Date.now() + BOOST_MAX_MS) : 0;
+      const plays: Record<string, number> = {};
+      for (const [k, v] of Object.entries((rest.gamePlays ?? {}) as Record<string, unknown>)) if (/^[a-z0-9-]{1,30}$/.test(k) && typeof v === 'number') plays[k] = num(v, 100000);
+      rest.gamePlays = plays;
+      const goal = sanitizeGoal(rest.goal);
+      if (goal) rest.goal = goal;
+      else delete rest.goal;
+      const reminder = sanitizeReminder(rest.reminder);
+      if (reminder) rest.reminder = reminder;
+      else delete rest.reminder;
       this.saveStats({ ...getDefaultStats(), ...rest, lastActiveDate: localDateString() });
       if (Array.isArray(customTopics)) {
         // Chỉ nhận bộ từ có cấu trúc đúng, tối đa 50 bộ

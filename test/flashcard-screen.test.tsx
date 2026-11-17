@@ -52,17 +52,20 @@ describe('Học trước từ vựng: bố cục một màn hình (100vh, không
     expect(screen.getByTestId('island')).toBeTruthy();
   });
 
-  it('lưới 12 cột, 2 hàng 58% / 42%, năm ô theo đúng độ rộng 5 / 4 / 3 và 7 / 5', () => {
+  it('lưới 12 cột, 2 hàng đều: cột trái từ + nghĩa (5), cột phải ví dụ (7) rồi gõ thử / cụm từ (3 / 4); các ô là kính mờ', () => {
     mount();
     const grid = screen.getByTestId('fc-word-card').parentElement!;
     expect(grid.className).toContain('lg:grid-cols-12');
-    expect(grid.className).toContain('lg:grid-rows-[58fr_42fr]');
+    expect(grid.className).toContain('lg:grid-rows-[1fr_1fr]');
     expect(grid.className).toContain('gap-3.5');
     const span = (id: string) => screen.getByTestId(id).className.match(/lg:col-span-(\d+)/)![1];
-    expect([span('fc-word-card'), span('fc-meaning-card'), span('fc-spell-card'), span('fc-example-card'), span('fc-collocation-card')]).toEqual(['5', '4', '3', '7', '5']);
-    expect(screen.getByTestId('fc-word-card').className).toContain('bg-[#2B5CFF]');
+    expect([span('fc-word-card'), span('fc-meaning-card'), span('fc-example-card'), span('fc-spell-card'), span('fc-collocation-card')]).toEqual(['5', '5', '7', '3', '4']);
+    expect(screen.getByTestId('fc-word-card').className).toContain('fc-hero');
     expect(screen.getByTestId('fc-word-card').className).toContain('rounded-[28px]');
-    for (const id of ['fc-meaning-card', 'fc-spell-card', 'fc-example-card', 'fc-collocation-card']) expect(screen.getByTestId(id).className).toContain('p-5');
+    for (const id of ['fc-meaning-card', 'fc-spell-card', 'fc-example-card', 'fc-collocation-card']) {
+      expect(screen.getByTestId(id).className).toContain('fc-glass');
+      expect(screen.getByTestId(id).className).toContain('p-5');
+    }
   });
 
   it('thanh đầu gọn: nhãn chủ đề + tiêu đề cùng hàng, dải từ trong chủ đề, nút Thoát (Esc); thanh đáy có phím tắt', () => {
@@ -75,11 +78,12 @@ describe('Học trước từ vựng: bố cục một màn hình (100vh, không
     expect(within(header).getByRole('button', { name: 'Đóng' }).textContent).toContain('(Esc)');
     fireEvent.click(within(header).getByRole('button', { name: 'Đóng' }));
     expect(h.onClose).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId('fc-bar').className).toContain('lg:h-14');
+    expect(screen.getByTestId('fc-bar').className).toContain('lg:h-16');
+    expect(within(screen.getByTestId('fc-bar')).getByRole('radiogroup', { name: 'Tự đánh giá độ thuộc' })).toBeTruthy();
     expect(screen.getByText(/Space: Nghe • G: Gõ thử • B: Lưu sổ tay/)).toBeTruthy();
     // Chưa xem hết: "Từ sau" là nút chính (to, có Enter), nút chơi chỉ là lối thoát phụ
     expect(screen.getByTestId('fc-next').textContent).toContain('(Enter)');
-    expect(screen.getByTestId('fc-next').className).toContain('h-14');
+    expect(screen.getByTestId('fc-next').className).toContain('h-12');
     expect(screen.getByTestId('fc-ready').getAttribute('data-ready')).toBe('false');
     expect(screen.getByTestId('fc-ready').textContent).toContain('Bỏ qua, chơi luôn');
   });

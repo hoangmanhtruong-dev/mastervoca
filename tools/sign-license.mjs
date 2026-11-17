@@ -3,16 +3,16 @@
 //   node tools/sign-license.mjs --type yearly   --exp 2027-12-31
 //   node tools/sign-license.mjs --type monthly  --exp 2026-12-15
 //   node tools/sign-license.mjs --type school   --name "Trung tam ABC" --seats 30 --exp 2027-06-30
-// type: monthly | yearly | lifetime | school
+// type: monthly | yearly | lifetime | school | family
 import { createPrivateKey, sign, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, cur, i, arr) => (cur.startsWith('--') ? [...acc, [cur.slice(2), arr[i + 1]]] : acc), [])
 );
-const TYPES = ['monthly', 'yearly', 'lifetime', 'school'];
+const TYPES = ['monthly', 'yearly', 'lifetime', 'school', 'family'];
 if (!TYPES.includes(args.type)) {
-  console.error('Thiếu hoặc sai --type (monthly | yearly | lifetime | school)');
+  console.error('Thiếu hoặc sai --type (monthly | yearly | lifetime | school | family)');
   process.exit(1);
 }
 if (args.type !== 'lifetime' && !/^\d{4}-\d{2}-\d{2}$/.test(args.exp ?? '')) {

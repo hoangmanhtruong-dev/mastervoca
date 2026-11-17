@@ -6,7 +6,9 @@ import { DAILY_BONUS_XP } from '@/services/storageService';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { detectIslandEvents, type IslandEvent } from '@/lib/islandEvents';
 import { Bar } from '@/components/widgets/primitives';
-import { BookMarked, Flame, Sparkles, Trophy } from 'lucide-react';
+import { memorySnapshot } from '@/lib/memory';
+import { todayLocal } from '@/lib/reportDate';
+import { BookMarked, Brain, Flame, Sparkles, Trophy } from 'lucide-react';
 
 interface DynamicIslandProps {
   stats: UserStats;
@@ -17,6 +19,8 @@ interface DynamicIslandProps {
   xpGain?: number;
   /** Thông báo tuỳ chỉnh: mỗi lần `id` đổi, đảo nở ra hiện thông báo này 2-3 giây */
   notice?: { id: number; title: string; detail?: string } | null;
+  /** Có hàm này thì đảo tự nở ra mỗi khi mở app nếu có từ sắp quên; bấm vào để ôn cứu */
+  onRescue?: () => void;
 }
 
 const EVENT_MS = 2800;
@@ -31,7 +35,7 @@ const SIZE = {
  * đồng thời là nơi báo sự kiện (hoàn thành mục tiêu, lên cấp, thêm từ vào Sổ tay) thay cho toast.
  * Luôn nằm trong khung cao 48px nên khi nở không đẩy bố cục.
  */
-export const DynamicIsland: React.FC<DynamicIslandProps> = ({ stats, epoch, onContinue, xpGain, notice }) => {
+export const DynamicIsland: React.FC<DynamicIslandProps> = ({ stats, epoch, onContinue, xpGain, notice, onRescue }) => {
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [event, setEvent] = useState<IslandEvent | null>(null);
@@ -83,6 +87,29 @@ export const DynamicIsland: React.FC<DynamicIslandProps> = ({ stats, epoch, onCo
     if (!busy.current) later(() => showNextRef.current(), 0);
   }, [stats, epoch, later]);
 
+  // B6: mở app (dữ liệu vừa nạp xong) mà có từ sắp quên thì đảo tự nở ra báo, mỗi ngày tối đa một lần
+  const alerted = useRef(false);
+  useEffect(() => {
+    if (!onRescue || epoch === 0 || alerted.current) return;
+    alerted.current = true;
+    const today = todayLocal();
+    const key = 'mastervoca_fading_alert';
+    try {
+      if (sessionStorage.getItem(key) === today) return;
+    } catch {
+      // bỏ qua
+    }
+    const n = memorySnapshot(stats.srs, today).fading;
+    if (n < 1) return;
+    try {
+      sessionStorage.setItem(key, today);
+    } catch {
+      // bỏ qua
+    }
+    queue.current.push({ kind: 'fading', n });
+    if (!busy.current) later(() => showNextRef.current(), 600);
+  }, [epoch, onRescue, stats.srs, later]);
+
   // Thông báo tuỳ chỉnh từ màn hình khác
   const lastNotice = useRef<number | null>(null);
   useEffect(() => {
@@ -115,6 +142,7 @@ export const DynamicIsland: React.FC<DynamicIslandProps> = ({ stats, epoch, onCo
   const eventView = (ev: IslandEvent) => {
     if (ev.kind === 'goal') return { Icon: Sparkles, tint: '#30D158', title: t('Hoàn thành mục tiêu hôm nay!'), detail: t('+{xp} XP thưởng', { xp: DAILY_BONUS_XP }) };
     if (ev.kind === 'custom') return { Icon: Sparkles, tint: '#30D158', title: ev.title, detail: ev.detail ?? '' };
+    if (ev.kind === 'fading') return { Icon: Brain, tint: '#FF9F0A', title: t('{n} từ sắp quên', { n: ev.n }), detail: t('Bấm để ôn cứu 3 phút') };
     if (ev.kind === 'levelup') return { Icon: Trophy, tint: '#5AA2FF', title: t('Lên cấp {level}!', { level: ev.level }), detail: ev.title };
     return { Icon: BookMarked, tint: '#FF453A', title: ev.added === 1 ? t('Đã thêm 1 từ vào Sổ tay') : t('Đã thêm {n} từ vào Sổ tay', { n: ev.added }), detail: t('Ôn lại ở trang Sổ tay') };
   };
@@ -172,7 +200,15 @@ export const DynamicIsland: React.FC<DynamicIslandProps> = ({ stats, epoch, onCo
           )}
 
           {mode === 'event' && event && (
-            <div role="status" aria-live="polite" className="island-in flex h-full items-center gap-4 px-5">
+            <div
+              role={event.kind === 'fading' ? 'button' : 'status'}
+              tabIndex={event.kind === 'fading' ? 0 : undefined}
+              aria-live="polite"
+              data-testid={event.kind === 'fading' ? 'island-fading' : undefined}
+              onClick={event.kind === 'fading' ? () => { queue.current = []; setEvent(null); onRescue?.(); } : undefined}
+              onKeyDown={event.kind === 'fading' ? (e) => { if (e.key === 'Enter' || e.key === ' ') { queue.current = []; setEvent(null); onRescue?.(); } } : undefined}
+              className={`island-in flex h-full items-center gap-4 px-5 ${event.kind === 'fading' ? 'cursor-pointer' : ''}`}
+            >
               {(() => {
                 const v = eventView(event);
                 return (

@@ -1,3 +1,6 @@
+import type { LearningGoal } from '@/lib/roadmap';
+import type { ReminderPrefs } from '@/lib/reminders';
+
 export type LevelBand = '0-3.0' | '3.5-5.0' | '5.5-6.5' | '7.0-8.0';
 
 export type TransitionSpeed = 0.5 | 2 | 4;
@@ -27,6 +30,8 @@ export interface Topic {
   description: string;
   icon: string;
   words: VocabWord[];
+  /** Chủ đề thuộc bộ luyện thi (không nằm trong lộ trình band) */
+  exam?: 'toeic' | 'ielts' | 'vstep';
 }
 
 export interface UserStats {
@@ -37,6 +42,8 @@ export interface UserStats {
   mistypedWordIds: string[];
   highestCombo: number;
   soundEnabled: boolean;
+  /** Âm gõ phím: tắt (mặc định), êm, hoặc kiểu bàn phím cơ */
+  keySound?: 'off' | 'soft' | 'clicky';
   transitionSpeed?: TransitionSpeed;
   graphicsMode?: '3d' | '2d';
   /** Mục tiêu số từ mỗi ngày (mặc định 20) */
@@ -71,6 +78,29 @@ export interface UserStats {
   kids?: Record<string, Partial<Record<'cards' | 'listen' | 'memory' | 'balloons', number>>>;
   /** Từ đã nhận XP gõ thử ở màn học trước trong ngày (mỗi từ một lần mỗi ngày; chỉ lưu cục bộ) */
   spellXp?: { date: string; ids: string[] };
+  /** Mục tiêu học và lộ trình (đồng bộ qua cài đặt đám mây) */
+  goal?: LearningGoal;
+  /** XP đã tiêu ở cửa hàng và khiên (tổng XP kiếm được `xp` và cấp độ không bị giảm) */
+  spent?: number;
+  /** Vật phẩm trang trí đã mua (id trong src/config/shop.ts) */
+  owned?: string[];
+  /** Vật phẩm đang dùng theo loại */
+  equipped?: { accent?: string; card?: string; frame?: string; title?: string; scene?: string; music?: string };
+  /** x2 XP: thời điểm (ms) hết hiệu lực, và tổng XP thưởng thêm nhờ x2 (không tính vào giải đấu tuần) */
+  xpBoostUntil?: number;
+  boostXp?: number;
+  /** Số lần chơi mỗi trò (để trò hay chơi nổi lên ô lớn ở trang Chơi) */
+  gamePlays?: Record<string, number>;
+  /** Số khiên giữ chuỗi đang có */
+  shields?: number;
+  /** Tháng (YYYY-MM) đã nhận khiên tặng của gói Pro */
+  shieldMonth?: string;
+  /** Lần khiên được dùng để giữ chuỗi (hiện thông báo trong ngày đó) */
+  shieldUsed?: { date: string; n: number };
+  /** Nhắc ôn bằng thông báo (chỉ lưu trên máy này) */
+  reminder?: ReminderPrefs;
+  /** Số phiên "Ôn 3 phút" đã làm trong ngày (gói Free giới hạn 1 lần/ngày; chỉ lưu cục bộ) */
+  rescue?: { date: string; n: number };
 }
 
 export interface BossWeek {
@@ -88,6 +118,8 @@ export interface SrsEntry {
   seen: number;
   /** Lần sửa gần nhất (epoch ms), dùng cho đồng bộ đám mây */
   u?: number;
+  /** Ngày ôn gần nhất (YYYY-MM-DD); mục cũ chưa có thì suy ra từ `due` */
+  last?: string;
 }
 
 export interface DailyQuest {
@@ -104,6 +136,8 @@ export interface DayHistory {
   xp: number;
   /** Thời gian chơi (ms) */
   ms: number;
+  /** Số từ đang thực sự nhớ vào cuối ngày này (chụp lại mỗi lần lưu; chỉ lưu cục bộ) */
+  remembered?: number;
 }
 
 export interface FlyingProjectile {

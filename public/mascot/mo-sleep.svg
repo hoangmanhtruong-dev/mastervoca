@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mo-sleep-fur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F43"/>
+      <stop offset="100%" stop-color="#F0701A"/>
+    </linearGradient>
+    <linearGradient id="mo-sleep-cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF1DC"/>
+    </linearGradient>
+    <linearGradient id="mo-sleep-ear-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB3A7"/>
+      <stop offset="100%" stop-color="#FF998B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="222" rx="82" ry="14" fill="#000" opacity="0.12"/>
+
+  <!-- Sleeping Z z paths (no text elements) -->
+  <path d="M 174 46 L 194 46 L 176 68 L 196 68" stroke="#5B86E5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M 148 72 L 162 72 L 150 86 L 164 86" stroke="#799CF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="138" cy="98" r="2.5" fill="#9CB7F5"/>
+
+  <!-- Curled body -->
+  <ellipse cx="140" cy="165" rx="62" ry="46" fill="url(#mo-sleep-fur)" stroke="#7A3606" stroke-width="5"/>
+
+  <!-- Tucked paw -->
+  <ellipse cx="160" cy="202" rx="14" ry="9" fill="#5A3A22" stroke="#3A2A22" stroke-width="3.5"/>
+
+  <!-- Wrapped tail -->
+  <path d="M 185 160 C 215 175, 215 205, 175 215 C 135 224, 85 218, 70 196 C 62 184, 70 170, 86 172 C 102 174, 135 188, 168 186 C 182 185, 186 172, 185 160 Z" fill="url(#mo-sleep-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 70 196 C 62 184, 70 170, 86 172 C 92 173, 98 178, 102 182 L 98 187 L 105 190 L 98 196 C 90 200, 78 202, 70 196 Z" fill="url(#mo-sleep-cream)"/>
+
+  <!-- Relaxed ears -->
+  <polygon points="68,142 38,118 76,122" fill="url(#mo-sleep-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="66,138 46,122 72,125" fill="url(#mo-sleep-ear-inner)"/>
+  <polygon points="120,130 116,98 142,122" fill="url(#mo-sleep-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="120,126 118,105 136,122" fill="url(#mo-sleep-ear-inner)"/>
+
+  <!-- Head -->
+  <ellipse cx="106" cy="148" rx="48" ry="40" fill="url(#mo-sleep-fur)" stroke="#7A3606" stroke-width="5"/>
+
+  <!-- Face mask -->
+  <path d="M 72 154 C 68 170, 84 180, 106 180 C 128 180, 144 170, 140 154 C 132 144, 118 150, 106 158 C 94 150, 80 144, 72 154 Z" fill="url(#mo-sleep-cream)"/>
+
+  <!-- Forehead tuft -->
+  <path d="M 103 112 C 106 106, 106 106, 109 112" stroke="#7A3606" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Sleeping eyes (closed) -->
+  <path d="M 86 148 Q 92 154 98 148" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M 114 148 Q 120 154 126 148" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheeks blush -->
+  <ellipse cx="76" cy="158" rx="7" ry="5" fill="#FF7A8A" opacity="0.5"/>
+  <ellipse cx="136" cy="158" rx="7" ry="5" fill="#FF7A8A" opacity="0.5"/>
+
+  <!-- Nose -->
+  <ellipse cx="106" cy="162" rx="6" ry="4.5" fill="#3A2A22"/>
+  <ellipse cx="104.5" cy="161" rx="2" ry="1.2" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Sleeping mouth -->
+  <path d="M 106 166.5 L 106 169" stroke="#3A2A22" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 102 169 Q 106 172 110 169" stroke="#3A2A22" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

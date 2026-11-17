@@ -18,6 +18,20 @@ describe('ôn tập ngắt quãng (Leitner)', () => {
     expect(s.completedWordIds).toContain('w1');
   });
 
+  it('ghi ngày ôn gần nhất: đúng = hôm nay; sai = lùi 3 ngày để từ rơi vào vùng sắp quên', () => {
+    expect(StorageService.recordWordSuccess('w1', 0).srs!.w1.last).toBe('2026-03-10');
+    expect(StorageService.recordWordError('w1').srs!.w1.last).toBe('2026-03-07');
+  });
+
+  it('đếm phiên "Ôn 3 phút" theo ngày, sang ngày mới thì về 0', () => {
+    expect(StorageService.getRescueToday(StorageService.getStats())).toBe(0);
+    StorageService.recordRescueStart();
+    const s = StorageService.recordRescueStart();
+    expect(StorageService.getRescueToday(s)).toBe(2);
+    at('2026-03-11T09:00:00');
+    expect(StorageService.getRescueToday(StorageService.getStats())).toBe(0);
+  });
+
   it('chơi lại cùng ngày không làm tăng hộp', () => {
     StorageService.recordWordSuccess('w1', 0);
     const s = StorageService.recordWordSuccess('w1', 0);

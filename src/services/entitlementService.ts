@@ -1,6 +1,6 @@
 import { Topic } from '@/types/vocab';
 import { LICENSE_PUBLIC_JWK } from '@/config/licensePublicKey';
-import { FREE_DAILY_WORDS, FREE_OPEN_BANDS, FREE_TOPICS_PER_BAND, PaidPlan } from '@/config/pricing';
+import { FAMILY_MAX_PROFILES, FREE_DAILY_WORDS, FREE_EXAM_TOPICS_PER_EXAM, FREE_MAX_PROFILES, FREE_OPEN_BANDS, FREE_TOPICS_PER_BAND, PRO_MAX_PROFILES, PaidPlan } from '@/config/pricing';
 
 export type Plan = 'free' | PaidPlan | 'school';
 
@@ -18,7 +18,7 @@ export interface Entitlement {
 
 interface LicensePayload {
   v: number;
-  t: 'monthly' | 'yearly' | 'lifetime' | 'school';
+  t: 'monthly' | 'yearly' | 'lifetime' | 'school' | 'family';
   e?: string;
   n?: string;
   s?: number;
@@ -96,6 +96,12 @@ export class EntitlementService {
     return e.plan === 'school'; // school không có hạn (hiếm) vẫn hợp lệ
   }
 
+  /** Số hồ sơ tối đa trên máy theo gói: Free 2, Pro 3, Gia đình 5 */
+  public static maxProfiles(e: Entitlement = this.get()): number {
+    if (!this.isPro(e)) return FREE_MAX_PROFILES;
+    return e.plan === 'family' ? FAMILY_MAX_PROFILES : PRO_MAX_PROFILES;
+  }
+
   private static save(e: Entitlement) {
     try {
       if (e.plan === 'free') localStorage.removeItem(STORAGE_KEY);
@@ -124,7 +130,7 @@ export class EntitlementService {
     if (parts.length !== 3 || parts[0] !== 'WS1') return 'format';
     try {
       const payload = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[1]))) as LicensePayload;
-      if (payload.v !== 1 || !['monthly', 'yearly', 'lifetime', 'school'].includes(payload.t)) return 'format';
+      if (payload.v !== 1 || !['monthly', 'yearly', 'lifetime', 'school', 'family'].includes(payload.t)) return 'format';
       const pub = await crypto.subtle.importKey('jwk', LICENSE_PUBLIC_JWK, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
       const ok = await crypto.subtle.verify(
         { name: 'ECDSA', hash: 'SHA-256' },
@@ -195,7 +201,15 @@ export class EntitlementService {
     const locked = new Set<string>();
     if (pro) return locked;
     const perBand = new Map<string, number>();
+    const perExam = new Map<string, number>();
     for (const t of topics) {
+      // Bộ luyện thi: chỉ vài chủ đề đầu của mỗi kỳ thi miễn phí, đếm riêng với các cấp độ
+      if (t.exam) {
+        const k = perExam.get(t.exam) ?? 0;
+        if (k >= FREE_EXAM_TOPICS_PER_EXAM) locked.add(t.id);
+        perExam.set(t.exam, k + 1);
+        continue;
+      }
       if (t.id.startsWith('custom-') || FREE_OPEN_BANDS.includes(t.band)) continue;
       const n = perBand.get(t.band) ?? 0;
       if (n >= FREE_TOPICS_PER_BAND) locked.add(t.id);

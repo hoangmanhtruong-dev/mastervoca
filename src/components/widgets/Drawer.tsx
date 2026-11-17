@@ -26,7 +26,7 @@ export const Drawer: React.FC<DrawerProps> = ({ label, onClose, header, footer, 
 
   return (
     <div className="fixed inset-0 z-[45] flex justify-end">
-      <div aria-hidden onClick={onClose} className="drawer-scrim absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
+      <div aria-hidden onClick={onClose} className="drawer-scrim absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} className="drawer-panel relative flex h-full w-full max-w-[480px] flex-col bg-surface text-ink shadow-2xl outline-none sm:rounded-l-[36px]">
         <div className="flex items-start justify-between gap-3 px-6 pb-3 pt-6">
           <div className="min-w-0 flex-1">{header ?? <h2 className="text-[22px] font-extrabold tracking-tight">{label}</h2>}</div>

@@ -535,3 +535,20 @@ html[data-reduce-motion='true'] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* Chế độ Focus: mờ mọi thứ trừ khu vực học chính; rê chuột hoặc focus bàn phím thì hiện lại */
+[data-focus='on'] .focus-dim {
+  filter: blur(7px) saturate(0.7);
+  opacity: 0.4;
+  transition: filter 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+[data-focus='on'] .focus-dim:hover,
+[data-focus='on'] .focus-dim:has(:focus-visible) {
+  filter: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-focus='on'] .focus-dim {
+    transition: none;
+  }
+}

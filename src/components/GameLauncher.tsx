@@ -13,6 +13,7 @@ import { topicProgress } from '@/lib/learn';
 import { DEFAULT_FILTER, filterHardWords } from '@/lib/notebook';
 import { personalRecords } from '@/lib/records';
 import { FEATURED, GAME_COLOR } from '@/config/gameColors';
+import { rankFeatured } from '@/lib/gameRank';
 import { Widget } from '@/components/widgets/primitives';
 import { Drawer } from '@/components/widgets/Drawer';
 import { Crown, Flame, Heart, Lock, Play, Rocket, Search, Trophy, Zap } from 'lucide-react';
@@ -171,10 +172,10 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
 
   // Hàng nổi bật: game yêu thích được ghim lên đầu, rồi đến danh sách nổi bật mặc định; tối đa 8 ô
   const byId = (id: GameId) => GAMES.find((g) => g.id === id);
-  const featured: GameDefinition[] = [];
-  for (const g of [...favs.map((id) => GAMES.find((x) => x.id === id)), ...FEATURED.map((f) => byId(f.id))]) {
-    if (g && !featured.includes(g) && featured.length < FEATURED.length) featured.push(g);
-  }
+  // Trò chơi nhiều lượt nhất chiếm ô lớn (2×2), ít chơi thì ô nhỏ (1×1)
+  const featured: GameDefinition[] = rankFeatured(stats.gamePlays, favs, FEATURED.map((f) => f.id), GAMES.map((g) => g.id), FEATURED.length)
+    .map((id) => byId(id as GameId))
+    .filter((g): g is GameDefinition => !!g);
   const rest = GAMES.filter((g) => !featured.includes(g));
 
   const favButton = (g: GameDefinition, tint?: string) => {

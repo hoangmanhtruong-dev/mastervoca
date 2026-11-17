@@ -6,6 +6,8 @@ export type IslandEvent =
   | { kind: 'goal'; xp: number }
   | { kind: 'levelup'; level: number; title: string }
   | { kind: 'notebook'; added: number }
+  /** Có từ sắp quên: đảo tự nở ra mời cứu */
+  | { kind: 'fading'; n: number }
   /** Thông báo tuỳ chỉnh do màn hình khác đẩy lên đảo (ví dụ +5 XP khi gõ đúng) */
   | { kind: 'custom'; title: string; detail?: string };
 

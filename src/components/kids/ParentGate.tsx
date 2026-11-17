@@ -23,7 +23,7 @@ export const ParentGate: React.FC<{ onPass: () => void; onClose: () => void }> =
   };
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Dành cho phụ huynh')} tabIndex={-1} className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/60 p-4 outline-none backdrop-blur-sm">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Dành cho phụ huynh')} tabIndex={-1} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 outline-none backdrop-blur-sm">
       <div className="relative w-full max-w-sm rounded-3xl bg-white p-6 text-center text-slate-800 shadow-2xl">
         <button onClick={onClose} aria-label={t('Đóng')} className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100">
           <X className="h-5 w-5" />

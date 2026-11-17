@@ -36,9 +36,13 @@ interface WidgetProps {
 
 const TONE: Record<Tone, string> = { surface: '', blue: 'widget--blue', yellow: 'widget--yellow', nested: 'widget--nested' };
 
+const FOCUS_KEEP = new Set(['w-continue', 'w-today', 'w-plan']);
+
 /** Một widget của lưới: bo 36px, màu đặc, không viền */
 export const Widget: React.FC<WidgetProps> = ({ tone = 'surface', className = '', i = 0, label, testId, onClick, tabSelected, style: extraStyle, dataset, children }) => {
-  const cls = `widget rise ${TONE[tone]} ${onClick ? 'cursor-pointer' : ''} ${className}`;
+  // Chế độ Focus chỉ giữ nét các widget học chính
+  const dim = testId && FOCUS_KEEP.has(testId) ? '' : 'focus-dim';
+  const cls = `widget rise ${TONE[tone]} ${onClick ? 'cursor-pointer' : ''} ${dim} ${className}`;
   const style = { '--i': i, ...extraStyle } as React.CSSProperties;
   const data: Record<string, string> = {};
   for (const [k, v] of Object.entries(dataset ?? {})) data[`data-${k}`] = String(v);

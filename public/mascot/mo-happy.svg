@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mo-happy-fur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F43"/>
+      <stop offset="100%" stop-color="#F0701A"/>
+    </linearGradient>
+    <linearGradient id="mo-happy-cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF1DC"/>
+    </linearGradient>
+    <linearGradient id="mo-happy-ear-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB3A7"/>
+      <stop offset="100%" stop-color="#FF998B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="128" cy="228" rx="68" ry="11" fill="#000" opacity="0.12"/>
+
+  <!-- Tail -->
+  <path d="M 152 185 C 190 190, 226 175, 230 135 C 234 105, 208 85, 192 96 C 172 108, 176 132, 188 145 C 196 155, 176 172, 150 168 Z" fill="url(#mo-happy-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 192 96 C 178 106, 180 120, 188 132 L 196 126 L 204 134 L 214 124 L 225 131 C 228 116, 222 98, 208 90 C 200 86, 194 90, 192 96 Z" fill="url(#mo-happy-cream)"/>
+  <!-- Tail wag lines -->
+  <path d="M 234 94 C 242 102, 242 112, 238 122" stroke="#F0701A" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M 241 128 C 246 136, 246 144, 242 152" stroke="#F0701A" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Back paws / feet -->
+  <ellipse cx="94" cy="222" rx="16" ry="10" fill="#5A3A22" stroke="#3A2A22" stroke-width="4"/>
+  <ellipse cx="162" cy="222" rx="16" ry="10" fill="#5A3A22" stroke="#3A2A22" stroke-width="4"/>
+
+  <!-- Body -->
+  <path d="M 82 142 C 80 118, 176 118, 174 142 C 182 172, 182 205, 170 220 C 150 226, 106 226, 86 220 C 74 205, 74 172, 82 142 Z" fill="url(#mo-happy-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Belly -->
+  <path d="M 98 146 C 94 182, 106 216, 128 218 C 150 216, 162 182, 158 146 C 146 154, 110 154, 98 146 Z" fill="url(#mo-happy-cream)"/>
+
+  <!-- Front paws -->
+  <ellipse cx="108" cy="168" rx="10" ry="13" fill="#5A3A22" stroke="#3A2A22" stroke-width="3.5" transform="rotate(18 108 168)"/>
+  <ellipse cx="148" cy="168" rx="10" ry="13" fill="#5A3A22" stroke="#3A2A22" stroke-width="3.5" transform="rotate(-18 148 168)"/>
+
+  <!-- Ears -->
+  <polygon points="68,96 58,28 108,60" fill="url(#mo-happy-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="73,88 66,40 102,64" fill="url(#mo-happy-ear-inner)"/>
+  <polygon points="188,96 198,28 148,60" fill="url(#mo-happy-fur)" stroke="#7A3606" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="183,88 190,40 154,64" fill="url(#mo-happy-ear-inner)"/>
+
+  <!-- Head -->
+  <ellipse cx="128" cy="98" rx="58" ry="48" fill="url(#mo-happy-fur)" stroke="#7A3606" stroke-width="5"/>
+
+  <!-- Face mask (cheeks and muzzle) -->
+  <path d="M 86 108 C 80 128, 100 140, 128 140 C 156 140, 176 128, 170 108 C 160 96, 142 102, 128 112 C 114 102, 96 96, 86 108 Z" fill="url(#mo-happy-cream)"/>
+
+  <!-- Forehead tuft -->
+  <path d="M 124 54 C 128 46, 128 46, 132 54" stroke="#7A3606" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyes -->
+  <ellipse cx="106" cy="95" rx="8" ry="9" fill="#2B2B2B"/>
+  <circle cx="108.5" cy="92" r="3" fill="#FFFFFF"/>
+  <circle cx="103.5" cy="98" r="1.5" fill="#FFFFFF"/>
+  <ellipse cx="150" cy="95" rx="8" ry="9" fill="#2B2B2B"/>
+  <circle cx="152.5" cy="92" r="3" fill="#FFFFFF"/>
+  <circle cx="147.5" cy="98" r="1.5" fill="#FFFFFF"/>
+
+  <!-- Cheeks blush -->
+  <ellipse cx="88" cy="116" rx="9" ry="6" fill="#FF7A8A" opacity="0.45"/>
+  <ellipse cx="168" cy="116" rx="9" ry="6" fill="#FF7A8A" opacity="0.45"/>
+
+  <!-- Nose -->
+  <ellipse cx="128" cy="115" rx="7" ry="5" fill="#3A2A22"/>
+  <ellipse cx="126" cy="114" rx="2.5" ry="1.5" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- Cheerful mouth -->
+  <path d="M 128 120 L 128 123" stroke="#3A2A22" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 121 123 Q 128 127 135 123 Q 134 135 128 135 Q 122 135 121 123 Z" fill="#FF6B8B" stroke="#3A2A22" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

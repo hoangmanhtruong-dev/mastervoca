@@ -7,7 +7,9 @@ import { StorageService } from '@/services/storageService';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { formatInt } from '@/lib/format';
 import { DynamicIsland } from '@/components/island/DynamicIsland';
-import { Baby, Crosshair, Crown, Settings, UserRound } from 'lucide-react';
+import { AvatarFrame } from '@/components/AvatarFrame';
+import { useFocusMode } from '@/hooks/useFocusMode';
+import { Baby, Crosshair, Crown, Focus, PictureInPicture2, Search, Settings, ShoppingBag, UserRound } from 'lucide-react';
 
 interface AppShellProps {
   view: AppView;
@@ -21,12 +23,23 @@ interface AppShellProps {
   onOpenSettings: () => void;
   onOpenPaywall: () => void;
   onOpenAccount: () => void;
+  /** Hồ sơ đang dùng và hộp đổi/thêm hồ sơ */
+  profile?: { name: string; avatar: string } | null;
+  onOpenProfiles?: () => void;
+  /** Mở hộp tra từ nhanh (phím /) */
+  onOpenDictionary?: () => void;
   /** Mở chế độ Bé học (3-6 tuổi) */
   onOpenKids?: () => void;
   /** Tăng mỗi khi dữ liệu được nạp lại: đảo không báo sự kiện cho thay đổi do nạp dữ liệu */
   islandEpoch?: number;
   /** Nút "Học nốt ngay" trong đảo */
   onContinueToday?: () => void;
+  /** Mở trang Cửa hàng */
+  onOpenShop?: () => void;
+  /** Thu thành widget nổi ở góc màn hình (chỉ có trên app Windows) */
+  onOpenMini?: () => void;
+  /** Cứu từ sắp quên (đảo tự nở ra mời khi mở app) */
+  onRescue?: () => void;
   /** Trang tự quản việc cuộn bên trong (Học, Chơi, Sổ tay): khung cao đúng một màn hình */
   fill?: boolean;
   children: React.ReactNode;
@@ -50,14 +63,21 @@ export const AppShell: React.FC<AppShellProps> = ({
   onOpenSettings,
   onOpenPaywall,
   onOpenAccount,
+  profile,
+  onOpenProfiles,
+  onOpenDictionary,
   onOpenKids,
   islandEpoch = 0,
   onContinueToday,
+  onRescue,
+  onOpenMini,
+  onOpenShop,
   fill = false,
   children,
 }) => {
   const { t, locale } = useLocale();
   const level = StorageService.getLevelInfo(stats.xp);
+  const [focus, toggleFocus] = useFocusMode();
 
   // Bộ hiệu ứng đầy đủ chỉ chạy ở lần mở đầu trong ngày; sau ~2.4s chuyển về bản rút gọn cho các lần đổi trang
   useEffect(() => {
@@ -74,17 +94,18 @@ export const AppShell: React.FC<AppShellProps> = ({
   const views: { id: AppView; label: string }[] = [
     { id: 'dashboard', label: t('Tổng quan') },
     { id: 'learn', label: t('Học') },
+    { id: 'exam', label: t('Luyện thi') },
     { id: 'games', label: t('Chơi') },
   ];
 
   return (
-    <div className="min-h-screen bg-bg text-ink selection:bg-accent selection:text-white">
+    <div className="min-h-screen bg-bg text-ink selection:bg-accent selection:text-white" style={{ backgroundImage: 'var(--scene-image, none)', backgroundAttachment: 'fixed' }}>
       {/* Khung cao cố định 48px cho đảo: khi nở không đẩy bố cục */}
-      <div className="pointer-events-none sticky top-0 z-50 px-3 pt-3">
-        <DynamicIsland stats={stats} epoch={islandEpoch} onContinue={onContinueToday ?? (() => onChangeView('learn'))} />
+      <div className="focus-dim pointer-events-none sticky top-0 z-50 px-3 pt-3">
+        <DynamicIsland stats={stats} epoch={islandEpoch} onContinue={onContinueToday ?? (() => onChangeView('learn'))} onRescue={onRescue} />
       </div>
 
-      <header className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 px-6 py-4">
+      <header className="focus-dim mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 px-6 py-4">
         <button type="button" onClick={() => onChangeView('dashboard')} aria-label="MasterVoca" className="flex shrink-0 items-center gap-2.5 rounded-full">
           <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#2B5CFF] text-white">
             <Crosshair aria-hidden className="h-5 w-5" />
@@ -124,6 +145,24 @@ export const AppShell: React.FC<AppShellProps> = ({
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {onOpenDictionary && (
+            <button type="button" data-testid="dict-open" onClick={onOpenDictionary} aria-label={t('Tra từ nhanh')} title={`${t('Tra từ nhanh')} (/)`} className={`${iconBtn} hidden sm:flex`}>
+              <Search aria-hidden className="h-5 w-5" />
+            </button>
+          )}
+          {onOpenMini && (
+            <button type="button" data-testid="mini-open" onClick={onOpenMini} aria-label={t('Widget nổi')} title={t('Widget nổi')} className={`${iconBtn} hidden sm:flex`}>
+              <PictureInPicture2 aria-hidden className="h-5 w-5" />
+            </button>
+          )}
+          {onOpenShop && (
+            <button type="button" data-testid="shop-nav" onClick={onOpenShop} aria-label={t('Cửa hàng')} title={t('Cửa hàng')} aria-current={view === 'shop' ? 'page' : undefined} className={`${iconBtn} hidden sm:flex ${view === 'shop' ? 'ring-2 ring-[var(--accent)]' : ''}`}>
+              <ShoppingBag aria-hidden className="h-5 w-5" />
+            </button>
+          )}
+          <button type="button" data-testid="focus-toggle" onClick={toggleFocus} aria-pressed={focus} aria-label={t('Chế độ Focus')} title={`${t('Chế độ Focus')} (Ctrl+Shift+F)`} className={`${iconBtn} hidden sm:flex ${focus ? 'ring-2 ring-[var(--accent)]' : ''}`}>
+            <Focus aria-hidden className="h-5 w-5" />
+          </button>
           <button type="button" onClick={onOpenSettings} aria-label={t('Cài đặt')} title={t('Cài đặt')} className={`${iconBtn} hidden sm:flex`}>
             <Settings aria-hidden className="h-5 w-5" />
           </button>
@@ -131,6 +170,16 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button type="button" onClick={onOpenPaywall} aria-label={t('Mở khoá MasterVoca Pro')} className="hidden h-11 items-center gap-1.5 rounded-full bg-[#2B5CFF] px-4 text-sm font-bold text-white transition hover:brightness-110 active:scale-95 lg:flex">
               <Crown aria-hidden className="h-4 w-4" />
               {t('Nâng cấp')}
+            </button>
+          )}
+          {onOpenProfiles && (
+            <button type="button" data-testid="profile-chip" onClick={onOpenProfiles} aria-label={t('Hồ sơ người học')} title={t('Hồ sơ người học')} className="flex h-11 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3 transition hover:bg-soft active:scale-95">
+              <AvatarFrame frameId={stats.equipped?.frame} size={36}>
+                <span aria-hidden className="flex h-full w-full items-center justify-center rounded-full bg-soft text-[18px]">
+                  {profile?.avatar ?? '👤'}
+                </span>
+              </AvatarFrame>
+              <span className="hidden max-w-[7rem] truncate text-[13px] font-bold xl:block">{profile?.name ?? t('Hồ sơ')}</span>
             </button>
           )}
           <button type="button" onClick={onOpenAccount} aria-label={signedIn ? t('Tài khoản (đã đăng nhập)') : t('Tài khoản')} className="flex h-11 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3.5 transition hover:bg-soft active:scale-95">

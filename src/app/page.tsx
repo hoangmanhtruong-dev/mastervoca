@@ -1,10 +1,31 @@
 'use client';
 
-import React, { Suspense, useState, useEffect, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { LevelBand, Topic, VocabWord, UserStats, StudyMode, RoundResult } from '@/types/vocab';
 import { VOCABULARY_TOPICS } from '@/data/vocabData';
 import { StorageService } from '@/services/storageService';
+import { fadingWordIds } from '@/lib/memory';
+import { EXAM_TOPICS } from '@/data/exam';
+import { ExamWorkspace } from '@/components/ExamWorkspace';
+import { MemoryReportModal } from '@/components/MemoryReportModal';
+import { DictionaryPalette } from '@/components/DictionaryPalette';
+import { LeagueModal } from '@/components/LeagueModal';
+import { ShareCardModal } from '@/components/ShareCardModal';
+import { ShopPage } from '@/components/shop/ShopPage';
+import { applyAccent, applyScene } from '@/lib/accent';
+import { shopItem } from '@/config/shop';
 import { soundService } from '@/services/soundService';
+import { useKeySound } from '@/hooks/useKeySound';
+import { MiniWidget } from '@/components/MiniWidget';
+import { clipboardQuery } from '@/lib/miniQuiz';
+import { isDesktop, readClipboardOnce, registerHotkey, showMainWindow } from '@/services/desktopService';
+import { XpFly } from '@/components/XpFly';
+import { useLeague } from '@/hooks/useLeague';
+import { useReminders } from '@/hooks/useReminders';
+import { buildRoadmap } from '@/lib/roadmap';
+import { GoalSetupModal } from '@/components/roadmap/GoalSetupModal';
+import { RoadmapModal } from '@/components/roadmap/RoadmapModal';
+import { FREE_RESCUE_PER_DAY } from '@/config/pricing';
 import { AppShell } from '@/components/AppShell';
 import { LearnWorkspace } from '@/components/LearnWorkspace';
 import { FlashcardScreen } from '@/components/FlashcardScreen';
@@ -24,6 +45,9 @@ import { StatsModal } from '@/components/StatsModal';
 import { PaywallModal, PaywallReason } from '@/components/PaywallModal';
 import { LeaderboardModal } from '@/components/LeaderboardModal';
 import { useAuth } from '@/hooks/useAuth';
+import type { AuthState } from '@/services/authService';
+import { addProfile, getActiveProfileId, getProfiles, OWNER_ID, removeProfile, setActiveProfile, setProfileAvatar, worldDefaults, type Profile } from '@/lib/profiles';
+import { ProfileModal } from '@/components/profile/ProfileModal';
 import { useCloudSync } from '@/hooks/useCloudSync';
 import { getSupabase, isBackendConfigured } from '@/lib/supabase';
 import { SyncService } from '@/services/syncService';
@@ -36,6 +60,9 @@ import { NotebookWorkspace, type DrillMode } from '@/components/NotebookWorkspac
 import { hardWordsOf } from '@/lib/notebook';
 import { DataBackupModal } from '@/components/DataBackupModal';
 import { CustomVocabModal } from '@/components/CustomVocabModal';
+
+/** Hồ sơ của trẻ luôn là khách: không đăng nhập, không đồng bộ, không bảng xếp hạng */
+const GUEST_AUTH: AuthState = { status: 'guest' };
 
 export default function Home() {
   const { t } = useLocale();
@@ -63,6 +90,8 @@ export default function Home() {
   const [showPreStudy, setShowPreStudy] = useState(false);
   const [showBackup, setShowBackup] = useState(false);
   const [showCustomVocab, setShowCustomVocab] = useState(false);
+  const [showGoalSetup, setShowGoalSetup] = useState(false);
+  const [showRoadmap, setShowRoadmap] = useState(false);
   const [showStats, setShowStats] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [settingsSection, setSettingsSection] = useState<SettingsSection>('appearance');
@@ -72,6 +101,25 @@ export default function Home() {
   };
   const setShowAccount = (open: boolean) => (open ? openSettings('account') : setShowSettings(false));
   const [showKids, setShowKids] = useState(false);
+  // Hồ sơ người học trên máy này (bố mẹ + con)
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [activeProfileId, setActiveProfileId] = useState(OWNER_ID);
+  const [profilesLoaded, setProfilesLoaded] = useState(false);
+  const [showProfiles, setShowProfiles] = useState(false);
+  const [showReport, setShowReport] = useState(false);
+  const [showDict, setShowDict] = useState(false);
+  const [showLeagueTable, setShowLeagueTable] = useState(false);
+  const [showShare, setShowShare] = useState(false);
+  const [mini, setMini] = useState(false);
+  const miniRef = useRef(false);
+  const [hot, setHot] = useState<{ q: string; n: number } | null>(null);
+  const desktop = useSyncExternalStore(
+    () => () => {},
+    isDesktop,
+    () => false
+  );
+  const activeProfile = profiles.find((p) => p.id === activeProfileId);
+  const [goalDefaults, setGoalDefaults] = useState<{ kind: 'basic' | 'talk' | 'ielts65'; minutes: 5 | 10 | 20 } | null>(null);
   // Tăng mỗi lần nạp lại dữ liệu (khởi động, khôi phục, đồng bộ) để đảo không báo sự kiện giả
   const [islandEpoch, setIslandEpoch] = useState(0);
   const [view, setView] = useState<AppView>('dashboard');
@@ -88,6 +136,9 @@ export default function Home() {
     setStats(loaded);
     soundService.setSoundEnabled(loaded.soundEnabled);
     setCustomTopics(StorageService.getCustomTopics());
+    setProfiles(getProfiles());
+    setActiveProfileId(getActiveProfileId());
+    setProfilesLoaded(true);
     setIslandEpoch((n) => n + 1);
   }, []);
 
@@ -97,8 +148,56 @@ export default function Home() {
   }, [loadPersistedData]);
 
   // Tài khoản + đồng bộ đám mây (tuỳ chọn; app dùng đầy đủ khi không đăng nhập)
-  const auth = useAuth();
+  const authReal = useAuth();
+  const isOwner = activeProfileId === OWNER_ID;
+  const auth = isOwner ? authReal : GUEST_AUTH;
   const cloud = useCloudSync(auth, loadPersistedData);
+  // Nhắc ôn từ sắp quên bằng thông báo; hồ sơ của trẻ (Bé học, Đấu trường dưới 15 tuổi) không nhận thông báo
+  // Giải đấu tuần: chỉ hồ sơ người lớn (Chiến binh) của chủ máy đã đăng nhập; hồ sơ của trẻ không tham gia
+  useEffect(() => applyAccent(stats.equipped?.accent), [stats.equipped?.accent]);
+  useEffect(() => applyScene(stats.equipped?.scene), [stats.equipped?.scene]);
+  useKeySound(stats.keySound);
+  // Nhạc nền đã trang bị (mưa nhẹ / lofi): chỉ phát khi bật âm thanh; trình duyệt cần một lần bấm trước khi phát được
+  useEffect(() => {
+    const kind = shopItem(stats.equipped?.music)?.music;
+    if (!kind || !stats.soundEnabled) {
+      soundService.stopAmbient();
+      return;
+    }
+    soundService.startAmbient(kind);
+    const retry = () => {
+      if (soundService.getAmbient() !== kind) soundService.startAmbient(kind);
+    };
+    window.addEventListener('pointerdown', retry, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', retry);
+      soundService.stopAmbient();
+    };
+  }, [stats.equipped?.music, stats.soundEnabled]);
+  useEffect(() => {
+    miniRef.current = mini;
+  }, [mini]);
+  // Phím tắt toàn cục (Ctrl+Shift+E): đọc clipboard một lần rồi tra từ
+  useEffect(() => {
+    let off = () => {};
+    let dead = false;
+    void registerHotkey(async () => {
+      await showMainWindow();
+      const q = clipboardQuery(await readClipboardOnce());
+      setHot({ q, n: Date.now() });
+      if (!miniRef.current) setShowDict(true);
+    }).then((fn) => {
+      if (dead) fn();
+      else off = fn;
+    });
+    return () => {
+      dead = true;
+      off();
+    };
+  }, []);
+  const leagueAllowed = isBackendConfigured && isOwner && (!activeProfile || activeProfile.world === 'warrior');
+  const leagueApi = useLeague(leagueAllowed && authReal.status === 'signedIn' ? authReal.userId : undefined, stats.xp - (stats.boostXp ?? 0));
+  useReminders(stats, isPro, !activeProfile || activeProfile.world === 'warrior', (key, vars) => t(key, vars));
 
   const inGameRef = React.useRef(false);
 
@@ -128,18 +227,27 @@ export default function Home() {
   }, []);
 
   // Có modal đang mở => tạm dừng nhận phím trong arena
-  const isModalOpen = showPreStudy || showBackup || showCustomVocab || showStats || paywall !== null || showLeaderboard || showSettings || practiceTopic !== null;
+  const isModalOpen = showPreStudy || showBackup || showCustomVocab || showStats || showProfiles || showReport || showDict || showLeagueTable || showShare || showGoalSetup || showRoadmap || paywall !== null || showLeaderboard || showSettings || practiceTopic !== null;
+
+  // Gói Pro: tặng khiên giữ chuỗi mỗi tháng (một lần mỗi tháng)
+  useEffect(() => {
+    if (!isPro) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- đồng bộ hồ sơ sau khi nhận khiên tặng (localStorage là hệ thống ngoài)
+    setStats(StorageService.grantMonthlyShields(true));
+  }, [isPro, activeProfileId]);
 
   // Tổng hợp topics hệ thống + topics người dùng tự thêm
   const allTopics = useMemo(() => {
     return [...VOCABULARY_TOPICS, ...customTopics];
   }, [customTopics]);
-  const allWords = useMemo(() => allTopics.flatMap((tp) => tp.words), [allTopics]);
+  // Bộ luyện thi tách riêng khỏi danh sách theo cấp độ, nhưng từ của chúng vẫn vào Sổ tay, ôn tập và độ nhớ
+  const poolTopics = useMemo(() => [...allTopics, ...EXAM_TOPICS], [allTopics]);
+  const allWords = useMemo(() => poolTopics.flatMap((tp) => tp.words), [poolTopics]);
   // Số từ trong Sổ tay: một nguồn duy nhất cho huy hiệu thanh trái, thanh dưới, Tổng quan và trang Sổ tay
   const hardCount = useMemo(() => hardWordsOf(allWords, stats).length, [allWords, stats]);
 
   // Giới hạn gói Free: chủ đề bị khoá và số từ còn lại hôm nay
-  const lockedTopicIds = useMemo(() => EntitlementService.getLockedTopicIds(allTopics, isPro), [allTopics, isPro]);
+  const lockedTopicIds = useMemo(() => EntitlementService.getLockedTopicIds(poolTopics, isPro), [poolTopics, isPro]);
   const remaining = EntitlementService.remainingToday(stats.daily?.kills ?? 0, isPro);
 
   // Bắt đầu một vòng chơi, cắt số từ theo lượt còn lại của gói Free
@@ -152,6 +260,7 @@ export default function Home() {
       setPaywall('daily');
       return false;
     }
+    setStats(StorageService.recordGamePlay(game));
     setActiveGame(game);
     setActiveWords(Number.isFinite(remaining) ? words.slice(0, remaining) : words);
     setStudyMode('typing-game');
@@ -166,7 +275,7 @@ export default function Home() {
   };
 
   // Ôn tập ngắt quãng: gom các từ đã đến hạn (tối đa 20)
-  const dueWords = useMemo(() => StorageService.getDueWords(stats, allTopics), [stats, allTopics]);
+  const dueWords = useMemo(() => StorageService.getDueWords(stats, poolTopics), [stats, poolTopics]);
 
   // Gợi ý "học gì tiếp" và game của ngày cho trang Học
   const suggestion = useMemo(
@@ -174,6 +283,23 @@ export default function Home() {
     [allTopics, selectedBand, stats.completedWordIds, dueWords.length, lockedTopicIds]
   );
   const gameOfDay = useMemo(() => suggestGameOfDay(GAMES, isPro, StorageService.getToday()), [isPro]);
+
+  // Lộ trình theo mục tiêu (tính lại từ tiến độ thật)
+  const roadmap = useMemo(
+    () => (stats.goal ? buildRoadmap(allTopics, stats.goal, stats.completedWordIds, StorageService.getToday(), lockedTopicIds) : null),
+    [stats.goal, allTopics, stats.completedWordIds, lockedTopicIds]
+  );
+
+  // "Ôn 3 phút": cứu các từ sắp quên (Free 1 lần/ngày, Pro không giới hạn)
+  const handleRescue = () => {
+    const ids = new Set(fadingWordIds(stats.srs, StorageService.getToday()));
+    const words = allWords.filter((w) => ids.has(w.id));
+    if (words.length === 0) return;
+    if (!isPro && StorageService.getRescueToday(stats) >= FREE_RESCUE_PER_DAY) return setPaywall('rescue');
+    setStats(StorageService.recordRescueStart());
+    setCurrentTopic(null);
+    beginRound(words);
+  };
 
   const handleReviewDue = () => {
     if (dueWords.length === 0) return;
@@ -198,6 +324,7 @@ export default function Home() {
   // Game độc lập (Wordle, Vườn): nhận toàn bộ từ, tự lo tiến trình, không bị giới hạn theo trần từ mỗi ngày
   const handleStartStandalone = (game: GameDefinition) => {
     setCurrentTopic(null);
+    setStats(StorageService.recordGamePlay(game.id));
     setActiveGame(game.id);
     setActiveWords(allTopics.flatMap((tp) => tp.words));
     setStudyMode('typing-game');
@@ -329,6 +456,38 @@ export default function Home() {
     setVictoryResult(null);
   };
 
+  // Hồ sơ: tạo (lần đầu là hồ sơ chính), đổi, xoá. Mỗi hồ sơ có tiến độ riêng; đổi hồ sơ nạp lại toàn bộ dữ liệu
+  const handleCreateProfile = (input: { name: string; world: Profile['world'] }) => {
+    const p = addProfile(input);
+    if (!p) return;
+    setActiveProfile(p.id);
+    setShowProfiles(false);
+    loadPersistedData();
+    handleGoHome();
+    setView('dashboard');
+    const d = worldDefaults(p.world);
+    if (d.startInKids) setShowKids(true);
+    else {
+      setShowKids(false);
+      if (!StorageService.getStats().goal) {
+        setGoalDefaults({ kind: d.goalKind, minutes: d.minutes });
+        setShowGoalSetup(true);
+      }
+    }
+  };
+  const handleSwitchProfile = (id: string) => {
+    if (!setActiveProfile(id)) return;
+    setShowProfiles(false);
+    loadPersistedData();
+    handleGoHome();
+    setView('dashboard');
+    setShowKids(getProfiles().find((p) => p.id === id)?.world === 'kid');
+  };
+  const handleDeleteProfile = (id: string) => {
+    removeProfile(id);
+    loadPersistedData();
+  };
+
   // Chơi lại bài vừa xong
   const handleReplay = () => {
     setVictoryResult(null);
@@ -343,7 +502,8 @@ export default function Home() {
       return;
     }
 
-    const bandTopics = allTopics.filter((t) => t.band === currentTopic.band);
+    // Chủ đề kế tiếp: cùng kỳ thi (bộ luyện thi) hoặc cùng cấp độ
+    const bandTopics = currentTopic.exam ? EXAM_TOPICS.filter((t) => t.exam === currentTopic.exam) : allTopics.filter((t) => t.band === currentTopic.band);
     const currentIndex = bandTopics.findIndex((t) => t.id === currentTopic.id);
 
     if (currentIndex >= 0 && currentIndex < bandTopics.length - 1) {
@@ -384,6 +544,7 @@ export default function Home() {
         '3': () => handleChangeView('games'),
         '4': () => handleChangeView('notebook'),
         '5': () => setShowStats(true),
+        '/': () => setShowDict(true),
       };
       const act = map[e.key];
       if (act) {
@@ -409,6 +570,24 @@ export default function Home() {
       if (suggestion && (suggestion.kind === 'continue' || suggestion.kind === 'start')) handleStartStudy(suggestion.topic);
     },
     onReview: handleReviewDue,
+    onRescue: handleRescue,
+    leagueMode: !leagueAllowed ? ('off' as const) : authReal.status === 'signedIn' ? ('ready' as const) : authReal.status === 'guest' ? ('signin' as const) : ('off' as const),
+    league: leagueApi.league,
+    onOpenLeague: () => {
+      setShowLeagueTable(true);
+      void leagueApi.refresh();
+    },
+    onSignIn: () => setShowAccount(true),
+    onShare: activeProfile?.world === 'kid' ? undefined : () => setShowShare(true),
+    onOpenShop: () => handleChangeView('shop'),
+    onBuyShield: () => {
+      const s = StorageService.buyShield(isPro);
+      if (s) setStats(s);
+    },
+    onOpenReport: () => (isPro ? setShowReport(true) : setPaywall('report')),
+    onSetGoal: () => setShowGoalSetup(true),
+    onOpenRoadmap: () => setShowRoadmap(true),
+    onStudyTopic: (topic) => handleStartStudy(topic),
     onPlayGameOfDay: () => {
       if (!gameOfDay) return;
       if (gameOfDay.access === 'pro' && !isPro) return setPaywall('game');
@@ -426,7 +605,10 @@ export default function Home() {
     onBrowseLevels: () => setView('learn'),
     onOpenGames: () => handleChangeView('games'),
     onUpgrade: () => setPaywall('manual'),
-    onOpenLeaderboard: isBackendConfigured ? () => { setLeaderboardGame('endless'); setShowLeaderboard(true); } : undefined,
+    profileName: profiles.find((p) => p.id === activeProfileId)?.name,
+    showWelcome: profilesLoaded && profiles.length === 0,
+    onOpenProfiles: () => setShowProfiles(true),
+    onOpenLeaderboard: isBackendConfigured && isOwner ? () => { setLeaderboardGame('endless'); setShowLeaderboard(true); } : undefined,
   };
 
   return (
@@ -459,8 +641,8 @@ export default function Home() {
           gameName={t(getGame(activeGame).nameKey)}
           totalWords={activeWords.length}
           limitReached={!isPro && remaining <= 0}
-          onOpenLeaderboard={isBackendConfigured ? () => { setLeaderboardGame(victoryResult?.rankedGame ?? 'endless'); handleGoHome(); setShowLeaderboard(true); } : undefined}
-          signInHint={isBackendConfigured && auth.status === 'guest'}
+          onOpenLeaderboard={isBackendConfigured && isOwner ? () => { setLeaderboardGame(victoryResult?.rankedGame ?? 'endless'); handleGoHome(); setShowLeaderboard(true); } : undefined}
+          signInHint={isBackendConfigured && isOwner && auth.status === 'guest'}
           onSignIn={() => { handleGoHome(); setShowAccount(true); }}
           onUpgrade={() => setPaywall('daily')}
           onNextRound={handleNextRound}
@@ -480,12 +662,41 @@ export default function Home() {
           onOpenSettings={() => openSettings('appearance')}
           onOpenPaywall={() => setPaywall('manual')}
           onOpenAccount={() => setShowAccount(true)}
+          profile={profiles.find((p) => p.id === activeProfileId) ?? null}
+          onOpenProfiles={() => setShowProfiles(true)}
+          onOpenDictionary={() => setShowDict(true)}
           onOpenKids={() => setShowKids(true)}
           islandEpoch={islandEpoch}
           onContinueToday={handleContinueToday}
+          onRescue={activeProfile?.world === 'kid' ? undefined : handleRescue}
+          onOpenShop={() => handleChangeView('shop')}
+          onOpenMini={desktop && activeProfile?.world !== 'kid' ? () => setMini(true) : undefined}
         >
-          {view === 'notebook' ? (
+          {view === 'shop' ? (
+            <ShopPage
+              stats={stats}
+              avatar={activeProfile?.avatar ?? null}
+              profileName={activeProfile?.name ?? ''}
+              isPro={isPro}
+              onStatsUpdate={setStats}
+              onEquipAvatar={(emoji) => {
+                if (setProfileAvatar(activeProfileId, emoji)) setProfiles(getProfiles());
+              }}
+            />
+          ) : view === 'notebook' ? (
             <NotebookWorkspace words={allWords} stats={stats} isPro={isPro} onStatsUpdate={setStats} onStartDrill={handleDrill} />
+          ) : view === 'exam' ? (
+            <ExamWorkspace
+              topics={EXAM_TOPICS}
+              completedWordIds={stats.completedWordIds}
+              lockedTopicIds={lockedTopicIds}
+              isPro={isPro}
+              onStartStudy={handleStartStudy}
+              onPractice={handlePractice}
+              onLockedClick={() => setPaywall('topic')}
+              onUpgrade={() => setPaywall('manual')}
+              onStatsUpdate={setStats}
+            />
           ) : view === 'games' ? (
             <GameLauncher
               selected={selectedGame}
@@ -529,6 +740,78 @@ export default function Home() {
         />
       )}
 
+      {showShare && <ShareCardModal stats={stats} profile={activeProfile ?? null} onClose={() => setShowShare(false)} />}
+
+      <XpFly />
+
+      {showLeagueTable && <LeagueModal league={leagueApi.league} status={leagueApi.status} onRefresh={() => void leagueApi.refresh()} onClose={() => setShowLeagueTable(false)} />}
+
+      {showDict && <DictionaryPalette key={hot?.n ?? 0} words={allWords} stats={stats} onStatsUpdate={setStats} initialQuery={hot?.q} onClose={() => { setShowDict(false); setHot(null); }} />}
+
+      {mini && <MiniWidget key={hot?.n ?? 0} words={allWords} stats={stats} isPro={isPro} onStatsUpdate={setStats} initialQuery={hot?.q} onExit={() => { setMini(false); setHot(null); }} />}
+
+      {showReport && (
+        <MemoryReportModal
+          stats={stats}
+          words={allWords}
+          onRescue={() => {
+            setShowReport(false);
+            handleRescue();
+          }}
+          onClose={() => setShowReport(false)}
+        />
+      )}
+
+      {showProfiles && (
+        <ProfileModal
+          profiles={profiles}
+          activeId={activeProfileId}
+          welcome={profiles.length === 0}
+          onSwitch={handleSwitchProfile}
+          onCreate={handleCreateProfile}
+          onDelete={handleDeleteProfile}
+          maxProfiles={EntitlementService.maxProfiles(entitlement)}
+          onUpgrade={() => setPaywall('profiles')}
+          onClose={() => setShowProfiles(false)}
+        />
+      )}
+
+      {showGoalSetup && (
+        <GoalSetupModal
+          topics={allTopics}
+          completedWordIds={stats.completedWordIds}
+          existing={stats.goal}
+          initialKind={goalDefaults?.kind}
+          initialMinutes={goalDefaults?.minutes}
+          onSave={(goal) => {
+            setStats(StorageService.setGoal(goal));
+            setShowGoalSetup(false);
+            setShowRoadmap(true);
+          }}
+          onClose={() => setShowGoalSetup(false)}
+        />
+      )}
+
+      {showRoadmap && stats.goal && roadmap && (
+        <RoadmapModal
+          goal={stats.goal}
+          plan={roadmap}
+          onStudy={(topic) => {
+            setShowRoadmap(false);
+            handleStartStudy(topic);
+          }}
+          onEdit={() => {
+            setShowRoadmap(false);
+            setShowGoalSetup(true);
+          }}
+          onRemove={() => {
+            setStats(StorageService.setGoal(null));
+            setShowRoadmap(false);
+          }}
+          onClose={() => setShowRoadmap(false)}
+        />
+      )}
+
       {practiceTopic && (
         <PracticeModal topic={practiceTopic} isPro={isPro} preferredGame={preferredGame ?? undefined} onPlay={handlePlayPractice} onClose={() => setPracticeTopic(null)} />
       )}
@@ -542,6 +825,7 @@ export default function Home() {
           onClose={() => setShowSettings(false)}
           initialSection={settingsSection}
           auth={auth}
+          accountLocked={!isOwner}
           syncStatus={cloud.status}
           lastSyncedAt={cloud.lastSyncedAt}
           onSyncNow={cloud.syncNow}

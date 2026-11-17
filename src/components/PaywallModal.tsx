@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { EntitlementService, Entitlement } from '@/services/entitlementService';
-import { FREE_DAILY_WORDS, FREE_TOPICS_PER_BAND, PRICES_VND, PaidPlan } from '@/config/pricing';
+import { FAMILY_MAX_PROFILES, FREE_DAILY_WORDS, FREE_TOPICS_PER_BAND, PRICES_VND, PaidPlan } from '@/config/pricing';
 import { Check, Crown, KeyRound, X } from 'lucide-react';
 
-export type PaywallReason = 'manual' | 'topic' | 'daily' | 'endless' | 'game';
+export type PaywallReason = 'manual' | 'topic' | 'daily' | 'endless' | 'game' | 'rescue' | 'report' | 'profiles';
 
 interface PaywallModalProps {
   reason: PaywallReason;
@@ -16,7 +16,7 @@ interface PaywallModalProps {
   onClose: () => void;
 }
 
-const PLANS: PaidPlan[] = ['monthly', 'yearly', 'lifetime'];
+const PLANS: PaidPlan[] = ['monthly', 'yearly', 'lifetime', 'family'];
 
 export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement, isPro, onClose }) => {
   const { t, locale } = useLocale();
@@ -37,12 +37,19 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
       ? t('Sinh tồn vô tận dành cho gói Pro')
       : reason === 'game'
       ? t('Trò chơi này dành cho gói Pro')
+      : reason === 'rescue'
+      ? t('Ôn từ sắp quên không giới hạn dành cho gói Pro')
+      : reason === 'report'
+      ? t('Báo cáo trí nhớ tuần dành cho gói Pro')
+      : reason === 'profiles'
+      ? t('Thêm hồ sơ cần gói Pro hoặc Gia đình')
       : t('Mở khoá MasterVoca Pro');
 
   const planInfo: Record<PaidPlan, { name: string; period: string; note?: string }> = {
     monthly: { name: t('Hàng tháng'), period: t('/ tháng') },
     yearly: { name: t('Hàng năm'), period: t('/ năm'), note: t('Tiết kiệm {n}%', { n: yearlySaving }) },
     lifetime: { name: t('Trọn đời'), period: t('một lần'), note: t('Không thuê bao') },
+    family: { name: t('Gia đình'), period: t('/ năm'), note: t('Tối đa {n} hồ sơ', { n: FAMILY_MAX_PROFILES }) },
   };
 
   const features = [
@@ -95,7 +102,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
   };
 
   const planLabel = (p: Entitlement['plan']) =>
-    p === 'monthly' ? t('Hàng tháng') : p === 'yearly' ? t('Hàng năm') : p === 'lifetime' ? t('Trọn đời') : p === 'school' ? t('Giấy phép trường / trung tâm') : t('Miễn phí');
+    p === 'monthly' ? t('Hàng tháng') : p === 'yearly' ? t('Hàng năm') : p === 'lifetime' ? t('Trọn đời') : p === 'family' ? t('Gia đình') : p === 'school' ? t('Giấy phép trường / trung tâm') : t('Miễn phí');
 
   return (
     <div
@@ -104,7 +111,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
       aria-modal="true"
       aria-label={t('Mở khoá MasterVoca Pro')}
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-brand/60 p-4 outline-none backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 outline-none backdrop-blur-sm"
     >
       <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
         <button onClick={onClose} aria-label={t('Đóng')} className="absolute right-4 top-4 rounded-lg p-2 text-muted hover:bg-soft hover:text-ink">
@@ -153,7 +160,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
               ))}
             </ul>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {PLANS.map((p) => {
                 const best = p === 'yearly';
                 return (

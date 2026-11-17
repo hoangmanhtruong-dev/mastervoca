@@ -1,4 +1,7 @@
 // Web Audio API Synthesizer & Web Speech API Engine with Dynamic Musical Progression
+export type KeySoundKind = 'off' | 'soft' | 'clicky';
+export type AmbientKind = 'rain' | 'lofi';
+
 class SoundService {
   private audioCtx: AudioContext | null = null;
   private soundEnabled: boolean = true;
@@ -141,6 +144,157 @@ class SoundService {
       });
     } catch (e) {
       console.warn('Fever sound error', e);
+    }
+  }
+
+  // Nhạc nền tổng hợp (cửa hàng): 'rain' là tiếng mưa, 'lofi' là chuỗi hợp âm chậm. Âm lượng nhỏ, dừng bằng stopAmbient
+  private ambientNodes: AudioNode[] = [];
+  private ambientTimer: ReturnType<typeof setInterval> | null = null;
+  private ambientKind: AmbientKind | null = null;
+
+  public getAmbient(): AmbientKind | null {
+    return this.ambientKind;
+  }
+
+  public stopAmbient() {
+    if (this.ambientTimer) clearInterval(this.ambientTimer);
+    this.ambientTimer = null;
+    this.ambientKind = null;
+    for (const n of this.ambientNodes) {
+      try {
+        (n as AudioScheduledSourceNode).stop?.();
+      } catch {
+        // đã dừng
+      }
+      try {
+        n.disconnect();
+      } catch {
+        // đã ngắt
+      }
+    }
+    this.ambientNodes = [];
+  }
+
+  public startAmbient(kind: AmbientKind) {
+    this.stopAmbient();
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    this.ambientKind = kind;
+    try {
+      const master = ctx.createGain();
+      master.gain.value = 0.0001;
+      master.gain.exponentialRampToValueAtTime(kind === 'rain' ? 0.1 : 0.07, ctx.currentTime + 1.5);
+      master.connect(ctx.destination);
+      this.ambientNodes.push(master);
+
+      // Tiếng nền: nhiễu lọc mềm (mưa) hoặc nhiễu rất nhỏ như đĩa than (lofi)
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        last = (last + 0.02 * white) / 1.02;
+        d[i] = kind === 'rain' ? white * 0.5 : last * 3.5;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      noise.loop = true;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = kind === 'rain' ? 2600 : 700;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = kind === 'rain' ? 500 : 80;
+      const ng = ctx.createGain();
+      ng.gain.value = kind === 'rain' ? 1 : 0.35;
+      noise.connect(lp);
+      lp.connect(hp);
+      hp.connect(ng);
+      ng.connect(master);
+      noise.start();
+      this.ambientNodes.push(noise, lp, hp, ng);
+
+      if (kind === 'lofi') {
+        // Am7 - Dm7 - G7 - Cmaj7, mỗi hợp âm 4 giây
+        const chords = [
+          [220.0, 261.63, 329.63, 392.0],
+          [146.83, 174.61, 220.0, 261.63],
+          [196.0, 246.94, 293.66, 349.23],
+          [130.81, 164.81, 196.0, 246.94],
+        ];
+        let step = 0;
+        const play = () => {
+          const t0 = ctx.currentTime;
+          const chord = chords[step++ % chords.length];
+          const tone = ctx.createBiquadFilter();
+          tone.type = 'lowpass';
+          tone.frequency.value = 900;
+          tone.connect(master);
+          this.ambientNodes.push(tone);
+          for (const f of chord) {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.value = f * (1 + (Math.random() - 0.5) * 0.004);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.6);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 4.2);
+            o.connect(g);
+            g.connect(tone);
+            o.start(t0);
+            o.stop(t0 + 4.3);
+            this.ambientNodes.push(o, g);
+          }
+          // Dọn bớt nút đã hết dùng để không phình bộ nhớ
+          if (this.ambientNodes.length > 80) this.ambientNodes.splice(2, 40);
+        };
+        play();
+        this.ambientTimer = setInterval(play, 4000);
+      }
+    } catch {
+      this.stopAmbient();
+    }
+  }
+
+  // Tiếng gõ phím: 'clicky' sắc như bàn phím cơ (tiếng tách + thân gõ trầm), 'soft' êm hơn
+  public playKeyClick(kind: KeySoundKind) {
+    if (!this.soundEnabled || kind === 'off') return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const clicky = kind === 'clicky';
+      const len = Math.floor(ctx.sampleRate * 0.03);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = clicky ? 'bandpass' : 'lowpass';
+      filter.frequency.value = (clicky ? 3200 : 1400) * (0.92 + Math.random() * 0.16);
+      const gain = ctx.createGain();
+      gain.gain.value = clicky ? 0.5 : 0.22;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+
+      // Thân gõ trầm
+      const osc = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(clicky ? 190 : 140, now);
+      g2.gain.setValueAtTime(clicky ? 0.14 : 0.08, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(g2);
+      g2.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } catch {
+      // bỏ qua
     }
   }
 
