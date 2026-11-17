@@ -325,7 +325,7 @@ export const EN: Record<string, string> = {
   'Xem lộ trình': 'View roadmap',
   'Luyện thi': 'Exam prep',
   'Từ vựng luyện thi': 'Exam vocabulary',
-  'Ba bộ từ riêng theo kỳ thi, tách khỏi lộ trình theo cấp độ. Học nhanh bằng thẻ, rồi luyện bằng trò chơi.': 'Three separate word sets for each exam, apart from the level roadmap. Learn with flashcards, then practise with games.',
+  'Bộ từ riêng cho từng kỳ thi (TOEIC, IELTS, VSTEP) và từng lĩnh vực (IT, email, tài chính), tách khỏi lộ trình theo cấp độ. Học nhanh bằng thẻ, rồi luyện bằng trò chơi.': 'A word set for each exam (TOEIC, IELTS, VSTEP) and each field (IT, email, finance), separate from the level roadmap. Learn fast with cards, then practise with games.',
   'Chọn kỳ thi': 'Choose an exam',
   'Tiến độ bộ từ': 'Word set progress',
   'Từ vựng công sở, kinh doanh, du lịch, đời sống (danh sách TOEIC Service List)': 'Office, business, travel and everyday vocabulary (TOEIC Service List)',

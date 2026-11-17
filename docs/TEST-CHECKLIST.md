@@ -47,3 +47,13 @@ Lưu ý: `npm run dev` trên máy này đang mất CSS Tailwind; hãy test bằn
 
 ## Ghi nhận lỗi
 Ghi: bước làm, kết quả mong đợi, kết quả thật, ảnh chụp. Gửi lại để sửa trước khi nộp.
+
+## Kết quả kiểm thử tự động (2026-11-17)
+
+- **Unit/UI:** `vitest run` 94 tệp, 1237 test đạt; `tsc`, `eslint` sạch.
+- **Trình duyệt thật (Edge, bản build tĩnh)** `tools/e2e/smoke.cjs`: 24/24 bước đạt, không có lỗi console/request: lần mở đầu và hộp chào mừng, điều hướng 5 màn, Luyện thi 6 thẻ + bộ IT, Cửa hàng (mua, trang bị màu, mở bộ từ bằng XP), thêm hồ sơ, tra từ nhanh, Focus, Cài đặt, bảng Pro 4 gói, giao diện sáng, điện thoại 390px không tràn ngang ở 4 màn.
+- **Trò chơi** `tools/e2e/games.cjs`: cả 19 trò khởi động được với gói Pro, nhận phím, không lỗi.
+- **Phiên học bằng thẻ** mở đúng (từ, IPA, ví dụ, cụm từ, gợi ý).
+- **Chưa thể tự kiểm (cần bạn):** WACK (cần quyền quản trị): mở PowerShell **Run as administrator** rồi chạy
+  `& "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "D:\Go-Live\MS\Study-Voca\dist-msix\store-upload\MasterVoca_2.0.0.0_x64.msix" -reportoutputpath "D:\Go-Live\MS\Study-Voca\dist-msix\wack-report.xml"`;
+  cài MSIX ký thử (cần quyền quản trị để tin cậy chứng chỉ); widget nổi, phím tắt toàn cục, thông báo Windows; mua hàng Store thật.

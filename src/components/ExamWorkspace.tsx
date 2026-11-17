@@ -88,7 +88,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({ topics, completedW
       <div className="mb-7 mt-2">
         <p className="widget-label">{t('Luyện thi')}</p>
         <h1 className="mt-2 text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">{t('Từ vựng luyện thi')}</h1>
-        <p className="mt-2 max-w-2xl text-[15px] font-medium text-muted">{t('Ba bộ từ riêng theo kỳ thi, tách khỏi lộ trình theo cấp độ. Học nhanh bằng thẻ, rồi luyện bằng trò chơi.')}</p>
+        <p className="mt-2 max-w-2xl text-[15px] font-medium text-muted">{t('Bộ từ riêng cho từng kỳ thi (TOEIC, IELTS, VSTEP) và từng lĩnh vực (IT, email, tài chính), tách khỏi lộ trình theo cấp độ. Học nhanh bằng thẻ, rồi luyện bằng trò chơi.')}</p>
       </div>
 
       <div role="tablist" aria-label={t('Chọn kỳ thi')} className="bento">
