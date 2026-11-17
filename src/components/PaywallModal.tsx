@@ -104,6 +104,39 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
   const planLabel = (p: Entitlement['plan']) =>
     p === 'monthly' ? t('Hàng tháng') : p === 'yearly' ? t('Hàng năm') : p === 'lifetime' ? t('Trọn đời') : p === 'family' ? t('Gia đình') : p === 'school' ? t('Giấy phép trường / trung tâm') : t('Miễn phí');
 
+  const planGrid = (list: PaidPlan[]) => (
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {list.map((p) => {
+          const best = p === 'yearly';
+          return (
+            <div
+              key={p}
+              className={`relative flex flex-col rounded-2xl border-2 p-4 text-center ${best ? 'border-accent bg-soft' : 'border-line bg-surface'}`}
+            >
+              {planInfo[p].note && (
+                <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${best ? 'bg-sun text-[#262c57]' : 'bg-line text-muted'}`}>
+                  {planInfo[p].note}
+                </span>
+              )}
+              <div className="text-sm font-bold text-ink">{planInfo[p].name}</div>
+              <div className="mt-2 text-2xl font-extrabold tabular-nums text-brand">{money(PRICES_VND[p])}</div>
+              <div className="text-xs text-muted">{planInfo[p].period}</div>
+              <button
+                disabled={busy}
+                onClick={() => buy(p)}
+                className={`mt-4 h-10 rounded-xl text-sm font-bold transition active:scale-[0.98] disabled:opacity-50 ${best ? 'bg-brand text-white hover:brightness-110' : 'border border-line bg-surface text-ink hover:bg-soft'}`}
+              >
+                {t('Chọn gói này')}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+  );
+
+  // Người đang dùng Pro vẫn thấy các gói nâng cấp (ví dụ trọn đời -> Gia đình để dùng cho nhiều hồ sơ)
+  const upgradePlans: PaidPlan[] = !isPro || entitlement.plan === 'family' || entitlement.plan === 'school' ? [] : entitlement.plan === 'lifetime' ? ['family'] : entitlement.plan === 'yearly' ? ['lifetime', 'family'] : ['yearly', 'lifetime', 'family'];
+
   return (
     <div
       ref={dialogRef}
@@ -131,6 +164,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
         </div>
 
         {isPro ? (
+          <>
           <div className="mt-6 rounded-2xl border border-line bg-soft p-5 text-sm">
             <p className="font-bold text-ink">{planLabel(entitlement.plan)}</p>
             {entitlement.licensee && <p className="mt-1 text-muted">{entitlement.licensee}</p>}
@@ -149,6 +183,18 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
               </button>
             )}
           </div>
+          {upgradePlans.length > 0 && (
+            <section aria-label={t('Nâng cấp gói')} data-testid="paywall-upgrades" className="mt-6">
+              <h3 className="mb-3 text-center text-sm font-bold text-ink">{t('Nâng cấp gói')}</h3>
+              {planGrid(upgradePlans)}
+              {msg && (
+                <p role="status" className="mt-3 text-center text-xs font-semibold text-muted">
+                  {msg.text}
+                </p>
+              )}
+            </section>
+          )}
+          </>
         ) : (
           <>
             <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-sm text-ink sm:grid-cols-2">
@@ -160,33 +206,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({ reason, entitlement,
               ))}
             </ul>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {PLANS.map((p) => {
-                const best = p === 'yearly';
-                return (
-                  <div
-                    key={p}
-                    className={`relative flex flex-col rounded-2xl border-2 p-4 text-center ${best ? 'border-accent bg-soft' : 'border-line bg-surface'}`}
-                  >
-                    {planInfo[p].note && (
-                      <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${best ? 'bg-sun text-[#262c57]' : 'bg-line text-muted'}`}>
-                        {planInfo[p].note}
-                      </span>
-                    )}
-                    <div className="text-sm font-bold text-ink">{planInfo[p].name}</div>
-                    <div className="mt-2 text-2xl font-extrabold tabular-nums text-brand">{money(PRICES_VND[p])}</div>
-                    <div className="text-xs text-muted">{planInfo[p].period}</div>
-                    <button
-                      disabled={busy}
-                      onClick={() => buy(p)}
-                      className={`mt-4 h-10 rounded-xl text-sm font-bold transition active:scale-[0.98] disabled:opacity-50 ${best ? 'bg-brand text-white hover:brightness-110' : 'border border-line bg-surface text-ink hover:bg-soft'}`}
-                    >
-                      {t('Chọn gói này')}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
+            {planGrid(PLANS)}
 
             <div className="mt-2 text-center">
               <button onClick={restore} disabled={busy} className="text-xs font-semibold text-accent hover:underline">

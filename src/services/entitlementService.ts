@@ -197,7 +197,7 @@ export class EntitlementService {
   // ---------- Giới hạn gói Free ----------
 
   /** Chủ đề bị khoá: ở cấp không thuộc FREE_OPEN_BANDS, chủ đề hệ thống vượt quá FREE_TOPICS_PER_BAND. Chủ đề tự nạp luôn miễn phí. */
-  public static getLockedTopicIds(topics: Topic[], pro: boolean): Set<string> {
+  public static getLockedTopicIds(topics: Topic[], pro: boolean, unlockedExams: ReadonlySet<string> = new Set()): Set<string> {
     const locked = new Set<string>();
     if (pro) return locked;
     const perBand = new Map<string, number>();
@@ -205,6 +205,7 @@ export class EntitlementService {
     for (const t of topics) {
       // Bộ luyện thi: chỉ vài chủ đề đầu của mỗi kỳ thi miễn phí, đếm riêng với các cấp độ
       if (t.exam) {
+        if (unlockedExams.has(t.exam)) continue; // bộ từ chuyên ngành đã mua bằng XP
         const k = perExam.get(t.exam) ?? 0;
         if (k >= FREE_EXAM_TOPICS_PER_EXAM) locked.add(t.id);
         perExam.set(t.exam, k + 1);

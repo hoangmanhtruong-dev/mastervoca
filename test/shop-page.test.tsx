@@ -5,6 +5,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { ShopPage } from '@/components/shop/ShopPage';
 import { StorageService } from '@/services/storageService';
+import { EntitlementService } from '@/services/entitlementService';
+import { EXAM_TOPICS } from '@/data/exam';
 import { applyScene } from '@/lib/accent';
 import type { UserStats } from '@/types/vocab';
 import { emptyStats } from './helpers';
@@ -125,12 +127,34 @@ describe('ShopPage (trang Cửa hàng)', () => {
     expect(after.boostXp).toBe(base);
   });
 
-  it('kho nội dung: các bộ ngách hiện "Sắp ra mắt" và không mua được', () => {
-    mount();
+  it('kho nội dung: mua bộ từ chuyên ngành bằng XP thì mở khoá toàn bộ chủ đề của bộ đó', () => {
+    mount({ xp: 1000 });
     tab('packs');
-    expect((screen.getByTestId('shop-pack-it') as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByTestId('shop-pack-it').textContent).toContain('Sắp ra mắt');
-    expect(StorageService.buyItem('pack-it')).toBeNull();
+    expect(screen.getByTestId('shop-pack-it').textContent).toContain('800');
+    fireEvent.click(screen.getByTestId('shop-pack-it'));
+    fireEvent.click(screen.getByTestId('purchase-confirm'));
+    expect(StorageService.getStats()).toMatchObject({ spent: 800, owned: ['pack-it'] });
+    expect(screen.getByTestId('shop-pack-it').textContent).toContain('Mở bộ từ');
+    expect(screen.getByTestId('shop-pack-finance').textContent).toContain('800'); // chỉ 200 XP còn lại: chưa đủ tiền
+
+    const topics = EXAM_TOPICS;
+    const locked = EntitlementService.getLockedTopicIds(topics, false);
+    const unlocked = EntitlementService.getLockedTopicIds(topics, false, new Set(['it']));
+    expect(topics.filter((t) => t.exam === 'it').some((t) => locked.has(t.id))).toBe(true); // Free: chỉ 2 chủ đề đầu
+    expect(topics.filter((t) => t.exam === 'it').some((t) => unlocked.has(t.id))).toBe(false);
+    expect(topics.filter((t) => t.exam === 'finance').some((t) => unlocked.has(t.id))).toBe(true); // bộ khác vẫn khoá
+  });
+
+  it('kho nội dung: người dùng Pro thấy bộ từ đã mở sẵn', () => {
+    const stats = emptyStats({ xp: 0 });
+    localStorage.setItem('study_voca_stats_v1', JSON.stringify(stats));
+    render(
+      <LocaleProvider>
+        <ShopPage stats={stats} avatar="🦊" profileName="T" isPro onStatsUpdate={() => {}} onEquipAvatar={() => {}} />
+      </LocaleProvider>
+    );
+    tab('packs');
+    expect(screen.getByTestId('shop-pack-email').textContent).toContain('Mở bộ từ');
   });
 });
 
@@ -148,7 +172,7 @@ describe('Hình nền và sao lưu', () => {
     });
     expect(StorageService.importJSON(json)).toBe(true);
     const s = StorageService.getStats();
-    expect(s.owned).toEqual(['scene-forest']); // bổ trợ và gói không phải đồ sở hữu
+    expect(s.owned).toEqual(['scene-forest', 'pack-it']); // bổ trợ dùng một lần không phải đồ sở hữu; bộ từ thì có
     expect(s.equipped).toEqual({ scene: 'scene-forest' }); // món chưa sở hữu bị bỏ
     expect(s.xpBoostUntil! - Date.now()).toBeLessThanOrEqual(3 * 3_600_000 + 1000);
   });

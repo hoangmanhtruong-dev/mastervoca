@@ -32,6 +32,9 @@ const EXAM_STYLE: Record<ExamId, { color: string; ink: string }> = {
   toeic: { color: '#2B5CFF', ink: '#fff' },
   ielts: { color: '#FF453A', ink: '#fff' },
   vstep: { color: '#30D158', ink: '#04210F' },
+  it: { color: '#5E5CE6', ink: '#fff' },
+  email: { color: '#FF9F0A', ink: '#1C1400' },
+  finance: { color: '#0A84A6', ink: '#fff' },
 };
 
 const chip = (active: boolean) =>

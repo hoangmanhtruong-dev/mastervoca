@@ -31,7 +31,7 @@ export interface Topic {
   icon: string;
   words: VocabWord[];
   /** Chủ đề thuộc bộ luyện thi (không nằm trong lộ trình band) */
-  exam?: 'toeic' | 'ielts' | 'vstep';
+  exam?: 'toeic' | 'ielts' | 'vstep' | 'it' | 'email' | 'finance';
 }
 
 export interface UserStats {

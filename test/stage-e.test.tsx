@@ -15,6 +15,7 @@ import { mulberry32 } from '@/lib/rng';
 import { MiniWidget } from '@/components/MiniWidget';
 import { DynamicIsland } from '@/components/island/DynamicIsland';
 import { ProfileModal } from '@/components/profile/ProfileModal';
+import { PaywallModal } from '@/components/PaywallModal';
 import { todayLocal } from '@/lib/reportDate';
 import { emptyStats, makeWord } from './helpers';
 
@@ -216,5 +217,26 @@ describe('B6 đảo tự nở khi có từ sắp quên', () => {
     });
     expect(screen.queryByTestId('island-fading')).toBeNull();
     vi.useRealTimers();
+  });
+});
+
+describe('Gói Pro: gói nâng cấp', () => {
+  const open = (plan: 'monthly' | 'yearly' | 'lifetime' | 'family' | 'free', isPro = true) =>
+    wrap(<PaywallModal reason="manual" entitlement={{ plan, ...(plan === 'monthly' || plan === 'yearly' || plan === 'family' ? { expiresAt: '2999-01-01' } : {}) }} isPro={isPro} onClose={() => {}} />);
+
+  it('Free thấy đủ 4 gói gồm Gia đình; Pro tháng thấy năm, trọn đời, Gia đình; trọn đời chỉ thấy Gia đình; Gia đình không thấy gói nào', () => {
+    open('free', false);
+    expect(screen.getAllByRole('button', { name: 'Chọn gói này' })).toHaveLength(4);
+    cleanup();
+    open('monthly');
+    expect(screen.getByTestId('paywall-upgrades').querySelectorAll('button')).toHaveLength(3);
+    cleanup();
+    open('lifetime');
+    const up = screen.getByTestId('paywall-upgrades');
+    expect(up.textContent).toContain('Gia đình');
+    expect(up.querySelectorAll('button')).toHaveLength(1);
+    cleanup();
+    open('family');
+    expect(screen.queryByTestId('paywall-upgrades')).toBeNull();
   });
 });

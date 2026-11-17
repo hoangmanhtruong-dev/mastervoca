@@ -247,7 +247,9 @@ export default function Home() {
   const hardCount = useMemo(() => hardWordsOf(allWords, stats).length, [allWords, stats]);
 
   // Giới hạn gói Free: chủ đề bị khoá và số từ còn lại hôm nay
-  const lockedTopicIds = useMemo(() => EntitlementService.getLockedTopicIds(poolTopics, isPro), [poolTopics, isPro]);
+  // Bộ từ chuyên ngành đã mua bằng XP ở Cửa hàng (vật phẩm `pack-<id>`) được mở khoá toàn bộ
+  const unlockedExams = useMemo(() => new Set((stats.owned ?? []).filter((id) => id.startsWith('pack-')).map((id) => id.slice(5))), [stats.owned]);
+  const lockedTopicIds = useMemo(() => EntitlementService.getLockedTopicIds(poolTopics, isPro, unlockedExams), [poolTopics, isPro, unlockedExams]);
   const remaining = EntitlementService.remainingToday(stats.daily?.kills ?? 0, isPro);
 
   // Bắt đầu một vòng chơi, cắt số từ theo lượt còn lại của gói Free
@@ -679,6 +681,7 @@ export default function Home() {
               profileName={activeProfile?.name ?? ''}
               isPro={isPro}
               onStatsUpdate={setStats}
+              onOpenPack={() => handleChangeView('exam')}
               onEquipAvatar={(emoji) => {
                 if (setProfileAvatar(activeProfileId, emoji)) setProfiles(getProfiles());
               }}

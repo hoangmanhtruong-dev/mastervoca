@@ -6,7 +6,7 @@ export const LEGAL = {
   /** Email hỗ trợ công khai: hiện ra trong chính sách và trên Store */
   supportEmail: 'developerhoangtruong@gmail.com',
   /** Ngày hiệu lực của bản chính sách hiện tại (YYYY-MM-DD) */
-  updated: '2026-11-14',
+  updated: '2026-11-17',
   /** Tuổi tối thiểu để tạo tài khoản */
   minAge: 10,
 } as const;

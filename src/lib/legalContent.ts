@@ -26,6 +26,7 @@ const PRIVACY_VI: LegalDoc = {
       body: [
         'Tiến độ học, điểm, cài đặt và các bộ từ bạn tự nạp chỉ được lưu trên chính máy của bạn (bộ nhớ cục bộ của ứng dụng). Chúng tôi không nhận được các dữ liệu này.',
         'Ứng dụng không chứa quảng cáo, không dùng công cụ theo dõi hành vi và không gửi dữ liệu phân tích ra bên ngoài.',
+        'Các tính năng như nhắc ôn bằng thông báo, cửa hàng vật phẩm bằng XP, widget nổi và chế độ Focus đều chạy trên máy của bạn. Phím tắt toàn cục (Ctrl+Shift+E) chỉ đọc nội dung clipboard đúng một lần khi bạn bấm phím, để tra từ trong dữ liệu có sẵn; nội dung này không được lưu và không gửi đi đâu.',
       ],
     },
     {
@@ -36,6 +37,7 @@ const PRIVACY_VI: LegalDoc = {
         '- Tên hiển thị tự sinh từ danh sách có sẵn (ví dụ "Swift Fox"); bạn không thể nhập tên tự do.',
         '- Tiến độ học: trạng thái từng từ, thống kê, lịch sử theo ngày, bộ từ tự nạp, điểm các trò chơi.',
         'Tên hiển thị và điểm là thông tin công khai trên bảng xếp hạng. Email không bao giờ hiển thị cho người khác.',
+        'Giải đấu tuần: chỉ hồ sơ người lớn (Chiến binh) của chủ máy đã đăng nhập tham gia; tên hiển thị tự sinh và số XP trong tuần được thấy bởi những người cùng nhóm giải đấu. Hồ sơ của trẻ em không tham gia giải đấu, bảng xếp hạng hay đồng bộ.',
       ],
     },
     {
@@ -83,6 +85,7 @@ const PRIVACY_EN: LegalDoc = {
       body: [
         'Your learning progress, scores, settings and any word sets you import are stored only on your own device (the app’s local storage). We never receive this data.',
         'The app has no ads, uses no behavioural tracking and sends no analytics to third parties.',
+        'Features such as review reminders, the XP shop, the floating widget and Focus mode all run on your device. The global shortcut (Ctrl+Shift+E) reads the clipboard only once, when you press it, to look the text up in the built-in word data; it is not stored or sent anywhere.',
       ],
     },
     {
@@ -93,6 +96,7 @@ const PRIVACY_EN: LegalDoc = {
         '- A display name generated from a fixed list (for example "Swift Fox"); you cannot enter a free-text name.',
         '- Learning progress: per-word status, statistics, daily history, imported word sets and game scores.',
         'Your display name and scores are public on leaderboards. Your email is never shown to other users.',
+        'Weekly league: only adult (Warrior) profiles of a signed-in device owner take part; your generated display name and weekly XP are visible to others in your league group. Children’s profiles do not join leagues or leaderboards and are never synced.',
       ],
     },
     {

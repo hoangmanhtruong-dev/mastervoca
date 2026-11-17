@@ -21,6 +21,8 @@ interface ShopPageProps {
   isPro: boolean;
   onStatsUpdate: (s: UserStats) => void;
   onEquipAvatar: (emoji: string) => void;
+  /** Chuyển tới trang Luyện thi để học bộ từ chuyên ngành đã mở */
+  onOpenPack?: () => void;
 }
 
 const GROUPS: Record<ShopTab, { cat: ShopCategory | null; title: string }[]> = {
@@ -50,7 +52,7 @@ const reduce = (stats: UserStats): boolean => {
 };
 
 /** Trang Cửa hàng (toàn trang): danh mục, lưới vật phẩm, xem trước, xác nhận mua, hiệu ứng khi mua thành công */
-export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, isPro, onStatsUpdate, onEquipAvatar }) => {
+export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, isPro, onStatsUpdate, onEquipAvatar, onOpenPack }) => {
   const { t } = useLocale();
   const [tab, setTab] = useState<ShopTab>('featured');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -79,6 +81,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, 
 
   const stateOf = (i: ShopItem): ItemState => {
     if (i.soon) return { kind: 'soon' };
+    if (i.category === 'pack') return isPro || owned.has(i.id) ? { kind: 'unlocked', viaPro: isPro && !owned.has(i.id) } : { kind: 'buy' };
     if (i.category === 'power') {
       if (i.power === 'freeze') return (stats.shields ?? 0) >= StorageService.maxShields(isPro) ? { kind: 'maxed' } : { kind: 'buy' };
       return boostLeft + BOOST_HOUR_MS > BOOST_MAX_MS ? { kind: 'maxed' } : { kind: 'buy' };
@@ -171,6 +174,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, 
             }}
             onEquip={() => equip(i)}
             onUnequip={() => unequip(i)}
+            onOpenPack={onOpenPack}
           />
         );
       })}
@@ -198,7 +202,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, 
             return (
               <section key={g.title} aria-label={t(g.title)} className="mb-7">
                 <h2 className="mb-3 text-[18px] font-extrabold tracking-[-0.02em]">{t(g.title)}</h2>
-                {tab === 'packs' && <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">{t('Các bộ từ chuyên ngành đang được biên soạn, sẽ mở bằng XP khi ra mắt.')}</p>}
+                {tab === 'packs' && <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">{t('Mua một lần bằng XP để mở toàn bộ bộ từ, hoặc dùng gói Pro. Học ở trang Luyện thi.')}</p>}
                 {tab === 'power' && <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">{t('Bổ trợ không tính vào giải đấu tuần, nên giải đấu luôn công bằng.')}</p>}
                 {grid(list, start)}
               </section>

@@ -84,9 +84,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'power-freeze', category: 'power', nameKey: 'Vé đóng băng chuỗi', descKey: 'Bảo vệ chuỗi ngày học của bạn không bị mất nếu lỡ quên 1 ngày', rarity: R.rare, price: 300, emoji: '🛡️', power: 'freeze', featured: true },
   { id: 'power-boost', category: 'power', nameKey: 'x2 XP trong 1 giờ', descKey: 'Nhân đôi XP kiếm được khi học (không tính vào giải đấu tuần)', rarity: R.epic, price: 400, emoji: '⚡', power: 'boost' },
   // ----- Kho nội dung (sắp ra mắt) -----
-  { id: 'pack-it', category: 'pack', nameKey: 'Bộ từ Công nghệ thông tin', descKey: 'Từ vựng IT cho lập trình viên', rarity: R.epic, price: 800, emoji: '💻', soon: true },
-  { id: 'pack-email', category: 'pack', nameKey: 'Bộ từ Email công việc', descKey: 'Cụm từ viết email chuyên nghiệp', rarity: R.rare, price: 600, emoji: '✉️', soon: true },
-  { id: 'pack-finance', category: 'pack', nameKey: 'Bộ từ Tài chính', descKey: 'Từ vựng ngân hàng, đầu tư, kế toán', rarity: R.epic, price: 800, emoji: '📈', soon: true },
+  { id: 'pack-it', category: 'pack', nameKey: 'Bộ từ Công nghệ thông tin', descKey: 'Từ vựng IT cho lập trình viên, mở vĩnh viễn', rarity: R.epic, price: 800, emoji: '💻' },
+  { id: 'pack-email', category: 'pack', nameKey: 'Bộ từ Email công việc', descKey: 'Cụm từ viết email chuyên nghiệp, mở vĩnh viễn', rarity: R.rare, price: 600, emoji: '✉️' },
+  { id: 'pack-finance', category: 'pack', nameKey: 'Bộ từ Tài chính', descKey: 'Từ vựng ngân hàng, đầu tư, kế toán, mở vĩnh viễn', rarity: R.epic, price: 800, emoji: '📈' },
 ];
 
 export const DEFAULT_ACCENT_ID = 'accent-ocean';
@@ -117,7 +117,7 @@ export const priceOf = (i: ShopItem): number => (i.sale ? Math.round((i.price * 
 export const isEquippable = (c: ShopCategory): c is EquipCategory => c === 'accent' || c === 'frame' || c === 'title' || c === 'card' || c === 'scene' || c === 'music';
 
 /** Vật phẩm mua một lần và sở hữu mãi (không phải bổ trợ / gói) */
-export const isPermanent = (i: ShopItem): boolean => i.category !== 'power' && i.category !== 'pack';
+export const isPermanent = (i: ShopItem): boolean => i.category !== 'power';
 
 export function itemsInTab(tab: ShopTab): ShopItem[] {
   if (tab === 'featured') return SHOP_ITEMS.filter((i) => (i.featured || i.sale) && !i.soon);

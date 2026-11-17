@@ -4,7 +4,7 @@
  */
 const SYSTEM_WORD_ID = /^(?:b(?:0|35|55|70)-\d+|band-[a-z0-9-]+-x\d{2})$/;
 /** Từ của bộ luyện thi (TOEIC / IELTS / VSTEP): tính riêng, không lẫn vào "Từ đã thuộc" của lộ trình theo cấp độ */
-const EXAM_WORD_ID = /^exam-(?:toeic|ielts|vstep)-[a-z0-9-]+-x\d{2}$/;
+const EXAM_WORD_ID = /^exam-(?:toeic|ielts|vstep|it|email|finance)-[a-z0-9-]+-x\d{2}$/;
 
 export const isExamWordId = (id: string): boolean => EXAM_WORD_ID.test(id);
 

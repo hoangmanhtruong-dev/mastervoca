@@ -22,15 +22,15 @@ function plannedTopics(exam: ExamId): Map<string, string[]> {
   return out;
 }
 
-describe('bộ luyện thi TOEIC / IELTS / VSTEP', () => {
+describe('bộ luyện thi TOEIC / IELTS / VSTEP và bộ từ chuyên ngành IT / Email / Tài chính', () => {
   it('có đủ 3 kỳ thi; id chủ đề và id từ là duy nhất, theo mẫu exam-<kỳ thi>-<slug>-xNN, là từ luyện thi (không tính vào từ hệ thống theo cấp độ)', () => {
-    expect(EXAMS.map((e) => e.id)).toEqual(['toeic', 'ielts', 'vstep']);
+    expect(EXAMS.map((e) => e.id)).toEqual(['toeic', 'ielts', 'vstep', 'it', 'email', 'finance']);
     const topicIds = EXAM_TOPICS.map((t) => t.id);
     expect(new Set(topicIds).size).toBe(topicIds.length);
     const ids = EXAM_TOPICS.flatMap((t) => t.words.map((w) => w.id));
     expect(new Set(ids).size).toBe(ids.length);
     for (const t of EXAM_TOPICS) {
-      expect(t.id).toMatch(/^exam-(toeic|ielts|vstep)-[a-z0-9-]+$/);
+      expect(t.id).toMatch(/^exam-(toeic|ielts|vstep|it|email|finance)-[a-z0-9-]+$/);
       expect(t.exam).toBeTruthy();
       for (const w of t.words) {
         expect(w.id.startsWith(`${t.id}-x`)).toBe(true);
@@ -61,15 +61,21 @@ describe('bộ luyện thi TOEIC / IELTS / VSTEP', () => {
 
   it('không trùng từ trong cùng kỳ thi, và không trùng từ đã có ở các band', () => {
     const existing = new Set(VOCABULARY_TOPICS.flatMap((t) => t.words.map((w) => norm(w.word))));
-    for (const exam of ['toeic', 'ielts', 'vstep'] as ExamId[]) {
+    const all = new Map<string, string>();
+    for (const exam of EXAMS.map((e) => e.id)) {
       const words = examTopicsOf(exam).flatMap((t) => t.words.map((w) => norm(w.word)));
       expect(new Set(words).size, exam).toBe(words.length);
       const clash = words.filter((w) => existing.has(w));
       expect(clash, exam).toEqual([]);
+      // Một từ chỉ thuộc một bộ (tránh học trùng ở hai nơi)
+      for (const w of words) {
+        expect(all.get(w), `${w} trùng giữa ${all.get(w)} và ${exam}`).toBeUndefined();
+        all.set(w, exam);
+      }
     }
   });
 
-  it('khớp kế hoạch chia nhóm: đúng slug, đúng thứ tự từ (chỉ được thêm vào cuối)', () => {
+  it('khớp kế hoạch chia nhóm của 3 bộ luyện thi: đúng slug, đúng thứ tự từ (chỉ được thêm vào cuối)', () => {
     for (const exam of ['toeic', 'ielts', 'vstep'] as ExamId[]) {
       const plan = plannedTopics(exam);
       for (const t of examTopicsOf(exam)) {

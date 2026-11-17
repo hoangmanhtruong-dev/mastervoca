@@ -20,7 +20,7 @@ const topics = slugs.map((s) => {
   return t;
 });
 const total = topics.reduce((n, t) => n + t.words.length, 0);
-const EXAM = { toeic: 'TOEIC (công sở, kinh doanh, đời sống)', ielts: 'IELTS (học thuật)', vstep: 'VSTEP (B1–C1, đời sống và học thuật)' }[exam];
+const EXAM = { toeic: 'TOEIC (công sở, kinh doanh, đời sống)', ielts: 'IELTS (học thuật)', vstep: 'VSTEP (B1–C1, đời sống và học thuật)', it: 'Công nghệ thông tin (từ vựng chuyên ngành IT)', email: 'Email công việc (từ và mẫu câu viết email)', finance: 'Tài chính (ngân hàng, kế toán, đầu tư, thuế)' }[exam];
 const file = `docs/reviews/${exam}-${batch}.md`;
 
 const card = `---

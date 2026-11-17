@@ -22,7 +22,9 @@ export type ItemState =
   | { kind: 'owned' }
   | { kind: 'equipped'; removable: boolean }
   /** Bổ trợ không mua thêm được (đã đầy) */
-  | { kind: 'maxed' };
+  | { kind: 'maxed' }
+  /** Bộ từ đã mở (mua bằng XP hoặc có Pro) */
+  | { kind: 'unlocked'; viaPro: boolean };
 
 interface ItemCardProps {
   item: ShopItem;
@@ -40,6 +42,8 @@ interface ItemCardProps {
   onBuy: () => void;
   onEquip: () => void;
   onUnequip: () => void;
+  /** Mở trang Luyện thi để học bộ từ đã mở */
+  onOpenPack?: () => void;
 }
 
 /** Hình minh hoạ của vật phẩm */
@@ -72,7 +76,7 @@ export const ItemVisual: React.FC<{ item: ShopItem; avatar: string; large?: bool
 };
 
 /** Thẻ vật phẩm: hình, độ hiếm, tên + mô tả, nút hành động theo trạng thái */
-export const ItemCard: React.FC<ItemCardProps> = ({ item, state, balance, selected, flash, note, avatar, index, onSelect, onBuy, onEquip, onUnequip }) => {
+export const ItemCard: React.FC<ItemCardProps> = ({ item, state, balance, selected, flash, note, avatar, index, onSelect, onBuy, onEquip, onUnequip, onOpenPack }) => {
   const { t, locale } = useLocale();
   const rarity = RARITY[item.rarity];
   const price = priceOf(item);
@@ -113,6 +117,13 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, state, balance, select
       return (
         <motion.button type="button" data-testid={`shop-${item.id}`} onClick={onEquip} whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} transition={{ type: 'spring', stiffness: 500, damping: 12 }} className={`${base} border-2 border-[var(--accent)] text-[var(--accent)]`}>
           {t('Trang bị')}
+        </motion.button>
+      );
+    if (state.kind === 'unlocked')
+      return (
+        <motion.button type="button" data-testid={`shop-${item.id}`} onClick={onOpenPack} whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }} transition={{ type: 'spring', stiffness: 500, damping: 12 }} className={`${base} border-2 border-[var(--accent)] text-[var(--accent)]`}>
+          <Check aria-hidden className="h-4 w-4" />
+          {t('Mở bộ từ')}
         </motion.button>
       );
     if (state.kind === 'maxed')
@@ -174,6 +185,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, state, balance, select
               <s>{formatInt(item.price, locale)} XP</s> · {t('Ưu đãi cuối năm')}
             </p>
           ) : null}
+          {state.kind === 'unlocked' && state.viaPro ? <p className="text-center text-[12px] font-bold text-muted">{t('Đã mở nhờ gói Pro')}</p> : null}
           {note ? <p className="text-center text-[12px] font-bold text-muted">{note}</p> : null}
           {action()}
         </div>
