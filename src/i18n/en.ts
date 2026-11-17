@@ -364,6 +364,7 @@ export const EN: Record<string, string> = {
   '{n} câu trắc nghiệm có giờ ({m} phút): điền từ, chọn từ theo nghĩa. Có báo cáo điểm theo chủ đề.': '{n} timed multiple-choice questions ({m} min): fill the blank or pick the word by meaning. Includes a score report by topic.',
   'Gói miễn phí thi trên các chủ đề đang mở.': 'The free plan uses the topics that are unlocked.',
   'Làm đề thử': 'Take a practice test',
+  'Sẽ hỗ trợ thêm ngôn ngữ ở các phiên bản sau.': 'More languages will be supported in future versions.',
   'Nâng cấp gói': 'Upgrade your plan',
   'Mở bộ từ': 'Open word pack',
   'Đã mở nhờ gói Pro': 'Unlocked with Pro',

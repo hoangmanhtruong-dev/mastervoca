@@ -361,7 +361,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       ]}
                     />
                   </Row>
-                  <Row label={t('Ngôn ngữ giao diện')}>
+                  <Row label={t('Ngôn ngữ giao diện')} hint={t('Sẽ hỗ trợ thêm ngôn ngữ ở các phiên bản sau.')}>
                     <Segmented label={t('Ngôn ngữ giao diện')} value={locale} onChange={setLocale} options={[{ id: 'vi', label: 'Tiếng Việt' }, { id: 'en', label: 'English' }]} />
                   </Row>
                   <Row label={t('Giảm chuyển động')} hint={t('Tắt bớt hiệu ứng động nếu thấy rối mắt hoặc máy chậm.')}>
