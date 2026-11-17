@@ -25,10 +25,10 @@ export const FAMILY_MAX_PROFILES = 5;
 
 export type PaidPlan = 'monthly' | 'yearly' | 'lifetime' | 'family';
 
-/** Giá hiển thị (VND). Lifetime ~ 1,75 năm thuê bao năm. Hãy chỉnh theo giá bạn đặt ở Store. */
+/** Giá hiển thị (VND), khớp mức giá đã chọn ở Partner Center (2026-11-17). Lifetime ~ 1,75 năm thuê bao năm. Hãy chỉnh theo giá bạn đặt ở Store. */
 export const PRICES_VND: Record<PaidPlan, number> = {
-  monthly: 49000,
-  yearly: 399000,
-  lifetime: 699000,
-  family: 599000,
+  monthly: 47900,
+  yearly: 399900,
+  lifetime: 699900,
+  family: 599900,
 };
