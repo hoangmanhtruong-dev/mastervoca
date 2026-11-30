@@ -1,0 +1,664 @@
+{
+  "id": "vstep-mini-01",
+  "exam": "vstep",
+  "kind": "mini",
+  "status": "draft",
+  "version": 1,
+  "title": "Đề ngắn VSTEP (số 1)",
+  "credits": [
+    {
+      "what": "Giọng đọc",
+      "source": "Kokoro-82M (hexgrad)",
+      "license": "Apache-2.0"
+    }
+  ],
+  "sections": [
+    {
+      "id": "listening",
+      "seconds": 316,
+      "parts": [
+        {
+          "id": "vstep-l1",
+          "title": "Listening Part 1: Announcements",
+          "directionsVi": "Bạn sẽ nghe các thông báo, hướng dẫn ngắn. Mỗi đoạn có một câu hỏi. Đọc câu hỏi trước khi nghe; mỗi đoạn chỉ được nghe một lần.",
+          "groups": [
+            {
+              "id": "g-v1-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 1.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Good morning, students. Because of the heavy rain forecast for tomorrow, the school sports day has been postponed until next Wednesday. Lessons will take place as normal tomorrow, so please bring your books and homework rather than your sports clothes.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vmini01-l1-01",
+                  "prompt": "What should students bring tomorrow?",
+                  "options": [
+                    "Their books and homework",
+                    "Their sports clothes",
+                    "Umbrellas and raincoats",
+                    "A letter from their parents"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Ngày hội thể thao hoãn, mai học bình thường nên mang sách và bài tập.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x02",
+                    "exam-vstep-nouns-3-x01"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-01.ogg",
+                    "start": 0,
+                    "end": 25.43
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-01.ogg",
+                "start": 0,
+                "end": 25.43
+              }
+            },
+            {
+              "id": "g-v1-02",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 2.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Attention, customers. Would the owner of a small black bag left near the fruit section please come to the service desk? You will be asked to describe what is inside before we return it. The service desk is next to the main entrance.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vmini01-l1-02",
+                  "prompt": "What must the owner do to get the bag back?",
+                  "options": [
+                    "Show a shopping receipt",
+                    "Pay a small charge",
+                    "Fill in an online form",
+                    "Say what it contains"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Chủ túi phải mô tả đồ bên trong trước khi được trả lại.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x05",
+                    "exam-vstep-nouns-1-x01"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v1-02.ogg",
+                    "start": 0,
+                    "end": 24.62
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-02.ogg",
+                "start": 0,
+                "end": 24.62
+              }
+            },
+            {
+              "id": "g-v1-03",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 3.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Hi Anna, it's Ben. I know we planned to meet at the cinema at seven, but my train has been cancelled and the next one is half an hour later. Could we watch the nine o'clock show instead? We could have something to eat first. Let me know what you think.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vmini01-l1-03",
+                  "prompt": "Why is Ben calling?",
+                  "options": [
+                    "To suggest a later time",
+                    "To cancel the whole evening",
+                    "To say that tickets are sold out",
+                    "To invite Anna to travel by train"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Tàu bị huỷ nên Ben đề nghị xem suất 9 giờ.",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x19",
+                    "exam-vstep-nouns-9-x18"
+                  ],
+                  "skill": "purpose",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-03.ogg",
+                    "start": 0,
+                    "end": 26.55
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-03.ogg",
+                "start": 0,
+                "end": 26.55
+              }
+            }
+          ]
+        },
+        {
+          "id": "vstep-l2",
+          "title": "Listening Part 2: Conversations",
+          "directionsVi": "Bạn sẽ nghe các đoạn hội thoại. Mỗi đoạn có nhiều câu hỏi. Đọc câu hỏi trước khi nghe; mỗi đoạn chỉ được nghe một lần.",
+          "groups": [
+            {
+              "id": "g-v2-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 4 to 7. You will hear two students talking about choosing a course.",
+                  "pauseAfter": 20
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Have you chosen your optional course for next term, Mia?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Not yet. I'm trying to decide between photography and public speaking. Photography sounds more fun, to be honest.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "I took public speaking last year. I was terrified at first.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "That's exactly what worries me. I hate standing in front of people.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Everyone gave short talks in small groups for the first month. By the end of the term, speaking to the whole class felt much easier.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "How was the assessment? I don't want a big final exam.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "There wasn't one. Our marks came from three presentations, and we could improve after each one because the teacher gave detailed feedback.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "In that case, I'll choose it. I have to give a presentation for my final project next year, so I'd better get some practice. I can always learn photography in my free time.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "That sounds like a sensible plan.",
+                  "pauseAfter": 12
+                }
+              ],
+              "items": [
+                {
+                  "id": "vmini01-l2-01",
+                  "prompt": "What worries the woman about public speaking?",
+                  "options": [
+                    "Standing in front of an audience",
+                    "Taking a difficult final exam",
+                    "Working in small groups",
+                    "Finding time to prepare"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"I hate standing in front of people.\"",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x02",
+                    "exam-vstep-nouns-11-x11"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 93.83
+                  }
+                },
+                {
+                  "id": "vmini01-l2-02",
+                  "prompt": "What happened during the first month of the course?",
+                  "options": [
+                    "Students watched professional speakers.",
+                    "Students spoke in small groups.",
+                    "Students wrote their speeches only.",
+                    "Students spoke to the whole school."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Tháng đầu mọi người nói ngắn trong nhóm nhỏ.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x03",
+                    "exam-vstep-nouns-9-x06"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 93.83
+                  }
+                },
+                {
+                  "id": "vmini01-l2-03",
+                  "prompt": "How were students assessed?",
+                  "options": [
+                    "Through one final examination",
+                    "Through a written report",
+                    "Through three presentations",
+                    "Through group discussions"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"Our marks came from three presentations\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-9-x06",
+                    "exam-vstep-nouns-11-x11"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 93.83
+                  }
+                },
+                {
+                  "id": "vmini01-l2-04",
+                  "prompt": "Why does the woman decide to take public speaking?",
+                  "options": [
+                    "It is more fun than photography.",
+                    "It will help her with a future project.",
+                    "Her teacher recommended it.",
+                    "There is no space on the photography course."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Năm sau cô phải thuyết trình cho đồ án cuối khoá. Chính cô nói chụp ảnh nghe vui hơn.",
+                  "wordIds": [
+                    "exam-vstep-nouns-7-x09",
+                    "exam-vstep-nouns-8-x05"
+                  ],
+                  "skill": "purpose",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 93.83
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v2-01.ogg",
+                "start": 0,
+                "end": 93.83
+              }
+            }
+          ]
+        },
+        {
+          "id": "vstep-l3",
+          "title": "Listening Part 3: Lectures",
+          "directionsVi": "Bạn sẽ nghe một bài giảng hoặc bài nói dài. Có nhiều câu hỏi. Đọc câu hỏi trước khi nghe; bài chỉ được nghe một lần.",
+          "groups": [
+            {
+              "id": "g-v3-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 8 to 12. You will hear a talk about why people put off tasks.",
+                  "pauseAfter": 30
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Today I want to talk about something that almost everybody does: putting off a task, even when we know that delaying it will cause problems. Psychologists call this procrastination.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "The common view is that people procrastinate because they are lazy, or because they manage their time badly. Time management does matter, but many researchers now believe the problem has a lot to do with emotions. When a task makes us feel anxious, bored or unsure of ourselves, avoiding it brings immediate relief. That relief works like a reward, so we are more likely to avoid the task again.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "The difficulty is that the good feeling does not last. The task is still waiting, there is now less time to do it, and we may also feel guilty. So the unpleasant emotion comes back stronger than before.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "What can help? One suggestion is to make the first step very small. Instead of telling yourself to write an essay, you might agree to write just three sentences. A small step feels less threatening, and once people have started, they often find it easier to continue.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Another suggestion may surprise you. Being very hard on yourself after delaying is unlikely to help. If guilt is one of the feelings you are trying to escape, adding more of it can make the cycle worse. Some studies indicate that students who forgave themselves for putting off their revision were less likely to do so before the next exam.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "So the next time you notice yourself avoiding something, it may be useful to ask not only when you will do it, but also what you are feeling about it.",
+                  "pauseAfter": 14
+                }
+              ],
+              "items": [
+                {
+                  "id": "vmini01-l3-01",
+                  "prompt": "What is the talk mainly about?",
+                  "options": [
+                    "Why people delay tasks and what may help",
+                    "How to plan a daily timetable that leaves time for rest",
+                    "Why students find essays difficult",
+                    "How laziness affects exam results"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Bài nói giải thích nguyên nhân trì hoãn và vài cách khắc phục.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x03",
+                    "exam-vstep-nouns-2-x06"
+                  ],
+                  "skill": "main-idea",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 146.05
+                  }
+                },
+                {
+                  "id": "vmini01-l3-02",
+                  "prompt": "According to many researchers, procrastination is closely connected with",
+                  "options": [
+                    "intelligence",
+                    "physical health",
+                    "family background",
+                    "emotions"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"the problem has a lot to do with emotions\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-12-x11",
+                    "exam-vstep-nouns-11-x04"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 146.05
+                  }
+                },
+                {
+                  "id": "vmini01-l3-03",
+                  "prompt": "Why are we likely to avoid a task again?",
+                  "options": [
+                    "We forget how important the task really is.",
+                    "Other people praise us for waiting.",
+                    "Avoiding it gives quick relief that feels like a reward.",
+                    "The same task usually becomes much easier after we delay it."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Né tránh mang lại cảm giác nhẹ nhõm ngay, đóng vai trò phần thưởng.",
+                  "wordIds": [
+                    "exam-vstep-nouns-11-x02",
+                    "exam-vstep-nouns-12-x01"
+                  ],
+                  "skill": "cause",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 146.05
+                  }
+                },
+                {
+                  "id": "vmini01-l3-04",
+                  "prompt": "Why does the speaker mention writing just three sentences?",
+                  "options": [
+                    "To show that a good essay can sometimes be extremely short",
+                    "To give an example of a very small first step",
+                    "To explain how students are assessed",
+                    "To warn against doing too little work"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Ví dụ cho việc chia bước đầu thật nhỏ.",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x17",
+                    "exam-vstep-nouns-10-x16"
+                  ],
+                  "skill": "purpose",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 146.05
+                  }
+                },
+                {
+                  "id": "vmini01-l3-05",
+                  "prompt": "What does the speaker say about being hard on yourself?",
+                  "options": [
+                    "It is the quickest way to start working.",
+                    "It may make the problem worse.",
+                    "It helps students before an exam.",
+                    "It has no effect of any kind."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Thêm cảm giác tội lỗi có thể làm vòng lặp tệ hơn.",
+                  "wordIds": [
+                    "exam-vstep-nouns-9-x18",
+                    "exam-vstep-verbs-1-x03"
+                  ],
+                  "skill": "advice",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 146.05
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v3-01.ogg",
+                "start": 0,
+                "end": 146.05
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "seconds": 720,
+      "parts": [
+        {
+          "id": "vstep-r1",
+          "title": "Reading",
+          "directionsVi": "Đọc bài và trả lời các câu hỏi. Mỗi câu chọn một đáp án đúng nhất.",
+          "groups": [
+            {
+              "id": "g-vr-01",
+              "passage": "A Kitchen for the Whole Street\n\nIn many cities, people live close to their neighbours but hardly know them. In one neighbourhood, a group of residents decided to change this by opening a shared kitchen in an unused shop.\n\nThe idea was simple. Anyone living nearby could book the kitchen to cook, either alone or with others. On Friday evenings, volunteers prepared a large meal, and everyone was welcome to join. People paid what they could afford. Those who could not pay were able to help with washing up instead.\n\nAt first, only a few people came. The organisers had expected mostly young families, but many of the early visitors were elderly people who lived alone. Some said they had not eaten a meal with other people for weeks. As news spread, students and new arrivals to the city began to come as well.\n\nRunning the kitchen has not always been easy. The rent must be paid every month, and equipment sometimes breaks. A local bakery now gives away bread that it has not sold, which helps to keep costs down, but the kitchen still depends on small donations.\n\nThe residents say that the food is only part of what they offer. \"People come for dinner,\" one volunteer explained, \"and they leave knowing the names of three people on their street.\"",
+              "items": [
+                {
+                  "id": "vmini01-r1-01",
+                  "prompt": "Why did the residents open the shared kitchen?",
+                  "options": [
+                    "To start a profitable restaurant",
+                    "To teach young people in the area how to cook",
+                    "To help neighbours get to know each other",
+                    "To sell food from a local bakery"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Người dân sống gần nhau mà ít quen biết, nhóm cư dân muốn thay đổi điều đó.",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x13",
+                    "exam-vstep-nouns-8-x03"
+                  ],
+                  "skill": "purpose",
+                  "level": "easy"
+                },
+                {
+                  "id": "vmini01-r1-02",
+                  "prompt": "What surprised the organisers at the beginning?",
+                  "options": [
+                    "Hundreds of people came to the first meal.",
+                    "Nobody was willing to pay for food.",
+                    "Students refused to help with washing up.",
+                    "Many visitors were older people living alone."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Họ tưởng chủ yếu là gia đình trẻ, nhưng nhiều khách đầu là người già sống một mình.",
+                  "wordIds": [
+                    "exam-vstep-nouns-10-x14",
+                    "exam-vstep-adjectives-1-x03"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vmini01-r1-03",
+                  "prompt": "The word \"donations\" in paragraph 4 is closest in meaning to",
+                  "options": [
+                    "loans from a bank",
+                    "monthly bills",
+                    "official rules",
+                    "gifts of money or goods"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "donations = khoản quyên góp.",
+                  "wordIds": [
+                    "exam-vstep-nouns-7-x11",
+                    "exam-vstep-nouns-1-x14"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "medium"
+                },
+                {
+                  "id": "vmini01-r1-04",
+                  "prompt": "What does the volunteer's comment in the last paragraph suggest?",
+                  "options": [
+                    "The meals are the main reason it succeeds.",
+                    "Most visitors only come once.",
+                    "The kitchen creates social connections.",
+                    "Visitors are asked to remember a list of names."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Đến ăn tối, ra về biết tên ba người hàng xóm: bếp tạo kết nối.",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x13",
+                    "exam-vstep-nouns-12-x08"
+                  ],
+                  "skill": "inference",
+                  "level": "medium"
+                }
+              ]
+            },
+            {
+              "id": "g-vr-02",
+              "passage": "In Defence of Doing Nothing\n\nFew experiences are as widely disliked as boredom. A delayed bus or a long queue is enough to send most of us reaching for a phone. Because entertainment is now available almost everywhere, it is possible to go through an entire day without a single unoccupied minute. It is worth asking whether something is lost as a result.\n\nSome psychologists describe boredom as a signal. Like hunger, it is uncomfortable because it is meant to move us to act. It suggests that what we are doing no longer holds our attention or seems meaningful, and that we might look for something that does. If every such signal is immediately silenced by scrolling through a screen, we may never stop to consider what it was telling us.\n\nThere is also a possible link with imagination. When the mind is not occupied by a demanding task, it tends to wander, returning to unfinished problems and making unexpected connections. Some experiments have found that people produced more ideas after completing a dull activity, although the results have not always been repeated, and the effect should not be exaggerated. Boredom is no guarantee of creativity. It may simply leave room in which creative thought can occur.\n\nNor is boredom always harmless. People who are bored for long periods, particularly when they have little control over their circumstances, may feel frustrated or take unnecessary risks. The argument, therefore, is not that dull hours are good in themselves. It is rather that a short, ordinary gap in the day need not be treated as an emergency. Allowing ourselves to wait at a bus stop with nothing to look at may be a modest way of finding out where our thoughts go when nobody is directing them.",
+              "items": [
+                {
+                  "id": "vmini01-r1-05",
+                  "prompt": "What is the author's main argument?",
+                  "options": [
+                    "Brief moments of boredom do not always need to be filled.",
+                    "Long periods of boredom are good for everyone.",
+                    "Using a phone every day will eventually destroy the human imagination.",
+                    "Creative people are rarely bored in daily life."
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Kết luận: khoảng trống ngắn trong ngày không cần bị coi là tình trạng khẩn cấp; tác giả không cho rằng chán lâu là tốt.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-1-x03",
+                    "exam-vstep-nouns-4-x07"
+                  ],
+                  "skill": "main-idea",
+                  "level": "hard"
+                },
+                {
+                  "id": "vmini01-r1-06",
+                  "prompt": "Why does the author compare boredom to hunger?",
+                  "options": [
+                    "Both feelings disappear as soon as we have something to eat.",
+                    "Both are uncomfortable feelings that push us to act.",
+                    "Both become stronger when we use screens.",
+                    "Both are signs of poor physical health."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"Like hunger, it is uncomfortable because it is meant to move us to act.\"",
+                  "wordIds": [
+                    "exam-vstep-nouns-9-x09",
+                    "exam-vstep-nouns-6-x19"
+                  ],
+                  "skill": "purpose",
+                  "level": "medium"
+                },
+                {
+                  "id": "vmini01-r1-07",
+                  "prompt": "What does the author say about the experiments on boredom and ideas?",
+                  "options": [
+                    "They have proved that boredom causes creativity.",
+                    "They were carried out with very young children and nobody else.",
+                    "Their findings should be treated with some caution.",
+                    "They showed that dull tasks reduce the number of ideas."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Kết quả không phải lúc nào cũng lặp lại được và không nên phóng đại.",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x01",
+                    "exam-vstep-nouns-4-x07"
+                  ],
+                  "skill": "detail",
+                  "level": "hard"
+                },
+                {
+                  "id": "vmini01-r1-08",
+                  "prompt": "The word \"modest\" in the last paragraph is closest in meaning to",
+                  "options": [
+                    "very expensive",
+                    "highly scientific",
+                    "completely new",
+                    "small and simple"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "a modest way = một cách nhỏ, giản dị.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-4-x16",
+                    "exam-vstep-adjectives-4-x17"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "medium"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

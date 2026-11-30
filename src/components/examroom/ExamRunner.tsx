@@ -9,7 +9,7 @@ import { Passage } from '@/components/examroom/Passage';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { Waveform } from '@/components/island/Waveform';
 import { EXAM_INFO, EXAM_PARTS, paperUrl } from '@/lib/exam/catalog';
-import { grade, pct, rowsOf, vstepBand, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
+import { grade, pct, rowsOf, toeicText, vstepBand, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
 import { saveAttempt } from '@/lib/exam/attempts';
 import { clearDraft, saveDraft } from '@/lib/exam/draft';
 import { formatClock } from '@/lib/pomodoro';
@@ -445,7 +445,9 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                     </Ring>
                     <div>
                       {est?.exam === 'toeic' ? (
-                        <p className="text-[56px] font-extrabold leading-none tabular-nums">{est.total ?? est.listening ?? est.reading}</p>
+                        <p data-testid="exam-toeic-score" className={`${est.approx ? 'text-[40px]' : 'text-[56px]'} font-extrabold leading-none tabular-nums`}>
+                          {toeicText((est.total ?? est.listening ?? est.reading)!, est.approx, est.total !== undefined ? 'total' : 'section')}
+                        </p>
                       ) : est?.exam === 'vstep' ? (
                         <dl className="flex flex-wrap gap-x-6 gap-y-3" data-testid="exam-vstep-scores">
                           {(
@@ -470,9 +472,9 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                         </p>
                       )}
                       <p className="mt-2 text-[14px] font-semibold text-white/80">
-                        {est?.exam === 'toeic' && est.listening !== undefined && t('Nghe {n}', { n: est.listening })}
+                        {est?.exam === 'toeic' && est.listening !== undefined && t('Nghe {n}', { n: toeicText(est.listening, est.approx, 'section') })}
                         {est?.exam === 'toeic' && est.listening !== undefined && est.reading !== undefined && ' · '}
-                        {est?.exam === 'toeic' && est.reading !== undefined && t('Đọc {n}', { n: est.reading })}
+                        {est?.exam === 'toeic' && est.reading !== undefined && t('Đọc {n}', { n: toeicText(est.reading, est.approx, 'section') })}
                         {est?.exam === 'vstep' && t('Thang 10, chỉ tính Nghe và Đọc')}
                         {!est && t('{c} câu đúng trên {n} câu', { c: result.correct, n: result.total })}
                       </p>
@@ -494,7 +496,13 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                     ))}
                   </dl>
                   <p className="pt-4 text-[12px] font-medium text-white/75">
-                    {est ? t('Điểm ước lượng theo số câu đúng, không phải điểm chính thức.') : t('Đề ngắn: chưa đủ câu để quy đổi điểm.')}
+                    {est
+                      ? est.exam === 'toeic' && est.approx
+                        ? t('Đề ngắn chỉ cho khoảng điểm ước lượng, không phải điểm chính thức.')
+                        : t('Điểm ước lượng theo số câu đúng, không phải điểm chính thức.')
+                      : partId
+                        ? t('Luyện từng phần không quy đổi điểm.')
+                        : t('Đề ngắn: chưa đủ câu để quy đổi điểm.')}
                   </p>
                 </div>
               </Widget>

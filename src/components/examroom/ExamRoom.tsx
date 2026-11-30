@@ -9,7 +9,7 @@ import { clearDraft, getDraft, type ExamDraft } from '@/lib/exam/draft';
 import { examAccess, roundsToday } from '@/lib/exam/access';
 import { weakestPart } from '@/lib/exam/insights';
 import { FREE_EXAM_PART_ROUNDS_PER_DAY } from '@/config/pricing';
-import { rowsOf } from '@/lib/exam/scoring';
+import { rowsOf, toeicText } from '@/lib/exam/scoring';
 import type { ExamId, ExamPaper } from '@/lib/exam/types';
 import { ClipboardList, Clock, Headphones, History, Lock, Play, BookOpenText, Timer } from 'lucide-react';
 
@@ -51,8 +51,8 @@ export const minutesOf = (paper: ExamPaper): number => Math.max(1, Math.round(pa
 
 export function scoreText(a: Pick<Attempt, 'estimate' | 'correct' | 'total'>): string {
   const e = a.estimate;
-  if (e?.exam === 'toeic' && e.total !== undefined) return String(e.total);
-  if (e?.exam === 'toeic' && (e.listening ?? e.reading) !== undefined) return String(e.listening ?? e.reading);
+  if (e?.exam === 'toeic' && e.total !== undefined) return toeicText(e.total, e.approx, 'total');
+  if (e?.exam === 'toeic' && (e.listening ?? e.reading) !== undefined) return toeicText((e.listening ?? e.reading)!, e.approx, 'section');
   if (e?.exam === 'vstep' && (e.listening ?? e.reading) !== undefined)
     return [e.listening, e.reading].filter((v) => v !== undefined).map((v) => v.toLocaleString('vi-VN')).join(' · ');
   return `${a.correct}/${a.total}`;
@@ -85,15 +85,20 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
 
   const entries = PAPERS.filter((e) => e.exam === exam);
   const ready = entries.map((e) => ({ entry: e, paper: papers[e.path] })).filter((x): x is { entry: PaperEntry; paper: ExamPaper } => !!x.paper && x.paper !== 'error');
-  const featured = ready.find((x) => x.entry.kind === 'full') ?? ready.find((x) => x.entry.kind === 'mini') ?? ready[0];
+  // Ô thi thử ưu tiên đề đầy đủ; người dùng Free thấy đề ngắn khi đề đầy đủ còn khoá
+  const byKind = [...ready].sort((a, b) => Number(b.entry.kind === 'full') - Number(a.entry.kind === 'full'));
+  const featured = byKind.find((x) => examAccess(x.entry, x.paper, undefined, isPro, 0) === 'ok') ?? byKind[0];
   const mine = attempts.filter((a) => a.exam === exam);
   const last = mine[0];
   const { color, ink } = EXAM_STYLE[exam];
   // Số câu có sẵn cho từng phần, lấy từ các đề đã tải
   function partStock(partId: string) {
     const from = ready.filter((x) => x.paper.sections.some((s) => s.parts.some((p) => p.id === partId)));
-    const usable = from.find((x) => x.entry.access === 'free' || isPro) ?? from[0];
-    return { count: from.reduce((n, x) => n + rowsOf(x.paper, partId).length, 0), pick: usable };
+    // Mỗi lượt luyện một đề: ưu tiên đề dùng được ngay, rồi đề có nhiều câu nhất. Số câu hiển thị là của đề đó
+    const size = (x: (typeof from)[number]) => rowsOf(x.paper, partId).length;
+    const open = from.filter((x) => x.entry.access === 'free' || isPro || x.paper.status === 'draft');
+    const pick = [...(open.length ? open : from)].sort((a, b) => size(b) - size(a)).at(0);
+    return { count: pick ? size(pick) : 0, pick };
   }
   const dateFmt = (iso: string) => new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN', { day: 'numeric', month: 'short' });
 

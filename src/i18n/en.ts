@@ -1989,4 +1989,6 @@ export const EN: Record<string, string> = {
   'Đọc': 'Reading',
   'Chưa đạt bậc 3': 'Below level 3',
   'Bài đọc, bảng': 'Passage and tables',
+  'Đề ngắn chỉ cho khoảng điểm ước lượng, không phải điểm chính thức.': 'A short test only gives an estimated score range, not an official score.',
+  'Luyện từng phần không quy đổi điểm.': 'Practising a single part does not give a score estimate.',
 };

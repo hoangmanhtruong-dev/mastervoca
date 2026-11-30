@@ -44,7 +44,8 @@ export interface Graded {
 }
 
 export type Estimate =
-  | { exam: 'toeic'; listening?: number; reading?: number; total?: number }
+  /** approx: đề ngắn, chỉ nên hiện thành khoảng điểm */
+  | { exam: 'toeic'; listening?: number; reading?: number; total?: number; approx?: boolean }
   | { exam: 'vstep'; listening?: number; reading?: number };
 
 const add = (t: Record<string, Tally>, key: string, ok: boolean) => {
@@ -60,6 +61,17 @@ export const vstepScale = (correct: number, total: number): number => (total ? M
 
 /** Bậc ứng với điểm thang 10 của một kỹ năng; null khi dưới 4,0 (chưa đạt bậc 3) */
 export const vstepBand = (score: number): 3 | 4 | 5 | null => (score >= 8.5 ? 5 : score >= 6 ? 4 : score >= 4 ? 3 : null);
+
+/** Đề ngắn: nửa độ rộng của khoảng điểm TOEIC, cho tổng điểm và cho từng kỹ năng */
+export const APPROX_SPREAD = { total: 50, section: 25 };
+
+/** Điểm TOEIC để hiển thị: một số, hoặc một khoảng với đề ngắn */
+export function toeicText(score: number, approx: boolean | undefined, kind: 'total' | 'section'): string {
+  if (!approx) return String(score);
+  const spread = APPROX_SPREAD[kind];
+  const [min, max] = kind === 'total' ? [10, 990] : [5, 495];
+  return `${Math.max(min, score - spread)}–${Math.min(max, score + spread)}`;
+}
 
 /** Đề dưới ngưỡng này thì không quy đổi điểm, chỉ hiện số câu đúng */
 export const MIN_ITEMS_FOR_ESTIMATE = 15;
@@ -82,7 +94,11 @@ export function grade(paper: ExamPaper, answers: Answers, rows: Row[] = rowsOf(p
     add(bySectionRaw, section, ok);
   }
   const bySection = bySectionRaw as Graded['bySection'];
-  return { correct, total: rows.length, answered, byPart, bySection, bySkill, wrongIds, estimate: estimateOf(paper.exam, bySection) };
+  // Chỉ quy đổi điểm khi làm cả đề: một phần riêng lẻ không đại diện cho cả kỹ năng
+  const whole = rows.length === rowsOf(paper).length;
+  let estimate = whole ? estimateOf(paper.exam, bySection) : null;
+  if (estimate?.exam === 'toeic' && paper.kind === 'mini') estimate = { ...estimate, approx: true };
+  return { correct, total: rows.length, answered, byPart, bySection, bySkill, wrongIds, estimate };
 }
 
 export function estimateOf(exam: ExamId, bySection: Graded['bySection']): Estimate | null {

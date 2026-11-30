@@ -12,7 +12,9 @@ export interface PaperEntry {
 
 export const PAPERS: readonly PaperEntry[] = [
   { path: 'toeic/full-01', exam: 'toeic', kind: 'full', access: 'pro' },
+  { path: 'toeic/mini-01', exam: 'toeic', kind: 'mini', access: 'free' },
   { path: 'vstep/full-01', exam: 'vstep', kind: 'full', access: 'pro' },
+  { path: 'vstep/mini-01', exam: 'vstep', kind: 'mini', access: 'free' },
 ];
 
 export const paperUrl = (entry: Pick<PaperEntry, 'path'>, file = 'paper.json'): string => `/exams/${entry.path}/${file}`;

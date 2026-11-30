@@ -50,6 +50,15 @@ describe('nội dung đề thi', () => {
     for (const id of ['g-r7-01', 'g-r7-06', 'g-r7-09']) expect(tables(id), id).toEqual([]);
   });
 
+  it('đề ngắn theo đúng tỉ lệ trong đặc tả', () => {
+    const counts = (id: string) => {
+      const paper = all.find((x) => x.paper.id === id)!.paper;
+      return EXAM_PARTS[paper.exam].map((p) => itemsOf(paper).filter((x) => x.part.id === p.id).length);
+    };
+    expect(counts('toeic-mini-01')).toEqual([2, 6, 9, 9, 8, 4, 12]);
+    expect(counts('vstep-mini-01')).toEqual([3, 4, 5, 8]);
+  });
+
   for (const { file, paper } of all) {
     describe(file, () => {
       const rows = itemsOf(paper);

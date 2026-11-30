@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { ExamRunner } from '@/components/examroom/ExamRunner';
-import { estimateOf, grade, MIN_ITEMS_FOR_ESTIMATE, rowsOf, toeicScale, vstepBand, vstepScale, wrongWordIds } from '@/lib/exam/scoring';
+import { estimateOf, grade, MIN_ITEMS_FOR_ESTIMATE, rowsOf, toeicScale, toeicText, vstepBand, vstepScale, wrongWordIds } from '@/lib/exam/scoring';
 import { getAttempts, saveAttempt, type Attempt } from '@/lib/exam/attempts';
 import { PAPERS } from '@/lib/exam/catalog';
 import { diffWords, gapOf, pickSentences, tokens } from '@/lib/skills/dictation';
@@ -44,6 +44,16 @@ describe('danh mục đề', () => {
 });
 
 describe('chấm điểm', () => {
+  it('đề ngắn TOEIC cho khoảng điểm; luyện một phần không quy đổi', () => {
+    const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p, 'paper.json'), 'utf8')) as ExamPaper;
+    expect(grade(read('toeic/mini-01'), {}).estimate).toMatchObject({ exam: 'toeic', approx: true });
+    expect([toeicText(600, true, 'total'), toeicText(300, true, 'section'), toeicText(600, false, 'total')]).toEqual(['550–650', '275–325', '600']);
+    expect([toeicText(10, true, 'total'), toeicText(495, true, 'section')]).toEqual(['10–60', '470–495']);
+    const full = read('toeic/full-01');
+    expect(grade(full, {}).estimate).not.toHaveProperty('approx');
+    expect(grade(full, {}, rowsOf(full, 'toeic-l2')).estimate).toBeNull();
+  });
+
   it('đánh số câu theo đề, lọc theo phần vẫn giữ số gốc', () => {
     expect(rowsOf(pilot).map((r) => r.no)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
     const part3 = rowsOf(pilot, 'toeic-l3');
