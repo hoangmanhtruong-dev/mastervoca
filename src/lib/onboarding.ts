@@ -98,13 +98,16 @@ export function answer<K extends keyof OnboardingAnswers>(a: OnboardingAnswers, 
   return next;
 }
 
+/** `kind` đi kèm mục tiêu theo bộ: bản app cũ không biết `pack` thì vẫn hiểu được mục tiêu này */
+export const packKind = (pack: GoalPack, start: LevelBand): GoalKind => (pack !== 'ielts' ? 'talk' : start === '7.0-8.0' ? 'ielts8' : 'ielts65');
+
 /** Mục tiêu học tạo từ câu trả lời; Bé học không có mục tiêu */
 export function buildGoal(a: OnboardingAnswers, today: string): LearningGoal | null {
   if (a.age === 'kid') return null;
   const start = a.level ?? '0-3.0';
   const pack = a.goal === 'exam' || a.goal === 'work' ? a.pack : undefined;
   // Bản app cũ không biết `pack`: chọn kind gần nhất để mục tiêu vẫn có nghĩa ở đó
-  const kind: GoalKind = a.goal === 'basic' ? 'basic' : pack === 'ielts' ? (start === '7.0-8.0' ? 'ielts8' : 'ielts65') : 'talk';
+  const kind: GoalKind = a.goal === 'basic' ? 'basic' : pack ? packKind(pack, start) : 'talk';
   const target = clampTarget(start, kind === 'basic' ? '0-3.0' : kind === 'talk' ? '3.5-5.0' : kind === 'ielts65' ? '5.5-6.5' : '7.0-8.0');
   const months = a.goal === 'exam' ? a.within : 0;
   return {

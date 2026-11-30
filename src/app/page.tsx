@@ -863,6 +863,7 @@ export default function Home() {
           existing={stats.goal}
           initialKind={goalDefaults?.kind}
           initialMinutes={goalDefaults?.minutes}
+          allowPacks={!activeProfile || activeProfile.world === 'warrior'}
           onSave={(goal) => {
             setStats(StorageService.setGoal(goal));
             setShowGoalSetup(false);

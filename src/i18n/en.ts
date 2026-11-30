@@ -1982,4 +1982,8 @@ export const EN: Record<string, string> = {
   'Kiểm tra từ vựng {exam}': '{exam} vocabulary quiz',
   'Kiểm tra từ vựng': 'Take vocabulary quiz',
 
+  // Đổi mục tiêu: bộ thi
+  'Hoặc học theo bộ thi, chuyên ngành:': 'Or study an exam or professional set:',
+  'Bộ thi và chuyên ngành': 'Exam and professional sets',
+
 };

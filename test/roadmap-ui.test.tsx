@@ -31,6 +31,50 @@ const topics: Topic[] = BANDS.flatMap((band, bi) =>
 );
 const goal = (over: Partial<LearningGoal> = {}): LearningGoal => ({ kind: 'ielts65', start: '0-3.0', target: '5.5-6.5', minutes: 10, setAt: TODAY, ...over });
 
+describe('GoalSetupModal: bộ thi và chuyên ngành', () => {
+  const toTime = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    fireEvent.click(screen.getByTestId('level-3.5-5.0'));
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+  };
+  const open = (props: Partial<React.ComponentProps<typeof GoalSetupModal>> = {}) => {
+    const onSave = vi.fn();
+    wrap(<GoalSetupModal topics={topics} completedWordIds={[]} onSave={onSave} onClose={vi.fn()} {...props} />);
+    return onSave;
+  };
+
+  it('chọn TOEIC và điểm mục tiêu: lưu mục tiêu theo bộ, các thẻ cấp độ bỏ chọn', () => {
+    const onSave = open();
+    fireEvent.click(screen.getByTestId('goal-pack-toeic'));
+    fireEvent.click(screen.getByTestId('goal-aim-750'));
+    expect(screen.getByTestId('goal-ielts65').getAttribute('aria-checked')).toBe('false');
+    toTime();
+    expect(screen.getByTestId('goal-preview').textContent).toContain('Luyện thi TOEIC');
+    expect(screen.getByTestId('goal-preview').textContent).toContain('Mục tiêu 750');
+    fireEvent.click(screen.getByTestId('save-goal'));
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ pack: 'toeic', targetScore: 750, kind: 'talk' }));
+  });
+
+  it('đổi sang bộ khác thì bỏ điểm cũ; chọn lại mục tiêu theo cấp độ thì bỏ bộ', () => {
+    const onSave = open({ existing: { kind: 'talk', start: '0-3.0', target: '3.5-5.0', minutes: 10, setAt: '2026-03-01', pack: 'toeic', targetScore: 600 } });
+    expect(screen.getByTestId('goal-pack-toeic').getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByTestId('goal-aim-600').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByTestId('goal-pack-vstep'));
+    expect(screen.getByTestId('goal-aim-4').getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(screen.getByTestId('goal-basic'));
+    expect(screen.queryByTestId('goal-aim-4')).toBeNull();
+    toTime();
+    fireEvent.click(screen.getByTestId('save-goal'));
+    expect(onSave.mock.calls[0][0]).not.toHaveProperty('pack');
+    expect(onSave.mock.calls[0][0]).not.toHaveProperty('targetScore');
+  });
+
+  it('hồ sơ trẻ không thấy bộ thi', () => {
+    open({ allowPacks: false });
+    expect(screen.queryByTestId('goal-pack-toeic')).toBeNull();
+  });
+});
+
 describe('GoalSetupModal: 3 bước', () => {
   const open = (existing?: LearningGoal) => {
     const onSave = vi.fn();

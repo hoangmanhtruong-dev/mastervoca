@@ -7,6 +7,7 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { BAND_COLOR, BAND_LABEL } from '@/config/bandColors';
 import { Bar } from '@/components/widgets/primitives';
 import { goalTitleKey } from '@/components/roadmap/GoalSetupModal';
+import { targetText } from '@/lib/exam/target';
 import type { LearningGoal, RoadmapPlan } from '@/lib/roadmap';
 import { ArrowRight, Flag, Lock, X } from 'lucide-react';
 
@@ -41,9 +42,15 @@ export const RoadmapModal: React.FC<RoadmapModalProps> = ({ goal, plan, onStudy,
             <p className="widget-label">{t('Lộ trình học')}</p>
             <h2 className="mt-1 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">{t(goalTitleKey(goal))}</h2>
             <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] font-semibold text-muted">
+              {goal.pack ? (
+                targetText(goal, t) && <span className="rounded-full bg-[#2B5CFF] px-2.5 py-0.5 text-[11px] font-bold text-white">{t('Mục tiêu {v}', { v: targetText(goal, t)! })}</span>
+              ) : (
+                <>
               <span className="rounded-full px-2.5 py-0.5 text-[11px] font-bold" style={{ background: BAND_COLOR[goal.start], color: 'var(--on-band)' }}>{BAND_LABEL[goal.start]}</span>
               <ArrowRight aria-hidden className="h-3.5 w-3.5" />
               <span className="rounded-full px-2.5 py-0.5 text-[11px] font-bold" style={{ background: BAND_COLOR[goal.target], color: 'var(--on-band)' }}>{BAND_LABEL[goal.target]}</span>
+                </>
+              )}
               <span>· {t('{n} phút/ngày', { n: goal.minutes })}</span>
             </p>
           </div>
