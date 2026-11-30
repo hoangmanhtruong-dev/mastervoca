@@ -8,6 +8,7 @@ import { getAttempts, type Attempt } from '@/lib/exam/attempts';
 import { clearDraft, getDraft, type ExamDraft } from '@/lib/exam/draft';
 import { examAccess, roundsToday } from '@/lib/exam/access';
 import { weakestPart } from '@/lib/exam/insights';
+import { ProgressChart } from '@/components/examroom/ProgressChart';
 import { FREE_EXAM_PART_ROUNDS_PER_DAY } from '@/config/pricing';
 import { rowsOf, toeicText } from '@/lib/exam/scoring';
 import type { ExamId, ExamPaper } from '@/lib/exam/types';
@@ -35,7 +36,7 @@ interface ExamRoomProps {
   /** Kỳ thi mở sẵn (theo mục tiêu của người học) */
   initialExam?: ExamId;
   /** Điểm hoặc bậc mục tiêu để hiện cạnh kết quả gần nhất */
-  target?: { exam: ExamId; text: string };
+  target?: { exam: ExamId; text: string; value?: number };
 }
 
 const EXAM_STYLE: Record<ExamId, { color: string; ink: string }> = {
@@ -236,6 +237,8 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
               </div>
             </Widget>
           </div>
+
+          <ProgressChart key={exam} attempts={attempts} exam={exam} target={target && target.exam === exam && target.value ? { value: target.value, label: t('Mục tiêu {v}', { v: target.text }) } : undefined} />
 
           <h2 className="mb-3 mt-8 text-[20px] font-extrabold tracking-[-0.02em]">{t('Luyện từng phần')}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="examroom-parts">

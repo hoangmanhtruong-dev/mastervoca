@@ -10,7 +10,9 @@ import { Mascot } from '@/components/Mascot';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { PACK_TITLE } from '@/components/roadmap/GoalSetupModal';
 import { localDateString } from '@/lib/dates';
-import { targetText } from '@/lib/exam/target';
+import { PlacementInvite } from '@/components/onboarding/PlacementInvite';
+import type { ExamStart } from '@/components/examroom/ExamRoom';
+import { examOfGoal, targetText } from '@/lib/exam/target';
 import { readJson, writeJson } from '@/lib/store';
 import { BAND_ORDER, buildRoadmap, GOAL_MINUTES, placementQuiz, WORDS_PER_DAY, type GoalMinutes, type GoalPack, type LearningGoal } from '@/lib/roadmap';
 import {
@@ -64,6 +66,8 @@ export interface OnboardingResult {
   goal: LearningGoal | null;
   /** Bé học: phút mỗi ngày, 0 = không giới hạn */
   kidsLimit: number;
+  /** Người ôn thi chọn làm đề ngắn ngay thay vì học bài đầu tiên */
+  placementTest?: ExamStart;
 }
 
 interface OnboardingProps {
@@ -151,11 +155,11 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
   }, [topics]);
   const quiz = useMemo(() => placementQuiz(topics, meaning, `onboarding-${attempt}`), [topics, meaning, attempt]);
 
-  const finish = () => {
+  const finish = (placementTest?: ExamStart) => {
     writeJson(DRAFT_KEY, null);
     const world = AGE_WORLD[a.age ?? 'adult'];
     const name = a.name?.trim() || (world === 'kid' ? t('Bé') : t('Tôi'));
-    onFinish({ name, world, goal, kidsLimit: a.kidsLimit ?? 0 });
+    onFinish({ name, world, goal, kidsLimit: a.kidsLimit ?? 0, ...(placementTest ? { placementTest } : {}) });
   };
   const next = () => {
     if (!ready) return;
@@ -428,6 +432,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
         </>
       );
     const free = plan ? plan.weeks.flatMap((w) => w.topics).filter((x) => !x.locked).length : 0;
+    const exam = goal ? examOfGoal(goal) : null;
     return (
       <>
         {head(t('Kế hoạch của bạn'), t('{name}, mọi thứ đã sẵn sàng.', { name: a.name?.trim() || t('Bạn') }), t('Học thử bài đầu tiên ngay, tài khoản để sau.'))}
@@ -461,6 +466,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
             )}
           </div>
         )}
+        {exam && <PlacementInvite exam={exam} onTake={finish} />}
       </>
     );
   };

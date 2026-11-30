@@ -9,6 +9,7 @@ import { EXAM_TOPICS } from '@/data/exam';
 import { ExamWorkspace } from '@/components/ExamWorkspace';
 import { ExamRoom, type ExamStart } from '@/components/examroom/ExamRoom';
 import { ExamRunner } from '@/components/examroom/ExamRunner';
+import { VSTEP_BAND_SCORE } from '@/lib/exam/progress';
 import { SkillsHub } from '@/components/skills/SkillsHub';
 import { addRound, countsTowardLimit } from '@/lib/exam/access';
 import { examOfGoal, targetText } from '@/lib/exam/target';
@@ -214,6 +215,8 @@ export default function Home() {
   useReminders(stats, isPro, !activeProfile || activeProfile.world === 'warrior', (key, vars) => t(key, vars));
 
   const inGameRef = React.useRef(false);
+  // Đang làm đề ở Phòng thi: toàn màn hình như khi chơi
+  const [examRun, setExamRun] = useState<ExamStart | null>(null);
 
   // Giọng đọc, tốc độ đọc và giảm chuyển động theo Cài đặt
   useEffect(() => {
@@ -506,6 +509,12 @@ export default function Home() {
     if (!r.goal) return;
     const saved = StorageService.setGoal(r.goal);
     setStats(saved);
+    if (r.placementTest) {
+      // Thoát đề hoặc làm xong thì về Phòng thi
+      setView('exam');
+      setExamRun(r.placementTest);
+      return;
+    }
     // Vào học ngay bài đầu tiên của lộ trình
     const first = buildRoadmap(poolTopics, r.goal, saved.completedWordIds, StorageService.getToday(), lockedTopicIds).nextTopic;
     if (first) handleStartStudy(first);
@@ -564,8 +573,6 @@ export default function Home() {
   };
 
   const inGame = studyMode === 'typing-game' && activeWords.length > 0;
-  // Đang làm đề ở Phòng thi: toàn màn hình như khi chơi
-  const [examRun, setExamRun] = useState<ExamStart | null>(null);
   const [examHistory, setExamHistory] = useState(0);
   // Người dùng mới hoàn toàn (chưa có hồ sơ, chưa có tiến độ) đi qua onboarding; người cũ chưa có hồ sơ vẫn thấy lời mời ở Tổng quan
   const onboarding = profilesLoaded && profiles.length === 0 && stats.xp === 0 && stats.completedWordIds.length === 0 && !showKids;
@@ -759,7 +766,8 @@ export default function Home() {
               target={(() => {
                 const exam = examOfGoal(stats.goal);
                 const text = stats.goal ? targetText(stats.goal, t) : null;
-                return exam && text ? { exam, text } : undefined;
+                const value = exam === 'toeic' ? stats.goal?.targetScore : stats.goal?.targetLevel ? VSTEP_BAND_SCORE[stats.goal.targetLevel] : undefined;
+                return exam && text ? { exam, text, value } : undefined;
               })()}
               vocab={
                 <ExamWorkspace
