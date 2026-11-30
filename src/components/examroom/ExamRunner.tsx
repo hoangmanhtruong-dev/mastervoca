@@ -8,7 +8,7 @@ import { Bar, Ring, Widget } from '@/components/widgets/primitives';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { Waveform } from '@/components/island/Waveform';
 import { EXAM_INFO, EXAM_PARTS, paperUrl } from '@/lib/exam/catalog';
-import { grade, pct, rowsOf, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
+import { grade, pct, rowsOf, vstepBand, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
 import { saveAttempt } from '@/lib/exam/attempts';
 import { clearDraft, saveDraft } from '@/lib/exam/draft';
 import { formatClock } from '@/lib/pomodoro';
@@ -74,6 +74,8 @@ export const SKILL_LABEL: Record<string, string> = {
 const VOICE_LABEL: Record<string, string> = { narrator: 'Dẫn', 'man-us': 'Nam', 'woman-us': 'Nữ', 'woman2-us': 'Nữ 2', 'man-uk': 'Nam', 'woman-uk': 'Nữ' };
 const LETTERS = 'ABCD';
 const SPEEDS = [0.75, 1, 1.25] as const;
+/** Thi thật: nghỉ giữa hai bài nghe (ms), được cộng vào tổng giờ để không ăn vào phần đọc */
+const LISTENING_GAP_MS = 1200;
 const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-bold transition disabled:pointer-events-none disabled:opacity-40';
 const iconBtn = 'fx-icon flex h-10 w-10 items-center justify-center rounded-full';
 
@@ -94,10 +96,13 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
   const exam = mode === 'exam';
   const partTitle = partId ? EXAM_PARTS[paper.exam].find((p) => p.id === partId)?.title : undefined;
   const title = partTitle ? t(partTitle) : paper.title;
-  const totalSeconds = useMemo(
-    () => groups.reduce((n, g) => n + (g.section === 'listening' ? g.group.audio?.end ?? 0 : 0), 0) + paper.sections.filter((s) => s.id === 'reading').reduce((n, s) => n + s.seconds, 0),
-    [groups, paper]
-  );
+  const totalSeconds = useMemo(() => {
+    const clips = groups.filter((g) => g.section === 'listening' && g.group.audio);
+    const listening = clips.reduce((n, g) => n + g.group.audio!.end, 0) + (Math.max(0, clips.length - 1) * LISTENING_GAP_MS) / 1000;
+    // Chỉ tính giờ đọc khi lượt này có câu đọc (luyện riêng một phần nghe thì không)
+    const reading = groups.some((g) => g.section === 'reading') ? paper.sections.filter((s) => s.id === 'reading').reduce((n, s) => n + s.seconds, 0) : 0;
+    return Math.round(listening + reading);
+  }, [groups, paper]);
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [answers, setAnswers] = useState<Answers>(resume?.answers ?? {});
@@ -179,7 +184,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
         if (cur === null) return null;
         const next = cur + 1;
         if (groups[next]?.section === 'listening' && groups[next].group.audio) {
-          setTimeout(() => play(next), 1200);
+          setTimeout(() => play(next), LISTENING_GAP_MS);
           setView((v) => (v === cur ? next : v));
           return next;
         }
@@ -262,7 +267,6 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
     onSaved?.();
   }, [paper, answers, rows, entry, mode, partId, elapsed, resume, onSaved]);
 
-  const hasReading = groups.some((g) => g.section === 'reading');
   useEffect(() => {
     submitRef.current = submit;
   }, [submit]);
@@ -311,7 +315,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
 
   /* ===== Giao diện ===== */
   const current = groups[view];
-  const notchLeft = exam ? formatClock(Math.max(0, (hasReading ? totalSeconds : totalSeconds) - elapsed) * 1000) : formatClock(elapsed * 1000);
+  const notchLeft = exam ? formatClock(Math.max(0, totalSeconds - elapsed) * 1000) : formatClock(elapsed * 1000);
 
   const notch = (
     <IslandDock>
@@ -442,7 +446,22 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                       {est?.exam === 'toeic' ? (
                         <p className="text-[56px] font-extrabold leading-none tabular-nums">{est.total ?? est.listening ?? est.reading}</p>
                       ) : est?.exam === 'vstep' ? (
-                        <p className="text-[56px] font-extrabold leading-none tabular-nums">{(est.listening ?? est.reading)?.toLocaleString('vi-VN')}</p>
+                        <dl className="flex flex-wrap gap-x-6 gap-y-3" data-testid="exam-vstep-scores">
+                          {(
+                            [
+                              [t('Nghe'), est.listening],
+                              [t('Đọc'), est.reading],
+                            ] as const
+                          ).map(([label, score]) =>
+                            score === undefined ? null : (
+                              <div key={label}>
+                                <dt className="text-[13px] font-bold text-white/80">{label}</dt>
+                                <dd className="mt-1 text-[48px] font-extrabold leading-none tabular-nums">{score.toLocaleString('vi-VN')}</dd>
+                                <dd className="mt-1 text-[13px] font-semibold text-white/80">{vstepBand(score) ? t('Bậc {n}', { n: vstepBand(score)! }) : t('Chưa đạt bậc 3')}</dd>
+                              </div>
+                            )
+                          )}
+                        </dl>
                       ) : (
                         <p className="text-[56px] font-extrabold leading-none tabular-nums">
                           {result.correct}

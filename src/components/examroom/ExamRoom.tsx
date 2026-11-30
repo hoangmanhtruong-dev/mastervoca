@@ -53,7 +53,8 @@ export function scoreText(a: Pick<Attempt, 'estimate' | 'correct' | 'total'>): s
   const e = a.estimate;
   if (e?.exam === 'toeic' && e.total !== undefined) return String(e.total);
   if (e?.exam === 'toeic' && (e.listening ?? e.reading) !== undefined) return String(e.listening ?? e.reading);
-  if (e?.exam === 'vstep' && (e.listening ?? e.reading) !== undefined) return (e.listening ?? e.reading)!.toLocaleString('vi-VN');
+  if (e?.exam === 'vstep' && (e.listening ?? e.reading) !== undefined)
+    return [e.listening, e.reading].filter((v) => v !== undefined).map((v) => v.toLocaleString('vi-VN')).join(' · ');
   return `${a.correct}/${a.total}`;
 }
 
@@ -267,7 +268,7 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
                 {entries.length === 0 && <li className="rounded-[22px] bg-surface p-5 text-[14px] font-medium text-muted">{t('Chưa có đề nào cho kỳ thi này.')}</li>}
                 {entries.map((entry) => {
                   const paper = papers[entry.path];
-                  const locked = (entry.access === 'pro' || entry.kind === 'full') && !isPro;
+                  const locked = !!paper && paper !== 'error' && examAccess(entry, paper, undefined, isPro, 0) === 'pro';
                   return (
                     <li key={entry.path} className="flex flex-wrap items-center gap-3 rounded-[22px] bg-surface p-4">
                       <div className="min-w-0 flex-1">
@@ -303,7 +304,7 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
                 {mine.length === 0 && <li className="rounded-[22px] bg-surface p-5 text-[14px] font-medium text-muted">{t('Các lượt làm bài sẽ hiện ở đây.')}</li>}
                 {mine.slice(0, 6).map((a) => (
                   <li key={a.id} className="flex items-center gap-3 rounded-[22px] bg-surface px-4 py-3">
-                    <span className="w-16 shrink-0 text-[22px] font-extrabold tabular-nums">{scoreText(a)}</span>
+                    <span className="min-w-16 shrink-0 whitespace-nowrap text-[22px] font-extrabold tabular-nums">{scoreText(a)}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14px] font-bold">{a.partId ? t(EXAM_PARTS[a.exam].find((p) => p.id === a.partId)?.title ?? a.partId) : a.paperTitle}</span>
                       <span className="block text-[12px] font-medium text-muted">

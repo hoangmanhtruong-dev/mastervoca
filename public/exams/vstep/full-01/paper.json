@@ -1,0 +1,2075 @@
+{
+  "id": "vstep-full-01",
+  "exam": "vstep",
+  "kind": "full",
+  "status": "draft",
+  "version": 1,
+  "title": "Đề đầy đủ VSTEP Nghe và Đọc (số 1)",
+  "credits": [
+    {
+      "what": "Giọng đọc",
+      "source": "Kokoro-82M (hexgrad)",
+      "license": "Apache-2.0"
+    }
+  ],
+  "sections": [
+    {
+      "id": "listening",
+      "seconds": 1016,
+      "parts": [
+        {
+          "id": "vstep-l1",
+          "title": "Listening Part 1: Announcements",
+          "directionsVi": "Bạn sẽ nghe các thông báo, hướng dẫn ngắn. Mỗi đoạn có một câu hỏi. Đọc câu hỏi trước khi nghe; mỗi đoạn chỉ được nghe một lần.",
+          "groups": [
+            {
+              "id": "g-v1-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 1.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Attention, please. Passengers on flight VN two one four to Da Nang are kindly requested to proceed to gate twelve. Due to a technical check, boarding will now begin at three forty-five, thirty minutes later than scheduled. We apologise for any inconvenience.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vprac01-l1-01",
+                  "prompt": "What time will boarding begin?",
+                  "options": [
+                    "3:15",
+                    "3:45",
+                    "4:15",
+                    "2:45"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"boarding will now begin at three forty-five\". A là bẫy: 3:15 là giờ ban đầu (muộn 30 phút so với lịch).",
+                  "wordIds": [
+                    "exam-vstep-verbs-3-x06"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-01.ogg",
+                    "start": 0,
+                    "end": 26.68
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-01.ogg",
+                "start": 0,
+                "end": 26.68
+              }
+            },
+            {
+              "id": "g-v1-02",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 2.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Thank you for calling the City History Museum. We are open from Tuesday to Sunday, nine a.m. to five p.m. The museum is closed on Mondays and public holidays. Students with a valid student card get half-price tickets. To book a guided tour for a group of more than ten people, please press two.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vprac01-l1-02",
+                  "prompt": "Who can buy tickets at half price?",
+                  "options": [
+                    "Groups of more than ten people",
+                    "Visitors on Mondays",
+                    "Students with a valid card",
+                    "Senior citizens"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"Students with a valid student card get half-price tickets.\" A là bẫy: nhóm trên 10 người là để đặt tour có hướng dẫn.",
+                  "wordIds": [
+                    "exam-toeic-rules-law-1-x01"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-02.ogg",
+                    "start": 0,
+                    "end": 29.0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-02.ogg",
+                "start": 0,
+                "end": 29.0
+              }
+            },
+            {
+              "id": "g-v1-03",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 3.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Good morning, class. For Friday's assignment, I'd like you to write a short report on a local environmental problem. It should be no longer than five hundred words. Please send it to me by email rather than printing it, so we can save paper. If you need help choosing a topic, come and see me during my office hours on Wednesday afternoon.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vprac01-l1-03",
+                  "prompt": "How should students submit the report?",
+                  "options": [
+                    "By email",
+                    "In printed form",
+                    "During office hours",
+                    "On a shared website"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"Please send it to me by email rather than printing it\". C là bẫy: giờ tiếp sinh viên là để hỏi về chủ đề.",
+                  "wordIds": [
+                    "exam-vstep-nouns-2-x14"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-03.ogg",
+                    "start": 0,
+                    "end": 31.95
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-03.ogg",
+                "start": 0,
+                "end": 31.95
+              }
+            },
+            {
+              "id": "g-v1-04",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 4.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "And now for the weather. Tomorrow will start off cloudy, with heavy rain expected in the afternoon, especially in the northern districts. Temperatures will drop to around eighteen degrees. If you're planning to travel in the evening, allow extra time, because some roads may be flooded.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vprac01-l1-04",
+                  "prompt": "What does the speaker advise listeners to do?",
+                  "options": [
+                    "Stay at home all day",
+                    "Avoid the northern districts",
+                    "Wear warm clothes",
+                    "Allow extra travel time"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"allow extra time, because some roads may be flooded\". B là bẫy vì mưa lớn ở các quận phía bắc nhưng người nói không khuyên tránh.",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x03"
+                  ],
+                  "skill": "advice",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v1-04.ogg",
+                    "start": 0,
+                    "end": 28.73
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-04.ogg",
+                "start": 0,
+                "end": 28.73
+              }
+            },
+            {
+              "id": "g-v1-05",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 5.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Hello, Mr. Brown. This is the receptionist at Riverside Dental Clinic. I'm calling about your appointment on Thursday morning. Unfortunately, Doctor Lee will be attending a conference that day. We can see you on Friday at the same time, or next Monday afternoon. Please call us back before Wednesday to let us know which you prefer.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l1-01",
+                  "prompt": "Why is the speaker calling?",
+                  "options": [
+                    "To change the time of an appointment",
+                    "To confirm that a bill has been paid",
+                    "To invite the listener to a conference",
+                    "To introduce a new dentist at the clinic"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Bác sĩ Lee đi hội nghị đúng hôm hẹn nên lễ tân đề nghị đổi sang thứ Sáu hoặc thứ Hai. Hội nghị là lý do của bác sĩ, không phải lời mời người nghe.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x10",
+                    "exam-vstep-nouns-3-x11"
+                  ],
+                  "skill": "purpose",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-05.ogg",
+                    "start": 0,
+                    "end": 32.05
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-05.ogg",
+                "start": 0,
+                "end": 32.05
+              }
+            },
+            {
+              "id": "g-v1-06",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 6.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "May I have your attention, please? The university library will close early this Saturday, at two o'clock instead of six, because the heating system is being repaired. Books that are due on Saturday can be returned on Monday without any charge. The online catalogue and electronic resources will be available as usual.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l1-02",
+                  "prompt": "What can students do with books that are due on Saturday?",
+                  "options": [
+                    "Return them on Monday at no extra cost",
+                    "Renew them for another full month online",
+                    "Leave them with the repair team",
+                    "Pay a small charge and keep them"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"Books that are due on Saturday can be returned on Monday without any charge.\"",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x10",
+                    "exam-vstep-nouns-4-x03"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v1-06.ogg",
+                    "start": 0,
+                    "end": 31.95
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-06.ogg",
+                "start": 0,
+                "end": 31.95
+              }
+            },
+            {
+              "id": "g-v1-07",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 7.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Welcome aboard. This is the nine-thirty express service to the coast. Because of road construction near the central station, we will not be stopping there today. Passengers who wish to travel to the city centre should get off at Park Street and take bus number five. We expect to arrive at the coast about ten minutes later than usual.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l1-03",
+                  "prompt": "What should passengers going to the city centre do?",
+                  "options": [
+                    "Wait for the next express at the station",
+                    "Change to another bus at Park Street",
+                    "Stay on board until they reach the coast",
+                    "Walk from the central station"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Xe không dừng ở ga trung tâm: \"get off at Park Street and take bus number five\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x01",
+                    "exam-vstep-nouns-8-x11"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v1-07.ogg",
+                    "start": 0,
+                    "end": 30.18
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-07.ogg",
+                "start": 0,
+                "end": 30.18
+              }
+            },
+            {
+              "id": "g-v1-08",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Question 8.",
+                  "pauseAfter": 1
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Before we finish today's staff meeting, a quick word about the new printers. They were installed last week, and so far most people seem happy with them. However, we've noticed that the amount of paper we use has actually gone up. So from now on, please print on both sides, and think carefully about whether you need a paper copy at all.",
+                  "pauseAfter": 8
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l1-04",
+                  "prompt": "What is the problem the speaker mentions?",
+                  "options": [
+                    "More paper is being used than before.",
+                    "The new printers often stop working.",
+                    "Many employees dislike the new machines.",
+                    "The printers have not been installed yet."
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"we've noticed that the amount of paper we use has actually gone up\". Máy in mới đã lắp và đa số hài lòng.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x11",
+                    "exam-vstep-nouns-2-x04"
+                  ],
+                  "skill": "problem",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v1-08.ogg",
+                    "start": 0,
+                    "end": 29.85
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v1-08.ogg",
+                "start": 0,
+                "end": 29.85
+              }
+            }
+          ]
+        },
+        {
+          "id": "vstep-l2",
+          "title": "Listening Part 2: Conversations",
+          "directionsVi": "Bạn sẽ nghe các đoạn hội thoại. Mỗi đoạn có nhiều câu hỏi. Đọc câu hỏi trước khi nghe; mỗi đoạn chỉ được nghe một lần.",
+          "groups": [
+            {
+              "id": "g-v2-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 9 to 12. You will hear a conversation between a student and a university advisor.",
+                  "pauseAfter": 20
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Hi, Ms. Harris. Do you have a minute? I wanted to ask you about the part-time job at the campus bookstore.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Of course, Tom. Are you thinking of applying?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Yes, but I'm worried it might affect my studies. They want someone to work twelve hours a week, mostly in the evenings.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Twelve hours is manageable for many students, as long as you plan carefully. What does your timetable look like this semester?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "I have classes every morning, and my lab sessions are on Tuesday and Thursday afternoons.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Then evening shifts shouldn't clash with your classes. My only advice is to keep your weekends free for revision, at least during exam periods.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "That makes sense. The manager said weekend shifts are optional, so that won't be a problem.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Great. And remember, working in a bookstore could also be useful experience if you're interested in publishing.",
+                  "pauseAfter": 10
+                }
+              ],
+              "items": [
+                {
+                  "id": "vprac01-l2-01",
+                  "prompt": "Why does the student visit the advisor?",
+                  "options": [
+                    "To ask for advice about a job",
+                    "To change his timetable for next semester",
+                    "To complain about one of his classes",
+                    "To borrow a book from the library"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Câu đầu tiên: \"I wanted to ask you about the part-time job at the campus bookstore.\"",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x03"
+                  ],
+                  "skill": "purpose",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 91.3
+                  }
+                },
+                {
+                  "id": "vprac01-l2-02",
+                  "prompt": "How many hours a week does the job require?",
+                  "options": [
+                    "Eight",
+                    "Ten",
+                    "Twelve",
+                    "Twenty"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"They want someone to work twelve hours a week\".",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x02"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 91.3
+                  }
+                },
+                {
+                  "id": "vprac01-l2-03",
+                  "prompt": "When does the student have lab sessions?",
+                  "options": [
+                    "Every morning",
+                    "On Tuesday and Thursday afternoons",
+                    "On weekend mornings",
+                    "On Monday evenings"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"my lab sessions are on Tuesday and Thursday afternoons\". A là bẫy: buổi sáng là giờ lên lớp.",
+                  "wordIds": [
+                    "exam-vstep-nouns-10-x05"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 91.3
+                  }
+                },
+                {
+                  "id": "vprac01-l2-04",
+                  "prompt": "What does the advisor suggest?",
+                  "options": [
+                    "Keeping weekends free during exam periods",
+                    "Asking the bookstore manager for more evening hours",
+                    "Dropping one of his afternoon lab sessions",
+                    "Applying for a job in publishing instead"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"keep your weekends free for revision, at least during exam periods\". D là bẫy: cô chỉ nói kinh nghiệm này có ích nếu quan tâm đến xuất bản.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-4-x09"
+                  ],
+                  "skill": "advice",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-01.ogg",
+                    "start": 0,
+                    "end": 91.3
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v2-01.ogg",
+                "start": 0,
+                "end": 91.3
+              }
+            },
+            {
+              "id": "g-v2-02",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 13 to 16. You will hear two friends talking about a cooking course.",
+                  "pauseAfter": 20
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "David, didn't you say you were taking a cooking course? How's it going?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "It's going well, actually. I signed up because I was spending far too much money on takeaway food. Now I cook at home most evenings.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "That's impressive. I've been thinking about joining, but I'm not sure I'd have the time. How often are the classes?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Just once a week, on Wednesdays, for two hours. The teacher expects you to practise at home, but nobody checks.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "And is it difficult? I can barely boil an egg.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Not at all. The first few lessons cover very basic skills, like how to use a knife safely. To be honest, the hardest part for me was the shopping. I never knew how much to buy, so I ended up throwing food away.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "I have exactly the same problem.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Then you'll like the fourth lesson. We learnt how to plan meals for a whole week, and that's made a huge difference. If you're interested, there's a new group starting next month. You can try the first class for free before you decide whether to pay.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Oh, that's good. I think I'll give it a go.",
+                  "pauseAfter": 12
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l2-01",
+                  "prompt": "Why did the man join the course?",
+                  "options": [
+                    "His friend had asked him to come along.",
+                    "He wanted to find a job as a chef.",
+                    "His doctor had advised him to eat better.",
+                    "He was spending too much on takeaway food."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"I signed up because I was spending far too much money on takeaway food.\"",
+                  "wordIds": [
+                    "exam-vstep-nouns-4-x06",
+                    "exam-vstep-adjectives-3-x04"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v2-02.ogg",
+                    "start": 0,
+                    "end": 107.6
+                  }
+                },
+                {
+                  "id": "vfull01-l2-02",
+                  "prompt": "How often does the man attend classes?",
+                  "options": [
+                    "Twice a week",
+                    "Once a week",
+                    "Every weekday evening",
+                    "Once a month"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"Just once a week, on Wednesdays, for two hours.\"",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x10"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v2-02.ogg",
+                    "start": 0,
+                    "end": 107.6
+                  }
+                },
+                {
+                  "id": "vfull01-l2-03",
+                  "prompt": "What did the man find most difficult?",
+                  "options": [
+                    "Learning to use a knife safely",
+                    "Finding time to practise at home",
+                    "Following the instructions in class",
+                    "Knowing how much food to buy"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"the hardest part for me was the shopping. I never knew how much to buy\". Dùng dao là nội dung buổi đầu, không phải phần khó nhất.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x11",
+                    "exam-vstep-adjectives-1-x03"
+                  ],
+                  "skill": "problem",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-02.ogg",
+                    "start": 0,
+                    "end": 107.6
+                  }
+                },
+                {
+                  "id": "vfull01-l2-04",
+                  "prompt": "What will the woman probably do?",
+                  "options": [
+                    "Try a free first class next month",
+                    "Pay for the whole course today",
+                    "Ask the man to teach her at home",
+                    "Wait until she has more free time"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Người nữ nói \"I think I'll give it a go\" sau khi nghe có nhóm mới và buổi đầu miễn phí.",
+                  "wordIds": [
+                    "exam-vstep-nouns-12-x06"
+                  ],
+                  "skill": "next-action",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-02.ogg",
+                    "start": 0,
+                    "end": 107.6
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v2-02.ogg",
+                "start": 0,
+                "end": 107.6
+              }
+            },
+            {
+              "id": "g-v2-03",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 17 to 20. You will hear two colleagues discussing a report.",
+                  "pauseAfter": 20
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Peter, have you had a chance to look at the draft report on our customer survey?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "I read it last night. The analysis is thorough, but I think it's much too long. The managers won't read thirty pages.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "I was afraid of that. I included all the charts because I didn't want anyone to think we'd hidden something.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "I understand, but you could move most of them to an appendix. The main body only needs the three that support your conclusions.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "That would cut about ten pages. What about the section on delivery complaints?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "I'd keep that, and actually I'd put it first. It's the most surprising result. Customers are happy with our prices, but nearly a third of them said their orders arrived late.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "True. Though I'm not sure we know why it happens.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "We don't, and you should say so honestly. You could recommend that the delivery team investigates it before we change anything.",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Good idea. I'll make those changes this morning and send you a new version after lunch. Could you check it before the meeting on Friday?",
+                  "pauseAfter": 0.4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Sure. If you send it today, I can give you my comments by tomorrow.",
+                  "pauseAfter": 12
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l2-05",
+                  "prompt": "What is the man's main criticism of the report?",
+                  "options": [
+                    "Its analysis of the data is too weak.",
+                    "It hides some of the survey results.",
+                    "It does not contain enough charts.",
+                    "It is longer than the managers will read."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"The analysis is thorough, but I think it's much too long.\" Ông còn khen phần phân tích.",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x02",
+                    "exam-vstep-nouns-4-x07"
+                  ],
+                  "skill": "main-idea",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-03.ogg",
+                    "start": 0,
+                    "end": 106.3
+                  }
+                },
+                {
+                  "id": "vfull01-l2-06",
+                  "prompt": "Why did the woman include all the charts?",
+                  "options": [
+                    "Because the managers had specifically asked for them",
+                    "To make the report look more professional",
+                    "Because she could not choose which were important",
+                    "So that nobody would think anything was hidden"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"I didn't want anyone to think we'd hidden something.\"",
+                  "wordIds": [
+                    "exam-vstep-nouns-4-x01"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-03.ogg",
+                    "start": 0,
+                    "end": 106.3
+                  }
+                },
+                {
+                  "id": "vfull01-l2-07",
+                  "prompt": "What does the man find surprising?",
+                  "options": [
+                    "Most customers think the prices are too high.",
+                    "Many customers received their orders late.",
+                    "Very few people answered the survey.",
+                    "The delivery team has already found the cause."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"nearly a third of them said their orders arrived late\" là kết quả bất ngờ nhất. Khách hài lòng với giá.",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x15",
+                    "exam-vstep-nouns-11-x03"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v2-03.ogg",
+                    "start": 0,
+                    "end": 106.3
+                  }
+                },
+                {
+                  "id": "vfull01-l2-08",
+                  "prompt": "What does the man suggest about the cause of the late deliveries?",
+                  "options": [
+                    "The report should blame it on the delivery team.",
+                    "It should be left out until after Friday.",
+                    "The report should admit that it is not yet known.",
+                    "It can be explained by a recent change in prices."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"We don't, and you should say so honestly\", rồi đề nghị bộ phận giao hàng tìm hiểu.",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x01",
+                    "exam-vstep-nouns-9-x18"
+                  ],
+                  "skill": "advice",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-v2-03.ogg",
+                    "start": 0,
+                    "end": 106.3
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v2-03.ogg",
+                "start": 0,
+                "end": 106.3
+              }
+            }
+          ]
+        },
+        {
+          "id": "vstep-l3",
+          "title": "Listening Part 3: Lectures",
+          "directionsVi": "Bạn sẽ nghe một bài giảng hoặc bài nói dài. Có nhiều câu hỏi. Đọc câu hỏi trước khi nghe; bài chỉ được nghe một lần.",
+          "groups": [
+            {
+              "id": "g-v3-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 21 to 25. You will hear part of a lecture about green spaces in cities.",
+                  "pauseAfter": 30
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Today I'd like to talk about the role of green spaces in modern cities. By green spaces, I mean parks, gardens, and even the trees that line our streets. For a long time, city planners saw these areas mainly as places for recreation. However, research over the past two decades has shown that their benefits go far beyond that.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "First, green spaces help to cool cities. Concrete and asphalt absorb heat during the day and release it at night, which can make urban areas several degrees warmer than the surrounding countryside. Trees provide shade and release water vapour, which lowers temperatures in the streets around them.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Second, there is growing evidence that access to green spaces improves mental health. One large study found that people who lived within walking distance of a park reported lower levels of stress than those who did not.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Of course, creating new parks in crowded cities is not easy. Land is expensive, and there is often pressure to use it for housing. That's why some cities are turning to creative solutions, such as rooftop gardens and so-called pocket parks, which are small green areas built on empty plots between buildings.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "In our next session, we'll look at how one of these cities, Singapore, has managed to combine high population density with an extensive network of green spaces.",
+                  "pauseAfter": 12
+                }
+              ],
+              "items": [
+                {
+                  "id": "vprac01-l3-01",
+                  "prompt": "What is the lecture mainly about?",
+                  "options": [
+                    "The history of public parks in European cities",
+                    "The benefits of green spaces in cities",
+                    "How to design and build rooftop gardens",
+                    "Housing problems in large and crowded cities"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Bài giảng nói về vai trò và lợi ích của không gian xanh (làm mát, sức khoẻ tinh thần). Vườn trên mái và nhà ở chỉ là ý phụ.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x17"
+                  ],
+                  "skill": "main-idea",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 129.5
+                  }
+                },
+                {
+                  "id": "vprac01-l3-02",
+                  "prompt": "According to the speaker, how did city planners use to view green spaces?",
+                  "options": [
+                    "As a way to cool cities",
+                    "As a waste of valuable land",
+                    "Mainly as places for recreation",
+                    "As a source of income"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"For a long time, city planners saw these areas mainly as places for recreation.\" A là lợi ích được phát hiện sau này.",
+                  "wordIds": [
+                    "exam-vstep-adverbs-2-x04"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 129.5
+                  }
+                },
+                {
+                  "id": "vprac01-l3-03",
+                  "prompt": "Why are urban areas often warmer than the countryside?",
+                  "options": [
+                    "There are more cars in cities.",
+                    "Buildings and roads store heat.",
+                    "Trees release warm air.",
+                    "Cities are usually built in valleys."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Bê tông và nhựa đường hấp thụ nhiệt ban ngày và toả ra ban đêm: \"Concrete and asphalt absorb heat\".",
+                  "wordIds": [
+                    "exam-toeic-business-verbs-2-x02"
+                  ],
+                  "skill": "cause",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 129.5
+                  }
+                },
+                {
+                  "id": "vprac01-l3-04",
+                  "prompt": "What did one large study find?",
+                  "options": [
+                    "Parks tend to increase the price of nearby houses.",
+                    "Most city residents rarely visit their local parks.",
+                    "Rooftop gardens reduce noise inside buildings.",
+                    "People living near a park reported less stress."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"people who lived within walking distance of a park reported lower levels of stress\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x02"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 129.5
+                  }
+                },
+                {
+                  "id": "vprac01-l3-05",
+                  "prompt": "What are \"pocket parks\"?",
+                  "options": [
+                    "Small green areas between buildings",
+                    "Parks that charge an entry fee",
+                    "Gardens built on rooftops",
+                    "Playgrounds for young children"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"small green areas built on empty plots between buildings\". C là bẫy: vườn trên mái là giải pháp khác được nhắc cùng câu.",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x08"
+                  ],
+                  "skill": "definition",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-v3-01.ogg",
+                    "start": 0,
+                    "end": 129.5
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v3-01.ogg",
+                "start": 0,
+                "end": 129.5
+              }
+            },
+            {
+              "id": "g-v3-02",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 26 to 30. You will hear a talk about sleep and memory.",
+                  "pauseAfter": 30
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Good afternoon. Many students believe that the best way to prepare for an important exam is to stay up all night going over their notes. Today I want to explain why that is usually a mistake, by looking at what the brain does while we sleep.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Let's start with how a memory is formed. When you learn something new, such as a word in a foreign language, the memory is at first rather fragile. It can easily be disturbed or lost. Over the following hours, it gradually becomes more stable. Psychologists call this process consolidation, and a good deal of evidence suggests that sleep plays an important part in it.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "man-us",
+                  "text": "In a typical experiment, two groups of people learn the same list of words. One group is then allowed to sleep, while the other stays awake. When both groups are tested later, those who have slept usually remember more. Researchers think that during certain stages of sleep, the brain is reactivating what it learnt during the day, almost as if it were practising without our knowledge.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Sleep matters before learning as well. A tired brain finds it harder to pay attention, and what you don't notice in the first place, you cannot remember afterwards. So a sleepless night does damage twice. It weakens what you studied the day before, and it makes it harder to take in anything the next day.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Now, I'm not saying that sleep can replace study. You can't consolidate something you never learnt. What I am suggesting is that the way you organise your time is important. Several short study sessions spread over a week, each followed by a normal night's sleep, tend to produce much better results than one very long session just before the test.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "man-us",
+                  "text": "A short sleep during the day may help too, although the findings here are less consistent, and a long nap can leave you feeling confused when you wake up. So my advice is simple. Start early, review often, and treat sleep as part of your study plan rather than as time taken away from it.",
+                  "pauseAfter": 14
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l3-01",
+                  "prompt": "What is the main purpose of the talk?",
+                  "options": [
+                    "To compare different ways of learning foreign words",
+                    "To describe how doctors treat students who cannot sleep",
+                    "To argue that exams put too much pressure on students",
+                    "To explain why sleep is important for remembering"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Người nói giải thích vì sao thức đêm ôn thi là sai, dựa trên việc não làm gì khi ngủ.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x03",
+                    "exam-vstep-nouns-5-x02"
+                  ],
+                  "skill": "purpose",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-02.ogg",
+                    "start": 0,
+                    "end": 162.47
+                  }
+                },
+                {
+                  "id": "vfull01-l3-02",
+                  "prompt": "What does the speaker say about a new memory?",
+                  "options": [
+                    "It is stable from the very beginning.",
+                    "It is easy to lose at first.",
+                    "It disappears completely after a few hours.",
+                    "It can only be formed while we are asleep."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"the memory is at first rather fragile. It can easily be disturbed or lost\", sau đó mới ổn định dần.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-5-x15",
+                    "exam-vstep-nouns-1-x03"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-02.ogg",
+                    "start": 0,
+                    "end": 162.47
+                  }
+                },
+                {
+                  "id": "vfull01-l3-03",
+                  "prompt": "In the typical experiment, what is different between the two groups?",
+                  "options": [
+                    "How difficult their lists of words are",
+                    "How long they spend learning the words",
+                    "Whether they sleep after learning the words",
+                    "Whether they know they will be tested"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Hai nhóm học cùng một danh sách; một nhóm được ngủ, nhóm kia thức.",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x01",
+                    "exam-vstep-nouns-11-x06"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-02.ogg",
+                    "start": 0,
+                    "end": 162.47
+                  }
+                },
+                {
+                  "id": "vfull01-l3-04",
+                  "prompt": "Why does the speaker say a sleepless night \"does damage twice\"?",
+                  "options": [
+                    "It harms both physical and mental health.",
+                    "It affects both earlier and later learning.",
+                    "It lowers marks in two separate exams.",
+                    "It takes two full nights to recover from."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Vừa làm yếu thứ đã học hôm trước, vừa khiến khó tiếp thu vào hôm sau.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-5-x01",
+                    "exam-vstep-verbs-1-x03"
+                  ],
+                  "skill": "inference",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-v3-02.ogg",
+                    "start": 0,
+                    "end": 162.47
+                  }
+                },
+                {
+                  "id": "vfull01-l3-05",
+                  "prompt": "What does the speaker recommend?",
+                  "options": [
+                    "Studying in several short sessions over a week",
+                    "Taking a long nap on the afternoon before a test",
+                    "Replacing some study time with extra sleep",
+                    "Doing one long review the night before an exam"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"Several short study sessions spread over a week... produce much better results\". Ngủ không thay được việc học.",
+                  "wordIds": [
+                    "exam-vstep-nouns-10-x05",
+                    "exam-vstep-nouns-9-x18"
+                  ],
+                  "skill": "advice",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-02.ogg",
+                    "start": 0,
+                    "end": 162.47
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v3-02.ogg",
+                "start": 0,
+                "end": 162.47
+              }
+            },
+            {
+              "id": "g-v3-03",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 31 to 35. You will hear part of a lecture about food waste.",
+                  "pauseAfter": 30
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "In today's lecture, I want to look at a problem that most of us contribute to without really thinking about it: the amount of food that is produced but never eaten. International organisations estimate that a very large share of the world's food, perhaps as much as a third, is lost or wasted somewhere between the farm and the dinner table.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "It is useful to separate two things. Food loss usually refers to what disappears before it reaches the shops. For example, crops may be damaged during harvesting, or fruit may go bad because there is nowhere cool to store it. Food waste, on the other hand, generally means good food that is thrown away by shops, restaurants and households. Broadly speaking, losses of the first kind are a bigger challenge in poorer countries, where storage and transport are limited, while waste by consumers is especially common in wealthier ones.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Why should we care? The obvious reason is that people still go hungry. But there is also an environmental cost. When we throw away a loaf of bread, we also throw away the water, land, fuel and labour that were used to produce it. And food that ends up in landfill sites releases methane, a gas that contributes strongly to climate change.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "One cause that surprises many students is appearance. In some markets, vegetables that are a strange shape or an unusual size may be rejected, even though they are perfectly safe and taste exactly the same. Another is confusion over date labels. Many people don't realise that a best-before date is mainly about quality, whereas a use-by date is about safety.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "So what can be done? Governments can improve rural roads and storage, and companies can make their labels clearer. But individuals have a part to play as well. Checking what you already have before you go shopping may sound like a very small thing, but if millions of households did it, the effect would be considerable.",
+                  "pauseAfter": 0.6
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "For next week, I'd like you to keep a record of every item of food you throw away, and the reason why. We'll compare the results in class.",
+                  "pauseAfter": 14
+                }
+              ],
+              "items": [
+                {
+                  "id": "vfull01-l3-06",
+                  "prompt": "According to the speaker, what does \"food loss\" usually refer to?",
+                  "options": [
+                    "Good food that families throw away at home",
+                    "Meals that restaurants cannot manage to sell",
+                    "Food that disappears before reaching shops",
+                    "The money that people spend on food they dislike"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Food loss là phần mất đi trước khi tới cửa hàng; phần cửa hàng, nhà hàng, hộ gia đình vứt đi là food waste.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-3-x04",
+                    "exam-vstep-verbs-1-x14"
+                  ],
+                  "skill": "definition",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-03.ogg",
+                    "start": 0,
+                    "end": 178.57
+                  }
+                },
+                {
+                  "id": "vfull01-l3-07",
+                  "prompt": "What does the example of a loaf of bread show?",
+                  "options": [
+                    "Bread is the food that households throw away most often.",
+                    "Producing bread causes more pollution than growing fruit.",
+                    "Wasting food also wastes the resources used to make it.",
+                    "Bread can safely be eaten long after its date label."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Vứt bánh mì là vứt cả nước, đất, nhiên liệu và công lao động đã dùng.",
+                  "wordIds": [
+                    "exam-vstep-nouns-4-x03",
+                    "exam-vstep-nouns-10-x13"
+                  ],
+                  "skill": "inference",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-03.ogg",
+                    "start": 0,
+                    "end": 178.57
+                  }
+                },
+                {
+                  "id": "vfull01-l3-08",
+                  "prompt": "Why may some vegetables be rejected?",
+                  "options": [
+                    "Because they taste unusual",
+                    "Because of how they look",
+                    "Because they are unsafe to eat",
+                    "Because they were stored too long"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Rau hình dáng, kích cỡ lạ có thể bị loại dù vẫn an toàn và cùng vị.",
+                  "wordIds": [
+                    "exam-vstep-verbs-4-x10"
+                  ],
+                  "skill": "cause",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v3-03.ogg",
+                    "start": 0,
+                    "end": 178.57
+                  }
+                },
+                {
+                  "id": "vfull01-l3-09",
+                  "prompt": "What does the speaker say about a best-before date?",
+                  "options": [
+                    "It is mainly concerned with quality.",
+                    "It is mainly concerned with safety.",
+                    "It has the same meaning as a use-by date.",
+                    "It should be removed from all food labels."
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"a best-before date is mainly about quality, whereas a use-by date is about safety\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-9-x15",
+                    "exam-vstep-nouns-7-x17"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-v3-03.ogg",
+                    "start": 0,
+                    "end": 178.57
+                  }
+                },
+                {
+                  "id": "vfull01-l3-10",
+                  "prompt": "What are students asked to do before the next class?",
+                  "options": [
+                    "Interview the manager of a local food shop",
+                    "Read a report from an international organisation",
+                    "Write about how governments can reduce food loss",
+                    "Record the food they throw away and why"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"keep a record of every item of food you throw away, and the reason why\".",
+                  "wordIds": [
+                    "exam-vstep-adjectives-3-x04",
+                    "exam-vstep-nouns-10-x11"
+                  ],
+                  "skill": "next-action",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-v3-03.ogg",
+                    "start": 0,
+                    "end": 178.57
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-v3-03.ogg",
+                "start": 0,
+                "end": 178.57
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "seconds": 3600,
+      "parts": [
+        {
+          "id": "vstep-r1",
+          "title": "Reading",
+          "directionsVi": "Đọc bài và trả lời các câu hỏi. Mỗi câu chọn một đáp án đúng nhất.",
+          "groups": [
+            {
+              "id": "g-vr-01",
+              "passage": "Working from Home: A Lasting Change?\n\nBefore 2020, working from home was a privilege enjoyed by a small minority of employees, mostly in technology and creative industries. Within a few months, however, millions of office workers around the world found themselves holding meetings from their kitchens and bedrooms. Now that offices have reopened, a key question remains: will remote work continue, or will people return to their desks?\n\nSurveys suggest that most employees do not want to give up the flexibility they have gained. Many say that they save time and money by not commuting, and some report that they can concentrate better at home, away from the noise of an open-plan office. Parents, in particular, value being able to organise their working hours around their children's school day.\n\nEmployers, on the other hand, have mixed feelings. Some companies have discovered that productivity did not fall when staff worked remotely, and they have reduced their office space to cut costs. Others worry that new employees miss out on informal learning, the kind of knowledge that is passed on through casual conversations with experienced colleagues. They also argue that creativity suffers when people rarely meet face to face.\n\nAs a result, many organisations have chosen a middle path known as hybrid work. Under this arrangement, employees spend part of the week in the office and part at home. Supporters believe it combines the best of both worlds, although critics point out that it can be difficult to coordinate schedules so that team members are actually in the office on the same days.\n\nWhatever model becomes the norm, it seems unlikely that the traditional five-day office week will return for everyone. The challenge for managers now is to find ways of keeping teams connected, wherever their members happen to be.",
+              "items": [
+                {
+                  "id": "vprac01-r1-01",
+                  "prompt": "What is the passage mainly about?",
+                  "options": [
+                    "The history of office design",
+                    "Whether remote work will continue",
+                    "How to work from home effectively",
+                    "Problems in technology companies"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Đoạn 1 nêu câu hỏi chính \"will remote work continue...?\" và cả bài bàn về câu hỏi đó.",
+                  "wordIds": [
+                    "exam-vstep-nouns-7-x13"
+                  ],
+                  "skill": "main-idea",
+                  "level": "easy"
+                },
+                {
+                  "id": "vprac01-r1-02",
+                  "prompt": "According to paragraph 1, who mainly worked from home before 2020?",
+                  "options": [
+                    "Most office workers",
+                    "Parents with young children",
+                    "A small number of employees in certain industries",
+                    "Managers of large companies"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"a small minority of employees, mostly in technology and creative industries\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x16"
+                  ],
+                  "skill": "detail",
+                  "level": "easy"
+                },
+                {
+                  "id": "vprac01-r1-03",
+                  "prompt": "The word \"flexibility\" in paragraph 2 is closest in meaning to",
+                  "options": [
+                    "freedom to make changes",
+                    "physical strength",
+                    "a higher salary",
+                    "job security"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "flexibility ở đây là sự linh hoạt: được tự sắp xếp thời gian, nơi làm việc.",
+                  "wordIds": [
+                    "exam-toeic-workplace-2-x03"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "medium"
+                },
+                {
+                  "id": "vprac01-r1-04",
+                  "prompt": "Which of the following is NOT mentioned as a benefit of remote work for employees?",
+                  "options": [
+                    "Saving time",
+                    "Better concentration",
+                    "Organising work around children",
+                    "Higher pay"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Đoạn 2 nhắc tiết kiệm thời gian và tiền đi lại, tập trung tốt hơn, sắp xếp giờ theo lịch học của con; không nhắc lương cao hơn.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x17"
+                  ],
+                  "skill": "not-mentioned",
+                  "level": "medium"
+                },
+                {
+                  "id": "vprac01-r1-05",
+                  "prompt": "The word \"they\" in paragraph 3 (\"they have reduced their office space\") refers to",
+                  "options": [
+                    "employees",
+                    "offices",
+                    "some companies",
+                    "costs"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Chủ thể giảm diện tích văn phòng là các công ty: \"Some companies have discovered ... and they have reduced...\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x19"
+                  ],
+                  "skill": "reference",
+                  "level": "medium"
+                },
+                {
+                  "id": "vprac01-r1-06",
+                  "prompt": "Why do some employers worry about remote work?",
+                  "options": [
+                    "It increases the cost of renting office space.",
+                    "New staff may miss out on informal learning.",
+                    "Employees tend to work too many hours at home.",
+                    "Home internet connections often fail."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"Others worry that new employees miss out on informal learning\". A sai: làm từ xa giúp giảm chi phí văn phòng.",
+                  "wordIds": [
+                    "exam-toeic-adjectives-2-x02"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vprac01-r1-07",
+                  "prompt": "What is \"hybrid work\"?",
+                  "options": [
+                    "Dividing the week between home and the office",
+                    "Working for two different companies at the same time",
+                    "Working only at night to avoid the traffic",
+                    "Sharing one desk with a colleague in turns"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"employees spend part of the week in the office and part at home\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x19"
+                  ],
+                  "skill": "definition",
+                  "level": "easy"
+                },
+                {
+                  "id": "vprac01-r1-08",
+                  "prompt": "According to critics, what is a problem with hybrid work?",
+                  "options": [
+                    "Employees have to spend more on transport to the office.",
+                    "Team members are rarely in the office on the same days.",
+                    "Productivity falls sharply in most of the companies that try it.",
+                    "Parents with young children dislike it more than other workers."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"it can be difficult to coordinate schedules so that team members are actually in the office on the same days\".",
+                  "wordIds": [
+                    "exam-toeic-meetings-1-x06"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vprac01-r1-09",
+                  "prompt": "What can be inferred from the last paragraph?",
+                  "options": [
+                    "Offices will soon close completely.",
+                    "Most employees will return to the office full-time.",
+                    "Remote work will be banned in some countries.",
+                    "Working patterns have probably changed for good."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Tác giả cho rằng tuần làm việc 5 ngày ở văn phòng khó quay lại với mọi người: cách làm việc có lẽ đã thay đổi lâu dài. B trái với ý này.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-5-x13"
+                  ],
+                  "skill": "inference",
+                  "level": "hard"
+                },
+                {
+                  "id": "vprac01-r1-10",
+                  "prompt": "What is the author's attitude toward the future of work?",
+                  "options": [
+                    "Strongly negative about change",
+                    "Balanced and cautious",
+                    "Very enthusiastic and optimistic",
+                    "Uninterested in the topic"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Tác giả trình bày cả lợi ích và lo ngại, dùng từ thận trọng (\"it seems unlikely\"): cân bằng và thận trọng.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-4-x09"
+                  ],
+                  "skill": "attitude",
+                  "level": "hard"
+                }
+              ]
+            },
+            {
+              "id": "g-vr-02",
+              "passage": "The Library That Lends More Than Books\n\nNot long ago, many people predicted that public libraries would slowly disappear. If almost any fact can be found on a phone in a few seconds, why would anyone walk to a building full of shelves? Yet in many towns the library is still busy. What has changed is the range of things that happen inside it.\n\nOne example is lending. Alongside novels and reference books, a growing number of libraries now lend objects that people need only occasionally. Members may borrow musical instruments, sewing machines, gardening tools or even cooking equipment. The idea is simple. An electric drill that is bought for a single job may spend the rest of its life in a cupboard. Shared among many households, it is used far more often, and nobody has to pay the full price for it.\n\nLibraries have also become places for learning in company. Many offer free classes in computer skills, conversation groups for people learning a new language, and quiet rooms where students can work. For someone who has a crowded home or no reliable internet connection, such a space can be extremely valuable. It is one of the few indoor places where people can stay for hours without being expected to spend money.\n\nLibrarians' work has changed as a result. They still help readers to find information, but today they are just as likely to help an elderly man fill in an online form or to show a job seeker how to prepare a document. Some say that this is the most satisfying part of their work. Others point out that they were not trained for it, and that they are sometimes asked to solve problems that really belong to other public services.\n\nMoney remains a serious concern. New activities need staff, space and equipment, while the budgets of local governments are often limited. Libraries that depend heavily on volunteers can stay open, but they may find it difficult to offer the same quality of service every day.\n\nStill, the success of these experiments suggests that people never valued libraries only for their books. They valued a public institution that gave everyone access to something useful, whatever their income. The things on the shelves may change, but that purpose does not have to.",
+              "items": [
+                {
+                  "id": "vfull01-r1-01",
+                  "prompt": "What is the main idea of the passage?",
+                  "options": [
+                    "Libraries are changing what they offer while keeping their basic purpose.",
+                    "Libraries will soon disappear because information is available on phones.",
+                    "Libraries should stop lending books and lend practical tools instead.",
+                    "Librarians need much better training before libraries can survive."
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Đoạn đầu và đoạn cuối: hoạt động trong thư viện đổi khác, nhưng mục đích giúp mọi người tiếp cận thứ hữu ích vẫn giữ nguyên.",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x17",
+                    "exam-vstep-nouns-1-x01"
+                  ],
+                  "skill": "main-idea",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-02",
+                  "prompt": "Why does the author mention an electric drill?",
+                  "options": [
+                    "To warn that borrowed tools are often damaged",
+                    "To explain which object members borrow most often",
+                    "To suggest that tools are cheaper than books",
+                    "To show why sharing some objects makes sense"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Máy khoan mua cho một việc rồi nằm trong tủ; dùng chung thì được dùng nhiều hơn và không ai phải trả cả giá.",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x05",
+                    "exam-vstep-nouns-8-x19"
+                  ],
+                  "skill": "purpose",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-03",
+                  "prompt": "The word \"occasionally\" in paragraph 2 is closest in meaning to",
+                  "options": [
+                    "very urgently",
+                    "for a special celebration",
+                    "only from time to time",
+                    "almost every day"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "need only occasionally = thỉnh thoảng mới cần.",
+                  "wordIds": [
+                    "exam-vstep-adverbs-2-x08"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "easy"
+                },
+                {
+                  "id": "vfull01-r1-04",
+                  "prompt": "Which of the following is NOT mentioned as something libraries may lend?",
+                  "options": [
+                    "Musical instruments",
+                    "Sewing machines",
+                    "Bicycles",
+                    "Gardening tools"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Đoạn 2 nhắc nhạc cụ, máy may, dụng cụ làm vườn, đồ nấu ăn; không nhắc xe đạp.",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x05"
+                  ],
+                  "skill": "not-mentioned",
+                  "level": "easy"
+                },
+                {
+                  "id": "vfull01-r1-05",
+                  "prompt": "The word \"It\" in the last sentence of paragraph 3 refers to",
+                  "options": [
+                    "the library as a space",
+                    "a reliable internet connection",
+                    "a computer skills class",
+                    "the money that people spend"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"It is one of the few indoor places...\": đó là không gian của thư viện được nói ở câu trước.",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x19",
+                    "exam-vstep-nouns-4-x10"
+                  ],
+                  "skill": "reference",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-06",
+                  "prompt": "According to paragraph 3, why can a library be especially valuable to some people?",
+                  "options": [
+                    "They cannot afford to buy the books they need.",
+                    "They lack a suitable place or connection at home.",
+                    "They prefer studying alone to studying in a group.",
+                    "They want to earn money by teaching languages."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"For someone who has a crowded home or no reliable internet connection, such a space can be extremely valuable.\"",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x08",
+                    "exam-vstep-nouns-4-x10"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-07",
+                  "prompt": "What complaint do some librarians have?",
+                  "options": [
+                    "They are given tasks they were not trained to do.",
+                    "They no longer help readers to find information.",
+                    "They have to work much longer hours than before.",
+                    "They are rarely thanked by elderly members."
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"they were not trained for it, and... asked to solve problems that really belong to other public services\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-4-x12",
+                    "exam-vstep-verbs-1-x02"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-08",
+                  "prompt": "What does the author suggest about libraries that rely on volunteers?",
+                  "options": [
+                    "They are unable to stay open for most of the week.",
+                    "They usually receive larger budgets from local councils.",
+                    "Their service may not be equally good every day.",
+                    "They offer more classes than other libraries do."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"can stay open, but they may find it difficult to offer the same quality of service every day\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x01",
+                    "exam-vstep-nouns-8-x14"
+                  ],
+                  "skill": "inference",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-09",
+                  "prompt": "The word \"reliable\" in paragraph 3 is closest in meaning to",
+                  "options": [
+                    "inexpensive",
+                    "dependable",
+                    "extremely fast",
+                    "newly installed"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "a reliable internet connection = kết nối ổn định, tin cậy được.",
+                  "wordIds": [
+                    "exam-vstep-verbs-4-x02",
+                    "exam-vstep-adjectives-5-x15"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "easy"
+                },
+                {
+                  "id": "vfull01-r1-10",
+                  "prompt": "What is the author's view of the new activities in libraries?",
+                  "options": [
+                    "Doubtful that they will attract anyone",
+                    "Worried that they will replace reading completely",
+                    "Certain that they will solve the money problem",
+                    "Positive, while recognising practical difficulties"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Tác giả nêu lo ngại (nhân sự, ngân sách) nhưng kết luận tích cực: các thử nghiệm thành công.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-3-x09",
+                    "exam-vstep-nouns-11-x19"
+                  ],
+                  "skill": "attitude",
+                  "level": "medium"
+                }
+              ]
+            },
+            {
+              "id": "g-vr-03",
+              "passage": "Why Good Intentions Are Not Enough\n\nAt the start of a new year, or a new term, many people make ambitious plans. They will exercise every morning, read before bed, or stop checking their phones during meals. A few weeks later, the old behaviour has often returned. It is tempting to blame a lack of willpower. Research on habits, however, suggests that this explanation is incomplete.\n\nA habit is an action that has been repeated so often in the same situation that the situation itself begins to trigger it. Someone who always eats something sweet while watching television may reach for a snack as soon as the programme starts, without feeling hungry and without making any conscious decision. This automatic quality is what makes habits so useful. If we had to think carefully about every step of getting dressed or making coffee, we would be exhausted before the day began. It is also what makes unwanted habits so persistent, since good arguments have little effect on behaviour that does not wait for arguments.\n\nIf habits are tied to situations, one practical strategy is to change the situation. People who want to eat more fruit can place it where they will see it, and keep less healthy food out of sight. Students who are distracted by their phones can leave them in another room. These measures may seem trivial, but they reduce the number of times a person has to resist temptation. Studies have found that people who appear to have strong self-control often report facing fewer temptations in the first place, perhaps because they have arranged their lives accordingly.\n\nBuilding a new habit works in a similar way. A vague intention such as \"I will study more\" gives the mind nothing to attach the action to. A specific plan, for example \"After dinner, I will review twenty words at my desk,\" links the behaviour to a cue that already occurs every day. At first the action requires effort. With repetition, it gradually needs less.\n\nHow long does this take? Popular books sometimes promise that a habit can be formed in three weeks. Such a neat figure should be treated with caution. In one frequently cited study, the time needed varied enormously from person to person and from task to task, with some participants taking many months. The same study offers some comfort, though: missing a single day did not seriously affect progress. What seems to matter is returning to the routine rather than performing it perfectly.\n\nNone of this means that motivation is unimportant. People are unlikely to rearrange their surroundings or make detailed plans for goals they do not care about. But motivation rises and falls, while a well-designed routine can carry a person through the days when enthusiasm is low. The most useful question may therefore be not \"How can I try harder?\" but \"How can I make the right action easier?\"",
+              "items": [
+                {
+                  "id": "vfull01-r1-11",
+                  "prompt": "What is the passage mainly about?",
+                  "options": [
+                    "Why most New Year plans are too ambitious",
+                    "How to increase willpower through daily exercise",
+                    "Why popular books about habits cannot be trusted",
+                    "How habits work and how they can be changed"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Bài giải thích cơ chế thói quen, cách đổi hoàn cảnh, lập kế hoạch cụ thể và thời gian cần thiết.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x03",
+                    "exam-vstep-nouns-1-x09"
+                  ],
+                  "skill": "main-idea",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-12",
+                  "prompt": "According to paragraph 2, what can happen once a habit is formed?",
+                  "options": [
+                    "A familiar situation can set off the action automatically.",
+                    "The action can only be performed after careful thought.",
+                    "The person starts to feel hungry whenever they relax.",
+                    "The behaviour disappears if the person is given good reasons."
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"the situation itself begins to trigger it\", không cần quyết định có ý thức.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x07",
+                    "exam-vstep-nouns-3-x19"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-13",
+                  "prompt": "The word \"persistent\" in paragraph 2 is closest in meaning to",
+                  "options": [
+                    "hard to get rid of",
+                    "easy to notice",
+                    "unpleasant to describe",
+                    "likely to cause harm"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "persistent = dai dẳng, khó bỏ; câu sau giải thích lý lẽ không tác động được.",
+                  "wordIds": [
+                    "exam-vstep-adjectives-5-x13",
+                    "exam-vstep-verbs-1-x15"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-14",
+                  "prompt": "Why does the author recommend changing the situation?",
+                  "options": [
+                    "It makes people stronger at refusing what they want.",
+                    "It removes the need to have any goal at all.",
+                    "It works faster than any other known method.",
+                    "It means a person has to resist temptation less often."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"they reduce the number of times a person has to resist temptation\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x09",
+                    "exam-vstep-nouns-8-x19"
+                  ],
+                  "skill": "cause",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-15",
+                  "prompt": "What can be inferred about people who appear to have strong self-control?",
+                  "options": [
+                    "They experience stronger temptations than other people do.",
+                    "They were born with an unusual amount of willpower.",
+                    "Their success may partly come from how they organise their lives.",
+                    "They rarely have any plans that they need to keep."
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Họ báo cáo gặp ít cám dỗ hơn, \"perhaps because they have arranged their lives accordingly\".",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x06",
+                    "exam-vstep-nouns-8-x19"
+                  ],
+                  "skill": "inference",
+                  "level": "hard"
+                },
+                {
+                  "id": "vfull01-r1-16",
+                  "prompt": "Why is \"After dinner, I will review twenty words at my desk\" a better plan than \"I will study more\"?",
+                  "options": [
+                    "It requires the learner to study for longer.",
+                    "It connects the action to a daily cue.",
+                    "It needs no effort even on the first day.",
+                    "It allows the learner to choose any time."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"links the behaviour to a cue that already occurs every day\".",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x04",
+                    "exam-vstep-verbs-1-x07"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-17",
+                  "prompt": "The phrase \"Such a neat figure\" in paragraph 5 refers to",
+                  "options": [
+                    "the number of words to review",
+                    "the number of participants in the study",
+                    "the claim of three weeks",
+                    "the days a person is allowed to miss"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Con số \"gọn gàng\" là ba tuần mà sách phổ biến hứa hẹn.",
+                  "wordIds": [
+                    "exam-vstep-nouns-4-x15",
+                    "exam-vstep-nouns-3-x19"
+                  ],
+                  "skill": "reference",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-18",
+                  "prompt": "According to the study mentioned in paragraph 5, which statement is true?",
+                  "options": [
+                    "Everyone formed the habit within three weeks.",
+                    "Missing one day did little harm to progress.",
+                    "Difficult tasks could never become habits.",
+                    "Only a perfect routine led to any improvement."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"missing a single day did not seriously affect progress\"; thời gian cần rất khác nhau giữa người và việc.",
+                  "wordIds": [
+                    "exam-vstep-nouns-5-x09",
+                    "exam-vstep-verbs-1-x03"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-19",
+                  "prompt": "What does the author say about motivation?",
+                  "options": [
+                    "It is the only thing that creates habits.",
+                    "It has no connection with making plans.",
+                    "It becomes stronger the longer we wait.",
+                    "It matters, but it is not constant."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "\"None of this means that motivation is unimportant... But motivation rises and falls.\"",
+                  "wordIds": [
+                    "exam-vstep-adjectives-5-x03",
+                    "exam-vstep-verbs-3-x05"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-20",
+                  "prompt": "What is the author's purpose in asking \"How can I make the right action easier?\"",
+                  "options": [
+                    "To admit that research cannot yet answer the question",
+                    "To suggest a more helpful way of thinking about change",
+                    "To argue that people should only choose easy goals",
+                    "To encourage readers to try much harder than before"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Câu hỏi này được đề xuất thay cho \"How can I try harder?\": đổi cách nghĩ về thay đổi hành vi.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x09",
+                    "exam-vstep-nouns-6-x19"
+                  ],
+                  "skill": "purpose",
+                  "level": "hard"
+                }
+              ]
+            },
+            {
+              "id": "g-vr-04",
+              "passage": "Afraid of the Wrong Things\n\nHuman beings are not indifferent to danger. On the contrary, we respond to certain threats with impressive speed. The difficulty is that the strength of our reaction often bears little relation to the size of the risk. A rare and dramatic event may dominate public conversation for weeks, while a far more common source of harm, such as an unhealthy diet or too little physical activity, attracts only mild and occasional concern.\n\nPsychologists have proposed several explanations. One concerns the ease with which examples come to mind. When we try to judge how likely something is, we rarely consult statistics; instead, we tend to ask ourselves, usually without noticing, how readily we can picture it. Events that are vivid, recent or repeatedly reported are easy to recall and therefore seem frequent. The mental shortcut is not foolish. In a small community where news travelled by word of mouth, the things one heard about often probably were the things that happened often. It becomes misleading when a single incident can be shown to millions of people many times a day.\n\nA second explanation lies in the qualities of the risk itself. People generally accept greater danger from activities they have chosen, and over which they believe they have some control, than from dangers imposed on them by others. A person who drives fast without apparent anxiety may be deeply troubled by a new industrial facility near their home, even if the figures suggest that the journey to work is the more hazardous of the two. Unfamiliarity has a similar effect. Technologies that are new and poorly understood tend to provoke more unease than older ones whose dangers we have long lived with.\n\nIt would be a mistake, however, to conclude that experts are rational while the public is simply confused. When ordinary people judge a risk, they are often considering more than the probability of death. They may also ask whether the danger is shared fairly, whether those who benefit are the same as those who are exposed, and whether the institutions responsible can be trusted. A resident who objects to a facility that is statistically safe, but was approved without any local consultation, is not necessarily misreading the numbers. The objection may be about something that the numbers do not measure.\n\nThis has consequences for anyone who communicates about risk. Presenting more data is frequently assumed to be the remedy, yet figures on their own rarely change minds, particularly among people who doubt the motives of whoever is presenting them. The way information is framed matters too. A treatment described as successful in nine cases out of ten tends to be received more favourably than the same treatment described as failing in one case out of ten. Honest communication therefore involves choosing formats that do not quietly push the listener in one direction, for instance by stating both figures, and being open about what remains uncertain.\n\nFor individuals, the lesson is not to distrust every feeling of fear, which is, after all, an ancient and valuable warning system. It is rather to treat fear as the beginning of an inquiry. How often does this actually happen? Compared with what? What am I ignoring because it is too familiar to notice? Such questions will not remove uncertainty, but they may help us to direct our limited attention to the places where it can do the most good.",
+              "items": [
+                {
+                  "id": "vfull01-r1-21",
+                  "prompt": "Which of the following best expresses the main idea of the passage?",
+                  "options": [
+                    "The public is unable to understand risk and should therefore rely entirely on experts.",
+                    "Our fears often fail to match real risks, for reasons that are not simply irrational.",
+                    "News organisations deliberately create fear in order to attract larger audiences.",
+                    "Providing people with more accurate statistics is enough to correct their fears."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Bài nêu nỗi sợ lệch với mức rủi ro, giải thích nguyên nhân, và nói không nên coi người dân là đơn thuần nhầm lẫn.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x18",
+                    "exam-vstep-adjectives-4-x09"
+                  ],
+                  "skill": "main-idea",
+                  "level": "hard"
+                },
+                {
+                  "id": "vfull01-r1-22",
+                  "prompt": "The phrase \"bears little relation to\" in paragraph 1 is closest in meaning to",
+                  "options": [
+                    "is hardly connected with",
+                    "puts a heavy burden on",
+                    "is slightly greater than",
+                    "depends directly upon"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "bears little relation to = hầu như không liên quan tới.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x04",
+                    "exam-vstep-nouns-3-x13"
+                  ],
+                  "skill": "vocabulary-in-context",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-23",
+                  "prompt": "According to paragraph 2, how do people often judge whether something is likely?",
+                  "options": [
+                    "By carefully comparing the available statistics",
+                    "By asking others in their community for advice",
+                    "By how easily they can imagine or remember it",
+                    "By counting how often it has happened to them"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"we tend to ask ourselves... how readily we can picture it\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-3-x17",
+                    "exam-vstep-verbs-3-x07"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-24",
+                  "prompt": "Why does the author mention a small community where news travelled by word of mouth?",
+                  "options": [
+                    "To prove that people in the past were better informed than today",
+                    "To argue that modern people should avoid following the news",
+                    "To explain how false stories used to spread from person to person",
+                    "To show that the mental shortcut could once be reasonably accurate"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Trong cộng đồng nhỏ, điều hay nghe thường đúng là điều hay xảy ra; lối tắt chỉ gây lệch khi một sự việc được lặp lại cho hàng triệu người.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x08",
+                    "exam-vstep-adjectives-4-x09"
+                  ],
+                  "skill": "purpose",
+                  "level": "hard"
+                },
+                {
+                  "id": "vfull01-r1-25",
+                  "prompt": "Which of the following is NOT mentioned as increasing concern about a risk?",
+                  "options": [
+                    "Having the danger imposed by other people",
+                    "The newness of the technology involved",
+                    "The high cost of dealing with its effects",
+                    "Poor understanding of how something works"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Đoạn 3 nhắc rủi ro bị áp đặt, công nghệ mới và ít được hiểu; không nhắc chi phí khắc phục.",
+                  "wordIds": [
+                    "exam-vstep-nouns-2-x06",
+                    "exam-vstep-nouns-1-x18"
+                  ],
+                  "skill": "not-mentioned",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-26",
+                  "prompt": "The word \"those\" in paragraph 4 (\"whether those who benefit are the same as those who are exposed\") refers to",
+                  "options": [
+                    "kinds of risk",
+                    "responsible institutions",
+                    "groups of people",
+                    "statistical figures"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "\"those who benefit / those who are exposed\": những người hưởng lợi và những người chịu rủi ro.",
+                  "wordIds": [
+                    "exam-vstep-nouns-1-x17",
+                    "exam-vstep-verbs-4-x14"
+                  ],
+                  "skill": "reference",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-27",
+                  "prompt": "What can be inferred about the resident described in paragraph 4?",
+                  "options": [
+                    "The resident has probably misunderstood the safety figures.",
+                    "The resident would accept the facility if it were less safe.",
+                    "The facility is likely to be more dangerous than reported.",
+                    "The complaint may concern fairness more than probability."
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Phản đối có thể nằm ở điều con số không đo được: được duyệt mà không hỏi ý kiến địa phương.",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x05",
+                    "exam-vstep-verbs-3-x17"
+                  ],
+                  "skill": "inference",
+                  "level": "hard"
+                },
+                {
+                  "id": "vfull01-r1-28",
+                  "prompt": "Why does the author give the example of the medical treatment?",
+                  "options": [
+                    "To show that most patients are unable to understand numbers",
+                    "To recommend that only successful results should be reported",
+                    "To show that the wording of the same fact can affect reactions",
+                    "To demonstrate that one treatment is safer than another"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Cùng một dữ kiện, \"thành công 9/10\" được đón nhận hơn \"thất bại 1/10\": cách đóng khung ảnh hưởng phản ứng.",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x03",
+                    "exam-vstep-verbs-3-x05"
+                  ],
+                  "skill": "purpose",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-29",
+                  "prompt": "According to paragraph 5, honest communication should include",
+                  "options": [
+                    "saying openly what is still not known",
+                    "presenting only the most reassuring figure",
+                    "avoiding numbers whenever people are anxious",
+                    "persuading listeners to trust the speaker's motives"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "\"stating both figures, and being open about what remains uncertain\".",
+                  "wordIds": [
+                    "exam-vstep-verbs-1-x17",
+                    "exam-vstep-nouns-4-x15"
+                  ],
+                  "skill": "detail",
+                  "level": "medium"
+                },
+                {
+                  "id": "vfull01-r1-30",
+                  "prompt": "What attitude toward fear does the author recommend in the final paragraph?",
+                  "options": [
+                    "Ignoring it because it is out of date",
+                    "Taking it seriously, then questioning it",
+                    "Following it without any hesitation",
+                    "Replacing it completely with statistics"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "\"not to distrust every feeling of fear... treat fear as the beginning of an inquiry\".",
+                  "wordIds": [
+                    "exam-vstep-nouns-8-x01",
+                    "exam-vstep-verbs-2-x02"
+                  ],
+                  "skill": "attitude",
+                  "level": "hard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

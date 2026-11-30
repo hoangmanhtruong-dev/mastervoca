@@ -127,6 +127,8 @@ describe('gói Free và Pro', () => {
     expect(examAccess({ access: 'free', kind: 'practice' }, published, 'toeic-l2', false, 2)).toBe('limit');
     expect(examAccess({ access: 'free', kind: 'practice' }, published, 'toeic-l2', true, 20)).toBe('ok');
     expect(examAccess({ access: 'free', kind: 'practice' }, draftPaper, 'toeic-l2', false, 20)).toBe('ok');
+    // Đề nháp chỉ có ở bản test: làm cả đề không cần Pro
+    expect(examAccess({ access: 'pro', kind: 'full' }, draftPaper, undefined, false, 0)).toBe('ok');
     expect(countsTowardLimit(draftPaper, 'toeic-l2', false)).toBe(false);
   });
 

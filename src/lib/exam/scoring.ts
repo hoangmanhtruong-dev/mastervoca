@@ -58,6 +58,9 @@ export const toeicScale = (correct: number, total: number): number => (total ? M
 /** VSTEP: thang 10 cho từng kỹ năng, làm tròn 0,5 */
 export const vstepScale = (correct: number, total: number): number => (total ? Math.round((correct / total) * 20) / 2 : 0);
 
+/** Bậc ứng với điểm thang 10 của một kỹ năng; null khi dưới 4,0 (chưa đạt bậc 3) */
+export const vstepBand = (score: number): 3 | 4 | 5 | null => (score >= 8.5 ? 5 : score >= 6 ? 4 : score >= 4 ? 3 : null);
+
 /** Đề dưới ngưỡng này thì không quy đổi điểm, chỉ hiện số câu đúng */
 export const MIN_ITEMS_FOR_ESTIMATE = 15;
 

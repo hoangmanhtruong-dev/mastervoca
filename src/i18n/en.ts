@@ -1986,4 +1986,6 @@ export const EN: Record<string, string> = {
   'Hoặc học theo bộ thi, chuyên ngành:': 'Or study an exam or professional set:',
   'Bộ thi và chuyên ngành': 'Exam and professional sets',
 
+  'Đọc': 'Reading',
+  'Chưa đạt bậc 3': 'Below level 3',
 };

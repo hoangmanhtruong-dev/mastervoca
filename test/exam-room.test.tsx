@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { ExamRunner } from '@/components/examroom/ExamRunner';
-import { estimateOf, grade, MIN_ITEMS_FOR_ESTIMATE, rowsOf, toeicScale, vstepScale, wrongWordIds } from '@/lib/exam/scoring';
+import { estimateOf, grade, MIN_ITEMS_FOR_ESTIMATE, rowsOf, toeicScale, vstepBand, vstepScale, wrongWordIds } from '@/lib/exam/scoring';
 import { getAttempts, saveAttempt, type Attempt } from '@/lib/exam/attempts';
 import { PAPERS } from '@/lib/exam/catalog';
 import { diffWords, gapOf, pickSentences, tokens } from '@/lib/skills/dictation';
@@ -68,6 +68,7 @@ describe('chấm điểm', () => {
     expect(toeicScale(50, 100) % 5).toBe(0);
     expect(vstepScale(35, 35)).toBe(10);
     expect(vstepScale(18, 35)).toBe(5);
+    expect([3.5, 4, 5.5, 6, 8, 8.5, 10].map(vstepBand)).toEqual([null, 3, 3, 4, 4, 5, 5]);
     expect(estimateOf('toeic', { listening: { correct: 3, total: MIN_ITEMS_FOR_ESTIMATE - 1 } })).toBeNull();
     expect(estimateOf('toeic', { listening: { correct: 20, total: 20 }, reading: { correct: 20, total: 20 } })).toEqual({ exam: 'toeic', listening: 495, reading: 495, total: 990 });
   });

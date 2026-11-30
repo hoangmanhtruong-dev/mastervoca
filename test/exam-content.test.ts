@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { VOCABULARY_TOPICS } from '@/data/vocabData';
 import { EXAM_TOPICS } from '@/data/exam';
 import { itemsOf, OPTION_COUNT, type ExamPaper } from '@/lib/exam/types';
+import { EXAM_PARTS } from '@/lib/exam/catalog';
 
 const ROOT = path.resolve(__dirname, '../public/exams');
 
@@ -31,6 +32,13 @@ describe('nội dung đề thi', () => {
     expect(all.length).toBeGreaterThan(0);
     const ids = all.flatMap(({ paper }) => itemsOf(paper).map((x) => x.item.id));
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  it('đề đầy đủ có đúng số câu của từng phần như đề thật', () => {
+    for (const { file, paper } of all.filter((x) => x.paper.kind === 'full')) {
+      const have = Object.fromEntries(EXAM_PARTS[paper.exam].map((p) => [p.id, itemsOf(paper).filter((x) => x.part.id === p.id).length]));
+      expect(have, file).toEqual(Object.fromEntries(EXAM_PARTS[paper.exam].map((p) => [p.id, p.official])));
+    }
   });
 
   for (const { file, paper } of all) {

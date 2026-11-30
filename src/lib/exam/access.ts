@@ -1,6 +1,6 @@
 /**
  * Phân quyền phòng thi (docs/v3/04): đề đầy đủ là Pro; Free làm được đề ngắn và vài lượt luyện từng phần mỗi ngày.
- * Đề còn là bản thử nghiệm (`draft`) không tính vào giới hạn lượt.
+ * Đề còn là bản thử nghiệm (`draft`) chỉ có ở bản test: mở cho mọi người và không tính vào giới hạn lượt.
  */
 import { FREE_EXAM_PART_ROUNDS_PER_DAY } from '@/config/pricing';
 import { getActiveProfileId, OWNER_ID } from '@/lib/profiles';
@@ -14,7 +14,7 @@ export type ExamAccess = 'ok' | 'pro' | 'limit';
 export const countsTowardLimit = (paper: Pick<ExamPaper, 'status'>, partId: string | undefined, isPro: boolean): boolean => !isPro && !!partId && paper.status === 'published';
 
 export function examAccess(entry: Pick<PaperEntry, 'access' | 'kind'>, paper: Pick<ExamPaper, 'status'>, partId: string | undefined, isPro: boolean, usedToday: number): ExamAccess {
-  if (isPro) return 'ok';
+  if (isPro || paper.status === 'draft') return 'ok';
   // Luyện một phần trong đề Pro vẫn tính như bài luyện miễn phí có giới hạn lượt; làm cả đề thì cần Pro
   if (!partId && (entry.access === 'pro' || entry.kind === 'full')) return 'pro';
   if (countsTowardLimit(paper, partId, isPro) && usedToday >= FREE_EXAM_PART_ROUNDS_PER_DAY) return 'limit';
