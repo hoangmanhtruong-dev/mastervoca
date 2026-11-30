@@ -11,9 +11,7 @@ export interface PaperEntry {
 }
 
 export const PAPERS: readonly PaperEntry[] = [
-  { path: 'toeic/pilot-01', exam: 'toeic', kind: 'pilot', access: 'free' },
-  { path: 'toeic/practice-01', exam: 'toeic', kind: 'practice', access: 'free' },
-  { path: 'toeic/practice-02', exam: 'toeic', kind: 'practice', access: 'free' },
+  { path: 'toeic/full-01', exam: 'toeic', kind: 'full', access: 'pro' },
   { path: 'vstep/full-01', exam: 'vstep', kind: 'full', access: 'pro' },
 ];
 

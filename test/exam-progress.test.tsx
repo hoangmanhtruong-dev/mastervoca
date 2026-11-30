@@ -13,22 +13,32 @@ import { getDraft, sanitizeDraft, saveDraft, type ExamDraft } from '@/lib/exam/d
 import { getAttempts, saveAttempt, type Attempt } from '@/lib/exam/attempts';
 import { weakestPart } from '@/lib/exam/insights';
 import { examOfGoal, targetText } from '@/lib/exam/target';
-import { PAPERS } from '@/lib/exam/catalog';
+import type { PaperEntry } from '@/lib/exam/catalog';
 import { buildGoal, answer } from '@/lib/onboarding';
 import { sanitizeGoal } from '@/lib/roadmap';
 import type { ExamPaper } from '@/lib/exam/types';
 
 const ROOT = path.resolve(__dirname, '../public/exams');
 const readPaper = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p, 'paper.json'), 'utf8')) as ExamPaper;
-const pilot = readPaper('toeic/pilot-01');
-const entry = PAPERS.find((p) => p.path === 'toeic/pilot-01')!;
+// Đề mẫu 20 câu cố định cho test màn làm bài (đề thật đã gộp vào đề đầy đủ)
+const pilot = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'fixtures/exam-pilot.json'), 'utf8')) as ExamPaper;
+const entry: PaperEntry = { path: 'toeic/pilot-01', exam: 'toeic', kind: 'pilot', access: 'free' };
+const full = readPaper('toeic/full-01');
 const TODAY = '2026-03-10';
+
+vi.mock('@/lib/exam/catalog', async (original) => {
+  const real = await original<typeof import('@/lib/exam/catalog')>();
+  return { ...real, PAPERS: [...real.PAPERS, { path: 'toeic/pilot-01', exam: 'toeic', kind: 'pilot', access: 'free' }] };
+});
 
 beforeEach(() => {
   localStorage.clear();
   HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
   HTMLMediaElement.prototype.pause = vi.fn();
-  vi.stubGlobal('fetch', async (url: string) => ({ ok: true, json: async () => readPaper(String(url).replace('/exams/', '').replace('/paper.json', '')) }));
+  vi.stubGlobal('fetch', async (url: string) => ({ ok: true, json: async () => {
+    const dir = String(url).replace('/exams/', '').replace('/paper.json', '');
+    return dir === 'toeic/pilot-01' ? pilot : readPaper(dir);
+  } }));
 });
 afterEach(() => {
   cleanup();
@@ -87,7 +97,7 @@ describe('bài đang làm dở', () => {
   });
 
   it('dữ liệu hỏng hoặc đề không còn thì bỏ qua', () => {
-    const ok: ExamDraft = { paperPath: 'toeic/pilot-01', paperVersion: 1, paperTitle: 'x', mode: 'exam', startedAt: 'x', elapsed: 5, answers: { a: 1 }, flags: [], view: 0, playIdx: null };
+    const ok: ExamDraft = { paperPath: 'toeic/full-01', paperVersion: 1, paperTitle: 'x', mode: 'exam', startedAt: 'x', elapsed: 5, answers: { a: 1 }, flags: [], view: 0, playIdx: null };
     expect(sanitizeDraft(ok)).toEqual(ok);
     expect(sanitizeDraft({ ...ok, paperPath: 'toeic/khong-co' })).toBeNull();
     expect(sanitizeDraft({ ...ok, mode: 'hack' })).toBeNull();
@@ -96,7 +106,7 @@ describe('bài đang làm dở', () => {
   });
 
   it('Phòng thi mời làm tiếp; đề đã đổi phiên bản thì không mời', async () => {
-    saveDraft({ paperPath: 'toeic/pilot-01', paperVersion: pilot.version, paperTitle: pilot.title, mode: 'practice', startedAt: 'x', elapsed: 9, answers: { 'pilot01-l2-01': 1 }, flags: [], view: 0, playIdx: null });
+    saveDraft({ paperPath: 'toeic/full-01', paperVersion: full.version, paperTitle: full.title, mode: 'practice', startedAt: 'x', elapsed: 9, answers: { 'pilot01-l2-01': 1 }, flags: [], view: 0, playIdx: null });
     const onStart = vi.fn<(s: ExamStart) => void>();
     const room = () =>
       render(
@@ -110,7 +120,7 @@ describe('bài đang làm dở', () => {
     a.unmount();
     saveDraft({ ...getDraft()!, paperVersion: 99 });
     room();
-    await waitFor(() => expect(screen.getByTestId('examroom-papers').textContent).toContain(pilot.title));
+    await waitFor(() => expect(screen.getByTestId('examroom-papers').textContent).toContain(full.title));
     expect(screen.queryByTestId('examroom-resume')).toBeNull();
   });
 });

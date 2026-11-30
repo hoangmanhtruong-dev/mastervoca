@@ -14,7 +14,8 @@ import type { ExamPaper } from '@/lib/exam/types';
 import { makeWord } from './helpers';
 
 const ROOT = path.resolve(__dirname, '../public/exams');
-const pilot = JSON.parse(fs.readFileSync(path.join(ROOT, 'toeic/pilot-01/paper.json'), 'utf8')) as ExamPaper;
+// Đề mẫu 20 câu cố định cho test chấm điểm và màn làm bài (đề thật đã gộp vào đề đầy đủ)
+const pilot = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'fixtures/exam-pilot.json'), 'utf8')) as ExamPaper;
 
 beforeEach(() => {
   localStorage.clear();

@@ -6,6 +6,7 @@ import { VOCABULARY_TOPICS } from '@/data/vocabData';
 import { EXAM_TOPICS } from '@/data/exam';
 import { itemsOf, OPTION_COUNT, type ExamPaper } from '@/lib/exam/types';
 import { EXAM_PARTS } from '@/lib/exam/catalog';
+import { passageBlocks } from '@/components/examroom/Passage';
 
 const ROOT = path.resolve(__dirname, '../public/exams');
 
@@ -39,6 +40,14 @@ describe('nội dung đề thi', () => {
       const have = Object.fromEntries(EXAM_PARTS[paper.exam].map((p) => [p.id, itemsOf(paper).filter((x) => x.part.id === p.id).length]));
       expect(have, file).toEqual(Object.fromEntries(EXAM_PARTS[paper.exam].map((p) => [p.id, p.official])));
     }
+  });
+
+  it('bảng trong bài đọc được nhận ra thành cột; đoạn chữ và tin nhắn không bị biến thành bảng', () => {
+    const rows = itemsOf(all.find((x) => x.paper.id === 'toeic-full-01')!.paper);
+    const tables = (groupId: string) => passageBlocks(rows.find((x) => x.group.id === groupId)!.group.passage!).filter((b) => b.type === 'table');
+    expect(tables('g-l3-13')[0]).toMatchObject({ rows: expect.arrayContaining([['Priority', '2–3 days', '$9']]) });
+    for (const id of ['g-l3-12', 'g-l4-09', 'g-l4-10', 'g-r7-11', 'g-r7-12', 'g-r7-14']) expect(tables(id).length, id).toBeGreaterThan(0);
+    for (const id of ['g-r7-01', 'g-r7-06', 'g-r7-09']) expect(tables(id), id).toEqual([]);
   });
 
   for (const { file, paper } of all) {

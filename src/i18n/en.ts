@@ -1988,4 +1988,5 @@ export const EN: Record<string, string> = {
 
   'Đọc': 'Reading',
   'Chưa đạt bậc 3': 'Below level 3',
+  'Bài đọc, bảng': 'Passage and tables',
 };

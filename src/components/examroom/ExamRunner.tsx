@@ -5,6 +5,7 @@ import type { UserStats } from '@/types/vocab';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
 import { Bar, Ring, Widget } from '@/components/widgets/primitives';
+import { Passage } from '@/components/examroom/Passage';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { Waveform } from '@/components/island/Waveform';
 import { EXAM_INFO, EXAM_PARTS, paperUrl } from '@/lib/exam/catalog';
@@ -578,6 +579,15 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                           <figcaption className="mt-1 break-all text-[11px] font-medium text-muted">{t('Nguồn ảnh: {s}', { s: r.group.image.credit })}</figcaption>
                         </figure>
                       )}
+                      {r.group.passage && (
+                        <details className="mt-3">
+                          <summary className="flex cursor-pointer items-center gap-1.5 text-[13px] font-bold text-muted">
+                            <ChevronDown aria-hidden className="h-4 w-4" />
+                            {t('Bài đọc, bảng')}
+                          </summary>
+                          <Passage text={r.group.passage} className="mt-2 rounded-[16px] bg-soft p-4" />
+                        </details>
+                      )}
                       {r.item.prompt && <p className="mt-3 text-[15px] font-bold">{r.item.prompt}</p>}
                       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                         {r.item.options.map((o, i) => (
@@ -718,7 +728,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                 </div>
               )}
 
-              {g.group.passage && <div data-testid="exam-passage" className="mt-4 whitespace-pre-line rounded-[20px] bg-soft p-5 text-[15px] leading-relaxed">{g.group.passage}</div>}
+              {g.group.passage && <Passage testId="exam-passage" text={g.group.passage} className="mt-4 rounded-[20px] bg-soft p-5" />}
               {/* Chế độ luyện: xem lời thoại sau khi đã trả lời hết nhóm câu */}
               {!exam && g.group.script && g.rows.every((r) => answers[r.item.id] !== undefined) && (
                 <div className="mt-3">

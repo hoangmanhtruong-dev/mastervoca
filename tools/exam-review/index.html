@@ -32,6 +32,10 @@
   textarea { width:100%; min-height:60px; background:var(--soft); border:0; border-radius:12px; padding:10px; }
   ul.check { margin:6px 0 0; padding-left:18px; color:var(--muted); font-size:13px; }
   audio { width:100%; margin-top:8px; }
+  .passage { margin-top:12px; padding:14px 16px; border-radius:14px; background:var(--soft); }
+  .passage p { white-space:pre-wrap; margin:0 0 12px; }
+  .passage table { border-collapse:collapse; width:100%; margin:0 0 12px; font-size:13px; }
+  .passage th, .passage td { text-align:left; vertical-align:top; padding:5px 8px 5px 0; border-bottom:1px solid #ffffff2e; }
   .muted { color:var(--muted); }
   kbd { font-size:11px; color:var(--muted); }
   .hidden { display:none; }
@@ -51,6 +55,13 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let paperPath = '', paper = null, queue = [], at = 0;
+// Cùng quy tắc với src/components/examroom/Passage.tsx: khối mà mọi dòng có cột cách nhau từ 2 khoảng trắng là bảng
+const passageHtml = (text) => text.split(/\n[ \t]*\n/).map((block) => {
+  const rows = block.split('\n').map((l) => l.trim().split(/ {2,}/));
+  if (rows.length < 2 || rows.some((r) => r.length < 2)) return `<p>${esc(block)}</p>`;
+  const cols = Math.max(...rows.map((r) => r.length));
+  return `<table>${rows.map((r, j) => `<tr>${r.map((c, k) => { const tag = j ? 'td' : 'th'; return `<${tag}${k === 0 && r.length < cols ? ` colspan="${cols - r.length + 1}"` : ''}>${esc(c)}</${tag}>`; }).join('')}</tr>`).join('')}</table>`;
+}).join('');
 // Đồng hồ chỉ chạy khi tab đang mở, để số phút duyệt sát thực tế
 let activeMs = 0, since = null;
 const tick = () => { if (since !== null) { activeMs += Date.now() - since; since = Date.now(); } };
@@ -96,13 +107,14 @@ function render() {
   const script = (group.script || []).map((l) => `<p class="${l.item ? 'q' : ''}"><span class="who">${esc(l.voice)}</span>${esc(l.text)}</p>`).join('');
   $('#main').innerHTML = `
     <div class="card">
-      <div class="row"><span class="label">${esc(part.title)}</span><span class="pill">${esc(item.id)}</span><span class="pill">${esc(item.level)}</span><span class="pill">${esc(item.skill)}</span><span class="muted">câu ${at + 1}/${queue.length} trong lượt này</span></div>
+      <div class="row"><span class="label">${esc(part.title)}</span><span class="pill">Câu ${rows().findIndex((x) => x.item.id === item.id) + 1}</span><span class="pill">${esc(item.id)}</span><span class="pill">${esc(item.level)}</span><span class="pill">${esc(item.skill)}</span><span class="muted">câu ${at + 1}/${queue.length} trong lượt này</span></div>
       ${group.image ? `<img src="${src(group.image)}" alt="" style="display:block;max-width:100%;max-height:420px;margin-top:10px;border-radius:14px"><div class="muted" style="font-size:12px;word-break:break-all">${esc(group.image.credit)}</div>` : ''}
       ${group.audio ? `<audio id="audio" controls preload="auto" src="${src(group.audio)}"></audio>
-        <div class="row"><span class="muted">Tốc độ</span>${[0.75, 1, 1.25].map((s) => `<button class="btn" data-speed="${s}">${s}×</button>`).join('')}</div>` : '<p class="muted">Chưa có âm thanh: chạy tools/tts/exam_tts.py</p>'}
+        <div class="row"><span class="muted">Tốc độ</span>${[0.75, 1, 1.25].map((s) => `<button class="btn" data-speed="${s}">${s}×</button>`).join('')}</div>` : group.script ? '<p class="muted">Chưa có âm thanh: chạy tools/tts/exam_tts.py</p>' : ''}
+      ${group.passage ? `<div class="passage">${passageHtml(group.passage)}</div>` : ''}
     </div>
     <div class="card">
-      ${item.prompt ? `<p><b>${esc(item.prompt)}</b></p>` : '<p class="muted">Câu hỏi và lựa chọn chỉ được đọc, không in ra.</p>'}
+      ${item.prompt ? `<p><b>${esc(item.prompt)}</b></p>` : item.spokenOptions ? '<p class="muted">Câu hỏi và lựa chọn chỉ được đọc, không in ra.</p>' : '<p class="muted">Chọn đáp án cho chỗ trống mang số của câu này trong bài đọc.</p>'}
       <div id="opts">${item.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span class="${item.spokenOptions && blind ? 'hidden' : ''}">${esc(o)}</span></button>`).join('')}</div>
       <div id="reveal" class="${blind ? 'hidden' : ''}">
         <p><span class="label">Giải thích</span><br>${esc(item.explanationVi)}</p>
