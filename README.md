@@ -14,7 +14,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2-ffc131?logo=tauri&logoColor=000)](https://tauri.app/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/mtruongforwork/mastervoca?include_prereleases)](https://github.com/mtruongforwork/mastervoca/releases)
+[![Release](https://img.shields.io/github/v/release/hoangmanhtruong-dev/mastervoca?include_prereleases)](https://github.com/hoangmanhtruong-dev/mastervoca/releases)
 
 </div>
 
@@ -153,7 +153,7 @@ Kết quả:
 - Bộ cài NSIS: `src-tauri/target/release/bundle/nsis/*.exe`
 - Gói Store: `dist-msix/*.msix`
 
-Bản dựng từ mã nguồn chỉ để dùng cá nhân và phát triển. Không được phát hành lên bất kỳ kho ứng dụng nào (xem [LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Bản chính thức có trên Microsoft Store và ở mục [Releases](https://github.com/mtruongforwork/mastervoca/releases).
+Bản dựng từ mã nguồn chỉ để dùng cá nhân và phát triển. Không được phát hành lên bất kỳ kho ứng dụng nào (xem [LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Bản chính thức có trên Microsoft Store và ở mục [Releases](https://github.com/hoangmanhtruong-dev/mastervoca/releases).
 
 ## Kiểm thử
 
