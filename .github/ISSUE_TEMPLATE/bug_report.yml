@@ -1,0 +1,39 @@
+name: Báo lỗi
+description: App chạy sai, bị treo hoặc hiển thị lỗi
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Lỗi gì xảy ra?
+      description: Mô tả ngắn gọn, kèm ảnh chụp nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Mở Phòng thi
+        2. Chọn đề ngắn TOEIC
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Đáng lẽ phải thế nào?
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản app
+      placeholder: "2.6.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Nền tảng
+      options: [Windows (Microsoft Store), Windows (.msix tải từ Release), Web, Chạy từ mã nguồn]
+    validations:
+      required: true

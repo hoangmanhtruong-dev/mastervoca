@@ -11,7 +11,7 @@ Chỉ bản mới nhất trên Microsoft Store và nhánh phát triển hiện t
 
 ## Báo cáo lỗ hổng
 
-Vui lòng **không** mở issue công khai cho lỗ hổng bảo mật. Hãy liên hệ riêng với MTD Studio qua kênh hỗ trợ ghi trên trang Microsoft Store của MasterVoca, kèm:
+Vui lòng **không** mở issue công khai cho lỗ hổng bảo mật. Hãy báo riêng qua [GitHub Security Advisories](https://github.com/mtruongforwork/mastervoca/security/advisories/new), kèm:
 
 - Mô tả lỗ hổng và mức ảnh hưởng.
 - Các bước tái hiện, phiên bản app, hệ điều hành.

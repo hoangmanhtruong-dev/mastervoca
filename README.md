@@ -13,7 +13,8 @@
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=000)](https://react.dev/)
 [![Tauri](https://img.shields.io/badge/Tauri-2-ffc131?logo=tauri&logoColor=000)](https://tauri.app/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org/)
-[![License](https://img.shields.io/badge/license-Proprietary-lightgrey)](LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/mtruongforwork/mastervoca?include_prereleases)](https://github.com/mtruongforwork/mastervoca/releases)
 
 </div>
 
@@ -29,6 +30,7 @@
 - [Đóng gói bản Windows](#đóng-gói-bản-windows)
 - [Kiểm thử](#kiểm-thử)
 - [Tài liệu](#tài-liệu)
+- [Đóng góp](#đóng-góp)
 - [Bảo mật](#bảo-mật)
 - [Giấy phép](#giấy-phép)
 
@@ -73,7 +75,7 @@ Nguyên tắc thiết kế:
 | Phòng thi | Đề ngắn | Đề đầy đủ |
 | Chủ đề tự nạp | Có | Có |
 
-Pro được mở qua Microsoft Store hoặc khoá kích hoạt (ký ECDSA P-256) cho trường và trung tâm. Chi tiết ở [docs/MONETIZATION.md](docs/MONETIZATION.md).
+Pro được mở qua Microsoft Store hoặc khoá kích hoạt (ký ECDSA P-256) cho trường và trung tâm.
 
 ## Công nghệ
 
@@ -115,7 +117,7 @@ flowchart LR
 ├── supabase/             # Migration SQL và kiểm thử RLS
 ├── test/                 # Bộ kiểm thử Vitest
 ├── tools/                # Công cụ nội bộ: duyệt/lọc đề, TTS, đóng gói MSIX, ký khoá
-├── docs/                 # Kế hoạch, đặc tả, tiến độ, hồ sơ Store
+├── docs/                 # Tài liệu kỹ thuật: backend, danh sách kiểm thử
 └── assets/brand/         # Logo, icon
 ```
 
@@ -151,7 +153,7 @@ Kết quả:
 - Bộ cài NSIS: `src-tauri/target/release/bundle/nsis/*.exe`
 - Gói Store: `dist-msix/*.msix`
 
-Danh sách kiểm tra trước khi nộp Store: [docs/STORE-READINESS.md](docs/STORE-READINESS.md) và [docs/v3/12-release-qa.md](docs/v3/12-release-qa.md).
+Bản dựng từ mã nguồn chỉ để dùng cá nhân và phát triển. Không được phát hành lên bất kỳ kho ứng dụng nào (xem [LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Bản chính thức có trên Microsoft Store và ở mục [Releases](https://github.com/mtruongforwork/mastervoca/releases).
 
 ## Kiểm thử
 
@@ -166,13 +168,16 @@ Bộ kiểm thử bao gồm logic trò chơi, chấm điểm đề thi, lịch �
 
 | Tài liệu | Nội dung |
 |---|---|
-| [docs/v3/README.md](docs/v3/README.md) | Kế hoạch tổng MasterVoca 3, lộ trình phiên bản |
-| [docs/v3/04-exam-room.md](docs/v3/04-exam-room.md) | Đặc tả Phòng thi |
-| [docs/v3/05-toeic-spec.md](docs/v3/05-toeic-spec.md), [06-vstep-spec.md](docs/v3/06-vstep-spec.md) | Định dạng đề TOEIC, VSTEP |
-| [docs/v3/03-content-pipeline.md](docs/v3/03-content-pipeline.md) | Quy trình soạn và duyệt nội dung |
 | [docs/BACKEND.md](docs/BACKEND.md) | Thiết lập Supabase |
-| [docs/MONETIZATION.md](docs/MONETIZATION.md) | Free/Pro, khoá kích hoạt |
+| [docs/TEST-CHECKLIST.md](docs/TEST-CHECKLIST.md) | Danh sách kiểm thử thủ công |
 | [CHANGELOG.md](CHANGELOG.md) | Lịch sử phiên bản |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Hướng dẫn đóng góp |
+
+Một số comment trong mã có nhắc tới tài liệu thiết kế nội bộ (`docs/v3/...`, `docs/PLAN.md`). Các tài liệu này không công khai.
+
+## Đóng góp
+
+Báo lỗi, báo sai nội dung và pull request đều được hoan nghênh. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) trước khi bắt đầu.
 
 ## Bảo mật
 
@@ -180,8 +185,13 @@ Không commit khoá bí mật: `.env*`, `tools/license-private.jwk`, chứng ch�
 
 ## Giấy phép
 
-Copyright © 2026 MTD Studio. Bảo lưu mọi quyền.
+Copyright © 2026 MTD Studio.
 
-Đây là phần mềm độc quyền. Không được sao chép, phân phối hay dùng mã nguồn và nội dung (từ vựng, đề thi, âm thanh, hình ảnh) khi chưa có sự cho phép bằng văn bản. Xem [LICENSE](LICENSE).
+| Phần | Giấy phép |
+|---|---|
+| **Mã nguồn** | [PolyForm Noncommercial 1.0.0](LICENSE): được đọc, sửa, chạy và chia sẻ cho mục đích **phi thương mại**. Không được dùng để kiếm tiền. |
+| **Nội dung và thương hiệu**: từ vựng, đề thi, âm thanh, hình minh hoạ, linh vật, logo | [Bảo lưu mọi quyền](LICENSE-CONTENT.md): không được sao chép, trích xuất hay phát hành lại. |
+
+Muốn dùng cho mục đích thương mại, hãy liên hệ MTD Studio.
 
 TOEIC là thương hiệu của ETS. VSTEP là định dạng đánh giá năng lực tiếng Anh của Bộ Giáo dục và Đào tạo Việt Nam. MasterVoca không liên kết với, và không được bảo trợ bởi, các tổ chức này.

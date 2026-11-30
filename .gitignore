@@ -62,3 +62,8 @@ tools/license-private.jwk
 /tools/exam-check/.venv/
 /tools/exam-check/.cache/
 /tools/exam-check/__pycache__/
+
+# Tài liệu nội bộ: lưu ở repo private mastervoca-internal, giữ trên máy nhưng KHÔNG commit vào repo public
+/docs/*
+!/docs/BACKEND.md
+!/docs/TEST-CHECKLIST.md

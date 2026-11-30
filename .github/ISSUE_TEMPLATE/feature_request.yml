@@ -1,0 +1,16 @@
+name: Đề xuất tính năng
+description: Ý tưởng để MasterVoca tốt hơn
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bạn đang gặp khó khăn gì?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ý tưởng của bạn
+    validations:
+      required: true
