@@ -1,0 +1,157 @@
+sheep	ʃˈip.
+ship	ʃˈɪp.
+seat	sˈit.
+sit	sˈɪt.
+leave	lˈiv.
+live	lˈɪv.
+feel	fˈil.
+fill	fˈɪl.
+beat	bˈit.
+bit	bˈɪt.
+peak	pˈik.
+pick	pˈɪk.
+heel	hˈil.
+hill	hˈɪl.
+team	tˈim.
+Tim	tˈɪm.
+cats	kˈæts.
+books	bˈʊks.
+stops	stˈɑps.
+dogs	dˈɔɡz.
+plays	plˈAz.
+bags	bˈæɡz.
+buses	bˈʌsᵻz.
+watches	wˈɑʧᵻz.
+boxes	bˈɑksᵻz.
+maps	mˈæps.
+laughs	lˈæfs.
+months	mˈʌnθs.
+pens	pˈɛnz.
+days	dˈAz.
+rooms	ɹˈumz.
+dishes	dˈɪʃᵻz.
+changes	ʧˈAnʤᵻz.
+offices	ˈɔfəsᵻz.
+cat	kˈæt.
+bed	bˈɛd.
+cup	kˈʌp.
+car	kˈɑɹ.
+cake	kˈAk.
+food	fˈud.
+foot	fˈʊt.
+bad	bˈæd.
+map	mˈæp.
+happy	hˈæpi.
+said	sˈɛd.
+many	mˈɛni.
+bus	bˈʌs.
+money	mˈʌni.
+love	lˈʌv.
+bat	bˈæt.
+back	bˈæk.
+bag	bˈæɡ.
+cap	kˈæp.
+cab	kˈæb.
+life	lˈIf.
+rice	ɹˈIs.
+rise	ɹˈIz.
+white	wˈIt.
+wide	wˈId.
+seed	sˈid.
+pig	pˈɪɡ.
+think	θˈɪŋk.
+sink	sˈɪŋk.
+three	θɹˈi.
+tree	tɹˈi.
+they	ðˈA.
+day	dˈA.
+mouth	mˈWθ.
+mouse	mˈWs.
+thank	θˈæŋk.
+tank	tˈæŋk.
+breathe	bɹˈið.
+breeze	bɹˈiz.
+then	ðˈɛn.
+den	dˈɛn.
+thick	θˈɪk.
+tick	tˈɪk.
+she	ʃˈi.
+see	sˈi.
+sip	sˈɪp.
+shoe	ʃˈu.
+Sue	sˈu.
+sheet	ʃˈit.
+shine	ʃˈIn.
+sign	sˈIn.
+shell	ʃˈɛl.
+sell	sˈɛl.
+shave	ʃˈAv.
+save	sˈAv.
+shore	ʃˈɔɹ.
+sore	sˈɔɹ.
+worked	wˈɜɹkt.
+stopped	stˈɑpt.
+laughed	lˈæft.
+played	plˈAd.
+called	kˈɔld.
+lived	lˈɪvd.
+wanted	wˈɑntᵻd.
+needed	nˈidᵻd.
+visited	vˈɪzɪTᵻd.
+washed	wˈɔʃt.
+helped	hˈɛlpt.
+looked	lˈʊkt.
+opened	ˈOpᵊnd.
+cleaned	klˈind.
+moved	mˈuvd.
+decided	dəsˈIdᵻd.
+started	stˈɑɹTᵻd.
+ended	ˈɛndᵻd.
+record	ɐ ɹˈɛkəɹd. tə ɹəkˈɔɹd.
+present	ɐ pɹˈɛzᵊnt. tə pɹəzˈɛnt.
+photograph	fˈOTəɡɹˌæf.
+photography	fətˈɑɡɹəfi.
+economy	ikˈɑnəmi.
+economic	ˌɛkənˈɑmɪk.
+table	tˈAbᵊl.
+begin	bəɡˈɪn.
+decide	dəsˈId.
+computer	kəmpjˈuTəɹ.
+information	ˌɪnfəɹmˈAʃən.
+engineer	ˌɛnʤənˈɪɹ.
+I want to buy a new car.	ˌI wˈɑnt tə bˈI ɐ nˈu kˈɑɹ.
+She's going to the bank.	ʃˌiz ɡˈOɪŋ tə ðə bˈæŋk.
+meeting	mˈiTɪŋ.
+quickly	kwˈɪkli.
+never	nˈɛvəɹ.
+important	ɪmpˈɔɹtᵊnt.
+the	ðə.
+of	ʌv.
+can	kˈæn.
+them	ðˌɛm.
+turn it off	tˈɜɹn ɪt ˈɔf.
+pick it up	pˈɪk ɪt ˌʌp.
+an apple	ɐn ˈæpᵊl.
+next day	nˈɛks dˈA.
+last night	lˈæs nˈIt.
+good boy	ɡˈʊd bˈY.
+look at it	lˈʊk æt ɪt.
+an hour	ɐn ˈWəɹ.
+check in	ʧˈɛk ˈɪn.
+find out	fˈInd ˈWt.
+must be	mˈʌs bˈi.
+next week	nˈɛks wˈik.
+old man	ˈOl mˈæn.
+last chance	lˈæs ʧˈæns.
+Are you ready?	ˌɑɹ ju ɹˈɛdi?
+Is it far?	ˌɪz ɪt fˈɑɹ?
+Where do you live?	wˌɛɹ dˈu ju lˈɪv?
+What time is it?	wˌʌt tˈIm ɪz ɪt?
+Do you like coffee?	dˈu ju lˈIk kˈɔfi?
+Can you help me?	kˌæn ju hˈɛlp mˌi?
+Is this seat free?	ˌɪz ðɪs sˈit fɹˈi?
+Have you finished?	hˌæv ju fˈɪnəʃt?
+Where is the station?	wˌɛɹ ɪz ðə stˈAʃən?
+How much is it?	hˌW mˈʌʧ ɪz ɪt?
+Why are you late?	wˌI ɑɹ ju lˈAt?
+I live in Hanoi.	ˌI lˈɪv ɪn hɑnˈY.

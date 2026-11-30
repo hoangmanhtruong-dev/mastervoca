@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Khai báo rõ thư mục cần quét: dev server (Turbopack) đôi khi bỏ sót thư mục mới tạo */
+@source "..";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -240,14 +242,208 @@ button.widget { text-align: left; width: 100%; font: inherit; }
 .drawer-panel { animation: drawer-in 0.42s var(--ease) backwards; }
 .drawer-scrim { animation: scrim-in 0.25s ease backwards; }
 
-/* Dynamic Island: nở bằng hiệu ứng lò xo */
+/* Dynamic Island: tai thỏ dính mép trên màn hình, nở bằng hiệu ứng lò xo */
+.island-dock {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+.island-notch {
+  position: relative;
+  height: max-content;
+}
+/* Hai góc lõm nối tai thỏ vào mép trên */
+.island-notch::before,
+.island-notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.island-notch::before {
+  right: 100%;
+  background: radial-gradient(circle at 0 100%, transparent 11.5px, #000 12px);
+}
+.island-notch::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 100%, transparent 11.5px, #000 12px);
+}
 .island {
   background: #000;
   color: #fff;
-  border: 1px solid rgb(255 255 255 / 0.14);
+  border: 1px solid transparent;
+  border-top-width: 0;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.65);
   overflow: hidden;
+  /* bấm đúp để mở trung tâm điều khiển không được bôi đen chữ */
+  user-select: none;
   transition: width 0.55s var(--spring), height 0.55s var(--spring), border-radius 0.55s var(--spring);
 }
+.dark .island {
+  border-color: rgb(255 255 255 / 0.12);
+  border-top-color: transparent;
+}
+.island-camera {
+  width: 9px;
+  height: 9px;
+  margin: 0 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #2c4a7c 0 18%, #0b1220 55%, #151517 100%);
+  box-shadow: 0 0 0 1.5px #161618;
+}
+/* Bong bóng phụ: hoạt động thứ hai tách khỏi đảo */
+.island-aside {
+  position: absolute;
+  top: 4px;
+  left: calc(100% + 18px);
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.65);
+  animation: island-in 0.35s var(--ease) backwards;
+}
+/* Sóng âm (mô phỏng) khi app đang đọc */
+.island-wave,
+.island-wave > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+.island-wave i {
+  display: block;
+  width: 3px;
+  height: 16px;
+  border-radius: 999px;
+  background: #5ac8fa;
+  animation: island-wave 0.7s ease-in-out infinite alternate;
+}
+@keyframes island-wave { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+.island-wave-beat { animation: island-beat 0.22s ease-out; }
+@keyframes island-beat { 40% { transform: scaleY(1.25); } }
+.island-btn { transition: filter 0.15s, scale 0.15s var(--ease); }
+.island-btn:hover { filter: brightness(1.2); }
+.island-btn:active { scale: 0.93; }
+
+/* ===== Thanh tiêu đề tự làm (chỉ app Windows). Đảo nằm giữa thanh này, sát mép trên ===== */
+.desktop-titlebar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  background: var(--bg);
+  color: var(--ink);
+  user-select: none;
+}
+.desktop-titlebar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 36px;
+  transition: background-color 0.12s;
+}
+.desktop-titlebar button:hover { background: rgb(127 127 127 / 0.2); }
+.desktop-titlebar button.is-close:hover { background: #e81123; color: #fff; }
+html[data-mini] .desktop-titlebar,
+html[data-mini] .island-dock { display: none; }
+
+html[data-titlebar]:not([data-mini]) { --titlebar-h: 36px; }
+html[data-titlebar]:not([data-mini]) body { padding-top: var(--titlebar-h); }
+html[data-titlebar]:not([data-mini]) .island-dock { z-index: 76; }
+/* Đảo đã nằm trên thanh tiêu đề nên bỏ phần giữ chỗ trong trang (giữ nguyên bề ngang) */
+html[data-titlebar]:not([data-mini]) .island-slot { height: 0; }
+html[data-titlebar]:not([data-mini]) .island-slot-wrap { padding-top: 0; }
+html[data-titlebar]:not([data-mini]) .fc-main { margin-top: 0; padding-top: 0.75rem; }
+/* Các khung cao đúng một màn hình phải trừ thanh tiêu đề */
+html[data-titlebar]:not([data-mini]) .h-screen { height: calc(100vh - var(--titlebar-h)); }
+html[data-titlebar]:not([data-mini]) .min-h-screen { min-height: calc(100vh - var(--titlebar-h)); }
+html[data-titlebar]:not([data-mini]) .max-h-screen { max-height: calc(100vh - var(--titlebar-h)); }
+@media (min-width: 1024px) {
+  html[data-titlebar]:not([data-mini]) .lg\:h-screen { height: calc(100vh - var(--titlebar-h)); }
+  html[data-titlebar]:not([data-mini]) .lg\:max-h-screen { max-height: calc(100vh - var(--titlebar-h)); }
+}
+html[data-titlebar]:not([data-mini]) .app-main-fill { height: calc(100dvh - var(--titlebar-h) - 3.75rem); }
+html[data-titlebar]:not([data-mini]) [role='dialog'].fixed.inset-0 { top: var(--titlebar-h); }
+
+/* ===== Thanh điều hướng kiểu Dock ===== */
+.dock-nav { position: relative; isolation: isolate; }
+.dock-nav > button {
+  z-index: 1;
+  transition: color 0.2s, background-color 0.2s, scale 0.18s var(--spring);
+}
+.dock-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.4s var(--spring), width 0.4s var(--spring), opacity 0.18s;
+}
+.dock-pill[data-on] { opacity: 1; }
+.dock-pill-hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.dock-pill-active { background: var(--pill-on-bg); }
+/* Khi viên nền trượt đã đo được thì nút đang chọn không tự tô nền nữa */
+.dock-nav[data-ready] > button[aria-current='page'] { background: transparent; }
+.dock-nav > button:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) {
+  .dock-nav > button[data-dock='self'] { scale: 1.12; }
+  .dock-nav > button[data-dock='near'] { scale: 1.05; }
+  .dock-nav > button[data-dock='self']:active { scale: 1.04; }
+}
+
+/* ===== Hiệu ứng nút và thẻ. Chỉ dùng scale/translate/filter để không đụng transform sẵn có ===== */
+@media (hover: hover) and (pointer: fine) {
+  /* Nút thường trong trang và hộp thoại (màn game nằm ngoài #main nên không bị ảnh hưởng) */
+  :is(#main, [role='dialog']) button:not(:disabled):not(.widget) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, filter, transform, translate, scale;
+    transition-duration: 0.18s;
+  }
+  :is(#main, [role='dialog']) button:not(:disabled):not(.widget):hover { filter: brightness(1.07); }
+  :is(#main, [role='dialog']) button:not(:disabled):not(.widget):active { scale: 0.96; }
+
+  .fx-icon { transition-property: color, background-color, box-shadow, translate, scale; transition-duration: 0.18s; }
+  .fx-icon:not(:disabled):hover { scale: 1.08; }
+  .fx-icon:not(:disabled):active { scale: 0.94; }
+
+  /* Nút chính: nhấc lên và đổ bóng */
+  :is(.fx-lift, #main button[class*='bg-[#2B5CFF]']):not(:disabled):hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.45);
+  }
+  :is(.fx-lift, #main button[class*='bg-[#2B5CFF]']):not(:disabled):active { translate: 0 0; scale: 0.97; }
+
+  /* Thẻ bấm được: nhấc nhẹ */
+  #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]) { transition: translate 0.22s var(--ease), box-shadow 0.22s var(--ease); }
+  #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]):hover {
+    translate: 0 -3px;
+    box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.55);
+  }
+  #main button.widget.cursor-pointer:active { scale: 0.985; }
+
+  /* Vệt sáng theo con trỏ cho thẻ và nút chính (toạ độ do PointerGlow đặt) */
+  :is(.fx-glow, #main .widget.cursor-pointer, #main .widget[data-status], #main .widget[data-game], #main button[class*='bg-[#2B5CFF]']):hover {
+    background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 70%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-nav > button, :is(#main, [role='dialog']) button, .fx-icon, .fx-lift, #main .widget { scale: none !important; translate: none !important; }
+}
+html[data-reduce-motion='true'] :is(.dock-nav > button, button, .widget) { scale: none !important; translate: none !important; }
 @keyframes island-in { from { opacity: 0; transform: translateY(6px); } }
 .island-in { animation: island-in 0.35s var(--ease) 0.12s backwards; }
 

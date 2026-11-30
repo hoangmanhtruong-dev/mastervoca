@@ -1,0 +1,453 @@
+{
+  "id": "toeic-practice-02",
+  "exam": "toeic",
+  "kind": "practice",
+  "status": "draft",
+  "version": 1,
+  "title": "Bài luyện TOEIC phần 1 (bộ 1)",
+  "credits": [
+    {
+      "what": "Giọng đọc",
+      "source": "Kokoro-82M (hexgrad)",
+      "license": "Apache-2.0"
+    },
+    {
+      "what": "Ảnh câu 1",
+      "source": "Alejandro Escamilla alejandroescamilla · CC0 · https://commons.wikimedia.org/wiki/File:Two_people_meeting_with_iphone_and_ipad_(Unsplash).jpg",
+      "license": "CC0 1.0"
+    },
+    {
+      "what": "Ảnh câu 2",
+      "source": "Daniel von Appen daniel_von_appen · CC0 · https://commons.wikimedia.org/wiki/File:Table_and_chairs_in_Cologne_(Unsplash).jpg",
+      "license": "CC0 1.0"
+    },
+    {
+      "what": "Ảnh câu 3",
+      "source": "W.carter · CC0 · https://commons.wikimedia.org/wiki/File:Jetty_with_boats_in_Norra_Grundsund_harbor.jpg",
+      "license": "CC0 1.0"
+    },
+    {
+      "what": "Ảnh câu 4",
+      "source": "Aleksi Tappura a · CC0 · https://commons.wikimedia.org/wiki/File:Uppsala_Library_(Unsplash).jpg",
+      "license": "CC0 1.0"
+    },
+    {
+      "what": "Ảnh câu 5",
+      "source": "Biel Morro bielmb · CC0 · https://commons.wikimedia.org/wiki/File:Woman_walking_down_path_(Unsplash).jpg",
+      "license": "CC0 1.0"
+    },
+    {
+      "what": "Ảnh câu 6",
+      "source": "Crew crew · CC0 · https://commons.wikimedia.org/wiki/File:Desks_in_an_open_office_space_(Unsplash).jpg",
+      "license": "CC0 1.0"
+    }
+  ],
+  "sections": [
+    {
+      "id": "listening",
+      "seconds": 163,
+      "parts": [
+        {
+          "id": "toeic-l1",
+          "title": "Part 1: Photographs",
+          "directionsVi": "Với mỗi bức tranh, bạn sẽ nghe bốn câu mô tả. Chọn câu tả đúng bức tranh nhất. Các câu chỉ được đọc một lần và không in ra.",
+          "groups": [
+            {
+              "id": "g-l1-01",
+              "image": {
+                "file": "images/p1-01.jpg",
+                "alt": "Tranh của câu hỏi",
+                "credit": "Alejandro Escamilla alejandroescamilla · CC0 · https://commons.wikimedia.org/wiki/File:Two_people_meeting_with_iphone_and_ipad_(Unsplash).jpg"
+              },
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 1. Look at the picture.",
+                  "pauseAfter": 4
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "A. A woman is drinking from a glass.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "B. Someone is holding a pen over a notebook.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "C. A man is putting a tablet into a bag.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "D. They're shaking hands across the table.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "prac02-l1-01",
+                  "options": [
+                    "A woman is drinking from a glass.",
+                    "Someone is holding a pen over a notebook.",
+                    "A man is putting a tablet into a bag.",
+                    "They're shaking hands across the table."
+                  ],
+                  "answer": 1,
+                  "spokenOptions": true,
+                  "explanationVi": "Một người đang cầm bút, tay đặt trên cuốn sổ mở. Không ai đang uống (A), cất máy tính bảng vào túi (C) hay bắt tay (D). Bẫy: ảnh có cốc, túi và máy tính bảng nhưng hành động được tả không xảy ra.",
+                  "wordIds": [
+                    "exam-toeic-technology-1-x18",
+                    "exam-toeic-technology-1-x02",
+                    "exam-toeic-clothing-x03"
+                  ],
+                  "skill": "photo-people",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l1-01.ogg",
+                    "start": 0,
+                    "end": 26.1
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l1-01.ogg",
+                "start": 0,
+                "end": 26.1
+              }
+            },
+            {
+              "id": "g-l1-02",
+              "image": {
+                "file": "images/p1-02.jpg",
+                "alt": "Tranh của câu hỏi",
+                "credit": "Daniel von Appen daniel_von_appen · CC0 · https://commons.wikimedia.org/wiki/File:Table_and_chairs_in_Cologne_(Unsplash).jpg"
+              },
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 2. Look at the picture.",
+                  "pauseAfter": 4
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "A. Some people are sitting at a table.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "B. A waiter is serving some food.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "C. Folding chairs have been set up near a wall.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "D. The chairs are being loaded onto a truck.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "prac02-l1-02",
+                  "options": [
+                    "Some people are sitting at a table.",
+                    "A waiter is serving some food.",
+                    "Folding chairs have been set up near a wall.",
+                    "The chairs are being loaded onto a truck."
+                  ],
+                  "answer": 2,
+                  "spokenOptions": true,
+                  "explanationVi": "Các ghế xếp đã được đặt sẵn cạnh bức tường. Trong ảnh không có người (A, B). D dùng thì bị động tiếp diễn \"are being loaded\", nghĩa là đang có người chất lên xe, không đúng với ảnh.",
+                  "wordIds": [
+                    "exam-toeic-dining-x01",
+                    "exam-toeic-commuting-1-x05"
+                  ],
+                  "skill": "photo-objects",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l1-02.ogg",
+                    "start": 0,
+                    "end": 28.75
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l1-02.ogg",
+                "start": 0,
+                "end": 28.75
+              }
+            },
+            {
+              "id": "g-l1-03",
+              "image": {
+                "file": "images/p1-03.jpg",
+                "alt": "Tranh của câu hỏi",
+                "credit": "W.carter · CC0 · https://commons.wikimedia.org/wiki/File:Jetty_with_boats_in_Norra_Grundsund_harbor.jpg"
+              },
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 3. Look at the picture.",
+                  "pauseAfter": 4
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "A. Several boats are docked in a row.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "B. A boat is passing under a bridge.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "C. Some people are swimming near the shore.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "D. A man is repairing an engine.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "prac02-l1-03",
+                  "options": [
+                    "Several boats are docked in a row.",
+                    "A boat is passing under a bridge.",
+                    "Some people are swimming near the shore.",
+                    "A man is repairing an engine."
+                  ],
+                  "answer": 0,
+                  "spokenOptions": true,
+                  "explanationVi": "Nhiều thuyền đậu thành hàng dọc cầu tàu. Không có cây cầu (B), người bơi (C) hay người đang sửa động cơ (D), dù ảnh có nhiều động cơ thuyền.",
+                  "wordIds": [
+                    "exam-toeic-shipping-x04",
+                    "exam-toeic-hotels-sightseeing-2-x11"
+                  ],
+                  "skill": "photo-scenery",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l1-03.ogg",
+                    "start": 0,
+                    "end": 26.27
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l1-03.ogg",
+                "start": 0,
+                "end": 26.27
+              }
+            },
+            {
+              "id": "g-l1-04",
+              "image": {
+                "file": "images/p1-04.jpg",
+                "alt": "Tranh của câu hỏi",
+                "credit": "Aleksi Tappura a · CC0 · https://commons.wikimedia.org/wiki/File:Uppsala_Library_(Unsplash).jpg"
+              },
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 4. Look at the picture.",
+                  "pauseAfter": 4
+                },
+                {
+                  "voice": "man-us",
+                  "text": "A. A librarian is handing a book to a customer.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-us",
+                  "text": "B. Books are scattered across the floor.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-us",
+                  "text": "C. Someone is reaching for a book on a high shelf.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-us",
+                  "text": "D. The shelves are filled with books.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "prac02-l1-04",
+                  "options": [
+                    "A librarian is handing a book to a customer.",
+                    "Books are scattered across the floor.",
+                    "Someone is reaching for a book on a high shelf.",
+                    "The shelves are filled with books."
+                  ],
+                  "answer": 3,
+                  "spokenOptions": true,
+                  "explanationVi": "Các giá sách được xếp đầy. Không có người trong ảnh (A, C), và sách được xếp trên giá chứ không vương vãi dưới sàn (B).",
+                  "wordIds": [
+                    "exam-toeic-household-2-x14",
+                    "exam-toeic-jobs-1-x17",
+                    "exam-toeic-shipping-x05"
+                  ],
+                  "skill": "photo-objects",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l1-04.ogg",
+                    "start": 0,
+                    "end": 26.57
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l1-04.ogg",
+                "start": 0,
+                "end": 26.57
+              }
+            },
+            {
+              "id": "g-l1-05",
+              "image": {
+                "file": "images/p1-05.jpg",
+                "alt": "Tranh của câu hỏi",
+                "credit": "Biel Morro bielmb · CC0 · https://commons.wikimedia.org/wiki/File:Woman_walking_down_path_(Unsplash).jpg"
+              },
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 5. Look at the picture.",
+                  "pauseAfter": 4
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "A. A woman is sitting on a bench.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "B. A woman is watering some plants.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "C. A woman is walking along a tree-lined path.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "D. A woman is taking a photograph of the trees.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "prac02-l1-05",
+                  "options": [
+                    "A woman is sitting on a bench.",
+                    "A woman is watering some plants.",
+                    "A woman is walking along a tree-lined path.",
+                    "A woman is taking a photograph of the trees."
+                  ],
+                  "answer": 2,
+                  "spokenOptions": true,
+                  "explanationVi": "Người phụ nữ đang đi trên con đường hai bên có cây. Cô ấy không ngồi (A), tưới cây (B) hay chụp ảnh (D).",
+                  "wordIds": [
+                    "exam-toeic-commuting-2-x03",
+                    "exam-toeic-commuting-1-x09",
+                    "exam-toeic-hotels-sightseeing-2-x09"
+                  ],
+                  "skill": "photo-people",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l1-05.ogg",
+                    "start": 0,
+                    "end": 26.02
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l1-05.ogg",
+                "start": 0,
+                "end": 26.02
+              }
+            },
+            {
+              "id": "g-l1-06",
+              "image": {
+                "file": "images/p1-06.jpg",
+                "alt": "Tranh của câu hỏi",
+                "credit": "Crew crew · CC0 · https://commons.wikimedia.org/wiki/File:Desks_in_an_open_office_space_(Unsplash).jpg"
+              },
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 6. Look at the picture.",
+                  "pauseAfter": 4
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "A. A man is carrying a laptop out of a room.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "B. A man is working on a computer at a desk.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "C. A man is moving a desk across the floor.",
+                  "pauseAfter": 0.9
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "D. A man is watering a plant by a window.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "prac02-l1-06",
+                  "options": [
+                    "A man is carrying a laptop out of a room.",
+                    "A man is working on a computer at a desk.",
+                    "A man is moving a desk across the floor.",
+                    "A man is watering a plant by a window."
+                  ],
+                  "answer": 1,
+                  "spokenOptions": true,
+                  "explanationVi": "Người đàn ông ngồi ở bàn và đang dùng máy tính xách tay. Anh ấy không mang máy đi (A), di chuyển bàn (C) hay tưới cây (D), dù ảnh có chậu cây ở tiền cảnh.",
+                  "wordIds": [
+                    "exam-toeic-office-equipment-2-x04",
+                    "exam-toeic-office-equipment-2-x03"
+                  ],
+                  "skill": "photo-people",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l1-06.ogg",
+                    "start": 0,
+                    "end": 29.77
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l1-06.ogg",
+                "start": 0,
+                "end": 29.77
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,22 @@ export const HOTKEY = 'CommandOrControl+Shift+E';
 
 export const MINI_SIZE = { width: 380, bar: 76, quiz: 300, search: 560 } as const;
 
-let saved: { w: number; h: number; x: number; y: number } | null = null;
+let saved: { w: number; h: number; x: number; y: number; maximized: boolean } | null = null;
+
+async function onWindow(fn: (w: import('@tauri-apps/api/window').Window) => Promise<void>): Promise<void> {
+  if (!isDesktop()) return;
+  try {
+    const { getCurrentWindow } = await import('@tauri-apps/api/window');
+    await fn(getCurrentWindow());
+  } catch {
+    // bỏ qua
+  }
+}
+
+/** Ba nút của thanh tiêu đề tự làm */
+export const minimizeWindow = (): Promise<void> => onWindow((w) => w.minimize());
+export const toggleMaximizeWindow = (): Promise<void> => onWindow((w) => w.toggleMaximize());
+export const closeWindow = (): Promise<void> => onWindow((w) => w.close());
 
 /** Đăng ký phím tắt toàn cục; trả hàm gỡ. Lỗi (phím bị app khác chiếm) thì bỏ qua êm */
 export async function registerHotkey(onPress: () => void): Promise<() => void> {
@@ -59,8 +74,11 @@ export async function enterMiniWindow(height: number): Promise<void> {
     const { getCurrentWindow, LogicalSize, PhysicalPosition, currentMonitor } = await import('@tauri-apps/api/window');
     const w = getCurrentWindow();
     if (!saved) {
+      // Cửa sổ đang phóng to thì phải khôi phục trước, nếu không Windows bỏ qua kích thước mới
+      const maximized = await w.isMaximized().catch(() => false);
+      if (maximized) await w.unmaximize();
       const [size, pos, scale] = await Promise.all([w.innerSize(), w.outerPosition(), w.scaleFactor()]);
-      saved = { w: size.width / scale, h: size.height / scale, x: pos.x, y: pos.y };
+      saved = { w: size.width / scale, h: size.height / scale, x: pos.x, y: pos.y, maximized };
     }
     await w.setMinSize(new LogicalSize(MINI_SIZE.width, MINI_SIZE.bar));
     await w.setSize(new LogicalSize(MINI_SIZE.width, height));
@@ -103,6 +121,7 @@ export async function exitMiniWindow(): Promise<void> {
     if (saved) {
       await w.setSize(new LogicalSize(saved.w, saved.h));
       await w.setPosition(new PhysicalPosition(saved.x, saved.y));
+      if (saved.maximized) await w.maximize();
       saved = null;
     }
   } catch {

@@ -199,11 +199,11 @@ export const FlashcardScreen: React.FC<FlashcardScreenProps> = ({ topic, stats, 
 
   return (
     <div className="fc-stage min-h-screen text-ink selection:bg-accent selection:text-white lg:h-screen lg:max-h-screen lg:overflow-hidden">
-      <div className="pointer-events-none sticky top-0 z-50 px-3 pt-3">
-        <DynamicIsland stats={stats} epoch={0} onContinue={onClose} notice={notice} />
+      <div className="island-slot-wrap pointer-events-none sticky top-0 z-50 px-3 pt-3">
+        <DynamicIsland stats={stats} epoch={0} onContinue={onClose} notice={notice} revealSpeech />
       </div>
 
-      <main aria-label={t('Học trước từ vựng')} className="mx-auto -mt-12 flex min-h-screen w-full max-w-[1320px] flex-col gap-3.5 px-6 pb-7 pt-16 lg:h-screen lg:max-h-screen lg:min-h-0">
+      <main aria-label={t('Học trước từ vựng')} className="fc-main mx-auto -mt-12 flex min-h-screen w-full max-w-[1320px] flex-col gap-3.5 px-6 pb-7 pt-16 lg:h-screen lg:max-h-screen lg:min-h-0">
         {/* Thanh đầu: chủ đề + tiêu đề, dải từ trong chủ đề (kính), Thoát */}
         <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-4 gap-y-2 lg:h-12 lg:flex-nowrap">
           <div className="min-w-0 shrink-0 lg:max-w-[30%]">

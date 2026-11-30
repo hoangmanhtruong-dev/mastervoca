@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { IslandDock, IslandShell } from '@/components/island/IslandShell';
+import { Waveform, useSpeechActivity } from '@/components/island/Waveform';
 import { formatInt } from '@/lib/format';
 import { CountUp } from '@/components/widgets/primitives';
 import { streakLevel, WARN_SECONDS } from '@/lib/quiz';
@@ -65,6 +67,7 @@ export const QuizIsland: React.FC<QuizIslandProps> = ({
   notice,
 }) => {
   const { t, locale } = useLocale();
+  const speech = useSpeechActivity();
   const [event, setEvent] = useState<QuizNotice | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastId = useRef<number | null>(null);
@@ -118,24 +121,19 @@ export const QuizIsland: React.FC<QuizIslandProps> = ({
   const ringCircumference = 2 * Math.PI * ringRadius;
 
   return (
-    <div
-      role="region"
-      aria-label={t('Thời gian và điểm')}
-      className="pointer-events-none relative h-12 w-[380px] max-w-[calc(100vw-24px)] select-none"
-    >
-      <div className="absolute left-1/2 top-0 -translate-x-1/2">
-        <div
-          data-testid="quiz-island"
-          data-state={mode}
-          data-level={level}
-          className={`island relative ${level === 'critical' && mode === 'collapsed' ? 'island-warn' : ''}`}
-          style={{
-            width: size.width,
-            height: size.height,
-            borderRadius: size.radius,
-            maxWidth: 'calc(100vw - 24px)',
-          }}
-        >
+    <div className="island-slot pointer-events-none relative h-12 w-[380px] max-w-[calc(100vw-24px)] select-none">
+      <IslandDock>
+        <div role="region" aria-label={t('Thời gian và điểm')} className="flex h-12 w-full select-none justify-center">
+          <IslandShell
+            data-testid="quiz-island"
+            data-state={mode}
+            data-level={level}
+            className={level === 'critical' && mode === 'collapsed' ? 'island-warn' : ''}
+            width={size.width}
+            height={size.height}
+            radius={size.radius}
+            aside={speech.speaking ? <Waveform beat={speech.beat} /> : undefined}
+          >
           {mode === 'collapsed' && (
             <div className="flex h-full w-full items-center justify-between px-4 text-[14px] font-bold tabular-nums">
               {/* Trái: Combo & ngọn lửa (chỉ khi combo >= 2) */}
@@ -255,8 +253,9 @@ export const QuizIsland: React.FC<QuizIslandProps> = ({
               )}
             </div>
           )}
+          </IslandShell>
         </div>
-      </div>
+      </IslandDock>
     </div>
   );
 };

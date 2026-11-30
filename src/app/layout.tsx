@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { DesktopTitleBar } from "@/components/DesktopTitleBar";
+import { PointerGlow } from "@/components/fx/PointerGlow";
 
 const beVietnam = Be_Vietnam_Pro({
   variable: "--font-be",
@@ -37,7 +39,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-bg text-ink"><LocaleProvider>{children}</LocaleProvider></body>
+      <body className="min-h-full flex flex-col bg-bg text-ink"><LocaleProvider><DesktopTitleBar /><PointerGlow />{children}</LocaleProvider></body>
     </html>
   );
 }

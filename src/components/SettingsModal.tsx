@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { REMINDER_TIMES, reminderPrefs } from '@/lib/reminders';
 import { notifyPermission, requestNotifyPermission, type NotifyPermission } from '@/services/notifyService';
+import { useIslandPrefs } from '@/components/island/panels';
+import { setIslandPrefs } from '@/lib/islandPrefs';
 import { useDialog } from '@/hooks/useDialog';
 import type { UserStats } from '@/types/vocab';
 import { StorageService } from '@/services/storageService';
@@ -123,6 +125,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const dialogRef = useDialog(onClose);
   const { t, locale, setLocale } = useLocale();
   const [section, setSection] = useState<SettingsSection>(initialSection);
+  const islandPrefs = useIslandPrefs();
   const [theme, setThemeState] = useState<ThemePref>(() => getThemePref());
   const [showLegal, setShowLegal] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -366,6 +369,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </Row>
                   <Row label={t('Giảm chuyển động')} hint={t('Tắt bớt hiệu ứng động nếu thấy rối mắt hoặc máy chậm.')}>
                     <Toggle label={t('Giảm chuyển động')} checked={stats.reduceMotion === true} onChange={(v) => save({ reduceMotion: v })} />
+                  </Row>
+                  <Row label={t('Tai thỏ tự mở khi rê chuột')} hint={t('Tắt thì chỉ mở khi bấm.')}>
+                    <Toggle label={t('Tai thỏ tự mở khi rê chuột')} checked={islandPrefs.hover} onChange={(v) => setIslandPrefs({ hover: v })} />
+                  </Row>
+                  <Row label={t('Đồng hồ 12 giờ')}>
+                    <Toggle label={t('Đồng hồ 12 giờ')} checked={islandPrefs.hour12} onChange={(v) => setIslandPrefs({ hour12: v })} />
                   </Row>
                 </>
               )}

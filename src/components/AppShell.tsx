@@ -1,15 +1,18 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import type { UserStats } from '@/types/vocab';
+import type { UserStats, VocabWord } from '@/types/vocab';
+import { soundService } from '@/services/soundService';
+import { DockNav } from '@/components/fx/DockNav';
 import type { AppView } from '@/components/ViewTabs';
 import { StorageService } from '@/services/storageService';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { formatInt } from '@/lib/format';
 import { DynamicIsland } from '@/components/island/DynamicIsland';
+import { BrandMark } from '@/components/BrandMark';
 import { AvatarFrame } from '@/components/AvatarFrame';
 import { useFocusMode } from '@/hooks/useFocusMode';
-import { Baby, Crosshair, Crown, Focus, PictureInPicture2, Search, Settings, ShoppingBag, UserRound } from 'lucide-react';
+import { Baby, Crown, Focus, PictureInPicture2, Search, Settings, ShoppingBag, UserRound } from 'lucide-react';
 
 interface AppShellProps {
   view: AppView;
@@ -19,7 +22,8 @@ interface AppShellProps {
   signedIn: boolean;
   /** Số từ trong Sổ tay (một nguồn duy nhất, cũng là badge trên thanh dưới điện thoại) */
   hardCount: number;
-  onOpenStats: () => void;
+  /** Không còn dùng trên thanh trên (Thống kê mở từ Tổng quan và phím 5); giữ để không vỡ chỗ gọi cũ */
+  onOpenStats?: () => void;
   onOpenSettings: () => void;
   onOpenPaywall: () => void;
   onOpenAccount: () => void;
@@ -40,13 +44,17 @@ interface AppShellProps {
   onOpenMini?: () => void;
   /** Cứu từ sắp quên (đảo tự nở ra mời khi mở app) */
   onRescue?: () => void;
+  /** Kho từ cho trang "Từ trong ngày" trên đảo */
+  words?: VocabWord[];
+  /** Lưu lựa chọn đổi từ trung tâm điều khiển của đảo */
+  onStatsUpdate?: (stats: UserStats) => void;
   /** Trang tự quản việc cuộn bên trong (Học, Chơi, Sổ tay): khung cao đúng một màn hình */
   fill?: boolean;
   children: React.ReactNode;
 }
 
 const iconBtn =
-  'flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink transition hover:bg-soft active:scale-95';
+  'fx-icon flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink hover:bg-soft';
 
 /**
  * Khung ứng dụng: đảo động dính ở đỉnh, thanh trên (logo, điều hướng dạng pill gồm cả Bé học, cài đặt, hồ sơ) và vùng nội dung tối đa 1360px.
@@ -59,7 +67,6 @@ export const AppShell: React.FC<AppShellProps> = ({
   isPro,
   signedIn,
   hardCount,
-  onOpenStats,
   onOpenSettings,
   onOpenPaywall,
   onOpenAccount,
@@ -73,6 +80,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   onOpenMini,
   onOpenShop,
   fill = false,
+  words,
+  onStatsUpdate,
   children,
 }) => {
   const { t, locale } = useLocale();
@@ -89,31 +98,46 @@ export const AppShell: React.FC<AppShellProps> = ({
   }, []);
 
   const pill = (active: boolean) =>
-    `relative flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors xl:px-4 ${active ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'text-muted hover:text-ink'}`;
+    `relative flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold 2xl:px-4 ${active ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'text-muted hover:text-ink'}`;
+
+  const patchStats = onStatsUpdate
+    ? (patch: Partial<UserStats>) => {
+        const next = { ...stats, ...patch };
+        if (patch.soundEnabled !== undefined) soundService.setSoundEnabled(patch.soundEnabled);
+        StorageService.saveStats(next);
+        onStatsUpdate(next);
+      }
+    : undefined;
 
   const views: { id: AppView; label: string }[] = [
     { id: 'dashboard', label: t('Tổng quan') },
     { id: 'learn', label: t('Học') },
-    { id: 'exam', label: t('Luyện thi') },
+    { id: 'exam', label: t('Phòng thi') },
+    { id: 'skills', label: t('Kỹ năng') },
     { id: 'games', label: t('Chơi') },
   ];
 
   return (
     <div className="min-h-screen bg-bg text-ink selection:bg-accent selection:text-white" style={{ backgroundImage: 'var(--scene-image, none)', backgroundAttachment: 'fixed' }}>
       {/* Khung cao cố định 48px cho đảo: khi nở không đẩy bố cục */}
-      <div className="focus-dim pointer-events-none sticky top-0 z-50 px-3 pt-3">
-        <DynamicIsland stats={stats} epoch={islandEpoch} onContinue={onContinueToday ?? (() => onChangeView('learn'))} onRescue={onRescue} />
+      <div className="island-slot-wrap pointer-events-none sticky top-0 z-50 px-3 pt-3">
+        <DynamicIsland
+          stats={stats}
+          epoch={islandEpoch}
+          onContinue={onContinueToday ?? (() => onChangeView('learn'))}
+          onRescue={onRescue}
+          words={words}
+          controls={{ onOpenDictionary, onOpenSettings, onOpenMini, onPatchStats: patchStats }}
+        />
       </div>
 
       <header className="focus-dim mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 px-6 py-4">
         <button type="button" onClick={() => onChangeView('dashboard')} aria-label="MasterVoca" className="flex shrink-0 items-center gap-2.5 rounded-full">
-          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#2B5CFF] text-white">
-            <Crosshair aria-hidden className="h-5 w-5" />
-          </span>
-          <span className="hidden text-[17px] font-extrabold tracking-tight lg:inline">MasterVoca</span>
+          <BrandMark size={40} className="shrink-0" />
+          <span className="hidden text-[17px] font-extrabold tracking-tight 2xl:inline">MasterVoca</span>
         </button>
 
-        <nav aria-label={t('Điều hướng chính')} className="hidden items-center gap-1 rounded-full bg-surface p-1 md:flex">
+        <DockNav aria-label={t('Điều hướng chính')} className="hidden items-center gap-1 rounded-full bg-surface p-1 md:flex">
           {views.map((v) => (
             <button key={v.id} type="button" onClick={() => onChangeView(v.id)} aria-current={view === v.id ? 'page' : undefined} className={pill(view === v.id)}>
               {v.label}
@@ -133,16 +157,13 @@ export const AppShell: React.FC<AppShellProps> = ({
               </span>
             )}
           </button>
-          <button type="button" onClick={onOpenStats} className={pill(false)}>
-            {t('Thống kê')}
-          </button>
           {onOpenKids && (
             <button type="button" onClick={onOpenKids} className={pill(false)}>
               <Baby aria-hidden className="h-4 w-4 text-[#FF9F0A]" />
               {t('Bé học')}
             </button>
           )}
-        </nav>
+        </DockNav>
 
         <div className="flex shrink-0 items-center gap-2">
           {onOpenDictionary && (
@@ -167,22 +188,22 @@ export const AppShell: React.FC<AppShellProps> = ({
             <Settings aria-hidden className="h-5 w-5" />
           </button>
           {!isPro && (
-            <button type="button" onClick={onOpenPaywall} aria-label={t('Mở khoá MasterVoca Pro')} className="hidden h-11 items-center gap-1.5 rounded-full bg-[#2B5CFF] px-4 text-sm font-bold text-white transition hover:brightness-110 active:scale-95 lg:flex">
+            <button type="button" onClick={onOpenPaywall} aria-label={t('Mở khoá MasterVoca Pro')} className="fx-lift fx-glow hidden h-11 items-center gap-1.5 rounded-full bg-[#2B5CFF] px-4 text-sm font-bold text-white transition hover:brightness-110 lg:flex">
               <Crown aria-hidden className="h-4 w-4" />
               {t('Nâng cấp')}
             </button>
           )}
           {onOpenProfiles && (
-            <button type="button" data-testid="profile-chip" onClick={onOpenProfiles} aria-label={t('Hồ sơ người học')} title={t('Hồ sơ người học')} className="flex h-11 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3 transition hover:bg-soft active:scale-95">
+            <button type="button" data-testid="profile-chip" onClick={onOpenProfiles} aria-label={t('Hồ sơ người học')} title={t('Hồ sơ người học')} className="fx-lift flex h-11 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3 transition hover:bg-soft">
               <AvatarFrame frameId={stats.equipped?.frame} size={36}>
                 <span aria-hidden className="flex h-full w-full items-center justify-center rounded-full bg-soft text-[18px]">
                   {profile?.avatar ?? '👤'}
                 </span>
               </AvatarFrame>
-              <span className="hidden max-w-[7rem] truncate text-[13px] font-bold xl:block">{profile?.name ?? t('Hồ sơ')}</span>
+              <span className="hidden max-w-[7rem] truncate text-[13px] font-bold 2xl:block">{profile?.name ?? t('Hồ sơ')}</span>
             </button>
           )}
-          <button type="button" onClick={onOpenAccount} aria-label={signedIn ? t('Tài khoản (đã đăng nhập)') : t('Tài khoản')} className="flex h-11 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3.5 transition hover:bg-soft active:scale-95">
+          <button type="button" onClick={onOpenAccount} aria-label={signedIn ? t('Tài khoản (đã đăng nhập)') : t('Tài khoản')} className="fx-lift flex h-11 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3.5 transition hover:bg-soft">
             <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-soft text-ink">
               <UserRound aria-hidden className="h-5 w-5" />
               {signedIn && <span aria-hidden className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-[#30D158]" />}
@@ -197,7 +218,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       <main
         id="main"
-        className={fill ? 'mx-auto flex h-[calc(100dvh-7.5rem)] min-h-[460px] w-full max-w-[1360px] flex-col overflow-hidden px-6 pb-4 max-md:h-[calc(100dvh-9.5rem)]' : 'mx-auto w-full max-w-[1360px] px-6 pb-28 md:pb-12'}
+        className={fill ? 'app-main-fill mx-auto flex h-[calc(100dvh-7.5rem)] min-h-[460px] w-full max-w-[1360px] flex-col overflow-hidden px-6 pb-4 max-md:h-[calc(100dvh-9.5rem)]' : 'mx-auto w-full max-w-[1360px] px-6 pb-28 md:pb-12'}
       >
         {children}
       </main>

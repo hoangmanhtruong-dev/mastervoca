@@ -120,13 +120,16 @@ describe('Khung ứng dụng (thanh trên + đảo)', () => {
     expect(h.onChangeView).toHaveBeenLastCalledWith('dashboard');
   });
 
-  it('Sổ tay kèm số từ khó (một nguồn hardCount), Thống kê mở thống kê; mục Sổ tay sáng khi đang ở trang đó', () => {
+  it('Sổ tay kèm số từ khó (một nguồn hardCount); có Phòng thi và Kỹ năng, Thống kê không còn trên thanh trên; mục Sổ tay sáng khi đang ở trang đó', () => {
     const h = shell({ view: 'notebook', hardCount: 18 });
     const note = nav().getByRole('button', { name: 'Sổ tay từ khó (18)' });
     expect(note.getAttribute('aria-current')).toBe('page');
     expect(note.textContent).toContain('18');
-    fireEvent.click(nav().getByRole('button', { name: 'Thống kê' }));
-    expect(h.onOpenStats).toHaveBeenCalled();
+    expect(nav().queryByRole('button', { name: 'Thống kê' })).toBeNull();
+    fireEvent.click(nav().getByRole('button', { name: 'Phòng thi' }));
+    expect(h.onChangeView).toHaveBeenLastCalledWith('exam');
+    fireEvent.click(nav().getByRole('button', { name: 'Kỹ năng' }));
+    expect(h.onChangeView).toHaveBeenLastCalledWith('skills');
     fireEvent.click(note);
     expect(h.onChangeView).toHaveBeenLastCalledWith('notebook');
   });

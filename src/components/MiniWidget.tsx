@@ -60,6 +60,13 @@ const bumpCount = (today: string): void => {
  */
 export const MiniWidget: React.FC<MiniWidgetProps> = ({ words, stats, isPro, onStatsUpdate, onExit, initialQuery }) => {
   const { t, meaning } = useLocale();
+  // Widget nổi không có thanh tiêu đề và không có đảo
+  useEffect(() => {
+    document.documentElement.dataset.mini = 'on';
+    return () => {
+      delete document.documentElement.dataset.mini;
+    };
+  }, []);
   const [mode, setMode] = useState<Mode>(initialQuery !== undefined ? 'search' : 'bar');
   // Chữ điền sẵn chỉ dùng cho lần mở tra từ đầu tiên
   const [seed, setSeed] = useState(initialQuery);
@@ -147,7 +154,7 @@ export const MiniWidget: React.FC<MiniWidgetProps> = ({ words, stats, isPro, onS
 
   return (
     <div data-testid="mini-widget" data-mode={mode} className="fixed inset-0 z-[80] flex flex-col bg-bg px-3 py-2 text-ink">
-      <div className="flex h-[60px] shrink-0 items-center gap-2">
+      <div data-tauri-drag-region="" className="flex h-[60px] shrink-0 items-center gap-2">
         <span className="flex items-center gap-1 text-[15px] font-extrabold tabular-nums" aria-label={t('Chuỗi {n} ngày', { n: stats.streak })}>
           <Flame aria-hidden className="h-[18px] w-[18px] fill-[#FF9F0A] text-[#FFD60A]" />
           {stats.streak}
@@ -161,7 +168,7 @@ export const MiniWidget: React.FC<MiniWidgetProps> = ({ words, stats, isPro, onS
             {fading}
           </span>
         )}
-        <span className="flex-1" />
+        <span data-tauri-drag-region="" className="h-full flex-1" />
         <button type="button" data-testid="mini-interval" onClick={cycle} title={t('Chu kỳ hỏi: {n} phút', { n: minutes })} aria-label={t('Chu kỳ hỏi: {n} phút', { n: minutes })} className={`${iconBtn} w-auto gap-1 px-2.5 text-[12px] font-bold`}>
           <Timer aria-hidden className="h-3.5 w-3.5" />
           {minutes}m

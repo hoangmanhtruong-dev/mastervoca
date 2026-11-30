@@ -133,7 +133,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({ result, stats, gameN
 
   return (
     <div className="min-h-screen bg-bg text-ink selection:bg-accent selection:text-white">
-      <div className="pointer-events-none sticky top-0 z-50 px-3 pt-3">
+      <div className="island-slot-wrap pointer-events-none sticky top-0 z-50 px-3 pt-3">
         <DynamicIsland stats={stats} epoch={0} onContinue={onGoHome} xpGain={result.totalXp} />
       </div>
 

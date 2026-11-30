@@ -3,7 +3,7 @@
 import React from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { Bar, Widget, WidgetLabel } from '@/components/widgets/primitives';
-import { GOAL_TEXT } from '@/components/roadmap/GoalSetupModal';
+import { goalTitleKey } from '@/components/roadmap/GoalSetupModal';
 import type { LearningGoal, PlanItem, RoadmapPlan } from '@/lib/roadmap';
 import { ArrowRight, Check, Gamepad2, GraduationCap, Map, RotateCcw, Target } from 'lucide-react';
 
@@ -80,7 +80,7 @@ export const TodayPlanCard: React.FC<TodayPlanCardProps> = ({ goal, plan, items,
         <div className="min-w-0">
           <WidgetLabel>{t('Kế hoạch hôm nay')}</WidgetLabel>
           <h2 className="mt-1.5 text-[24px] font-extrabold leading-tight tracking-[-0.03em]" data-testid="plan-title">
-            {allDone ? t('Hôm nay xong rồi. Giỏi lắm!') : t(GOAL_TEXT[goal.kind].title)}
+            {allDone ? t('Hôm nay xong rồi. Giỏi lắm!') : t(goalTitleKey(goal))}
           </h2>
           <p className="mt-1 text-[13px] font-medium text-muted">
             {plan.pct}% {t('lộ trình')}

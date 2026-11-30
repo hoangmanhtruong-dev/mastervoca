@@ -7,6 +7,7 @@ import Home from '@/app/page';
 import { GAMES } from '@/games/registry';
 import { StorageService } from '@/services/storageService';
 import { FREE_DAILY_WORDS } from '@/config/pricing';
+import { addProfile } from '@/lib/profiles';
 
 vi.mock('@/services/soundService', () => ({ soundService: new Proxy({}, { get: () => () => {} }) }));
 
@@ -24,6 +25,8 @@ beforeEach(() => {
     disconnect() {}
   };
   HTMLCanvasElement.prototype.getContext = (() => null) as never;
+  // Các test dưới đóng vai người dùng đã có hồ sơ; người mới đi qua onboarding (xem cuối tệp)
+  addProfile({ name: 'Tôi', world: 'warrior' });
 });
 afterEach(() => cleanup());
 
@@ -87,6 +90,7 @@ describe('luồng vào game từ trang chính', () => {
     ] as const) {
       cleanup();
       localStorage.clear();
+      addProfile({ name: 'Tôi', world: 'warrior' });
       app();
       openGames();
       await pickGame(name);
@@ -203,5 +207,39 @@ describe('luồng vào game từ trang chính', () => {
     await pickGame(/Lật thẻ ghép cặp/);
     launch();
     expect(await screen.findByRole('dialog', { name: /Mở khoá/ })).toBeTruthy();
+  });
+});
+
+describe('người dùng mới: onboarding', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('máy mới hiện onboarding thay cho trang chính; xong thì vào học ngay bài đầu tiên của lộ trình', async () => {
+    app();
+    await waitFor(() => expect(screen.getByTestId('onboarding')).toBeTruthy());
+    expect(screen.queryByRole('navigation', { name: 'Điều hướng chính' })).toBeNull();
+    const next = () => fireEvent.click(screen.getByTestId('onb-next'));
+    fireEvent.click(screen.getByTestId('onb-who-me'));
+    next();
+    fireEvent.click(screen.getByTestId('onb-age-adult'));
+    next();
+    fireEvent.click(screen.getByTestId('onb-goal-basic'));
+    next();
+    fireEvent.click(screen.getByTestId('onb-level-0-3.0'));
+    next();
+    fireEvent.click(screen.getByTestId('onb-time-10'));
+    next();
+    next();
+    next();
+    await waitFor(() => expect(screen.queryByTestId('onboarding')).toBeNull());
+    expect(screen.getByRole('main', { name: 'Học trước từ vựng' })).toBeTruthy();
+    expect(StorageService.getStats().goal).toMatchObject({ kind: 'basic', start: '0-3.0', minutes: 10 });
+  });
+
+  it('bỏ qua: tạo hồ sơ mặc định với mục tiêu nhẹ và về trang chính', async () => {
+    app();
+    await waitFor(() => expect(screen.getByTestId('onboarding')).toBeTruthy());
+    fireEvent.click(screen.getByTestId('onb-skip'));
+    await waitFor(() => expect(screen.getByRole('navigation', { name: 'Điều hướng chính' })).toBeTruthy());
+    expect(StorageService.getStats().goal).toMatchObject({ kind: 'talk', start: '0-3.0', minutes: 10 });
   });
 });

@@ -7,6 +7,9 @@ import { StorageService } from '@/services/storageService';
 import { fadingWordIds } from '@/lib/memory';
 import { EXAM_TOPICS } from '@/data/exam';
 import { ExamWorkspace } from '@/components/ExamWorkspace';
+import { ExamRoom, type ExamStart } from '@/components/examroom/ExamRoom';
+import { ExamRunner } from '@/components/examroom/ExamRunner';
+import { SkillsHub } from '@/components/skills/SkillsHub';
 import { MemoryReportModal } from '@/components/MemoryReportModal';
 import { DictionaryPalette } from '@/components/DictionaryPalette';
 import { LeagueModal } from '@/components/LeagueModal';
@@ -25,7 +28,9 @@ import { useLeague } from '@/hooks/useLeague';
 import { useReminders } from '@/hooks/useReminders';
 import { buildRoadmap } from '@/lib/roadmap';
 import { GoalSetupModal } from '@/components/roadmap/GoalSetupModal';
+import { buildGoal, SKIP_ANSWERS } from '@/lib/onboarding';
 import { RoadmapModal } from '@/components/roadmap/RoadmapModal';
+import { Onboarding, type OnboardingResult } from '@/components/onboarding/Onboarding';
 import { FREE_RESCUE_PER_DAY } from '@/config/pricing';
 import { AppShell } from '@/components/AppShell';
 import { LearnWorkspace } from '@/components/LearnWorkspace';
@@ -295,8 +300,8 @@ export default function Home() {
 
   // Lộ trình theo mục tiêu (tính lại từ tiến độ thật)
   const roadmap = useMemo(
-    () => (stats.goal ? buildRoadmap(allTopics, stats.goal, stats.completedWordIds, StorageService.getToday(), lockedTopicIds) : null),
-    [stats.goal, allTopics, stats.completedWordIds, lockedTopicIds]
+    () => (stats.goal ? buildRoadmap(poolTopics, stats.goal, stats.completedWordIds, StorageService.getToday(), lockedTopicIds) : null),
+    [stats.goal, poolTopics, stats.completedWordIds, lockedTopicIds]
   );
 
   // "Ôn 3 phút": cứu các từ sắp quên (Free 1 lần/ngày, Pro không giới hạn)
@@ -484,6 +489,33 @@ export default function Home() {
       }
     }
   };
+  const handleOnboarded = (r: OnboardingResult) => {
+    const p = addProfile({ name: r.name, world: r.world });
+    if (!p) return;
+    setActiveProfile(p.id);
+    loadPersistedData();
+    handleGoHome();
+    setView('dashboard');
+    if (r.world === 'kid') {
+      if (r.kidsLimit) setStats(StorageService.setKidsDailyLimit(r.kidsLimit));
+      setShowKids(true);
+      return;
+    }
+    if (!r.goal) return;
+    const saved = StorageService.setGoal(r.goal);
+    setStats(saved);
+    // Vào học ngay bài đầu tiên của lộ trình
+    const first = buildRoadmap(poolTopics, r.goal, saved.completedWordIds, StorageService.getToday(), lockedTopicIds).nextTopic;
+    if (first) handleStartStudy(first);
+  };
+  const handleSkipOnboarding = () => {
+    const p = addProfile({ name: t('Tôi'), world: 'warrior' });
+    if (!p) return;
+    setActiveProfile(p.id);
+    loadPersistedData();
+    const goal = buildGoal(SKIP_ANSWERS, StorageService.getToday());
+    if (goal) setStats(StorageService.setGoal(goal));
+  };
   const handleSwitchProfile = (id: string) => {
     if (!setActiveProfile(id)) return;
     setShowProfiles(false);
@@ -530,8 +562,13 @@ export default function Home() {
   };
 
   const inGame = studyMode === 'typing-game' && activeWords.length > 0;
+  // Đang làm đề ở Phòng thi: toàn màn hình như khi chơi
+  const [examRun, setExamRun] = useState<ExamStart | null>(null);
+  const [examHistory, setExamHistory] = useState(0);
+  // Người dùng mới hoàn toàn (chưa có hồ sơ, chưa có tiến độ) đi qua onboarding; người cũ chưa có hồ sơ vẫn thấy lời mời ở Tổng quan
+  const onboarding = profilesLoaded && profiles.length === 0 && stats.xp === 0 && stats.completedWordIds.length === 0 && !showKids;
   useEffect(() => {
-    inGameRef.current = inGame || showKids;
+    inGameRef.current = inGame || showKids || onboarding || !!examRun;
   });
 
   // "Học nốt ngay" trong đảo: ôn từ đến hạn, hoặc học tiếp chủ đề đang gợi ý, hoặc mở trang Học
@@ -622,8 +659,18 @@ export default function Home() {
 
   return (
     <>
-      {showKids ? (
+      {onboarding ? (
+        <Onboarding topics={poolTopics} lockedTopicIds={lockedTopicIds} onFinish={handleOnboarded} onSkip={handleSkipOnboarding} />
+      ) : showKids ? (
         <KidsMode stats={stats} onStatsUpdate={setStats} onExit={() => setShowKids(false)} />
+      ) : examRun ? (
+        <ExamRunner
+          key={`${examRun.entry.path}-${examRun.mode}-${examRun.partId ?? ''}`}
+          {...examRun}
+          onExit={() => setExamRun(null)}
+          onSaved={() => setExamHistory((n) => n + 1)}
+          onStatsUpdate={setStats}
+        />
       ) : inGame ? (
         // Đang chơi: toàn màn hình, không có khung điều hướng
         <div className="flex min-h-screen flex-col bg-bg text-ink selection:bg-accent selection:text-white">
@@ -667,7 +714,6 @@ export default function Home() {
           isPro={isPro}
           signedIn={auth.status === 'signedIn'}
           hardCount={hardCount}
-          onOpenStats={() => setShowStats(true)}
           onOpenSettings={() => openSettings('appearance')}
           onOpenPaywall={() => setPaywall('manual')}
           onOpenAccount={() => setShowAccount(true)}
@@ -680,6 +726,8 @@ export default function Home() {
           onRescue={activeProfile?.world === 'kid' ? undefined : handleRescue}
           onOpenShop={() => handleChangeView('shop')}
           onOpenMini={desktop && activeProfile?.world !== 'kid' ? () => setMini(true) : undefined}
+          words={allWords}
+          onStatsUpdate={setStats}
         >
           {view === 'shop' ? (
             <ShopPage
@@ -696,17 +744,27 @@ export default function Home() {
           ) : view === 'notebook' ? (
             <NotebookWorkspace words={allWords} stats={stats} isPro={isPro} onStatsUpdate={setStats} onStartDrill={handleDrill} />
           ) : view === 'exam' ? (
-            <ExamWorkspace
-              topics={EXAM_TOPICS}
-              completedWordIds={stats.completedWordIds}
-              lockedTopicIds={lockedTopicIds}
+            <ExamRoom
               isPro={isPro}
-              onStartStudy={handleStartStudy}
-              onPractice={handlePractice}
-              onLockedClick={() => setPaywall('topic')}
+              onStart={setExamRun}
               onUpgrade={() => setPaywall('manual')}
-              onStatsUpdate={setStats}
+              refreshKey={examHistory}
+              vocab={
+                <ExamWorkspace
+                  topics={EXAM_TOPICS}
+                  completedWordIds={stats.completedWordIds}
+                  lockedTopicIds={lockedTopicIds}
+                  isPro={isPro}
+                  onStartStudy={handleStartStudy}
+                  onPractice={handlePractice}
+                  onLockedClick={() => setPaywall('topic')}
+                  onUpgrade={() => setPaywall('manual')}
+                  onStatsUpdate={setStats}
+                />
+              }
             />
+          ) : view === 'skills' ? (
+            <SkillsHub words={allWords} />
           ) : view === 'games' ? (
             <GameLauncher
               selected={selectedGame}
@@ -740,7 +798,7 @@ export default function Home() {
         </AppShell>
       )}
 
-      {!inGame && !showKids && !showPreStudy && !(studyMode === 'summary' && victoryResult) && (
+      {!onboarding && !examRun && !inGame && !showKids && !showPreStudy && !(studyMode === 'summary' && victoryResult) && (
         <BottomNav
           view={view}
           onChangeView={handleChangeView}
@@ -788,7 +846,7 @@ export default function Home() {
 
       {showGoalSetup && (
         <GoalSetupModal
-          topics={allTopics}
+          topics={poolTopics}
           completedWordIds={stats.completedWordIds}
           existing={stats.goal}
           initialKind={goalDefaults?.kind}

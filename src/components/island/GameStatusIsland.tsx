@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { IslandDock, IslandShell } from '@/components/island/IslandShell';
+import { Waveform, useSpeechActivity } from '@/components/island/Waveform';
 import { formatInt } from '@/lib/format';
 import { CountUp } from '@/components/widgets/primitives';
 import { Check, Clock, Flame, Heart, Info, Sparkles, TriangleAlert, X } from 'lucide-react';
@@ -96,6 +98,7 @@ export const GameStatusIsland: React.FC<GameStatusIslandProps> = ({
   eventMs,
 }) => {
   const { locale } = useLocale();
+  const speech = useSpeechActivity();
   const [event, setEvent] = useState<IslandNotice | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastId = useRef<number | null>(null);
@@ -122,24 +125,19 @@ export const GameStatusIsland: React.FC<GameStatusIslandProps> = ({
   const ev = event ? NOTICE_VIEW[event.kind] : null;
 
   return (
-    <div
-      role="region"
-      aria-label={ariaLabel}
-      className="pointer-events-none relative h-12 w-[380px] max-w-[calc(100vw-24px)] select-none"
-    >
-      <div className="absolute left-1/2 top-0 -translate-x-1/2">
-        <div
-          data-testid={`${testIdPrefix}-island`}
-          data-state={mode}
-          data-level={level}
-          className={`island relative ${level !== 'ok' && mode === 'collapsed' ? 'island-warn' : ''}`}
-          style={{
-            width: size.width,
-            height: size.height,
-            borderRadius: size.radius,
-            maxWidth: 'calc(100vw - 24px)',
-          }}
-        >
+    <div className="island-slot pointer-events-none relative h-12 w-[380px] max-w-[calc(100vw-24px)] select-none">
+      <IslandDock>
+        <div role="region" aria-label={ariaLabel} className="flex h-12 w-full select-none justify-center">
+          <IslandShell
+            data-testid={`${testIdPrefix}-island`}
+            data-state={mode}
+            data-level={level}
+            className={level !== 'ok' && mode === 'collapsed' ? 'island-warn' : ''}
+            width={size.width}
+            height={size.height}
+            radius={size.radius}
+            aside={speech.speaking ? <Waveform beat={speech.beat} /> : undefined}
+          >
           {mode === 'collapsed' && (
             <div className="flex h-full w-full items-center justify-between px-5 text-[14px] font-bold tabular-nums">
               <div className="flex items-center gap-2">{left}</div>
@@ -216,8 +214,9 @@ export const GameStatusIsland: React.FC<GameStatusIslandProps> = ({
               )}
             </div>
           )}
+          </IslandShell>
         </div>
-      </div>
+      </IslandDock>
     </div>
   );
 };

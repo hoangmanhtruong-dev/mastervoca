@@ -5,10 +5,10 @@
 | Cách | Dùng để thử | Lệnh / đường dẫn |
 |---|---|---|
 | Chạy thẳng file exe | Giao diện, game, widget nổi, phím tắt, thông báo | `src-tauri\target\release\MasterVoca.exe` (bấm đúp). Mua hàng Store **không chạy** ở cách này |
-| Cài MSIX ký thử | Giống bản Store: biểu tượng Start, cài/gỡ, nâng cấp từ 1.0 | PowerShell **quản trị**: `Import-PfxCertificate -FilePath dist-msix\dev-cert.pfx -CertStoreLocation Cert:\LocalMachine\TrustedPeople -Password (ConvertTo-SecureString 'dev' -AsPlainText -Force)` rồi `Add-AppxPackage dist-msix\MasterVoca_2.0.1.0_x64.msix` |
+| Cài MSIX ký thử | Giống bản Store: biểu tượng Start, cài/gỡ, nâng cấp từ 1.0 | PowerShell **quản trị**: `Import-PfxCertificate -FilePath dist-msix\dev-cert.pfx -CertStoreLocation Cert:\LocalMachine\TrustedPeople -Password (ConvertTo-SecureString 'dev' -AsPlainText -Force)` rồi `Add-AppxPackage dist-msix\MasterVoca_2.1.0.0_x64.msix` |
 | Chạy dev (có hot reload) | Sửa nhanh | `npm run desktop:dev` |
 
-Gói **nộp Store** (không ký, Store tự ký): `dist-msix\store-upload\MasterVoca_2.0.1.0_x64.msix`.
+Gói **nộp Store** (không ký, Store tự ký): `dist-msix\store-upload\MasterVoca_2.1.0.0_x64.msix`.
 Lưu ý: `npm run dev` trên máy này đang mất CSS Tailwind; hãy test bằng exe hoặc `npm run desktop:dev`.
 
 ## A. Cơ bản (mọi gói)
@@ -55,5 +55,5 @@ Ghi: bước làm, kết quả mong đợi, kết quả thật, ảnh chụp. G�
 - **Trò chơi** `tools/e2e/games.cjs`: cả 19 trò khởi động được với gói Pro, nhận phím, không lỗi.
 - **Phiên học bằng thẻ** mở đúng (từ, IPA, ví dụ, cụm từ, gợi ý).
 - **Chưa thể tự kiểm (cần bạn):** WACK (cần quyền quản trị): mở PowerShell **Run as administrator** rồi chạy
-  `& "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "D:\Go-Live\MS\Study-Voca\dist-msix\store-upload\MasterVoca_2.0.1.0_x64.msix" -reportoutputpath "D:\Go-Live\MS\Study-Voca\dist-msix\wack-report.xml"`;
+  `& "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe" test -appxpackagepath "D:\Go-Live\MS\Study-Voca\dist-msix\store-upload\MasterVoca_2.1.0.0_x64.msix" -reportoutputpath "D:\Go-Live\MS\Study-Voca\dist-msix\wack-report.xml"`;
   cài MSIX ký thử (cần quyền quản trị để tin cậy chứng chỉ); widget nổi, phím tắt toàn cục, thông báo Windows; mua hàng Store thật.

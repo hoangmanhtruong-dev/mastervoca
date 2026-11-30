@@ -99,7 +99,7 @@ describe('hồ sơ người học (lib)', () => {
   });
 
   it('nhóm tuổi → thế giới; mặc định theo thế giới', () => {
-    expect(AGE_GROUPS.map((g) => [g.label, g.world])).toEqual([['2–6', 'kid'], ['7–14', 'arena'], ['15–20', 'warrior'], ['20+', 'warrior']]);
+    expect(AGE_GROUPS.map((g) => [g.label, g.world])).toEqual([['2–6', 'kid'], ['7–14', 'arena'], ['15–17', 'warrior'], ['18+', 'warrior']]);
     expect(worldDefaults('kid').startInKids).toBe(true);
     expect(worldDefaults('arena')).toMatchObject({ goalKind: 'talk', minutes: 10, startInKids: false });
     expect(worldDefaults('warrior')).toMatchObject({ goalKind: 'ielts65', minutes: 20 });

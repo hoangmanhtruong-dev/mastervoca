@@ -1,0 +1,1166 @@
+{
+  "id": "toeic-pilot-01",
+  "exam": "toeic",
+  "kind": "pilot",
+  "status": "draft",
+  "version": 1,
+  "title": "Thử nghiệm TOEIC phần 2 và 3",
+  "credits": [
+    {
+      "what": "Giọng đọc",
+      "source": "Kokoro-82M (hexgrad)",
+      "license": "Apache-2.0"
+    }
+  ],
+  "sections": [
+    {
+      "id": "listening",
+      "seconds": 460,
+      "parts": [
+        {
+          "id": "toeic-l2",
+          "title": "Part 2: Question-Response",
+          "directionsVi": "Bạn sẽ nghe một câu hỏi hoặc câu nói và ba câu đáp. Chọn câu đáp phù hợp nhất. Các câu chỉ được đọc một lần và không in ra.",
+          "groups": [
+            {
+              "id": "g-l2-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 1.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "When is the quarterly budget meeting?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "A. It's in Conference Room B.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "B. It was postponed until Thursday.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "C. Yes, the budget was approved.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-01",
+                  "options": [
+                    "It's in Conference Room B.",
+                    "It was postponed until Thursday.",
+                    "Yes, the budget was approved."
+                  ],
+                  "answer": 1,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi When hỏi thời gian, đáp án B nêu thời gian (hoãn đến thứ Năm). A trả lời nơi chốn; C trả lời Yes/No cho câu hỏi Wh- và lặp lại từ \"budget\" để gây bẫy.",
+                  "wordIds": [
+                    "exam-toeic-meetings-1-x02",
+                    "exam-toeic-finance-x06"
+                  ],
+                  "skill": "wh-question",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l2-01.ogg",
+                    "start": 0,
+                    "end": 21.9
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:28.338Z",
+                    "seconds": 60
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-01.ogg",
+                "start": 0,
+                "end": 21.9
+              }
+            },
+            {
+              "id": "g-l2-02",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 2.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Who's in charge of ordering toner for the copier?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "A. Ask Ms. Patel in administration.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "B. The copier is on the second floor.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "C. I'll have the chicken salad.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-02",
+                  "options": [
+                    "Ask Ms. Patel in administration.",
+                    "The copier is on the second floor.",
+                    "I'll have the chicken salad."
+                  ],
+                  "answer": 0,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi Who hỏi người phụ trách; A chỉ đến người cần hỏi. B lặp lại từ \"copier\" nhưng nói vị trí; C nhầm \"order\" (đặt hàng) với gọi món.",
+                  "wordIds": [
+                    "exam-toeic-office-equipment-1-x11",
+                    "exam-toeic-office-equipment-1-x04"
+                  ],
+                  "skill": "wh-question",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l2-02.ogg",
+                    "start": 0,
+                    "end": 21.48
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:30.519Z",
+                    "seconds": 2
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-02.ogg",
+                "start": 0,
+                "end": 21.48
+              }
+            },
+            {
+              "id": "g-l2-03",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 3.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Would you like me to reschedule the seminar?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "A. A seminar on digital marketing.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "B. Let me check the presenters' availability first.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "C. It was a busy schedule.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-03",
+                  "options": [
+                    "A seminar on digital marketing.",
+                    "Let me check the presenters' availability first.",
+                    "It was a busy schedule."
+                  ],
+                  "answer": 1,
+                  "spokenOptions": true,
+                  "explanationVi": "Đây là lời đề nghị. B là câu đáp gián tiếp hợp lý: chưa đồng ý ngay mà xem lịch của diễn giả trước. A lặp từ \"seminar\"; C dùng \"schedule\" gần âm với \"reschedule\".",
+                  "wordIds": [
+                    "exam-toeic-meetings-1-x03",
+                    "exam-toeic-meetings-1-x01",
+                    "exam-toeic-meetings-1-x07"
+                  ],
+                  "skill": "suggestion",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l2-03.ogg",
+                    "start": 0,
+                    "end": 21.95
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:30.923Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-03.ogg",
+                "start": 0,
+                "end": 21.95
+              }
+            },
+            {
+              "id": "g-l2-04",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 4.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Haven't the new laptops been delivered yet?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "A. They're arriving on Monday.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "B. No, I prefer a desktop computer.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "C. I left it on your desk.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-04",
+                  "options": [
+                    "They're arriving on Monday.",
+                    "No, I prefer a desktop computer.",
+                    "I left it on your desk."
+                  ],
+                  "answer": 0,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi phủ định hỏi máy đã giao chưa; A trả lời là chưa, thứ Hai mới tới. B nói sở thích, không liên quan; C dùng \"desk\" gần âm với \"desktop\" và sai số ít (it) so với laptops.",
+                  "wordIds": [
+                    "exam-toeic-office-equipment-2-x04",
+                    "exam-toeic-office-equipment-2-x05"
+                  ],
+                  "skill": "negative-question",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l2-04.ogg",
+                    "start": 0,
+                    "end": 21.32
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:31.114Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-04.ogg",
+                "start": 0,
+                "end": 21.32
+              }
+            },
+            {
+              "id": "g-l2-05",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 5.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Where should I put these boxes of merchandise?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "A. Some new shirts and hats.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "B. In the storeroom by the loading dock.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "C. Around three o'clock.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-05",
+                  "options": [
+                    "Some new shirts and hats.",
+                    "In the storeroom by the loading dock.",
+                    "Around three o'clock."
+                  ],
+                  "answer": 1,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi Where hỏi nơi chốn; B nêu chỗ để hàng. A trả lời hàng là gì; C trả lời thời gian.",
+                  "wordIds": [
+                    "exam-toeic-shopping-1-x01",
+                    "exam-toeic-shipping-x16",
+                    "exam-toeic-shipping-x04"
+                  ],
+                  "skill": "wh-question",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l2-05.ogg",
+                    "start": 0,
+                    "end": 21.73
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:31.303Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-05.ogg",
+                "start": 0,
+                "end": 21.73
+              }
+            },
+            {
+              "id": "g-l2-06",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 6.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "The client is asking for a copy of the signed contract.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "A. I'll e-mail it to her after lunch.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "B. She signed up for the course.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "C. The coffee machine is broken.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-06",
+                  "options": [
+                    "I'll e-mail it to her after lunch.",
+                    "She signed up for the course.",
+                    "The coffee machine is broken."
+                  ],
+                  "answer": 0,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu trần thuật nêu yêu cầu của khách; A đáp lại bằng hành động sẽ làm. B lặp \"signed\" với nghĩa khác; C dùng \"coffee\" gần âm với \"copy\".",
+                  "wordIds": [
+                    "exam-toeic-customer-service-1-x01",
+                    "exam-toeic-documents-1-x07"
+                  ],
+                  "skill": "statement",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l2-06.ogg",
+                    "start": 0,
+                    "end": 21.48
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:32.455Z",
+                    "seconds": 1
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-06.ogg",
+                "start": 0,
+                "end": 21.48
+              }
+            },
+            {
+              "id": "g-l2-07",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 7.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Why did the flight depart so late?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "A. From gate twelve.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "B. Because of the storm in Chicago.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "C. No, it's a direct flight.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-07",
+                  "options": [
+                    "From gate twelve.",
+                    "Because of the storm in Chicago.",
+                    "No, it's a direct flight."
+                  ],
+                  "answer": 1,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi Why hỏi lý do; B nêu nguyên nhân. A trả lời nơi chốn; C trả lời Yes/No và lặp từ \"flight\".",
+                  "wordIds": [
+                    "exam-toeic-air-travel-x05"
+                  ],
+                  "skill": "wh-question",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l2-07.ogg",
+                    "start": 0,
+                    "end": 20.35
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:32.664Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-07.ogg",
+                "start": 0,
+                "end": 20.35
+              }
+            },
+            {
+              "id": "g-l2-08",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 8.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Is the airport shuttle complimentary, or is there a charge?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "A. It's free for hotel guests.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "B. Thank you, that's very kind of you.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "C. I paid with my credit card.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-08",
+                  "options": [
+                    "It's free for hotel guests.",
+                    "Thank you, that's very kind of you.",
+                    "I paid with my credit card."
+                  ],
+                  "answer": 0,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi lựa chọn (miễn phí hay mất tiền); A trả lời là miễn phí. B là bẫy nhầm \"complimentary\" (miễn phí) với \"compliment\" (lời khen); C nói về việc đã trả tiền, không đúng câu hỏi.",
+                  "wordIds": [
+                    "exam-toeic-hotels-sightseeing-1-x07"
+                  ],
+                  "skill": "choice-question",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-l2-08.ogg",
+                    "start": 0,
+                    "end": 22.55
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:37.723Z",
+                    "seconds": 5
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-08.ogg",
+                "start": 0,
+                "end": 22.55
+              }
+            },
+            {
+              "id": "g-l2-09",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 9.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "How many attendees have registered for the workshop?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "A. About two hours.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "B. In the main auditorium.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "C. We're still counting the online forms.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-09",
+                  "options": [
+                    "About two hours.",
+                    "In the main auditorium.",
+                    "We're still counting the online forms."
+                  ],
+                  "answer": 2,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi How many hỏi số lượng; C là câu đáp gián tiếp: chưa có con số vì vẫn đang đếm. A trả lời thời lượng (bẫy How long); B trả lời nơi chốn.",
+                  "wordIds": [
+                    "exam-toeic-meetings-1-x04",
+                    "exam-toeic-events-2-x01"
+                  ],
+                  "skill": "indirect-answer",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-l2-09.ogg",
+                    "start": 0,
+                    "end": 21.1
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:38.167Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-09.ogg",
+                "start": 0,
+                "end": 21.1
+              }
+            },
+            {
+              "id": "g-l2-10",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 10.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Could you proofread this newsletter before it goes out?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "A. It's the latest edition.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "B. The news was quite surprising.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "C. Sure, I'll look at it this afternoon.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-10",
+                  "options": [
+                    "It's the latest edition.",
+                    "The news was quite surprising.",
+                    "Sure, I'll look at it this afternoon."
+                  ],
+                  "answer": 2,
+                  "spokenOptions": true,
+                  "explanationVi": "Đây là lời nhờ; C đồng ý và nói khi nào sẽ làm. A mô tả bản tin; B dùng \"news\" gần âm với \"newsletter\".",
+                  "wordIds": [
+                    "exam-toeic-documents-1-x14",
+                    "exam-toeic-correspondence-x08"
+                  ],
+                  "skill": "request",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l2-10.ogg",
+                    "start": 0,
+                    "end": 21.43
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:39.055Z",
+                    "seconds": 1
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-10.ogg",
+                "start": 0,
+                "end": 21.43
+              }
+            },
+            {
+              "id": "g-l2-11",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Number 11.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Who's going to oversee the relocation to the new office?",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "A. On the fifth floor.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "B. Yes, I've seen it.",
+                  "pauseAfter": 0.8
+                },
+                {
+                  "voice": "man-us",
+                  "text": "C. I think Ms. Rivera volunteered.",
+                  "pauseAfter": 5
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l2-11",
+                  "options": [
+                    "On the fifth floor.",
+                    "Yes, I've seen it.",
+                    "I think Ms. Rivera volunteered."
+                  ],
+                  "answer": 2,
+                  "spokenOptions": true,
+                  "explanationVi": "Câu hỏi Who hỏi người phụ trách; C nêu tên người tình nguyện nhận việc. A trả lời nơi chốn; B trả lời Yes/No và dùng \"seen\" gần âm với \"oversee\".",
+                  "wordIds": [
+                    "exam-toeic-workplace-2-x05",
+                    "exam-toeic-workplace-1-x04"
+                  ],
+                  "skill": "wh-question",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l2-11.ogg",
+                    "start": 0,
+                    "end": 20.88
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:39.907Z",
+                    "seconds": 1
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l2-11.ogg",
+                "start": 0,
+                "end": 20.88
+              }
+            }
+          ]
+        },
+        {
+          "id": "toeic-l3",
+          "title": "Part 3: Conversations",
+          "directionsVi": "Bạn sẽ nghe các đoạn hội thoại ngắn, mỗi đoạn có ba câu hỏi. Hội thoại chỉ được đọc một lần và không in ra; câu hỏi và đáp án được in sẵn.",
+          "groups": [
+            {
+              "id": "g-l3-01",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 12 through 14 refer to the following conversation.",
+                  "pauseAfter": 1.2
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Hi, I'm calling from Lakeview Consulting. We booked twelve rooms at your hotel for our company retreat next month, but three of our staff can no longer attend. Is it possible to reduce the booking?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Certainly. Let me pull up your reservation. Yes, I see it here. Since the retreat is more than two weeks away, we can cancel those three rooms without any fee.",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "That's great news. Could you also send an updated invoice to our accounting department?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Of course. I'll e-mail it to the address on file within the hour.",
+                  "pauseAfter": 1.5
+                },
+                {
+                  "voice": "narrator",
+                  "text": "Why is the woman calling?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-01"
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What does the man say about the cancellation?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-02"
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What will the man send?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-03"
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l3-01",
+                  "prompt": "Why is the woman calling?",
+                  "options": [
+                    "To change a reservation",
+                    "To complain about a room",
+                    "To book a meeting space",
+                    "To ask for directions"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Người phụ nữ muốn giảm số phòng đã đặt (\"reduce the booking\"), tức là thay đổi đặt phòng.",
+                  "wordIds": [
+                    "exam-toeic-events-2-x14"
+                  ],
+                  "skill": "purpose",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l3-01.ogg",
+                    "start": 0,
+                    "end": 43.17
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:41.931Z",
+                    "seconds": 2
+                  }
+                },
+                {
+                  "id": "pilot01-l3-02",
+                  "prompt": "What does the man say about the cancellation?",
+                  "options": [
+                    "It must be requested in writing.",
+                    "It will not cost anything.",
+                    "It requires a manager's approval.",
+                    "It applies to all twelve rooms."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Người đàn ông nói huỷ ba phòng \"without any fee\", tức là không mất phí. D sai vì chỉ huỷ ba phòng.",
+                  "wordIds": [
+                    "exam-toeic-customer-service-1-x09"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l3-01.ogg",
+                    "start": 0,
+                    "end": 54.5
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:45.499Z",
+                    "seconds": 4
+                  }
+                },
+                {
+                  "id": "pilot01-l3-03",
+                  "prompt": "What will the man send?",
+                  "options": [
+                    "A hotel brochure",
+                    "A room key",
+                    "A revised bill",
+                    "A discount voucher"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Người phụ nữ nhờ gửi \"an updated invoice\"; \"a revised bill\" là cách nói khác của hoá đơn đã cập nhật.",
+                  "wordIds": [
+                    "exam-toeic-finance-x01"
+                  ],
+                  "skill": "next-action",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l3-01.ogg",
+                    "start": 0,
+                    "end": 64.6
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:46.019Z",
+                    "seconds": 1
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l3-01.ogg",
+                "start": 0,
+                "end": 72.6
+              }
+            },
+            {
+              "id": "g-l3-02",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 15 through 17 refer to the following conversation.",
+                  "pauseAfter": 1.2
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "Hello, this is Martin at Fairway Office Supply's customer service desk. How can I help you?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Hi. We ordered a box of ink cartridges from you last week, but about half of them seem to be defective. Our printer keeps showing an error message.",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "I'm sorry for the inconvenience. All of our cartridges come with a one-year warranty, so we'll ship replacements today. Could you give me your order number?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "woman-us",
+                  "text": "Sure, it's four, five, eight, two, one. And should I send back the faulty ones?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "man-uk",
+                  "text": "There's no need. Just take them to a recycling center near you.",
+                  "pauseAfter": 1.5
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What problem does the woman mention?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-04"
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What does the man offer to do?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-05"
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What does the man ask the woman to do with the cartridges?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-06"
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l3-04",
+                  "prompt": "What problem does the woman mention?",
+                  "options": [
+                    "An order arrived late.",
+                    "Some products do not work.",
+                    "A bill is incorrect.",
+                    "A printer is too expensive."
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Cô ấy nói một nửa số hộp mực bị lỗi (\"defective\") và máy in báo lỗi, tức là sản phẩm không hoạt động.",
+                  "wordIds": [
+                    "exam-toeic-office-equipment-2-x01",
+                    "exam-toeic-office-equipment-2-x02",
+                    "exam-toeic-manufacturing-x03"
+                  ],
+                  "skill": "problem",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l3-02.ogg",
+                    "start": 0,
+                    "end": 48.67
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:46.775Z",
+                    "seconds": 1
+                  }
+                },
+                {
+                  "id": "pilot01-l3-05",
+                  "prompt": "What does the man offer to do?",
+                  "options": [
+                    "Visit the woman's office",
+                    "Extend a warranty",
+                    "Lower a price",
+                    "Ship replacement items"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Người đàn ông nói \"we'll ship replacements today\". B là bẫy vì có nhắc đến bảo hành, nhưng không nói sẽ gia hạn.",
+                  "wordIds": [
+                    "exam-toeic-customer-service-1-x02",
+                    "exam-toeic-customer-service-1-x03",
+                    "exam-toeic-customer-service-1-x04"
+                  ],
+                  "skill": "offer",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l3-02.ogg",
+                    "start": 0,
+                    "end": 59.32
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:47.199Z",
+                    "seconds": 0
+                  }
+                },
+                {
+                  "id": "pilot01-l3-06",
+                  "prompt": "What does the man ask the woman to do with the cartridges?",
+                  "options": [
+                    "Return them to the store",
+                    "Keep them for a week",
+                    "Take them to a recycling center",
+                    "Store them in a cabinet"
+                  ],
+                  "answer": 2,
+                  "explanationVi": "Anh ấy nói không cần gửi lại, chỉ cần mang tới trung tâm tái chế. A là bẫy vì cô ấy hỏi có cần gửi lại không.",
+                  "wordIds": [
+                    "exam-toeic-manufacturing-x07",
+                    "exam-toeic-household-2-x05"
+                  ],
+                  "skill": "request",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l3-02.ogg",
+                    "start": 0,
+                    "end": 71.42
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:47.627Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l3-02.ogg",
+                "start": 0,
+                "end": 79.42
+              }
+            },
+            {
+              "id": "g-l3-03",
+              "script": [
+                {
+                  "voice": "narrator",
+                  "text": "Questions 18 through 20 refer to the following conversation with three speakers.",
+                  "pauseAfter": 1.2
+                },
+                {
+                  "voice": "woman-uk",
+                  "text": "Daniel, the new interns start on Monday. Have you finished planning their orientation?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Almost. In the morning they'll get their ID badges and a tour of the building. But I still need someone to explain how our payroll system works.",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "woman2-us",
+                  "text": "I can do that. I've been in charge of payroll for five years. What time do you need me?",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "man-us",
+                  "text": "Would two o'clock work? It shouldn't take more than an hour.",
+                  "pauseAfter": 0.5
+                },
+                {
+                  "voice": "woman2-us",
+                  "text": "That's fine. I'll also put together a short handbook they can take home.",
+                  "pauseAfter": 1.5
+                },
+                {
+                  "voice": "narrator",
+                  "text": "Who will start work on Monday?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-07"
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What will happen in the morning?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-08"
+                },
+                {
+                  "voice": "narrator",
+                  "text": "What does the second woman offer to prepare?",
+                  "pauseAfter": 8,
+                  "item": "pilot01-l3-09"
+                }
+              ],
+              "items": [
+                {
+                  "id": "pilot01-l3-07",
+                  "prompt": "Who will start work on Monday?",
+                  "options": [
+                    "A new supervisor",
+                    "Some security guards",
+                    "A payroll specialist",
+                    "Some interns"
+                  ],
+                  "answer": 3,
+                  "explanationVi": "Câu đầu tiên: \"the new interns start on Monday\". C là bẫy vì có người phụ trách lương nhưng cô ấy đã làm 5 năm.",
+                  "wordIds": [
+                    "exam-toeic-hiring-1-x03",
+                    "exam-toeic-hiring-1-x06"
+                  ],
+                  "skill": "detail",
+                  "level": "easy",
+                  "audio": {
+                    "file": "audio/g-l3-03.ogg",
+                    "start": 0,
+                    "end": 42.48
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:48.019Z",
+                    "seconds": 0
+                  }
+                },
+                {
+                  "id": "pilot01-l3-08",
+                  "prompt": "What will happen in the morning?",
+                  "options": [
+                    "A training video",
+                    "A building tour",
+                    "A team lunch",
+                    "A safety inspection"
+                  ],
+                  "answer": 1,
+                  "explanationVi": "Buổi sáng thực tập sinh nhận thẻ và \"a tour of the building\".",
+                  "wordIds": [
+                    "exam-toeic-workplace-1-x05"
+                  ],
+                  "skill": "detail",
+                  "level": "medium",
+                  "audio": {
+                    "file": "audio/g-l3-03.ogg",
+                    "start": 0,
+                    "end": 52.75
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:48.442Z",
+                    "seconds": 0
+                  }
+                },
+                {
+                  "id": "pilot01-l3-09",
+                  "prompt": "What does the second woman offer to prepare?",
+                  "options": [
+                    "A guide for the new staff",
+                    "A seating chart",
+                    "A payroll report",
+                    "A welcome party"
+                  ],
+                  "answer": 0,
+                  "explanationVi": "Cô ấy sẽ soạn \"a short handbook\"; \"a guide for the new staff\" là cách diễn đạt khác. C là bẫy vì lặp từ \"payroll\".",
+                  "wordIds": [
+                    "exam-toeic-documents-2-x04",
+                    "exam-toeic-pay-benefits-x09"
+                  ],
+                  "skill": "offer",
+                  "level": "hard",
+                  "audio": {
+                    "file": "audio/g-l3-03.ogg",
+                    "start": 0,
+                    "end": 63.98
+                  },
+                  "review": {
+                    "status": "approved",
+                    "at": "2026-11-30T08:55:48.703Z",
+                    "seconds": 0
+                  }
+                }
+              ],
+              "audio": {
+                "file": "audio/g-l3-03.ogg",
+                "start": 0,
+                "end": 71.97
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

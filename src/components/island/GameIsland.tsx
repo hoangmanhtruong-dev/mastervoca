@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { IslandDock, IslandShell } from '@/components/island/IslandShell';
+import { Waveform, useSpeechActivity } from '@/components/island/Waveform';
 import { formatInt } from '@/lib/format';
 import { CountUp } from '@/components/widgets/primitives';
 import { CRITICAL_AT, WARN_AT } from '@/lib/flipMatch';
@@ -51,6 +53,7 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
  */
 export const GameIsland: React.FC<GameIslandProps> = ({ timeLeft, limit, score, notice }) => {
   const { t, locale } = useLocale();
+  const speech = useSpeechActivity();
   const [event, setEvent] = useState<GameNotice | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastId = useRef<number | null>(null);
@@ -78,15 +81,19 @@ export const GameIsland: React.FC<GameIslandProps> = ({ timeLeft, limit, score, 
   const ev = event ? VIEW[event.kind] : null;
 
   return (
-    <div role="region" aria-label={t('Thời gian và điểm')} className="pointer-events-none relative h-12 w-[380px] max-w-[calc(100vw-24px)]">
-      <div className="absolute left-1/2 top-0 -translate-x-1/2">
-        <div
-          data-testid="game-island"
-          data-state={mode}
-          data-level={level}
-          className={`island relative ${level !== 'ok' && mode === 'collapsed' ? 'island-warn' : ''}`}
-          style={{ width: size.width, height: size.height, borderRadius: size.radius, maxWidth: 'calc(100vw - 24px)' }}
-        >
+    <div className="island-slot pointer-events-none relative h-12 w-[380px] max-w-[calc(100vw-24px)] select-none">
+      <IslandDock>
+        <div role="region" aria-label={t('Thời gian và điểm')} className="flex h-12 w-full select-none justify-center">
+          <IslandShell
+            data-testid="game-island"
+            data-state={mode}
+            data-level={level}
+            className={level !== 'ok' && mode === 'collapsed' ? 'island-warn' : ''}
+            width={size.width}
+            height={size.height}
+            radius={size.radius}
+            aside={speech.speaking ? <Waveform beat={speech.beat} /> : undefined}
+          >
           {mode === 'collapsed' && (
             <div className="flex h-full w-full items-center justify-between px-5 text-[15px] font-bold tabular-nums" aria-label={t('Còn {n} giây, {s} điểm', { n: timeLeft, s: score })}>
               <span key={level === 'critical' ? timeLeft : 'steady'} data-testid="game-time" className={`flex items-center gap-1.5 ${level === 'critical' ? 'island-tick' : ''}`} style={{ color: level === 'ok' ? '#fff' : level === 'warn' ? '#FFB340' : '#FF6A5F' }}>
@@ -126,8 +133,9 @@ export const GameIsland: React.FC<GameIslandProps> = ({ timeLeft, limit, score, 
               )}
             </div>
           )}
+          </IslandShell>
         </div>
-      </div>
+      </IslandDock>
     </div>
   );
 };

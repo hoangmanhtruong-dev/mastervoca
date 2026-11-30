@@ -57,14 +57,14 @@ describe('DynamicIsland', () => {
     expect(btn.textContent).toContain('4');
     expect(btn.textContent).toContain('17/20');
     expect(screen.getByRole('region', { name: 'Tiến độ hôm nay' }).className).toContain('h-12');
-    expect(screen.getByTestId('island').style.height).toBe('48px');
+    expect(screen.getByTestId('island').style.height).toBe('34px');
   });
 
   it('bấm thì nở ra: còn N từ, thanh tiến độ, XP thưởng, nút Học nốt ngay; bấm lần nữa hoặc Esc thì co lại', () => {
     render(island(base()));
     fireEvent.click(screen.getByRole('button', { name: /Hôm nay: chuỗi/ }));
     expect(state()).toBe('panel');
-    expect(screen.getByTestId('island').style.width).toBe('380px');
+    expect(screen.getByTestId('island').style.width).toBe('500px');
     expect(screen.getByText('Còn 3 từ nữa')).toBeTruthy();
     expect(screen.getByText('+50 XP thưởng')).toBeTruthy();
     expect(screen.getByRole('progressbar', { name: 'Mục tiêu hôm nay' }).getAttribute('aria-valuenow')).toBe('85');

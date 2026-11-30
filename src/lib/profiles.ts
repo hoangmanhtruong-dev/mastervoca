@@ -34,8 +34,8 @@ export interface AgeGroup {
 export const AGE_GROUPS: readonly AgeGroup[] = [
   { id: 'toddler', world: 'kid', label: '2–6' },
   { id: 'child', world: 'arena', label: '7–14' },
-  { id: 'teen', world: 'warrior', label: '15–20' },
-  { id: 'adult', world: 'warrior', label: '20+' },
+  { id: 'teen', world: 'warrior', label: '15–17' },
+  { id: 'adult', world: 'warrior', label: '18+' },
 ];
 
 const isWorld = (v: unknown): v is World => v === 'kid' || v === 'arena' || v === 'warrior';

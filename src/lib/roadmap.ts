@@ -2,6 +2,10 @@ import type { LevelBand, Topic, VocabWord } from '@/types/vocab';
 import { addDays, dayNumber } from '@/lib/dates';
 import { seededRng, shuffle } from '@/lib/rng';
 
+/** Bộ luyện thi hoặc bộ chuyên ngành mà mục tiêu nhắm tới (trùng ExamId ở src/data/exam) */
+export type GoalPack = 'toeic' | 'ielts' | 'vstep' | 'it' | 'email' | 'finance';
+export const GOAL_PACKS: readonly GoalPack[] = ['toeic', 'ielts', 'vstep', 'it', 'email', 'finance'];
+
 /** Thứ tự các cấp độ từ dễ đến khó */
 export const BAND_ORDER: readonly LevelBand[] = ['0-3.0', '3.5-5.0', '5.5-6.5', '7.0-8.0'];
 
@@ -20,6 +24,11 @@ export interface LearningGoal {
   examDate?: string;
   /** Ngày đặt mục tiêu */
   setAt: string;
+  /**
+   * Học theo một bộ thi/chuyên ngành thay cho các chủ đề theo cấp độ. Trường tuỳ chọn để bản app cũ
+   * vẫn đọc được mục tiêu (bản cũ bỏ qua trường này và học theo cấp độ)
+   */
+  pack?: GoalPack;
 }
 
 /** Các mục tiêu chọn được và cấp độ đích tương ứng */
@@ -54,14 +63,19 @@ export function sanitizeGoal(v: unknown): LearningGoal | undefined {
     minutes: g.minutes as GoalMinutes,
     ...(isYmd(g.examDate) ? { examDate: g.examDate } : {}),
     setAt: g.setAt,
+    ...(GOAL_PACKS.includes(g.pack as GoalPack) ? { pack: g.pack } : {}),
   };
 }
 
-/** Các chủ đề hệ thống trên đường đi: từ cấp hiện tại tới cấp đích, giữ thứ tự dữ liệu */
-export function pathTopics(topics: readonly Topic[], goal: Pick<LearningGoal, 'start' | 'target'>): Topic[] {
+/**
+ * Các chủ đề hệ thống trên đường đi, giữ thứ tự dữ liệu: mục tiêu có `pack` thì là các chủ đề của bộ đó,
+ * còn lại là các chủ đề theo cấp độ từ cấp hiện tại tới cấp đích (không gồm chủ đề của bộ luyện thi)
+ */
+export function pathTopics(topics: readonly Topic[], goal: Pick<LearningGoal, 'start' | 'target' | 'pack'>): Topic[] {
+  if (goal.pack) return topics.filter((t) => t.exam === goal.pack && t.words.length > 0);
   const from = bandIdx(goal.start);
   const to = bandIdx(goal.target);
-  return topics.filter((t) => !t.id.startsWith('custom-') && t.words.length > 0 && bandIdx(t.band) >= from && bandIdx(t.band) <= to);
+  return topics.filter((t) => !t.exam && !t.id.startsWith('custom-') && t.words.length > 0 && bandIdx(t.band) >= from && bandIdx(t.band) <= to);
 }
 
 export interface MilestoneTopic {
@@ -212,7 +226,7 @@ export function placementQuiz(topics: readonly Topic[], mean: (w: VocabWord) => 
   const out: PlacementQuestion[] = [];
   for (const band of BAND_ORDER) {
     const pool = topics
-      .filter((t) => !t.id.startsWith('custom-') && t.band === band)
+      .filter((t) => !t.exam && !t.id.startsWith('custom-') && t.band === band)
       .flatMap((t) => t.words)
       .filter((w) => mean(w).trim().length > 0 && !w.word.includes(' '));
     if (pool.length < 4) continue;

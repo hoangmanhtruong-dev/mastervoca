@@ -53,3 +53,7 @@ tools/license-private.jwk
 
 # dữ liệu nguồn tải về (giai đoạn A, không commit)
 /data-raw/
+
+# Môi trường Python và mô hình giọng đọc Kokoro (tải lại được, không commit)
+/tools/tts/.venv/
+/tools/tts/.cache/

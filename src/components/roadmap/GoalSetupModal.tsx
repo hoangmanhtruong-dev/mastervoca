@@ -16,6 +16,7 @@ import {
   estimateBand,
   placementQuiz,
   type GoalKind,
+  type GoalPack,
   type GoalMinutes,
   type LearningGoal,
 } from '@/lib/roadmap';
@@ -40,6 +41,10 @@ export const GOAL_TEXT: Record<GoalKind, { title: string; desc: string }> = {
   ielts65: { title: 'IELTS 5.5 – 6.5', desc: 'Từ vựng học thuật cho Writing và Speaking (B2)' },
   ielts8: { title: 'IELTS 7.0+', desc: 'Từ vựng chuyên sâu cấp cao (C1–C2)' },
 };
+
+/** Tên mục tiêu để hiển thị: mục tiêu theo bộ thi/chuyên ngành thì là tên bộ đó */
+export const PACK_TITLE: Record<GoalPack, string> = { toeic: 'Luyện thi TOEIC', ielts: 'Luyện thi IELTS', vstep: 'Luyện thi VSTEP', it: 'Tiếng Anh ngành IT', email: 'Email công việc', finance: 'Tiếng Anh tài chính' };
+export const goalTitleKey = (goal: Pick<LearningGoal, 'kind' | 'pack'>): string => (goal.pack ? PACK_TITLE[goal.pack] : GOAL_TEXT[goal.kind].title);
 
 const BAND_DESC: Record<LevelBand, string> = {
   '0-3.0': 'Mình mới bắt đầu',
@@ -71,8 +76,17 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
   const target = clampTarget(start, GOAL_OPTIONS.find((o) => o.kind === kind)!.target);
   const setAt = existing?.setAt ?? today;
   const goal = useMemo<LearningGoal>(
-    () => ({ kind, start, target, minutes, ...(examDate > today ? { examDate } : {}), setAt }),
-    [kind, start, target, minutes, examDate, today, setAt]
+    () => ({
+      kind,
+      start,
+      target,
+      minutes,
+      ...(examDate > today ? { examDate } : {}),
+      setAt,
+      // Giữ bộ thi đã chọn ở onboarding khi chỉ đổi trình độ hoặc thời gian
+      ...(existing?.pack && existing.kind === kind ? { pack: existing.pack } : {}),
+    }),
+    [kind, start, target, minutes, examDate, today, setAt, existing]
   );
   const preview = useMemo(() => buildRoadmap(topics, goal, completedWordIds, today), [topics, goal, completedWordIds, today]);
 

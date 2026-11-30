@@ -1,4 +1,6 @@
 // Web Audio API Synthesizer & Web Speech API Engine with Dynamic Musical Progression
+import { beatSpeech, beginSpeech, endSpeech } from '@/lib/speechActivity';
+
 export type KeySoundKind = 'off' | 'soft' | 'clicky';
 export type AmbientKind = 'rain' | 'lofi';
 
@@ -374,6 +376,8 @@ class SoundService {
       return;
     }
 
+    this.stopClip();
+
     try {
       window.speechSynthesis.cancel();
 
@@ -400,10 +404,59 @@ class SoundService {
         utterance.voice = preferredVoice;
       }
 
+      // Báo cho sóng âm trên đảo
+      const token = beginSpeech(text);
+      utterance.onboundary = () => beatSpeech(token);
+      utterance.onend = () => endSpeech(token);
+      utterance.onerror = () => endSpeech(token);
+
       window.speechSynthesis.speak(utterance);
     } catch (e) {
+      endSpeech();
       console.warn('Speech synthesis error', e);
     }
+  }
+
+  // Tệp giọng đọc tạo sẵn đang phát
+  private clip: HTMLAudioElement | null = null;
+
+  private stopClip() {
+    const a = this.clip;
+    this.clip = null;
+    a?.pause();
+  }
+
+  /** Phát một tệp giọng đọc tạo sẵn; không phát được thì gọi `onFail` (thường là đọc bằng giọng của máy) */
+  public playClip(url: string, text: string, rate = 1, onFail?: () => void) {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return onFail?.();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.stopClip();
+    const a = new Audio(url);
+    a.playbackRate = rate;
+    this.clip = a;
+    const token = beginSpeech(text, () => this.clip === a && !a.paused && !a.ended);
+    const done = () => endSpeech(token);
+    const fail = () => {
+      // Đã bị lượt phát khác thay thế thì không phải lỗi
+      if (this.clip !== a) return;
+      this.clip = null;
+      done();
+      onFail?.();
+    };
+    a.onended = done;
+    a.onerror = fail;
+    try {
+      Promise.resolve(a.play()).catch(fail);
+    } catch {
+      fail();
+    }
+  }
+
+  /** Dừng đọc ngay (nút trên đảo) */
+  public stopSpeaking() {
+    this.stopClip();
+    if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
+    endSpeech();
   }
 }
 
