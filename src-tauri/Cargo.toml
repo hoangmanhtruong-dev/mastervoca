@@ -1,6 +1,6 @@
 [package]
 name = "wordshooter"
-version = "2.5.0"
+version = "2.6.0"
 description = "MasterVoca - English vocabulary trainer"
 authors = ["MTD Studio"]
 license = ""
