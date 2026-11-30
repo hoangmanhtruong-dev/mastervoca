@@ -5,6 +5,10 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { Bar, Widget } from '@/components/widgets/primitives';
 import { EXAM_INFO, EXAM_PARTS, loadPaper, PAPERS, type PaperEntry } from '@/lib/exam/catalog';
 import { getAttempts, type Attempt } from '@/lib/exam/attempts';
+import { clearDraft, getDraft, type ExamDraft } from '@/lib/exam/draft';
+import { examAccess, roundsToday } from '@/lib/exam/access';
+import { weakestPart } from '@/lib/exam/insights';
+import { FREE_EXAM_PART_ROUNDS_PER_DAY } from '@/config/pricing';
 import { rowsOf } from '@/lib/exam/scoring';
 import type { ExamId, ExamPaper } from '@/lib/exam/types';
 import { ClipboardList, Clock, Headphones, History, Lock, Play, BookOpenText, Timer } from 'lucide-react';
@@ -16,6 +20,8 @@ export interface ExamStart {
   paper: ExamPaper;
   mode: ExamMode;
   partId?: string;
+  /** Làm tiếp bài đang dở */
+  resume?: ExamDraft;
 }
 
 interface ExamRoomProps {
@@ -26,6 +32,10 @@ interface ExamRoomProps {
   vocab: React.ReactNode;
   /** Đổi giá trị này để đọc lại lịch sử (sau khi làm xong một đề) */
   refreshKey?: number;
+  /** Kỳ thi mở sẵn (theo mục tiêu của người học) */
+  initialExam?: ExamId;
+  /** Điểm hoặc bậc mục tiêu để hiện cạnh kết quả gần nhất */
+  target?: { exam: ExamId; text: string };
 }
 
 const EXAM_STYLE: Record<ExamId, { color: string; ink: string }> = {
@@ -48,9 +58,11 @@ export function scoreText(a: Pick<Attempt, 'estimate' | 'correct' | 'total'>): s
 }
 
 /** Trang Phòng thi: chọn kỳ thi, thi thử, luyện từng phần, lịch sử; tab thứ hai là bộ từ vựng luyện thi */
-export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, vocab, refreshKey = 0 }) => {
+export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, vocab, refreshKey = 0, initialExam = 'toeic', target }) => {
   const { t, locale } = useLocale();
-  const [exam, setExam] = useState<ExamId>('toeic');
+  const [exam, setExam] = useState<ExamId>(initialExam);
+  const [draft, setDraft] = useState<ExamDraft | null>(() => getDraft());
+  const [limited, setLimited] = useState(false);
   const [tab, setTab] = useState<'tests' | 'vocab'>('tests');
   const [papers, setPapers] = useState<Record<string, ExamPaper | 'error'>>({});
   const attempts = useMemo(() => {
@@ -76,19 +88,28 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
   const mine = attempts.filter((a) => a.exam === exam);
   const last = mine[0];
   const { color, ink } = EXAM_STYLE[exam];
-  const dateFmt = (iso: string) => new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN', { day: 'numeric', month: 'short' });
-
-  const start = (entry: PaperEntry, paper: ExamPaper, mode: 'exam' | 'practice', partId?: string) => {
-    if (entry.access === 'pro' && !isPro) return onUpgrade();
-    onStart({ entry, paper, mode, partId });
-  };
-
   // Số câu có sẵn cho từng phần, lấy từ các đề đã tải
-  const partStock = (partId: string) => {
+  function partStock(partId: string) {
     const from = ready.filter((x) => x.paper.sections.some((s) => s.parts.some((p) => p.id === partId)));
     const usable = from.find((x) => x.entry.access === 'free' || isPro) ?? from[0];
     return { count: from.reduce((n, x) => n + rowsOf(x.paper, partId).length, 0), pick: usable };
+  }
+  const dateFmt = (iso: string) => new Date(iso).toLocaleDateString(locale === 'en' ? 'en-US' : 'vi-VN', { day: 'numeric', month: 'short' });
+
+  const start = (entry: PaperEntry, paper: ExamPaper, mode: 'exam' | 'practice', partId?: string) => {
+    const access = examAccess(entry, paper, partId, isPro, roundsToday());
+    if (access === 'pro') return onUpgrade();
+    if (access === 'limit') return setLimited(true);
+    onStart({ entry, paper, mode, partId });
   };
+
+  // Bài đang dở chỉ làm tiếp được khi đề vẫn đúng phiên bản đã làm
+  const draftEntry = draft ? PAPERS.find((p) => p.path === draft.paperPath) : undefined;
+  const draftPaper = draftEntry ? papers[draftEntry.path] : undefined;
+  const resumable = draft && draftEntry && draftPaper && draftPaper !== 'error' && draftPaper.version === draft.paperVersion ? { draft, entry: draftEntry, paper: draftPaper } : null;
+  const weak = weakestPart(attempts, exam);
+  const weakInfo = weak ? EXAM_PARTS[exam].find((p) => p.id === weak.partId) : undefined;
+  const weakStock = weak ? partStock(weak.partId) : undefined;
 
   return (
     <section data-testid="exam-room" className="pb-2">
@@ -111,6 +132,29 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
         vocab
       ) : (
         <>
+          {resumable && (
+            <div data-testid="examroom-resume" className="mb-4 flex flex-wrap items-center gap-3 rounded-[26px] bg-[#2B5CFF] p-5 text-white">
+              <div className="min-w-0 flex-1">
+                <p className="text-[16px] font-extrabold">{t('Bạn có một bài đang làm dở')}</p>
+                <p className="mt-0.5 text-[13px] font-medium text-white/80">
+                  {resumable.paper.title} · {resumable.draft.mode === 'exam' ? t('Thi thật') : t('Luyện')} · {t('{a}/{n} câu đã làm', { a: Object.keys(resumable.draft.answers).length, n: rowsOf(resumable.paper, resumable.draft.partId).length })}
+                </p>
+              </div>
+              <button type="button" onClick={() => { clearDraft(); setDraft(null); }} className={`${btn} bg-white/15`}>
+                {t('Bỏ bài này')}
+              </button>
+              <button type="button" data-testid="examroom-resume-go" onClick={() => onStart({ entry: resumable.entry, paper: resumable.paper, mode: resumable.draft.mode, partId: resumable.draft.partId, resume: resumable.draft })} className={`${btn} fx-lift bg-white text-[#111113]`}>
+                <Play aria-hidden className="h-4 w-4" />
+                {t('Làm tiếp')}
+              </button>
+            </div>
+          )}
+          {limited && (
+            <div role="status" data-testid="examroom-limit" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[26px] bg-soft px-5 py-4">
+              <p className="text-[14px] font-semibold">{t('Hôm nay bạn đã dùng hết {n} lượt luyện từng phần của gói miễn phí.', { n: FREE_EXAM_PART_ROUNDS_PER_DAY })}</p>
+              <button type="button" onClick={onUpgrade} className={`${btn} h-10 bg-[#2B5CFF] text-white`}>{t('Nâng cấp')}</button>
+            </div>
+          )}
           <div role="group" aria-label={t('Chọn kỳ thi')} className="mb-4 flex flex-wrap gap-2">
             {(Object.keys(EXAM_INFO) as ExamId[]).map((id) => (
               <button key={id} type="button" aria-pressed={exam === id} data-testid={`examroom-exam-${id}`} onClick={() => setExam(id)} className={chip(exam === id)}>
@@ -157,14 +201,25 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
 
             <Widget className="c2" i={1} tone="yellow" testId="examroom-last" label={t('Kết quả gần nhất')}>
               <div className="flex h-full min-h-[200px] flex-col">
-                <p className="widget-label">{t('Kết quả gần nhất')}</p>
+                <p className="widget-label">
+                  {t('Kết quả gần nhất')}
+                  {target && target.exam === exam ? ` · ${t('Mục tiêu {v}', { v: target.text })}` : ''}
+                </p>
                 {last ? (
                   <>
                     <p className="mt-2 text-[56px] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{scoreText(last)}</p>
                     <p className="mt-2 text-[13px] font-semibold opacity-75">
                       {last.estimate ? t('Điểm ước lượng') : t('Số câu đúng')} · {last.paperTitle} · {dateFmt(last.finishedAt)}
                     </p>
-                    <Bar pct={(last.correct / Math.max(1, last.total)) * 100} color="#1C1400" track="rgb(28 20 0 / 0.15)" className="mt-auto" label={t('Tỉ lệ đúng')} />
+                    {last.interrupted && last.mode === 'exam' && <p className="mt-1 text-[12px] font-bold opacity-70">{t('Bị gián đoạn')}</p>}
+                    {weak && weakInfo && (
+                      <button type="button" data-testid="examroom-weak" disabled={!weakStock?.pick} onClick={() => weakStock?.pick && start(weakStock.pick.entry, weakStock.pick.paper, 'practice', weak.partId)} className={`${btn} mt-3 h-10 self-start bg-[#1C1400] text-[#FFD60A]`}>
+                        {t('Luyện phần yếu: {p} ({n}% đúng)', { p: t(weakInfo.title), n: weak.pct })}
+                      </button>
+                    )}
+                    <div className="mt-auto pt-3">
+                      <Bar pct={(last.correct / Math.max(1, last.total)) * 100} color="#1C1400" track="rgb(28 20 0 / 0.15)" label={t('Tỉ lệ đúng')} />
+                    </div>
                   </>
                 ) : (
                   <>
@@ -212,7 +267,7 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
                 {entries.length === 0 && <li className="rounded-[22px] bg-surface p-5 text-[14px] font-medium text-muted">{t('Chưa có đề nào cho kỳ thi này.')}</li>}
                 {entries.map((entry) => {
                   const paper = papers[entry.path];
-                  const locked = entry.access === 'pro' && !isPro;
+                  const locked = (entry.access === 'pro' || entry.kind === 'full') && !isPro;
                   return (
                     <li key={entry.path} className="flex flex-wrap items-center gap-3 rounded-[22px] bg-surface p-4">
                       <div className="min-w-0 flex-1">

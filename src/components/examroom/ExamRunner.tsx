@@ -10,6 +10,7 @@ import { Waveform } from '@/components/island/Waveform';
 import { EXAM_INFO, EXAM_PARTS, paperUrl } from '@/lib/exam/catalog';
 import { grade, pct, rowsOf, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
 import { saveAttempt } from '@/lib/exam/attempts';
+import { clearDraft, saveDraft } from '@/lib/exam/draft';
 import { formatClock } from '@/lib/pomodoro';
 import type { ExamPart, ItemGroup } from '@/lib/exam/types';
 import type { ExamStart } from '@/components/examroom/ExamRoom';
@@ -17,6 +18,8 @@ import { ArrowLeft, ArrowRight, BookMarked, Check, ChevronDown, Flag, Gauge, Hea
 
 interface ExamRunnerProps extends ExamStart {
   onExit: () => void;
+  /** Bấm Bắt đầu một lượt mới (không gọi khi làm tiếp bài dở) */
+  onBegin?: () => void;
   /** Gọi sau khi lưu lượt làm (để trang Phòng thi đọc lại lịch sử) */
   onSaved?: () => void;
   onStatsUpdate: (stats: UserStats) => void;
@@ -75,7 +78,7 @@ const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-full px-
 const iconBtn = 'fx-icon flex h-10 w-10 items-center justify-center rounded-full';
 
 /** Màn làm đề toàn màn hình: giới thiệu, làm bài (thi thật hoặc luyện), kết quả, xem lại */
-export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, partId, onExit, onSaved, onStatsUpdate }) => {
+export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, partId, resume, onBegin, onExit, onSaved, onStatsUpdate }) => {
   const { t } = useLocale();
   const rows = useMemo(() => rowsOf(paper, partId), [paper, partId]);
   const groups = useMemo<GroupView[]>(() => {
@@ -97,9 +100,9 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
   );
 
   const [phase, setPhase] = useState<Phase>('intro');
-  const [answers, setAnswers] = useState<Answers>({});
-  const [flags, setFlags] = useState<string[]>([]);
-  const [view, setView] = useState(0);
+  const [answers, setAnswers] = useState<Answers>(resume?.answers ?? {});
+  const [flags, setFlags] = useState<string[]>(resume?.flags ?? []);
+  const [view, setView] = useState(() => Math.min(resume?.view ?? 0, Math.max(0, groups.length - 1)));
   /** Thi thật: nhóm đang phát; null khi phần nghe đã hết */
   const [playIdx, setPlayIdx] = useState<number | null>(null);
   const [audio, setAudio] = useState<{ state: 'idle' | 'playing' | 'paused' | 'error'; pos: number }>({ state: 'idle', pos: 0 });
@@ -107,6 +110,8 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
   const [transcript, setTranscript] = useState(false);
   const [confirm, setConfirm] = useState<'submit' | 'exit' | null>(null);
   const [startedAt, setStartedAt] = useState(0);
+  /** Lúc bắt đầu thật (giữ nguyên qua các lần làm tiếp) */
+  const startedIso = useRef(resume?.startedAt ?? '');
   const [now, setNow] = useState(0);
   const [result, setResult] = useState<Graded | null>(null);
   const [wordsAdded, setWordsAdded] = useState(0);
@@ -205,16 +210,28 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
   }, [phase]);
 
   const begin = () => {
+    // Làm tiếp bài dở: lùi mốc bắt đầu theo số giây đã làm (thời gian app tắt không tính)
+    const start = Date.now() - (resume?.elapsed ?? 0) * 1000;
     // Chỉ đề có phần đọc mới có giờ nộp cứng; phần nghe kết thúc theo âm thanh
-    deadline.current = exam && groups.some((g) => g.section === 'reading') && totalSeconds > 0 ? Date.now() + totalSeconds * 1000 : 0;
-    setStartedAt(Date.now());
+    deadline.current = exam && groups.some((g) => g.section === 'reading') && totalSeconds > 0 ? start + totalSeconds * 1000 : 0;
+    if (!startedIso.current) startedIso.current = new Date().toISOString();
+    setStartedAt(start);
     setNow(Date.now());
     setPhase('run');
-    if (exam && groups[0]?.section === 'listening' && groups[0].group.audio) {
-      setPlayIdx(0);
-      play(0, { from0: true });
+    if (!resume) onBegin?.();
+    // Thi thật: bài nghe bị ngắt giữa chừng thì phát lại từ đầu bài đó
+    const from = resume ? resume.playIdx : 0;
+    if (exam && from !== null && groups[from]?.section === 'listening' && groups[from].group.audio) {
+      setPlayIdx(from);
+      play(from, { from0: true });
     }
   };
+
+  // Lưu bài đang làm sau mỗi thay đổi (kể cả mỗi giây trôi qua)
+  useEffect(() => {
+    if (phase !== 'run') return;
+    saveDraft({ paperPath: entry.path, paperVersion: paper.version, paperTitle: paper.title, mode, ...(partId ? { partId } : {}), startedAt: startedIso.current, elapsed, answers, flags, view, playIdx });
+  }, [phase, entry.path, paper.version, paper.title, mode, partId, elapsed, answers, flags, view, playIdx]);
 
   const submit = useCallback(() => {
     el.current?.pause();
@@ -231,16 +248,19 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
       exam: paper.exam,
       mode,
       ...(partId ? { partId } : {}),
-      startedAt: new Date(startedAt || Date.now()).toISOString(),
+      startedAt: startedIso.current || new Date().toISOString(),
       finishedAt: new Date().toISOString(),
       seconds: elapsed,
       correct: g.correct,
       total: g.total,
       estimate: g.estimate,
       answers,
+      byPart: g.byPart,
+      ...(resume ? { interrupted: true } : {}),
     });
+    clearDraft();
     onSaved?.();
-  }, [paper, answers, rows, entry, mode, partId, startedAt, elapsed, onSaved]);
+  }, [paper, answers, rows, entry, mode, partId, elapsed, resume, onSaved]);
 
   const hasReading = groups.some((g) => g.section === 'reading');
   useEffect(() => {
@@ -357,10 +377,16 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
               </p>
             </div>
           </div>
+          {resume && (
+            <p data-testid="exam-resume-note" className="mt-4 rounded-[18px] bg-[#2B5CFF]/15 px-4 py-3 text-[13px] font-semibold">
+              {t('Đang làm dở: {a} câu đã trả lời, đã làm {t}.', { a: Object.keys(resume.answers).length, t: formatClock(resume.elapsed * 1000) })}
+              {exam ? ` ${t('Bài nghe đang dở sẽ phát lại từ đầu, và lượt này được ghi là bị gián đoạn.')}` : ''}
+            </p>
+          )}
           {paper.status === 'draft' && <p className="mt-4 rounded-[18px] bg-[#FF9F0A]/15 px-4 py-3 text-[13px] font-semibold">{t('Đây là đề thử nghiệm để xem trước giao diện; nội dung còn đang được duyệt.')}</p>}
           <button type="button" data-testid="exam-begin" onClick={begin} className={`${btn} fx-lift fx-glow mt-6 h-12 self-start bg-[#2B5CFF] px-7 text-[15px] text-white`}>
             <Play aria-hidden className="h-4 w-4" />
-            {t('Bắt đầu')}
+            {resume ? t('Làm tiếp') : t('Bắt đầu')}
           </button>
         </main>
       </div>
@@ -384,7 +410,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
         <main className="mx-auto w-full max-w-[1100px] px-5 pb-12 pt-20">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="widget-label">{t('Kết quả')} · {exam ? t('Thi thật') : t('Luyện')}</p>
+              <p className="widget-label">{t('Kết quả')} · {exam ? t('Thi thật') : t('Luyện')}{resume && exam ? ` · ${t('Bị gián đoạn')}` : ''}</p>
               <h1 className="mt-1 text-[32px] font-extrabold leading-tight tracking-[-0.03em]">{title}</h1>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -817,6 +843,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                   if (confirm === 'submit') submit();
                   else {
                     el.current?.pause();
+                    clearDraft();
                     onExit();
                   }
                 }}

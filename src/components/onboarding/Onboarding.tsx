@@ -10,6 +10,7 @@ import { Mascot } from '@/components/Mascot';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { PACK_TITLE } from '@/components/roadmap/GoalSetupModal';
 import { localDateString } from '@/lib/dates';
+import { targetText } from '@/lib/exam/target';
 import { readJson, writeJson } from '@/lib/store';
 import { BAND_ORDER, buildRoadmap, GOAL_MINUTES, placementQuiz, WORDS_PER_DAY, type GoalMinutes, type GoalPack, type LearningGoal } from '@/lib/roadmap';
 import {
@@ -26,6 +27,7 @@ import {
   packsFor,
   placementStop,
   sanitizeDraft,
+  TARGETS,
   type AgeId,
   type GoalId,
   type OnboardingAnswers,
@@ -200,7 +202,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
         : step === 'goal'
           ? goalsFor(a.age).map((g) => ({ id: g, title: t(GOAL_VIEW[g].title), desc: t(GOAL_VIEW[g].desc), Icon: GOAL_VIEW[g].Icon, tint: GOAL_VIEW[g].tint, selected: a.goal === g, pick: () => set('goal', g) }))
           : step === 'detail'
-            ? packsFor(a.goal).map((p) => ({ id: p, title: t(PACK_VIEW[p].title), desc: t('{n} mục từ', { n: packWords[p] ?? 0 }), Icon: PACK_VIEW[p].Icon, selected: a.pack === p, pick: () => set('pack', p) }))
+            ? packsFor(a.goal).map((p) => ({ id: p, title: t(PACK_VIEW[p].title), desc: p === 'ielts' ? t('{n} mục từ · phòng thi sắp có', { n: packWords[p] ?? 0 }) : t('{n} mục từ', { n: packWords[p] ?? 0 }), Icon: PACK_VIEW[p].Icon, selected: a.pack === p, pick: () => set('pack', p) }))
             : step === 'level' && phase !== 'quiz'
               ? BAND_ORDER.map((b) => ({ id: b, title: CEFR_LABEL[b], desc: t(LEVEL_DESC[b]), tint: BAND_COLOR[b], selected: a.level === b, pick: () => set('level', b) }))
               : step === 'time'
@@ -313,6 +315,18 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
                 {EXAM_WITHIN.map((w) => (
                   <button key={w} type="button" role="radio" aria-checked={a.within === w} onClick={() => set('within', w)} className={chip(a.within === w)}>
                     {t(WITHIN_TEXT[w])}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {a.pack && TARGETS[a.pack] && (
+            <div className="mt-5">
+              <p className="mb-2 text-[13px] font-semibold text-muted">{t('Mục tiêu của bạn (không bắt buộc)')}</p>
+              <div role="radiogroup" aria-label={t('Mục tiêu của bạn (không bắt buộc)')} className="flex flex-wrap gap-2">
+                {TARGETS[a.pack]!.map((v) => (
+                  <button key={v} type="button" role="radio" aria-checked={a.target === v} data-testid={`onb-target-${v}`} onClick={() => set('target', v)} className={chip(a.target === v)}>
+                    {a.pack === 'vstep' ? t('Bậc {n}', { n: v }) : v === 900 ? '900+' : v}
                   </button>
                 ))}
               </div>
@@ -433,6 +447,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
               <p className="mt-1 text-[22px] font-extrabold leading-tight">{goal.pack ? t(PACK_TITLE[goal.pack]) : t(GOAL_VIEW[a.goal ?? 'talk'].title)}</p>
               <p className="mt-1 text-[13px] font-semibold opacity-70">
                 {goal.pack ? t('{n} mục từ', { n: packWords[goal.pack] ?? 0 }) : t('Bắt đầu từ {level}', { level: CEFR_LABEL[goal.start] })}
+                {targetText(goal, t) ? ` · ${t('Mục tiêu {v}', { v: targetText(goal, t)! })}` : ''}
               </p>
             </div>
             <div className="rounded-[28px] bg-surface p-6">

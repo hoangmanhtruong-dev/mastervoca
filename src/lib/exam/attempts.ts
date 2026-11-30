@@ -1,7 +1,7 @@
 /** Lịch sử làm đề, lưu trên máy theo từng hồ sơ */
 import { getActiveProfileId, OWNER_ID } from '@/lib/profiles';
 import type { ExamId } from '@/lib/exam/types';
-import type { Answers, Estimate } from '@/lib/exam/scoring';
+import type { Answers, Estimate, Tally } from '@/lib/exam/scoring';
 
 export interface Attempt {
   id: string;
@@ -20,6 +20,10 @@ export interface Attempt {
   total: number;
   estimate: Estimate | null;
   answers: Answers;
+  /** Số câu đúng theo từng phần (để tìm phần yếu) */
+  byPart?: Record<string, Tally>;
+  /** Bài bị đóng giữa chừng rồi làm tiếp: điểm không phản ánh đúng điều kiện thi */
+  interrupted?: boolean;
 }
 
 const MAX = 50;

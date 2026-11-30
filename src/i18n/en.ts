@@ -1957,4 +1957,29 @@ export const EN: Record<string, string> = {
   // Âm thanh Kỹ năng
   'Âm thanh trong trang này là giọng đọc tạo sẵn (Kokoro), nghe được cả khi không có mạng.': 'Audio on this page uses pre-recorded (Kokoro) voices and works offline.',
 
+  // Phòng thi: làm tiếp, mục tiêu
+  'Đang làm dở: {a} câu đã trả lời, đã làm {t}.': 'In progress: {a} answered, {t} spent.',
+  'Bài nghe đang dở sẽ phát lại từ đầu, và lượt này được ghi là bị gián đoạn.': 'The interrupted audio replays from the start, and this attempt is marked as interrupted.',
+  'Bị gián đoạn': 'Interrupted',
+  'Bạn có một bài đang làm dở': 'You have an unfinished test',
+  'Bỏ bài này': 'Discard',
+  'Hôm nay bạn đã dùng hết {n} lượt luyện từng phần của gói miễn phí.': 'You have used all {n} free part-practice rounds for today.',
+  'Mục tiêu {v}': 'Target {v}',
+  'Luyện phần yếu: {p} ({n}% đúng)': 'Practice weak part: {p} ({n}% correct)',
+  'Bậc {n}': 'Level {n}',
+  'Mục tiêu của bạn (không bắt buộc)': 'Your target (optional)',
+  '{n} mục từ · phòng thi sắp có': '{n} entries · exam room coming soon',
+  'Ngày thi': 'Exam date',
+  'Còn {n} ngày': '{n} days left',
+  'Đã qua': 'Passed',
+  'Chưa đặt ngày thi': 'No exam date set',
+  'Chưa đặt điểm mục tiêu': 'No target set',
+  'Gần nhất': 'Latest',
+  'Chưa làm đề nào': 'No tests yet',
+  'Luyện thi {exam}': '{exam} prep',
+  'Vào phòng thi': 'Open exam room',
+  'Phần cần luyện thêm: {p} ({n}% đúng).': 'Needs more practice: {p} ({n}% correct).',
+  'Kiểm tra từ vựng {exam}': '{exam} vocabulary quiz',
+  'Kiểm tra từ vựng': 'Take vocabulary quiz',
+
 };

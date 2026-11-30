@@ -12,6 +12,8 @@ export const FREE_DAILY_WORDS = 50;
 export const FREE_RESCUE_PER_DAY = 1;
 /** Số chủ đề miễn phí đầu tiên của mỗi bộ luyện thi (TOEIC / IELTS / VSTEP); còn lại thuộc gói Pro */
 export const FREE_EXAM_TOPICS_PER_EXAM = 2;
+/** Phòng thi: số lượt luyện từng phần mỗi ngày của gói Free (đề đầy đủ là Pro) */
+export const FREE_EXAM_PART_ROUNDS_PER_DAY = 2;
 /** Khiên giữ chuỗi: giá bằng XP, số khiên tối đa được giữ, và khiên tặng mỗi tháng cho Pro */
 export const SHIELD_COST_XP = 300;
 export const FREE_MAX_SHIELDS = 1;

@@ -130,7 +130,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({ topics, completedW
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-[16px] font-extrabold tracking-[-0.01em]">
             <ClipboardCheck aria-hidden className="h-5 w-5 text-accent" />
-            {t('Luyện đề từ vựng {exam}', { exam: info.title })}
+            {t('Kiểm tra từ vựng {exam}', { exam: info.title })}
           </p>
           <p className="mt-1 text-[13px] font-medium text-muted">
             {t('{n} câu trắc nghiệm có giờ ({m} phút): điền từ, chọn từ theo nghĩa. Có báo cáo điểm theo chủ đề.', { n: Math.min(testSize, testTopics.reduce((a, tp) => a + tp.words.length, 0)), m: testMinutes })}
@@ -138,7 +138,7 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({ topics, completedW
           </p>
         </div>
         <button type="button" data-testid="start-test" onClick={() => setTesting(true)} className="inline-flex h-12 items-center gap-2 rounded-full bg-[#2B5CFF] px-6 text-[15px] font-bold text-white shadow-[0_8px_22px_-8px_rgba(43,92,255,0.8)] transition hover:brightness-110 active:scale-95">
-          {t('Làm đề thử')}
+          {t('Kiểm tra từ vựng')}
         </button>
       </div>
 

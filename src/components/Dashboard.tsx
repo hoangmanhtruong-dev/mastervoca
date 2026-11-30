@@ -21,6 +21,7 @@ import { buildRoadmap, todayPlan } from '@/lib/roadmap';
 import { EntitlementService } from '@/services/entitlementService';
 import { shopItem } from '@/config/shop';
 import { TodayPlanCard } from '@/components/roadmap/TodayPlanCard';
+import { ExamGoalCard } from '@/components/examroom/ExamGoalCard';
 import { Bar, CountUp, Ring, Widget, WidgetLabel } from '@/components/widgets/primitives';
 import { ArrowRight, Brain, Check, Flame, Lock, Play, Plus, Share2, Shield, Trophy, Volume2 } from 'lucide-react';
 
@@ -73,6 +74,8 @@ export interface DashboardProps {
   /** Chưa có hồ sơ nào: mời tạo hồ sơ (chọn tên, độ tuổi) */
   showWelcome?: boolean;
   onOpenProfiles?: () => void;
+  /** Mở Phòng thi (thẻ luyện thi cho người ôn TOEIC, VSTEP) */
+  onOpenExamRoom?: () => void;
 }
 
 /** Game không gắn với chủ đề: bấm là chơi ngay. Màu đặc, icon trắng (trừ vàng dùng icon tối) */
@@ -92,7 +95,7 @@ const ghostPill = 'inline-flex h-11 items-center justify-center gap-1.5 rounded-
 
 /** Tổng quan: lưới widget bento 4 cột, mỗi widget một con số hoặc một tiêu đề lớn */
 export const Dashboard: React.FC<DashboardProps> = (props) => {
-  const { stats, topics, isPro, remaining, dueCount, suggestion, gameOfDay, onStatsUpdate, onStudySuggestion, onReview, onRescue, onOpenReport, onSetGoal, onOpenRoadmap, onStudyTopic, onPlayGameOfDay, onOpenNotebook, onOpenCustomVocab, onOpenGame, onOpenBand, onBrowseLevels, onOpenGames, onUpgrade, onOpenLeaderboard, profileName, showWelcome, onOpenProfiles, leagueMode = 'off', league, onOpenLeague, onSignIn, onBuyShield, onShare, onOpenShop } = props;
+  const { stats, topics, isPro, remaining, dueCount, suggestion, gameOfDay, onStatsUpdate, onStudySuggestion, onReview, onRescue, onOpenReport, onSetGoal, onOpenRoadmap, onStudyTopic, onPlayGameOfDay, onOpenNotebook, onOpenCustomVocab, onOpenGame, onOpenBand, onBrowseLevels, onOpenGames, onUpgrade, onOpenLeaderboard, profileName, showWelcome, onOpenProfiles, leagueMode = 'off', league, onOpenLeague, onSignIn, onBuyShield, onShare, onOpenShop, onOpenExamRoom } = props;
   const { t, locale, meaning } = useLocale();
   const m = buildDashboardModel(stats, topics, dueCount);
   const [hardIdx, setHardIdx] = useState(0);
@@ -175,6 +178,8 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
           </button>
         </div>
       )}
+
+      {stats.goal && onOpenExamRoom && <ExamGoalCard goal={stats.goal} onOpen={onOpenExamRoom} />}
 
       <div className="bento">
         {/* Tiếp tục học (2×2, xanh chủ đạo) */}

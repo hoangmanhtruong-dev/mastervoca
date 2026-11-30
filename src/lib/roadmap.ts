@@ -29,6 +29,10 @@ export interface LearningGoal {
    * vẫn đọc được mục tiêu (bản cũ bỏ qua trường này và học theo cấp độ)
    */
   pack?: GoalPack;
+  /** Điểm TOEIC mục tiêu (10–990) */
+  targetScore?: number;
+  /** Bậc VSTEP mục tiêu */
+  targetLevel?: 3 | 4 | 5;
 }
 
 /** Các mục tiêu chọn được và cấp độ đích tương ứng */
@@ -64,6 +68,8 @@ export function sanitizeGoal(v: unknown): LearningGoal | undefined {
     ...(isYmd(g.examDate) ? { examDate: g.examDate } : {}),
     setAt: g.setAt,
     ...(GOAL_PACKS.includes(g.pack as GoalPack) ? { pack: g.pack } : {}),
+    ...(Number.isInteger(g.targetScore) && g.targetScore! >= 10 && g.targetScore! <= 990 ? { targetScore: g.targetScore } : {}),
+    ...(g.targetLevel === 3 || g.targetLevel === 4 || g.targetLevel === 5 ? { targetLevel: g.targetLevel } : {}),
   };
 }
 

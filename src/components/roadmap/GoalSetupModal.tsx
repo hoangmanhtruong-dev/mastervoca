@@ -84,7 +84,9 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
       ...(examDate > today ? { examDate } : {}),
       setAt,
       // Giữ bộ thi đã chọn ở onboarding khi chỉ đổi trình độ hoặc thời gian
-      ...(existing?.pack && existing.kind === kind ? { pack: existing.pack } : {}),
+      ...(existing?.pack && existing.kind === kind
+        ? { pack: existing.pack, ...(existing.targetScore ? { targetScore: existing.targetScore } : {}), ...(existing.targetLevel ? { targetLevel: existing.targetLevel } : {}) }
+        : {}),
     }),
     [kind, start, target, minutes, examDate, today, setAt, existing]
   );

@@ -18,6 +18,8 @@ export interface OnboardingAnswers {
   age?: AgeId;
   goal?: GoalId;
   pack?: GoalPack;
+  /** Điểm TOEIC hoặc bậc VSTEP mục tiêu (tuỳ chọn) */
+  target?: number;
   /** Thi trong khoảng bao nhiêu tháng nữa; 0 = chưa biết */
   within?: ExamWithin;
   level?: LevelBand;
@@ -32,10 +34,12 @@ export const EXAM_PACKS: readonly GoalPack[] = ['toeic', 'ielts', 'vstep'];
 export const WORK_PACKS: readonly GoalPack[] = ['it', 'email', 'finance'];
 export const EXAM_WITHIN: readonly ExamWithin[] = [1, 3, 6, 0];
 export const KIDS_LIMITS = [10, 20, 0] as const;
+/** Các mức mục tiêu chọn được theo kỳ thi */
+export const TARGETS: Partial<Record<GoalPack, readonly number[]>> = { toeic: [450, 600, 750, 900], vstep: [3, 4, 5] };
 
 export const agesFor = (who: Who | undefined): AgeId[] => (who === 'child' ? ['kid', 'arena'] : ['arena', 'teen', 'adult']);
 /** Trẻ 7–14 chỉ chọn nền tảng và giao tiếp */
-export const goalsFor = (age: AgeId | undefined): GoalId[] => (age === 'arena' ? ['basic', 'talk'] : ['basic', 'talk', 'exam', 'work']);
+export const goalsFor = (age: AgeId | undefined): GoalId[] => (age === 'arena' ? ['basic', 'talk'] : ['exam', 'basic', 'talk', 'work']);
 export const packsFor = (goal: GoalId | undefined): readonly GoalPack[] => (goal === 'exam' ? EXAM_PACKS : goal === 'work' ? WORK_PACKS : []);
 
 /** Các bước theo câu trả lời hiện tại (đổi câu trả lời trước thì các bước sau đổi theo) */
@@ -75,17 +79,21 @@ export function answer<K extends keyof OnboardingAnswers>(a: OnboardingAnswers, 
     delete next.goal;
     delete next.pack;
     delete next.within;
+    delete next.target;
   }
+  if (key === 'pack') delete next.target;
   if (key === 'age') {
     if (next.goal && !goalsFor(next.age).includes(next.goal)) delete next.goal;
     if (!next.goal) {
       delete next.pack;
       delete next.within;
+      delete next.target;
     }
   }
   if (key === 'goal') {
     delete next.pack;
     delete next.within;
+    delete next.target;
   }
   return next;
 }
@@ -107,6 +115,8 @@ export function buildGoal(a: OnboardingAnswers, today: string): LearningGoal | n
     ...(months ? { examDate: addDays(today, months * 30) } : {}),
     setAt: today,
     ...(pack ? { pack } : {}),
+    ...(pack === 'toeic' && a.target && TARGETS.toeic!.includes(a.target) ? { targetScore: a.target } : {}),
+    ...(pack === 'vstep' && a.target && TARGETS.vstep!.includes(a.target) ? { targetLevel: a.target as 3 | 4 | 5 } : {}),
   };
 }
 
@@ -144,6 +154,7 @@ export function sanitizeDraft(v: unknown): { step: StepId; answers: OnboardingAn
     goal: pick(r.goal, ['basic', 'talk', 'exam', 'work'] as const),
     pack: pick(r.pack, GOAL_PACKS),
     within: pick(r.within, EXAM_WITHIN),
+    target: pick(r.target, TARGETS[pick(r.pack, GOAL_PACKS) ?? 'it'] ?? []),
     level: pick(r.level, BAND_ORDER),
     minutes: pick(r.minutes, GOAL_MINUTES),
     name: typeof r.name === 'string' ? r.name.slice(0, 20) : undefined,

@@ -10,6 +10,8 @@ import { ExamWorkspace } from '@/components/ExamWorkspace';
 import { ExamRoom, type ExamStart } from '@/components/examroom/ExamRoom';
 import { ExamRunner } from '@/components/examroom/ExamRunner';
 import { SkillsHub } from '@/components/skills/SkillsHub';
+import { addRound, countsTowardLimit } from '@/lib/exam/access';
+import { examOfGoal, targetText } from '@/lib/exam/target';
 import { MemoryReportModal } from '@/components/MemoryReportModal';
 import { DictionaryPalette } from '@/components/DictionaryPalette';
 import { LeagueModal } from '@/components/LeagueModal';
@@ -633,6 +635,7 @@ export default function Home() {
     onOpenReport: () => (isPro ? setShowReport(true) : setPaywall('report')),
     onSetGoal: () => setShowGoalSetup(true),
     onOpenRoadmap: () => setShowRoadmap(true),
+    onOpenExamRoom: activeProfile?.world === 'kid' ? undefined : () => handleChangeView('exam'),
     onStudyTopic: (topic) => handleStartStudy(topic),
     onPlayGameOfDay: () => {
       if (!gameOfDay) return;
@@ -665,8 +668,11 @@ export default function Home() {
         <KidsMode stats={stats} onStatsUpdate={setStats} onExit={() => setShowKids(false)} />
       ) : examRun ? (
         <ExamRunner
-          key={`${examRun.entry.path}-${examRun.mode}-${examRun.partId ?? ''}`}
+          key={`${examRun.entry.path}-${examRun.mode}-${examRun.partId ?? ''}-${examRun.resume ? 'resume' : 'new'}`}
           {...examRun}
+          onBegin={() => {
+            if (countsTowardLimit(examRun.paper, examRun.partId, isPro)) addRound();
+          }}
           onExit={() => setExamRun(null)}
           onSaved={() => setExamHistory((n) => n + 1)}
           onStatsUpdate={setStats}
@@ -749,6 +755,12 @@ export default function Home() {
               onStart={setExamRun}
               onUpgrade={() => setPaywall('manual')}
               refreshKey={examHistory}
+              initialExam={examOfGoal(stats.goal) ?? 'toeic'}
+              target={(() => {
+                const exam = examOfGoal(stats.goal);
+                const text = stats.goal ? targetText(stats.goal, t) : null;
+                return exam && text ? { exam, text } : undefined;
+              })()}
               vocab={
                 <ExamWorkspace
                   topics={EXAM_TOPICS}
