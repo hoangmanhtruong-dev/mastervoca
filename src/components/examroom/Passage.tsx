@@ -20,9 +20,47 @@ export function passageBlocks(passage: string): PassageBlock[] {
   return out;
 }
 
+/**
+ * Bài đọc có tiêu đề và các đoạn đánh số (câu hỏi VSTEP nhắc "paragraph 3").
+ * Dòng đầu ngắn, đứng riêng, không kết thúc bằng dấu chấm là tiêu đề; nó không tính là một đoạn.
+ */
+export function numberedParagraphs(passage: string): { title: string | null; paragraphs: string[] } {
+  const blocks = passage.split(/\n[ \t]*\n/).map((b) => b.trim()).filter(Boolean);
+  const first = blocks[0] ?? '';
+  const titled = blocks.length > 1 && !first.includes('\n') && first.length <= 90 && !/[.:,;]$/.test(first);
+  return { title: titled ? first : null, paragraphs: titled ? blocks.slice(1) : blocks };
+}
+
+interface PassageProps {
+  text: string;
+  className?: string;
+  testId?: string;
+  /** Hiện tiêu đề đậm và đánh số từng đoạn */
+  numbered?: boolean;
+  /** Cỡ chữ (px) */
+  size?: number;
+}
+
 /** Bài đọc hoặc bảng đi kèm câu hỏi */
-export const Passage: React.FC<{ text: string; className?: string; testId?: string }> = ({ text, className = '', testId }) => (
-  <div data-testid={testId} className={`space-y-4 text-[15px] leading-relaxed ${className}`}>
+export const Passage: React.FC<PassageProps> = ({ text, className = '', testId, numbered, size = 15 }) => {
+  if (numbered) {
+    const { title, paragraphs } = numberedParagraphs(text);
+    return (
+      <div data-testid={testId} className={`space-y-4 leading-relaxed ${className}`} style={{ fontSize: size }}>
+        {title && <h3 className="text-[1.15em] font-extrabold leading-snug">{title}</h3>}
+        <ol className="space-y-4">
+          {paragraphs.map((p, i) => (
+            <li key={i} className="flex gap-2.5">
+              <span aria-hidden className="w-5 shrink-0 select-none pt-[0.15em] text-right text-[0.75em] font-extrabold tabular-nums opacity-55">{i + 1}</span>
+              <p className="min-w-0 flex-1 whitespace-pre-line">{p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+  return (
+  <div data-testid={testId} className={`space-y-4 leading-relaxed ${className}`} style={{ fontSize: size }}>
     {passageBlocks(text).map((b, i) => {
       if (b.type === 'text')
         return (
@@ -62,4 +100,5 @@ export const Passage: React.FC<{ text: string; className?: string; testId?: stri
       );
     })}
   </div>
-);
+  );
+};

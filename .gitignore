@@ -57,3 +57,8 @@ tools/license-private.jwk
 # Môi trường Python và mô hình giọng đọc Kokoro (tải lại được, không commit)
 /tools/tts/.venv/
 /tools/tts/.cache/
+
+# Bộ lọc tự động trước khi duyệt đề
+/tools/exam-check/.venv/
+/tools/exam-check/.cache/
+/tools/exam-check/__pycache__/

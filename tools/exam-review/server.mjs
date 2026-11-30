@@ -5,6 +5,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { flagsFor } from '../exam-check/flags.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../public/exams');
@@ -44,6 +45,12 @@ const server = http.createServer((req, res) => {
       const p = inside(path.join(url.searchParams.get('p') ?? '', 'paper.json'));
       if (!p || !fs.existsSync(p)) return send(res, 404, { error: 'không có đề' });
       return send(res, 200, fs.readFileSync(p, 'utf8'));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/flags') {
+      const rel = url.searchParams.get('p') ?? '';
+      const p = inside(path.join(rel, 'paper.json'));
+      if (!p || !fs.existsSync(p)) return send(res, 404, { error: 'không có đề' });
+      return send(res, 200, flagsFor(rel, JSON.parse(fs.readFileSync(p, 'utf8'))));
     }
     if (req.method === 'GET' && url.pathname.startsWith('/content/')) {
       const p = inside(decodeURIComponent(url.pathname.slice('/content/'.length)));

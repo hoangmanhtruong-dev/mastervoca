@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Thư viện Python của công cụ TTS và thư mục build, không phải mã của app
     "tools/tts/**",
+    "tools/exam-check/.venv/**",
+    "tools/exam-check/.cache/**",
     "src-tauri/target/**",
     "dist-msix/**",
     ".agy-runs/**",

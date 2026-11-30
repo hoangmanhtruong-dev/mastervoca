@@ -39,6 +39,11 @@
   .muted { color:var(--muted); }
   kbd { font-size:11px; color:var(--muted); }
   .hidden { display:none; }
+  .pill.flag-high { background:var(--bad); color:#fff; }
+  .pill.flag-audio { background:var(--warn); color:#2a1700; }
+  .pill.flag-low { background:#ffd60a33; color:#ffd60a; }
+  .reasons { margin:10px 0; padding:10px 14px; border-radius:14px; border:2px solid var(--warn); }
+  .reasons ul { margin:6px 0 0; padding-left:18px; }
 </style>
 </head>
 <body>
@@ -47,6 +52,7 @@
   <select id="paper"></select>
   <label class="muted"><input type="checkbox" id="blind" checked> Làm thử trước khi xem đáp án</label>
   <label class="muted"><input type="checkbox" id="pending" checked> Chỉ câu chưa duyệt</label>
+  <label class="muted"><input type="checkbox" id="flagfirst" checked> Câu máy nghi ngờ lên đầu</label>
   <span class="pill" id="progress"></span>
   <span class="pill" id="avg"></span>
 </header>
@@ -54,7 +60,10 @@
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let paperPath = '', paper = null, queue = [], at = 0;
+let paperPath = '', paper = null, queue = [], at = 0, flags = { items: {} };
+const RANK = { high: 0, audio: 1, low: 2 };
+// Cùng mức thì câu được nhiều nguồn cùng nhắc đứng trước
+const rank = (id) => (RANK[flags.items[id]?.level] ?? 3) * 10 - (flags.items[id]?.flaggedBy ?? 0);
 // Cùng quy tắc với src/components/examroom/Passage.tsx: khối mà mọi dòng có cột cách nhau từ 2 khoảng trắng là bảng
 const passageHtml = (text) => text.split(/\n[ \t]*\n/).map((block) => {
   const rows = block.split('\n').map((l) => l.trim().split(/ {2,}/));
@@ -77,6 +86,7 @@ async function loadList() {
 async function loadPaper(p) {
   paperPath = p;
   paper = await fetch('/api/paper?p=' + encodeURIComponent(p)).then((r) => r.json());
+  flags = await fetch('/api/flags?p=' + encodeURIComponent(p)).then((r) => (r.ok ? r.json() : { items: {} }));
   buildQueue();
 }
 function rows() {
@@ -84,6 +94,8 @@ function rows() {
 }
 function buildQueue() {
   queue = rows().filter((r) => !$('#pending').checked || !r.item.review);
+  // Sắp xếp ổn định: cùng mức thì giữ thứ tự trong đề
+  if ($('#flagfirst').checked) queue.sort((a, b) => rank(a.item.id) - rank(b.item.id));
   at = 0;
   render();
 }
@@ -103,11 +115,16 @@ function render() {
   }
   const { part, group, item } = r;
   const blind = $('#blind').checked;
+  const flag = flags.items[item.id];
+  const FLAG_NAME = { high: 'Máy nghi ngờ: nặng', audio: 'Máy nghi ngờ: âm thanh', low: 'Máy nhắc: nhẹ' };
+  // Tên mức hiện ngay; lý do chỉ hiện sau khi tự chọn đáp án để không bị dẫn dắt
+  const flagPill = !flags.checked ? '' : flag?.level ? `<span class="pill flag-${flag.level}">${FLAG_NAME[flag.level]}${flag.sources > 1 ? ` (${flag.flaggedBy}/${flag.sources} nguồn nhắc)` : ''}</span>` : flag?.stale ? '<span class="pill">Câu đã đổi sau khi máy kiểm</span>' : flag ? '<span class="pill">Máy không thấy vấn đề</span>' : '';
+  const flagBox = flag && flag.reasons?.length ? `<div class="reasons"><span class="label">Máy ghi nhận (có thể sai, mày quyết định)</span><ul>${flag.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
   const src = (ref) => ref ? `/content/${encodeURI(paperPath)}/${encodeURI(ref.file)}` : '';
   const script = (group.script || []).map((l) => `<p class="${l.item ? 'q' : ''}"><span class="who">${esc(l.voice)}</span>${esc(l.text)}</p>`).join('');
   $('#main').innerHTML = `
     <div class="card">
-      <div class="row"><span class="label">${esc(part.title)}</span><span class="pill">Câu ${rows().findIndex((x) => x.item.id === item.id) + 1}</span><span class="pill">${esc(item.id)}</span><span class="pill">${esc(item.level)}</span><span class="pill">${esc(item.skill)}</span><span class="muted">câu ${at + 1}/${queue.length} trong lượt này</span></div>
+      <div class="row"><span class="label">${esc(part.title)}</span><span class="pill">Câu ${rows().findIndex((x) => x.item.id === item.id) + 1}</span><span class="pill">${esc(item.id)}</span><span class="pill">${esc(item.level)}</span><span class="pill">${esc(item.skill)}</span>${flagPill}<span class="muted">câu ${at + 1}/${queue.length} trong lượt này</span></div>
       ${group.image ? `<img src="${src(group.image)}" alt="" style="display:block;max-width:100%;max-height:420px;margin-top:10px;border-radius:14px"><div class="muted" style="font-size:12px;word-break:break-all">${esc(group.image.credit)}</div>` : ''}
       ${group.audio ? `<audio id="audio" controls preload="auto" src="${src(group.audio)}"></audio>
         <div class="row"><span class="muted">Tốc độ</span>${[0.75, 1, 1.25].map((s) => `<button class="btn" data-speed="${s}">${s}×</button>`).join('')}</div>` : group.script ? '<p class="muted">Chưa có âm thanh: chạy tools/tts/exam_tts.py</p>' : ''}
@@ -117,6 +134,7 @@ function render() {
       ${item.prompt ? `<p><b>${esc(item.prompt)}</b></p>` : item.spokenOptions ? '<p class="muted">Câu hỏi và lựa chọn chỉ được đọc, không in ra.</p>' : '<p class="muted">Chọn đáp án cho chỗ trống mang số của câu này trong bài đọc.</p>'}
       <div id="opts">${item.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span class="${item.spokenOptions && blind ? 'hidden' : ''}">${esc(o)}</span></button>`).join('')}</div>
       <div id="reveal" class="${blind ? 'hidden' : ''}">
+        ${flagBox}
         <p><span class="label">Giải thích</span><br>${esc(item.explanationVi)}</p>
         <p><span class="label">Từ vựng</span><br>${item.wordIds.map(esc).join(', ')}</p>
         <details ${blind ? '' : 'open'}><summary class="muted">Kịch bản</summary><div class="script">${script}</div></details>
@@ -197,6 +215,7 @@ document.addEventListener('keydown', (e) => {
 });
 $('#paper').onchange = (e) => loadPaper(e.target.value);
 $('#pending').onchange = buildQueue;
+$('#flagfirst').onchange = buildQueue;
 $('#blind').onchange = render;
 loadList();
 </script>

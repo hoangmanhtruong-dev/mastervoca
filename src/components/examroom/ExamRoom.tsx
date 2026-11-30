@@ -9,6 +9,7 @@ import { clearDraft, getDraft, type ExamDraft } from '@/lib/exam/draft';
 import { examAccess, roundsToday } from '@/lib/exam/access';
 import { weakestPart } from '@/lib/exam/insights';
 import { ProgressChart } from '@/components/examroom/ProgressChart';
+import { VstepOverview } from '@/components/examroom/VstepOverview';
 import { FREE_EXAM_PART_ROUNDS_PER_DAY } from '@/config/pricing';
 import { rowsOf, toeicText } from '@/lib/exam/scoring';
 import type { ExamId, ExamPaper } from '@/lib/exam/types';
@@ -237,6 +238,8 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({ isPro, onStart, onUpgrade, v
               </div>
             </Widget>
           </div>
+
+          {exam === 'vstep' && <VstepOverview />}
 
           <ProgressChart key={exam} attempts={attempts} exam={exam} target={target && target.exam === exam && target.value ? { value: target.value, label: t('Mục tiêu {v}', { v: target.text }) } : undefined} />
 

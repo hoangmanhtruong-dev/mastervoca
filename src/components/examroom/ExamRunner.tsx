@@ -6,10 +6,13 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
 import { Bar, Ring, Widget } from '@/components/widgets/primitives';
 import { Passage } from '@/components/examroom/Passage';
+import { PartNav, type PartTab } from '@/components/examroom/PartNav';
+import { VstepScale } from '@/components/examroom/VstepScale';
+import { readJson, writeJson } from '@/lib/store';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { Waveform } from '@/components/island/Waveform';
 import { EXAM_INFO, EXAM_PARTS, paperUrl } from '@/lib/exam/catalog';
-import { grade, pct, rowsOf, toeicText, vstepBand, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
+import { grade, pct, rowsOf, toeicText, wrongWordIds, type Answers, type Graded, type Row } from '@/lib/exam/scoring';
 import { saveAttempt } from '@/lib/exam/attempts';
 import { clearDraft, saveDraft } from '@/lib/exam/draft';
 import { formatClock } from '@/lib/pomodoro';
@@ -77,6 +80,9 @@ const LETTERS = 'ABCD';
 const SPEEDS = [0.75, 1, 1.25] as const;
 /** Thi thật: nghỉ giữa hai bài nghe (ms), được cộng vào tổng giờ để không ăn vào phần đọc */
 const LISTENING_GAP_MS = 1200;
+/** Cỡ chữ bài đọc (px), người làm bài tự chỉnh; nhớ trên máy */
+const TEXT_SIZES = [14, 15, 17, 19] as const;
+const TEXT_SIZE_KEY = 'mastervoca_exam_text';
 const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-bold transition disabled:pointer-events-none disabled:opacity-40';
 const iconBtn = 'fx-icon flex h-10 w-10 items-center justify-center rounded-full';
 
@@ -104,6 +110,21 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
     const reading = groups.some((g) => g.section === 'reading') ? paper.sections.filter((s) => s.id === 'reading').reduce((n, s) => n + s.seconds, 0) : 0;
     return Math.round(listening + reading);
   }, [groups, paper]);
+
+  const vstep = paper.exam === 'vstep';
+  const partInfo = (id: string) => EXAM_PARTS[paper.exam].find((p) => p.id === id);
+  /** VSTEP: số thứ tự bài đọc của mỗi nhóm câu đọc */
+  const passageNo = useMemo(() => new Map(vstep ? groups.filter((g) => g.section === 'reading').map((g, i) => [g.group.id, i + 1] as const) : []), [groups, vstep]);
+  const [textSize, setTextSize] = useState(() => {
+    const v = readJson(TEXT_SIZE_KEY);
+    return typeof v === 'number' && TEXT_SIZES[v] !== undefined ? v : 1;
+  });
+  const resize = (step: number) => {
+    const next = Math.min(TEXT_SIZES.length - 1, Math.max(0, textSize + step));
+    setTextSize(next);
+    writeJson(TEXT_SIZE_KEY, next);
+  };
+  const [partFilter, setPartFilter] = useState('all');
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [answers, setAnswers] = useState<Answers>(resume?.answers ?? {});
@@ -337,6 +358,19 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
   /* ----- Giới thiệu ----- */
   if (phase === 'intro') {
     const parts = [...new Map(rows.map((r) => [r.part.id, r.part])).values()];
+    const hasListening = rows.some((r) => r.section === 'listening');
+    const hasReading = rows.some((r) => r.section === 'reading');
+    const readingSeconds = hasReading ? paper.sections.filter((s) => s.id === 'reading').reduce((n, s) => n + s.seconds, 0) : 0;
+    const minutes = { listening: Math.max(1, Math.round((totalSeconds - readingSeconds) / 60)), reading: Math.round(readingSeconds / 60) };
+    const rules = exam
+      ? [
+          ...(hasListening ? ['Mỗi bài nghe chỉ phát một lần, không tạm dừng, không tua.', 'Âm thanh tự chuyển sang bài kế tiếp.'] : []),
+          ...(rows.some((r) => r.item.spokenOptions) ? ['Câu hỏi phần 1 và 2 chỉ được đọc, không in ra.'] : []),
+          ...(vstep && hasListening ? ['Câu hỏi được in sẵn: hãy tranh thủ đọc trước khi nghe.'] : []),
+          ...(hasReading ? ['Hết tổng thời gian thì bài tự nộp. Phần Đọc làm câu nào trước cũng được.'] : []),
+          'Có thể đánh dấu câu để xem lại trước khi nộp.',
+        ]
+      : ['Nghe lại bao nhiêu lần cũng được, chỉnh được tốc độ.', 'Chọn đáp án là thấy ngay đúng sai và giải thích.', 'Xem được lời thoại sau khi trả lời.'];
     return (
       <div data-testid="exam-runner" data-phase="intro" className="flex min-h-screen flex-col bg-bg text-ink">
         {notch}
@@ -355,10 +389,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
             <div className="rounded-[26px] bg-surface p-5">
               <p className="widget-label">{t('Quy tắc')}</p>
               <ul className="mt-2 space-y-1.5 text-[14px] font-medium">
-                {(exam
-                  ? ['Mỗi bài nghe chỉ phát một lần, không tạm dừng, không tua.', 'Âm thanh tự chuyển sang bài kế tiếp.', 'Câu hỏi phần 1 và 2 chỉ được đọc, không in ra.', 'Có thể đánh dấu câu để xem lại trước khi nộp.']
-                  : ['Nghe lại bao nhiêu lần cũng được, chỉnh được tốc độ.', 'Chọn đáp án là thấy ngay đúng sai và giải thích.', 'Xem được lời thoại sau khi trả lời.']
-                ).map((s) => (
+                {rules.map((s) => (
                   <li key={s} className="flex gap-2">
                     <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ok)]" />
                     {t(s)}
@@ -368,14 +399,26 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
             </div>
             <div className="rounded-[26px] bg-surface p-5">
               <p className="widget-label">{t('Nội dung')}</p>
-              <ul className="mt-2 space-y-1.5 text-[14px] font-medium">
-                {parts.map((p) => (
-                  <li key={p.id} className="flex justify-between gap-2">
-                    <span>{t(EXAM_PARTS[paper.exam].find((x) => x.id === p.id)?.title ?? p.title)}</span>
-                    <span className="tabular-nums text-muted">{t('{n} câu', { n: rows.filter((r) => r.part.id === p.id).length })}</span>
-                  </li>
-                ))}
-              </ul>
+              {(['listening', 'reading'] as const).map((section) => {
+                const inside = parts.filter((p) => partInfo(p.id)?.section === section);
+                if (inside.length === 0) return null;
+                return (
+                  <div key={section} className="mt-2">
+                    <p className="flex justify-between gap-2 text-[13px] font-extrabold">
+                      <span>{section === 'listening' ? t('Nghe') : t('Đọc')}</span>
+                      {exam && <span className="tabular-nums text-muted">{t('khoảng {m} phút', { m: minutes[section] })}</span>}
+                    </p>
+                    <ul className="mt-1 space-y-1.5 text-[14px] font-medium">
+                      {inside.map((p) => (
+                        <li key={p.id} className="flex justify-between gap-2">
+                          <span>{t(partInfo(p.id)?.title ?? p.title)}</span>
+                          <span className="tabular-nums text-muted">{t('{n} câu', { n: rows.filter((r) => r.part.id === p.id).length })}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
               <p className="mt-3 flex items-center gap-2 text-[13px] font-medium text-muted">
                 <Headphones aria-hidden className="h-4 w-4" />
                 {t('Nên đeo tai nghe và chỉnh âm lượng trước khi bắt đầu.')}
@@ -407,7 +450,8 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
       onStatsUpdate(StorageService.getStats());
       setWordsAdded(words.length);
     };
-    const shown = rows.filter((r) => (filter === 'wrong' ? answers[r.item.id] !== r.item.answer : filter === 'flag' ? flags.includes(r.item.id) : true));
+    const shown = rows.filter((r) => (partFilter === 'all' || r.part.id === partFilter) && (filter === 'wrong' ? answers[r.item.id] !== r.item.answer : filter === 'flag' ? flags.includes(r.item.id) : true));
+    const reviewParts = [...new Set(rows.map((r) => r.part.id))];
     return (
       <div data-testid="exam-runner" data-phase={phase} className="min-h-screen bg-bg text-ink">
         {notch}
@@ -449,22 +493,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                           {toeicText((est.total ?? est.listening ?? est.reading)!, est.approx, est.total !== undefined ? 'total' : 'section')}
                         </p>
                       ) : est?.exam === 'vstep' ? (
-                        <dl className="flex flex-wrap gap-x-6 gap-y-3" data-testid="exam-vstep-scores">
-                          {(
-                            [
-                              [t('Nghe'), est.listening],
-                              [t('Đọc'), est.reading],
-                            ] as const
-                          ).map(([label, score]) =>
-                            score === undefined ? null : (
-                              <div key={label}>
-                                <dt className="text-[13px] font-bold text-white/80">{label}</dt>
-                                <dd className="mt-1 text-[48px] font-extrabold leading-none tabular-nums">{score.toLocaleString('vi-VN')}</dd>
-                                <dd className="mt-1 text-[13px] font-semibold text-white/80">{vstepBand(score) ? t('Bậc {n}', { n: vstepBand(score)! }) : t('Chưa đạt bậc 3')}</dd>
-                              </div>
-                            )
-                          )}
-                        </dl>
+                        <p className="text-[18px] font-extrabold leading-snug">{t('Thang 10, chỉ tính Nghe và Đọc')}</p>
                       ) : (
                         <p className="text-[56px] font-extrabold leading-none tabular-nums">
                           {result.correct}
@@ -475,11 +504,21 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                         {est?.exam === 'toeic' && est.listening !== undefined && t('Nghe {n}', { n: toeicText(est.listening, est.approx, 'section') })}
                         {est?.exam === 'toeic' && est.listening !== undefined && est.reading !== undefined && ' · '}
                         {est?.exam === 'toeic' && est.reading !== undefined && t('Đọc {n}', { n: toeicText(est.reading, est.approx, 'section') })}
-                        {est?.exam === 'vstep' && t('Thang 10, chỉ tính Nghe và Đọc')}
                         {!est && t('{c} câu đúng trên {n} câu', { c: result.correct, n: result.total })}
                       </p>
                     </div>
                   </div>
+                  {est?.exam === 'vstep' && (
+                    <div className="mt-6">
+                      <VstepScale
+                        skills={(['listening', 'reading'] as const).flatMap((id) => {
+                          const score = est[id];
+                          const tally = result.bySection[id];
+                          return score === undefined || !tally ? [] : [{ id, score, tally }];
+                        })}
+                      />
+                    </div>
+                  )}
                   <dl className="mt-auto grid grid-cols-2 gap-2 pt-6 sm:grid-cols-4" data-testid="exam-result-stats">
                     {(
                       [
@@ -558,6 +597,16 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                   </button>
                 ))}
               </div>
+              {reviewParts.length > 1 && (
+                <div role="group" aria-label={t('Lọc theo phần')} data-testid="exam-review-parts" className="mb-4 flex flex-wrap gap-2">
+                  {['all', ...reviewParts].map((id) => (
+                    <button key={id} type="button" aria-pressed={partFilter === id} onClick={() => setPartFilter(id)} className={`h-9 rounded-full px-3.5 text-[12px] font-bold ${partFilter === id ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-surface text-muted hover:text-ink'}`}>
+                      {id === 'all' ? t('Mọi phần') : t(partInfo(id)?.title ?? id)}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {shown.length === 0 && <p data-testid="exam-review-empty" className="rounded-[26px] bg-surface p-5 text-[14px] font-medium text-muted">{t('Không có câu nào khớp bộ lọc.')}</p>}
               <ul className="space-y-3">
                 {shown.map((r) => {
                   const mine = answers[r.item.id];
@@ -593,7 +642,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                             <ChevronDown aria-hidden className="h-4 w-4" />
                             {t('Bài đọc, bảng')}
                           </summary>
-                          <Passage text={r.group.passage} className="mt-2 rounded-[16px] bg-soft p-4" />
+                          <Passage text={r.group.passage} numbered={vstep} className="mt-2 rounded-[16px] bg-soft p-4" />
                         </details>
                       )}
                       {r.item.prompt && <p className="mt-3 text-[15px] font-bold">{r.item.prompt}</p>}
@@ -639,6 +688,36 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
           : 'waiting'
       : null;
   const groupIdxFirstReading = groups.findIndex((x) => x.section === 'reading');
+  const tabs: PartTab[] = [];
+  groups.forEach((x, gi) => {
+    const no = passageNo.get(x.group.id);
+    const key = no ? x.group.id : x.part.id;
+    let tab = tabs[tabs.length - 1];
+    if (!tab || tab.key !== key) {
+      tab = { key, label: no ? t('Bài {n}', { n: no }) : t(partInfo(x.part.id)?.title ?? x.part.title).split(' · ')[0], section: x.section, first: gi, last: gi, done: 0, total: 0 };
+      tabs.push(tab);
+    }
+    tab.last = gi;
+    tab.total += x.rows.length;
+    tab.done += x.rows.filter((r) => answers[r.item.id] !== undefined).length;
+  });
+  const secondsLeft = Math.max(0, totalSeconds - elapsed);
+  const readingLength = paper.sections.filter((s) => s.id === 'reading').reduce((n, s) => n + s.seconds, 0);
+  // Chỉ cảnh báo khi có giờ nộp cứng (đề có phần đọc) và phần nghe đã xong
+  const warning = !exam || groupIdxFirstReading < 0 || listeningLeft ? null : secondsLeft <= 300 ? 5 : secondsLeft <= 600 && readingLength > 900 ? 10 : null;
+  const sheetBlocks: { key: string; title: string; rows: Row[] }[] = [];
+  for (const r of rows) {
+    const no = passageNo.get(r.group.id);
+    const key = no ? r.group.id : r.part.id;
+    let block = sheetBlocks[sheetBlocks.length - 1];
+    if (!block || block.key !== key) {
+      block = { key, title: no ? t('Đọc · Bài {n}', { n: no }) : t(partInfo(r.part.id)?.title ?? r.part.title), rows: [] };
+      sheetBlocks.push(block);
+    }
+    block.rows.push(r);
+  }
+  const unanswered = rows.filter((r) => answers[r.item.id] === undefined);
+  const firstOpen = unanswered.find((r) => canView(groupOf.get(r.item.id) ?? 0));
 
   return (
     <div data-testid="exam-runner" data-phase="run" data-mode={mode} className="flex min-h-screen flex-col bg-bg text-ink">
@@ -660,14 +739,37 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
         </button>
       </header>
 
+      {tabs.length > 1 && (
+        <div className="mx-auto w-full max-w-[1200px] px-5 pb-3">
+          <PartNav tabs={tabs} view={view} canView={canView} onGo={go} label={t('Các phần của đề')} />
+        </div>
+      )}
+      {warning && (
+        <div className="mx-auto w-full max-w-[1200px] px-5 pb-3">
+          <p role="status" data-testid="exam-time-warning" data-minutes={warning} className={`rounded-[18px] px-4 py-3 text-[14px] font-bold ${warning === 5 ? 'bg-[var(--bad)]/18' : 'bg-[#FF9F0A]/18'}`}>
+            {t('Còn dưới {m} phút. {n} câu chưa làm.', { m: warning, n: unanswered.length })}
+          </p>
+        </div>
+      )}
+
       <main className="mx-auto grid w-full max-w-[1200px] flex-1 gap-4 px-5 pb-8 lg:grid-cols-[minmax(0,1fr)_300px]">
         {g && (
           // Bài đọc: văn bản cố định bên trái, câu hỏi bên phải (màn hình rộng)
           <section key={g.group.id} data-testid="exam-group" className={`island-in ${g.group.passage ? 'grid items-start gap-4 xl:grid-cols-2' : 'flex flex-col gap-4'}`}>
             <div className={`rounded-[28px] bg-surface p-5 ${g.group.passage ? 'xl:sticky xl:top-16 xl:max-h-[calc(100vh-5.5rem)] xl:overflow-y-auto' : ''}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="widget-label">{t(EXAM_PARTS[paper.exam].find((p) => p.id === g.part.id)?.title ?? g.part.title)}</p>
-                <p className="text-[12px] font-semibold text-muted">{t('Câu {a}–{b}', { a: g.rows[0].no, b: g.rows[g.rows.length - 1].no })}</p>
+                <p className="widget-label">{passageNo.get(g.group.id) ? t('Đọc · Bài {a}/{n}', { a: passageNo.get(g.group.id)!, n: passageNo.size }) : t(partInfo(g.part.id)?.title ?? g.part.title)}</p>
+                <div className="flex items-center gap-3">
+                  <p className="text-[12px] font-semibold text-muted">
+                    {g.rows.length > 1 ? t('Câu {a}–{b}', { a: g.rows[0].no, b: g.rows[g.rows.length - 1].no }) : t('Câu {n}', { n: g.rows[0].no })}
+                  </p>
+                  {g.group.passage && (
+                    <div role="group" aria-label={t('Cỡ chữ bài đọc')} className="flex items-center gap-1 rounded-full bg-soft p-1">
+                      <button type="button" data-testid="exam-text-smaller" aria-label={t('Chữ nhỏ hơn')} title={t('Chữ nhỏ hơn')} disabled={textSize === 0} onClick={() => resize(-1)} className="h-8 w-9 rounded-full text-[12px] font-extrabold disabled:opacity-35">A−</button>
+                      <button type="button" data-testid="exam-text-larger" aria-label={t('Chữ lớn hơn')} title={t('Chữ lớn hơn')} disabled={textSize === TEXT_SIZES.length - 1} onClick={() => resize(1)} className="h-8 w-9 rounded-full text-[15px] font-extrabold disabled:opacity-35">A+</button>
+                    </div>
+                  )}
+                </div>
               </div>
               <p className="mt-1.5 text-[13px] font-medium text-muted">{g.part.directionsVi}</p>
 
@@ -736,7 +838,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                 </div>
               )}
 
-              {g.group.passage && <Passage testId="exam-passage" text={g.group.passage} className="mt-4 rounded-[20px] bg-soft p-5" />}
+              {g.group.passage && <Passage testId="exam-passage" text={g.group.passage} numbered={vstep} size={TEXT_SIZES[textSize]} className="mt-4 rounded-[20px] bg-soft p-5" />}
               {/* Chế độ luyện: xem lời thoại sau khi đã trả lời hết nhóm câu */}
               {!exam && g.group.script && g.rows.every((r) => answers[r.item.id] !== undefined) && (
                 <div className="mt-3">
@@ -824,34 +926,32 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
         <aside className="lg:sticky lg:top-16 lg:self-start" data-testid="exam-sheet">
           <div className="rounded-[28px] bg-surface p-5">
             <p className="widget-label">{t('Phiếu trả lời')}</p>
-            {[...new Map(rows.map((r) => [r.part.id, r.part])).values()].map((p) => (
-              <div key={p.id} className="mt-3">
-                <p className="mb-1.5 text-[12px] font-bold text-muted">{t(EXAM_PARTS[paper.exam].find((x) => x.id === p.id)?.title ?? p.title)}</p>
+            {sheetBlocks.map((block) => (
+              <div key={block.key} className="mt-3">
+                <p className="mb-1.5 text-[12px] font-bold text-muted">{block.title}</p>
                 <div className="grid grid-cols-6 gap-1.5">
-                  {rows
-                    .filter((r) => r.part.id === p.id)
-                    .map((r) => {
-                      const gi = groupOf.get(r.item.id) ?? 0;
-                      const mine = answers[r.item.id];
-                      const done = mine !== undefined;
-                      const right = !exam && done && mine === r.item.answer;
-                      const wrong = !exam && done && mine !== r.item.answer;
-                      return (
-                        <button
-                          key={r.item.id}
-                          type="button"
-                          disabled={!canView(gi)}
-                          onClick={() => go(gi)}
-                          aria-label={t('Câu {n}', { n: r.no })}
-                          className={`relative flex h-9 items-center justify-center rounded-full text-[12px] font-bold tabular-nums transition disabled:opacity-35 ${gi === view ? 'ring-2 ring-[#2B5CFF]' : ''} ${
-                            right ? 'bg-[var(--ok)] text-[#04210F]' : wrong ? 'bg-[var(--bad)] text-white' : done ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-soft text-muted'
-                          }`}
-                        >
-                          {r.no}
-                          {flags.includes(r.item.id) && <i aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#FF9F0A]" />}
-                        </button>
-                      );
-                    })}
+                  {block.rows.map((r) => {
+                    const gi = groupOf.get(r.item.id) ?? 0;
+                    const mine = answers[r.item.id];
+                    const done = mine !== undefined;
+                    const right = !exam && done && mine === r.item.answer;
+                    const wrong = !exam && done && mine !== r.item.answer;
+                    return (
+                      <button
+                        key={r.item.id}
+                        type="button"
+                        disabled={!canView(gi)}
+                        onClick={() => go(gi)}
+                        aria-label={t('Câu {n}', { n: r.no })}
+                        className={`relative flex h-9 items-center justify-center rounded-full text-[12px] font-bold tabular-nums transition disabled:opacity-35 ${gi === view ? 'ring-2 ring-[#2B5CFF]' : ''} ${
+                          right ? 'bg-[var(--ok)] text-[#04210F]' : wrong ? 'bg-[var(--bad)] text-white' : done ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-soft text-muted'
+                        }`}
+                      >
+                        {r.no}
+                        {flags.includes(r.item.id) && <i aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#FF9F0A]" />}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -871,6 +971,31 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({ entry, paper, mode, part
                   : t('Bạn đã làm hết các câu.')
                 : t('Bài làm này sẽ không được lưu.')}
             </p>
+            {confirm === 'submit' && unanswered.length > 0 && (
+              <div data-testid="exam-unanswered" className="mt-3">
+                <ul className="space-y-1 rounded-[16px] bg-surface px-4 py-3 text-[13px] font-semibold">
+                  {tabs.filter((x) => x.done < x.total).map((x) => (
+                    <li key={x.key} className="flex justify-between gap-3">
+                      <span>{x.label}</span>
+                      <span className="tabular-nums text-muted">{t('còn {n} câu', { n: x.total - x.done })}</span>
+                    </li>
+                  ))}
+                </ul>
+                {firstOpen && (
+                  <button
+                    type="button"
+                    data-testid="exam-goto-open"
+                    onClick={() => {
+                      setConfirm(null);
+                      go(groupOf.get(firstOpen.item.id) ?? 0);
+                    }}
+                    className="mt-2 text-[13px] font-bold text-[var(--accent)]"
+                  >
+                    {t('Tới câu {n}, câu đầu tiên chưa làm', { n: firstOpen.no })}
+                  </button>
+                )}
+              </div>
+            )}
             <div className="mt-5 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirm(null)} className={`${btn} bg-surface`}>{t('Ở lại')}</button>
               <button
