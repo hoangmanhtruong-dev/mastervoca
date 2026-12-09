@@ -168,7 +168,9 @@ export const WeeklyBossBanner: React.FC<{
   onOpenGames?: () => void;
   variant?: 'home' | 'launcher';
   compact?: boolean;
-}> = ({ stats, isPro, onOpenGame, onOpenLeaderboard, onOpenGames, variant = 'home', compact = false }) => {
+  ctaTestId?: string;
+  showPixelArenaTag?: boolean;
+}> = ({ stats, isPro, onOpenGame, onOpenLeaderboard, onOpenGames, variant = 'home', compact = false, ctaTestId, showPixelArenaTag = false }) => {
   const { t, locale } = useLocale();
   const weekKey = useMemo(() => isoWeekKey(localDateString()), []);
   const weekNum = useMemo(() => weekNumberOf(weekKey), [weekKey]);
@@ -221,6 +223,11 @@ export const WeeklyBossBanner: React.FC<{
 
       {/* Top status strip */}
       <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+        {showPixelArenaTag && (
+          <span className="inline-flex items-center rounded-full bg-[#ffd46b] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1c1008]">
+            Pixel Arena
+          </span>
+        )}
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5b349]/20 px-2.5 py-1 text-[11px] font-extrabold leading-normal uppercase tracking-wide text-[#ffd580] ring-1 ring-[#f5b349]/50">
           <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#fbbf24]" />
           {t('Sự kiện tuần {n} · Đang diễn ra', { n: weekNum })}
@@ -319,7 +326,7 @@ export const WeeklyBossBanner: React.FC<{
             <div className="pointer-events-none absolute inset-0">
               <ValleyDragonCanvas
                 mode={arenaStore.mode}
-                bossId={variant === 'home' ? 'ash-dragon' : weeklyBoss.id}
+                bossId="ash-dragon"
                 className="h-full w-full"
               />
             </div>
@@ -344,7 +351,7 @@ export const WeeklyBossBanner: React.FC<{
       <div className="relative z-10 flex flex-wrap items-center gap-2">
         <button
           type="button"
-          data-testid="weekly-boss-cta"
+          data-testid={ctaTestId ?? 'weekly-boss-cta'}
           onClick={() => onOpenGame(bossGame)}
           aria-label={variant === 'launcher' ? `${t('Khiêu chiến ngay')} — ${weeklyBoss.name}` : t(bossGame.nameKey)}
           className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#f59e0b] via-[#fbbf24] to-[#f97316] px-5 text-[13.5px] font-black text-[#1e1204] shadow-[0_0_24px_rgba(251,191,36,0.5)] transition hover:brightness-105 active:scale-95"

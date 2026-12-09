@@ -16,8 +16,9 @@ import { AGE_GROUP_LABELS, loadArenaMeta, PIXEL_ARENA_IDS, type PixelArenaId, ty
 import { FEATURED, GAME_COLOR } from '@/config/gameColors';
 import { rankFeatured } from '@/lib/games/gameRank';
 import { Widget } from '@/components/widgets/primitives';
+import { WeeklyBossBanner } from '@/components/three/QuickPracticeShowcase';
 import { Drawer } from '@/components/widgets/Drawer';
-import { Award, Compass, Crown, Flame, Gamepad2, Heart, Lock, Play, Rocket, Search, Sparkles, Trophy, Zap } from 'lucide-react';
+import { Compass, Crown, Flame, Gamepad2, Heart, Lock, Play, Rocket, Search, Trophy, Zap } from 'lucide-react';
 
 interface GameLauncherProps {
   /** Game chọn sẵn khi mở sảnh */
@@ -85,22 +86,6 @@ const GAME_POSTER_SCENE: Record<GameId, { emojis: string; grad: string }> = {
   'weekly-boss': { emojis: '🐉🔥⚔️', grad: 'from-[#3B0764] via-[#6D28D9] to-[#EA580C]' },
   adventure: { emojis: '🏝️🗺️👑', grad: 'from-[#0F766E] via-[#14B8A6] to-[#38BDF8]' },
 };
-
-const PixelDragonMiniSvg: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-24 w-24 sm:h-28 sm:w-28" shapeRendering="crispEdges" aria-hidden>
-    <rect x="20" y="12" width="24" height="16" fill="#F97316" />
-    <rect x="24" y="6" width="6" height="6" fill="#FDE047" />
-    <rect x="36" y="6" width="6" height="6" fill="#FDE047" />
-    <rect x="25" y="16" width="4" height="4" fill="#111827" />
-    <rect x="36" y="16" width="4" height="4" fill="#111827" />
-    <rect x="8" y="24" width="12" height="12" fill="#EA580C" />
-    <rect x="44" y="24" width="12" height="12" fill="#EA580C" />
-    <rect x="20" y="28" width="24" height="20" fill="#DC2626" />
-    <rect x="24" y="32" width="16" height="12" fill="#FDE047" />
-    <rect x="20" y="48" width="8" height="8" fill="#991B1B" />
-    <rect x="36" y="48" width="8" height="8" fill="#991B1B" />
-  </svg>
-);
 
 const ageRangeBadge = (groups: readonly GameAgeGroup[]): string => {
   if (groups.length === 0) return '0–10';
@@ -513,66 +498,24 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                   : arenaId === 'endless'
                   ? records.endless
                   : 0;
-              const badgeCount = meta?.unlockedBadges.length ?? 0;
-
               if (isBossHero) {
                 return (
-                  <article
+                  <div
                     key={g.id}
                     data-testid="flagship-card"
                     data-arena-id={g.id}
-                    className={`group relative flex flex-col justify-between overflow-hidden rounded-[28px] border-2 border-amber-300/45 bg-gradient-to-br ${scene.grad} p-5 text-white shadow-[0_7px_0_rgba(16,8,34,0.65)] transition hover:-translate-y-0.5 sm:p-6 lg:order-first lg:col-span-7 lg:row-span-3`}
+                    className="lg:order-first lg:col-span-7 lg:row-span-3"
                   >
-                    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.1]" style={PIXEL_GRID_BG} />
-
-                    <div className="relative z-[1] flex items-start justify-between gap-4">
-                      <div className="min-w-0 space-y-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#ffd46b] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1c1008]">
-                            <Sparkles aria-hidden className="h-3 w-3" />
-                            Pixel Arena
-                          </span>
-                          {locked && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-black text-amber-300">
-                              <Lock aria-hidden className="h-2.5 w-2.5" />
-                              PRO
-                            </span>
-                          )}
-                        </div>
-                        <h2 className="text-[24px] font-black leading-tight sm:text-[28px]">{t(g.nameKey)}</h2>
-                        <p className="max-w-md text-[13px] font-semibold leading-relaxed text-white/85">{t(g.descKey)}</p>
-                      </div>
-                      <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border-2 border-white/25 bg-black/25 shadow-inner sm:h-32 sm:w-32">
-                        <PixelDragonMiniSvg />
-                      </div>
-                    </div>
-
-                    <div className="relative z-[1] mt-5 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-black/30 px-3 py-1.5 text-[12px] font-extrabold">
-                        <Trophy aria-hidden className="h-3.5 w-3.5 text-amber-300" />
-                        <span>{bestScore > 0 ? t('Kỷ lục: {n}', { n: bestScore }) : t('Chưa có kỷ lục')}</span>
-                        <span className="opacity-40">·</span>
-                        <Award aria-hidden className="h-3.5 w-3.5 text-amber-300" />
-                        <span>{badgeCount}</span>
-                      </div>
-
-                      <button
-                        type="button"
-                        data-testid={`flagship-enter-${g.id}`}
-                        onClick={() => {
-                          if (needsSource(g) && !effectiveFor(g)) {
-                            pickGame(g);
-                          } else {
-                            launchGame(g);
-                          }
-                        }}
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border-2 border-[#1c1008] bg-gradient-to-b from-[#ffe082] via-[#ffd46b] to-[#e59429] px-6 text-[14px] font-black text-[#1c1008] shadow-[0_4px_0_#1c1008] transition hover:brightness-105 active:translate-y-0.5 active:shadow-[0_1px_0_#1c1008]"
-                      >
-                        <span>{locked ? t('Mở khoá Pro') : t('Vào Sảnh Đấu')}</span>
-                        <span aria-hidden>▶</span>
-                      </button>
-                    </div>
-                  </article>
+                    <WeeklyBossBanner
+                      stats={stats}
+                      isPro={isPro}
+                      variant="launcher"
+                      compact
+                      ctaTestId={`flagship-enter-${g.id}`}
+                      showPixelArenaTag
+                      onOpenGame={() => launchGame(g)}
+                    />
+                  </div>
                 );
               }
 
