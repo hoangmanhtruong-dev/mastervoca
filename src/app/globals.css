@@ -367,7 +367,8 @@ html[data-titlebar]:not([data-mini]) body { padding-top: var(--titlebar-h); }
 html[data-titlebar]:not([data-mini]) .island-dock { z-index: 76; }
 /* Đảo đã nằm trên thanh tiêu đề nên bỏ phần giữ chỗ trong trang (giữ nguyên bề ngang) */
 html[data-titlebar]:not([data-mini]) .island-slot { height: 0; }
-html[data-titlebar]:not([data-mini]) .island-slot-wrap { padding-top: 0; }
+html[data-titlebar]:not([data-mini]) .island-slot-wrap { height: 0; padding-top: 0; }
+html[data-titlebar]:not([data-mini]) header.focus-dim { top: 0; }
 html[data-titlebar]:not([data-mini]) .fc-main { margin-top: 0; padding-top: 0.75rem; }
 /* Các khung cao đúng một màn hình phải trừ thanh tiêu đề */
 html[data-titlebar]:not([data-mini]) .h-screen { height: calc(100vh - var(--titlebar-h)); }

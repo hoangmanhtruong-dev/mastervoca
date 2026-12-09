@@ -128,8 +128,8 @@ export const AppShell: React.FC<AppShellProps> = ({
       }
       style={{ backgroundImage: 'var(--scene-image, none)', backgroundAttachment: 'fixed' }}
     >
-      {/* Đảo động gắn portal lên mép trên, không chiếm chiều cao dọc thừa */}
-      <div className="island-slot-wrap pointer-events-none sticky top-0 z-50 h-0 overflow-visible">
+      {/* Đảo động gắn ở mép trên — chừa đúng 40px trên Web để không che thanh điều hướng (Tauri tự thu về 0) */}
+      <div className="island-slot-wrap pointer-events-none sticky top-0 z-50 h-[40px] shrink-0 overflow-visible">
         <DynamicIsland
           stats={stats}
           epoch={islandEpoch}
@@ -140,8 +140,8 @@ export const AppShell: React.FC<AppShellProps> = ({
         />
       </div>
 
-      <header className="focus-dim sticky top-0 z-40 shrink-0 border-b border-line bg-surface/85 backdrop-blur-md">
-        <div className="mx-auto flex h-[54px] w-full max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-6">
+      <header className="focus-dim sticky top-[40px] z-40 shrink-0 border-b border-line bg-surface/85 backdrop-blur-md">
+        <div className="mx-auto flex h-[50px] w-full max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-6">
           <button type="button" onClick={() => onChangeView('dashboard')} aria-label="MasterVoca" className="flex shrink-0 items-center gap-2 rounded-full">
             <BrandMark size={32} className="shrink-0" />
             <span className="hidden text-[15px] font-extrabold tracking-tight 2xl:inline">MasterVoca</span>

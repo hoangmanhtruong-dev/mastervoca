@@ -36,13 +36,25 @@ export function applyThemePref(pref: ThemePref): void {
   }
 }
 
-/** Khi đang chọn "Theo hệ thống": đổi theo hệ điều hành ngay lập tức. Trả về hàm huỷ theo dõi. */
+/** Khi đang chọn "Theo hệ thống": đổi theo hệ điều hành ngay lập tức, đồng thời khôi phục theme sau React hydration. */
 export function watchSystemTheme(): () => void {
   if (typeof window === 'undefined' || !window.matchMedia) return () => {};
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const sync = () => {
+    document.documentElement.classList.toggle('dark', resolveDark(getThemePref(), mq.matches));
+  };
+  // Re-apply immediately after React hydration in case <html className> reconciliation stripped `.dark`
+  sync();
   const onChange = () => {
-    if (getThemePref() === 'system') document.documentElement.classList.toggle('dark', mq.matches);
+    if (getThemePref() === 'system') sync();
+  };
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === THEME_KEY) sync();
   };
   mq.addEventListener?.('change', onChange);
-  return () => mq.removeEventListener?.('change', onChange);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    mq.removeEventListener?.('change', onChange);
+    window.removeEventListener('storage', onStorage);
+  };
 }
