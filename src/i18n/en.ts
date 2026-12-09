@@ -945,6 +945,7 @@ export const EN: Record<string, string> = {
   'Không có chủ đề nào khớp.': 'No matching topics.',
   'Học nhanh': 'Quick study',
   'Luyện tập': 'Practice',
+  'Game vui': 'Fun Games',
   'Chi tiết chủ đề': 'Topic details',
   'Đã thuộc {n}/{m} từ': '{n}/{m} words known',
   '{n} chế độ luyện tập khả dụng': '{n} practice modes available',

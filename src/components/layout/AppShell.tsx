@@ -115,7 +115,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const views: { id: AppView; label: string }[] = [
     { id: 'dashboard', label: t('Home') },
     { id: 'learn', label: t('Học') },
-    { id: 'games', label: t('Luyện tập') },
+    { id: 'games', label: t('Game vui') },
   ];
 
   return (

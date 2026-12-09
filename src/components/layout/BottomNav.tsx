@@ -31,7 +31,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ view, onChangeView, onOpen
       </button>
       <button onClick={() => onChangeView('games')} aria-current={view === 'games' ? 'page' : undefined} className={tab(view === 'games')}>
         <Gamepad2 className="h-5 w-5" />
-        {t('Luyện tập')}
+        {t('Game vui')}
       </button>
       <button onClick={() => onChangeView('notebook')} aria-current={view === 'notebook' ? 'page' : undefined} className={tab(view === 'notebook')}>
         <span className="relative">

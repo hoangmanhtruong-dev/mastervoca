@@ -37,7 +37,7 @@ const app = () =>
     </LocaleProvider>
   );
 
-const openGames = () => fireEvent.click(screen.getAllByRole('button', { name: 'Luyện tập' })[0]);
+const openGames = () => fireEvent.click(screen.getAllByRole('button', { name: 'Game vui' })[0]);
 
 describe('luồng vào game từ trang chính', () => {
   // Chọn một game ở danh mục rồi bấm nút khởi hành ở bảng bên phải

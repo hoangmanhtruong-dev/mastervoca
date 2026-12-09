@@ -84,7 +84,7 @@ describe('Thanh điều hướng dưới (điện thoại)', () => {
     const onChangeView = vi.fn();
     const onOpenSettings = vi.fn();
     wrap(<BottomNav view="games" onChangeView={onChangeView} onOpenSettings={onOpenSettings} hardWordCount={7} />);
-    expect(screen.getByRole('button', { name: 'Luyện tập' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('button', { name: 'Game vui' }).getAttribute('aria-current')).toBe('page');
     expect(screen.getByRole('button', { name: 'Học' }).getAttribute('aria-current')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Học' }));
     expect(onChangeView).toHaveBeenLastCalledWith('learn');
@@ -114,7 +114,7 @@ describe('Khung ứng dụng (thanh trên + đảo)', () => {
     const h = shell({ view: 'learn' });
     expect(nav().getByRole('button', { name: 'Học' }).getAttribute('aria-current')).toBe('page');
     expect(nav().getByRole('button', { name: 'Home' }).getAttribute('aria-current')).toBeNull();
-    fireEvent.click(nav().getByRole('button', { name: 'Luyện tập' }));
+    fireEvent.click(nav().getByRole('button', { name: 'Game vui' }));
     expect(h.onChangeView).toHaveBeenCalledWith('games');
     fireEvent.click(nav().getByRole('button', { name: 'Home' }));
     expect(h.onChangeView).toHaveBeenLastCalledWith('dashboard');

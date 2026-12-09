@@ -16,9 +16,8 @@ import { AGE_GROUP_LABELS, loadArenaMeta, PIXEL_ARENA_IDS, type PixelArenaId, ty
 import { FEATURED, GAME_COLOR } from '@/config/gameColors';
 import { rankFeatured } from '@/lib/games/gameRank';
 import { Widget } from '@/components/widgets/primitives';
-import { QuickPracticeShowcase } from '@/components/three/QuickPracticeShowcase';
 import { Drawer } from '@/components/widgets/Drawer';
-import { Award, Compass, Crown, Flame, Gamepad2, Heart, Layers, Lock, Play, Rocket, Search, Sparkles, Trophy, Zap } from 'lucide-react';
+import { Award, Compass, Crown, Flame, Gamepad2, Heart, Lock, Play, Rocket, Search, Sparkles, Trophy, Zap } from 'lucide-react';
 
 interface GameLauncherProps {
   /** Game chọn sẵn khi mở sảnh */
@@ -59,11 +58,49 @@ const PIXEL_GRID_BG: React.CSSProperties = {
 };
 
 const chip = (active: boolean) =>
-  `inline-flex h-10 items-center gap-1.5 rounded-2xl border-2 border-b-4 px-3.5 text-[13px] font-extrabold tabular-nums transition active:translate-y-0.5 ${
+  `inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-b-[3px] px-3 text-[12px] font-extrabold tabular-nums transition active:translate-y-0.5 ${
     active
-      ? 'border-[var(--pill-on-bg)] border-b-black/40 bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] shadow-[0_2px_0_rgba(0,0,0,0.18)] dark:border-b-zinc-400'
+      ? 'border-[var(--pill-on-bg)] border-b-black/40 bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] shadow-[0_2px_0_rgba(0,0,0,0.16)] dark:border-b-zinc-400'
       : 'border-line border-b-zinc-300 bg-surface text-muted hover:border-ink/30 hover:text-ink dark:border-zinc-700/80 dark:border-b-black/70'
   }`;
+
+const GAME_POSTER_SCENE: Record<GameId, { emojis: string; grad: string }> = {
+  falling: { emojis: '☄️🔫🤖', grad: 'from-[#312E81] via-[#5B21B6] to-[#EC4899]' },
+  classic: { emojis: '🚀⌨️✨', grad: 'from-[#1E3A8A] via-[#2563EB] to-[#38BDF8]' },
+  quiz: { emojis: '🧠⚡🏆', grad: 'from-[#1D4ED8] via-[#3B82F6] to-[#06B6D4]' },
+  'flip-match': { emojis: '❓🃏💎', grad: 'from-[#9D174D] via-[#EC4899] to-[#A855F7]' },
+  'listen-shoot': { emojis: '🎧📡💥', grad: 'from-[#0F766E] via-[#06B6D4] to-[#3B82F6]' },
+  cloze: { emojis: '📜✏️✨', grad: 'from-[#4338CA] via-[#6366F1] to-[#38BDF8]' },
+  'true-false': { emojis: '✅⚡❌', grad: 'from-[#047857] via-[#10B981] to-[#34D399]' },
+  'letter-stack': { emojis: '🧱🔤⭐', grad: 'from-[#B45309] via-[#F59E0B] to-[#FDE047]' },
+  whack: { emojis: '🐹🔨🌿', grad: 'from-[#15803D] via-[#22C55E] to-[#854D0E]' },
+  'balloon-rescue': { emojis: '🎈☁️🏝️', grad: 'from-[#0369A1] via-[#38BDF8] to-[#F59E0B]' },
+  bridge: { emojis: '🌉🧱🦊', grad: 'from-[#92400E] via-[#D97706] to-[#38BDF8]' },
+  slice: { emojis: '⚔️🍉✨', grad: 'from-[#9A3412] via-[#F97316] to-[#FACC15]' },
+  'lane-runner': { emojis: '🏎️🏁🔥', grad: 'from-[#1E3A8A] via-[#2563EB] to-[#0284C7]' },
+  'word-grid': { emojis: '🧩🔎🌟', grad: 'from-[#6D28D9] via-[#8B5CF6] to-[#EC4899]' },
+  endless: { emojis: '🗼🛡️🔥', grad: 'from-[#064E3B] via-[#059669] to-[#0D9488]' },
+  wordle: { emojis: '🏛️🔐💎', grad: 'from-[#312E81] via-[#4F46E5] to-[#7C3AED]' },
+  garden: { emojis: '🌻🐝💧', grad: 'from-[#15803D] via-[#4ADE80] to-[#FDE047]' },
+  'weekly-boss': { emojis: '🐉🔥⚔️', grad: 'from-[#3B0764] via-[#6D28D9] to-[#EA580C]' },
+  adventure: { emojis: '🏝️🗺️👑', grad: 'from-[#0F766E] via-[#14B8A6] to-[#38BDF8]' },
+};
+
+const PixelDragonMiniSvg: React.FC = () => (
+  <svg viewBox="0 0 64 64" className="h-24 w-24 sm:h-28 sm:w-28" shapeRendering="crispEdges" aria-hidden>
+    <rect x="20" y="12" width="24" height="16" fill="#F97316" />
+    <rect x="24" y="6" width="6" height="6" fill="#FDE047" />
+    <rect x="36" y="6" width="6" height="6" fill="#FDE047" />
+    <rect x="25" y="16" width="4" height="4" fill="#111827" />
+    <rect x="36" y="16" width="4" height="4" fill="#111827" />
+    <rect x="8" y="24" width="12" height="12" fill="#EA580C" />
+    <rect x="44" y="24" width="12" height="12" fill="#EA580C" />
+    <rect x="20" y="28" width="24" height="20" fill="#DC2626" />
+    <rect x="24" y="32" width="16" height="12" fill="#FDE047" />
+    <rect x="20" y="48" width="8" height="8" fill="#991B1B" />
+    <rect x="36" y="48" width="8" height="8" fill="#991B1B" />
+  </svg>
+);
 
 const ageRangeBadge = (groups: readonly GameAgeGroup[]): string => {
   if (groups.length === 0) return '0–10';
@@ -205,7 +242,6 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
   // Hàng nổi bật: game yêu thích được ghim lên đầu, rồi đến danh sách nổi bật mặc định; tối đa 8 ô
   const byId = (id: GameId) => GAMES.find((g) => g.id === id);
   const flagshipArenas: GameDefinition[] = PIXEL_ARENA_IDS.map((id) => byId(id)).filter((g): g is GameDefinition => !!g);
-  const quickCount = GAMES.filter((g) => g.tier === 'quick').length;
   // Trò chơi nhiều lượt nhất chiếm ô lớn (2×2), ít chơi thì ô nhỏ (1×1)
   const featured: GameDefinition[] = rankFeatured(stats.gamePlays, favs, FEATURED.map((f) => f.id), GAMES.map((g) => g.id), FEATURED.length)
     .map((id) => byId(id as GameId))
@@ -230,6 +266,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
 
   const tile = (g: GameDefinition, size: Size, i: number, solid: boolean) => {
     const col = GAME_COLOR[g.id];
+    const scene = GAME_POSTER_SCENE[g.id];
     const isSel = g.id === game.id;
     const locked = g.access === 'pro' && !isPro;
     const sizeCls = size === 'big' ? 'c2 r2' : size === 'wide' ? 'c2' : '';
@@ -249,7 +286,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
       <li key={g.id} className={`${sizeCls} flex`}>
         <Widget
           i={Math.min(i, 12)}
-          className={`group flex w-full flex-col rounded-[26px]! border-2 border-b-[6px] transition ${
+          className={`group flex w-full flex-col overflow-hidden rounded-[26px]! border-2 border-b-[6px] p-3.5! transition hover:-translate-y-0.5 ${
             solid
               ? isSel
                 ? 'ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)]'
@@ -261,11 +298,6 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
           style={voxelStyle}
           dataset={{ game: g.id }}
         >
-          <div
-            aria-hidden
-            className={`pointer-events-none absolute inset-0 ${solid ? 'opacity-[0.07]' : 'opacity-[0.035] dark:opacity-[0.05]'}`}
-            style={PIXEL_GRID_BG}
-          />
           <button
             type="button"
             data-testid="game-card"
@@ -276,37 +308,65 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
             onDoubleClick={() => quickPlay(g)}
             className="absolute inset-0 z-0 rounded-[24px]"
           />
-          <div className="pointer-events-none relative z-[1] flex h-full flex-col">
-            <div className="flex items-start justify-between gap-2">
+
+          <div className="pointer-events-none relative z-[1] flex h-full flex-col gap-3">
+            {/* Top Poster Visual Stage */}
+            <div
+              className={`relative flex items-center justify-center overflow-hidden rounded-[18px] border-2 border-black/20 bg-gradient-to-br ${scene.grad} ${
+                size === 'big' ? 'min-h-[148px] px-4 py-5' : 'min-h-[96px] px-3 py-3'
+              }`}
+            >
+              <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12]" style={PIXEL_GRID_BG} />
+
               <span
-                className="app-icon rounded-2xl! border-2 border-black/25 shadow-[0_4px_0_rgba(0,0,0,0.28)] transition-transform group-hover:-translate-y-0.5"
-                style={{
-                  background: solid ? `color-mix(in srgb, ${col.ink} 14%, transparent)` : col.bg,
-                  color: col.ink,
-                  width: size === 'big' ? 72 : 56,
-                  height: size === 'big' ? 72 : 56,
-                }}
+                aria-hidden
+                className="absolute left-2 top-2 rounded-lg border border-white/25 bg-black/35 px-2 py-0.5 text-[10px] font-black tabular-nums text-white"
               >
-                <g.icon aria-hidden className={size === 'big' ? 'h-9 w-9' : 'h-7 w-7'} />
+                {ageRangeBadge(g.ageGroups)}t
               </span>
-              <span className="flex items-center gap-1.5">
+
+              <div className="absolute right-1.5 top-1.5 flex items-center gap-1">
                 {locked && (
                   <span
                     data-testid="pro-badge"
                     data-locked
-                    className="inline-flex items-center gap-1 rounded-xl border-2 border-b-3 border-black bg-[#1c1008] px-2.5 py-0.5 text-[11px] font-black text-amber-300"
+                    className="inline-flex items-center gap-1 rounded-lg border border-black bg-[#1c1008] px-2 py-0.5 text-[10px] font-black text-amber-300"
                   >
-                    <Lock aria-hidden className="h-3 w-3" />
+                    <Lock aria-hidden className="h-2.5 w-2.5" />
                     PRO
                   </span>
                 )}
-                {favButton(g, ink)}
-              </span>
+                <div className="rounded-full bg-black/25 backdrop-blur-xs">{favButton(g, '#ffffff')}</div>
+              </div>
+
+              <div className="relative z-[1] flex items-center gap-2.5">
+                <span
+                  className="app-icon rounded-2xl! border-2 border-black/30 shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-transform group-hover:-translate-y-0.5"
+                  style={{
+                    background: col.bg,
+                    color: col.ink,
+                    width: size === 'big' ? 58 : 44,
+                    height: size === 'big' ? 58 : 44,
+                  }}
+                >
+                  <g.icon aria-hidden className={size === 'big' ? 'h-7 w-7' : 'h-5 w-5'} />
+                </span>
+                <span
+                  aria-hidden
+                  className={`select-none tracking-wide drop-shadow-[0_3px_0_rgba(0,0,0,0.35)] ${
+                    size === 'big' ? 'text-[34px]' : 'text-[24px]'
+                  }`}
+                >
+                  {scene.emojis}
+                </span>
+              </div>
             </div>
-            <div className="mt-auto pt-5">
-              <div className="flex flex-wrap items-center gap-1.5">
+
+            {/* Bottom Clean Poster Info + 1-Tap Play */}
+            <div className="mt-auto flex flex-col">
+              <div className="flex items-center gap-1.5">
                 <p
-                  className="widget-label inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px]! font-extrabold! tracking-[0.06em]!"
+                  className="widget-label inline-flex items-center rounded-lg border px-2 py-0.5 text-[10px]! font-extrabold! tracking-[0.06em]!"
                   style={
                     solid
                       ? {
@@ -323,34 +383,16 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                 >
                   {t(GROUP_TAG_KEY[gg])}
                 </p>
-                <span
-                  aria-hidden
-                  className="inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-extrabold tabular-nums"
-                  style={
-                    solid
-                      ? {
-                          color: col.ink,
-                          borderColor: `color-mix(in srgb, ${col.ink} 22%, transparent)`,
-                          background: `color-mix(in srgb, ${col.ink} 10%, transparent)`,
-                        }
-                      : {
-                          color: 'var(--muted)',
-                          borderColor: 'var(--line)',
-                          background: 'var(--soft)',
-                        }
-                  }
-                >
-                  {ageRangeBadge(g.ageGroups)}
-                </span>
               </div>
-              <p className={`mt-2 font-extrabold leading-tight tracking-[-0.02em] ${size === 'big' ? 'text-[34px]' : size === 'wide' ? 'text-[25px]' : 'text-[20px]'}`}>{t(g.nameKey)}</p>
-              {size !== 'small' && <p className="mt-1.5 line-clamp-2 text-[14px] font-medium opacity-85">{t(g.descKey)}</p>}
+              <p className={`mt-1.5 font-extrabold leading-tight tracking-[-0.02em] ${size === 'big' ? 'text-[28px] sm:text-[32px]' : size === 'wide' ? 'text-[21px]' : 'text-[17px]'}`}>
+                {t(g.nameKey)}
+              </p>
               {size === 'big' && (
-                <ul className="mt-3 flex flex-wrap gap-2" aria-hidden>
+                <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-hidden>
                   {RULE_PILLS[g.id].map((p) => (
                     <li
                       key={p}
-                      className="rounded-xl border border-b-2 px-3 py-1 text-[12px] font-bold"
+                      className="rounded-xl border border-b-2 px-2.5 py-0.5 text-[11px] font-bold"
                       style={{
                         borderColor: `color-mix(in srgb, ${col.ink} 24%, transparent)`,
                         background: `color-mix(in srgb, ${col.ink} 14%, transparent)`,
@@ -361,8 +403,14 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                   ))}
                 </ul>
               )}
-              <span
-                className={`mt-4 inline-flex h-10 items-center rounded-xl border-2 border-b-4 px-4 text-[13px] font-extrabold transition-transform group-hover:-translate-y-0.5 ${
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  quickPlay(g);
+                }}
+                className={`pointer-events-auto relative z-[2] mt-3 inline-flex h-10 w-full items-center justify-center rounded-xl border-2 border-b-4 px-4 text-[13px] font-black transition hover:brightness-105 active:translate-y-0.5 ${
                   solid
                     ? ''
                     : isSel
@@ -375,12 +423,13 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                         borderColor: `color-mix(in srgb, ${col.ink} 28%, transparent)`,
                         borderBottomColor: `color-mix(in srgb, ${col.ink} 45%, transparent)`,
                         background: `color-mix(in srgb, ${col.ink} 16%, transparent)`,
+                        color: ink,
                       }
                     : undefined
                 }
               >
                 {footer}
-              </span>
+              </button>
             </div>
           </div>
         </Widget>
@@ -407,91 +456,53 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
 
   return (
     <section className="pb-2">
-      <div className="mb-5 mt-2 flex flex-wrap items-end justify-between gap-4">
+      {/* ROW 1: Ultra-Clean Header + Active Topic Switcher + Leaderboard */}
+      <div className="mb-5 mt-1 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="widget-label flex items-center gap-1.5">
-            <Gamepad2 aria-hidden className="h-3.5 w-3.5 text-[var(--accent)]" />
-            {t('Luyện tập')}
-          </p>
-          <h1 className="mt-2 text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">{t('Đấu trường Từ vựng ({n} chế độ)', { n: GAMES.length })}</h1>
-          <p className="mt-2 text-[15px] font-medium text-muted">{t('Bấm một lần để chọn nguồn từ, bấm đúp để chơi ngay với nguồn từ dùng gần nhất')}</p>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/12 px-3 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--accent)]">
+            <Gamepad2 aria-hidden className="h-3.5 w-3.5" />
+            {t('Game vui')}
+          </span>
+          <h1 className="mt-1.5 text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[36px]">
+            {t('Đấu trường Từ vựng ({n} chế độ)', { n: GAMES.length })}
+          </h1>
         </div>
-        {onOpenLeaderboard && (
+
+        <div data-testid="arcade-context-bar" className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={onOpenLeaderboard}
-            className="inline-flex h-12 items-center gap-2 rounded-2xl border-2 border-b-4 border-amber-500/45 border-b-amber-600/60 bg-surface px-5 text-[14px] font-extrabold text-ink shadow-[0_2px_0_rgba(0,0,0,0.08)] transition hover:border-amber-500 active:translate-y-0.5"
+            onClick={() => setDrawer(true)}
+            className="inline-flex h-11 items-center gap-2 rounded-2xl border-2 border-b-4 border-line border-b-zinc-300 bg-surface px-3.5 text-[13px] font-extrabold text-ink transition hover:border-[var(--accent)] active:translate-y-0.5 dark:border-zinc-700/80 dark:border-b-black/70"
           >
-            <Trophy aria-hidden className="h-4 w-4 text-[var(--meaning)]" />
-            {t('Bảng xếp hạng')}
-          </button>
-        )}
-      </div>
-
-      {/* Thanh ngữ cảnh nhanh 3D-Pixel: Cấp độ + Chủ đề đang chọn (không trùng role="tablist" của Drawer) */}
-      <div
-        data-testid="arcade-context-bar"
-        className="relative mb-6 flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[22px] border-2 border-b-[5px] border-line border-b-zinc-300 bg-surface px-4 py-3 shadow-sm dark:border-zinc-700/80 dark:border-b-black/75"
-      >
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style={PIXEL_GRID_BG} />
-        <div className="relative z-[1] flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-3 border-[var(--accent-strong)]/40 bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] px-3 py-1 text-[12px] font-black text-[var(--accent)]">
-            <Layers aria-hidden className="h-3.5 w-3.5" />
-            <span>{activeBandInfo ? activeBandInfo.title : band}</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-3 border-line bg-soft px-3 py-1 text-[12px] font-bold text-ink">
-            <Compass aria-hidden className="h-3.5 w-3.5 text-[var(--ok)]" />
-            <span className="text-muted">{t('Chủ đề')}:</span>
-            <span className="max-w-[200px] truncate font-extrabold">{activeSourceLabel}</span>
-          </span>
-        </div>
-        <div className="relative z-[1] flex flex-wrap items-center gap-2 text-[12px] font-bold tabular-nums">
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-b-2 border-line bg-soft px-2.5 py-1 text-ink">
-            <Sparkles aria-hidden className="h-3.5 w-3.5 text-[var(--meaning)]" />
-            <span className="text-muted">{t('Từ đã thuộc')}:</span>
-            <span className="font-extrabold">{records.learned}</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-b-2 border-line bg-soft px-2.5 py-1 text-ink">
-            <Flame aria-hidden className="h-3.5 w-3.5 text-bad" />
-            <span className="font-extrabold">{hardWords.length}</span>
-          </span>
-        </div>
-      </div>
-
-      {!filtering && (
-        <div className="mb-6">
-          <QuickPracticeShowcase
-            stats={stats}
-            isPro={isPro}
-            onOpenGame={launchGame}
-            variant="launcher"
-          />
-        </div>
-      )}
-
-      {/* Tầng 1: 4 Đấu trường Pixel nổi bật (Flagship Pixel Arenas) */}
-      {!filtering && (
-        <section data-testid="flagship-arenas-section" className="mb-8">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="widget-label flex items-center gap-1.5">
-                <Sparkles aria-hidden className="h-3.5 w-3.5 text-amber-500" />
-                {t('Đấu Trường Pixel · 2D–3D RPG')}
-              </p>
-              <h2 className="mt-0.5 text-[22px] font-extrabold tracking-[-0.02em] sm:text-[26px]">
-                {t('4 Đấu trường Pixel nổi bật')}
-              </h2>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-3 border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[12px] font-extrabold text-amber-800 dark:text-amber-300">
-              <Trophy aria-hidden className="h-3.5 w-3.5" />
-              {t('Có BXH Gia đình & Huy hiệu')}
+            <Compass aria-hidden className="h-4 w-4 shrink-0 text-[var(--ok)]" />
+            <span className="max-w-[160px] truncate">{activeSourceLabel}</span>
+            <span className="rounded-lg bg-[var(--accent)]/14 px-2 py-0.5 text-[11px] font-black text-[var(--accent)]">
+              {activeBandInfo ? activeBandInfo.title.replace('Band ', '') : band}
             </span>
-          </div>
+          </button>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {onOpenLeaderboard && (
+            <button
+              type="button"
+              onClick={onOpenLeaderboard}
+              className="inline-flex h-11 items-center gap-2 rounded-2xl border-2 border-b-4 border-amber-500/50 border-b-amber-600/70 bg-gradient-to-b from-[#ffe082] to-[#ffd46b] px-4 text-[13px] font-black text-[#1c1008] shadow-xs transition hover:brightness-105 active:translate-y-0.5"
+            >
+              <Trophy aria-hidden className="h-4 w-4" />
+              {t('Bảng xếp hạng')}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* ROW 2: Nintendo / Apple Arcade Spotlight (7-col Dragon Hero + 5-col 3 Stacked Flagships) */}
+      {!filtering && (
+        <section data-testid="flagship-arenas-section" className="mb-6">
+          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
             {flagshipArenas.map((g) => {
               const arenaId = g.id as PixelArenaId;
+              const isBossHero = arenaId === 'weekly-boss';
               const col = GAME_COLOR[g.id];
+              const scene = GAME_POSTER_SCENE[g.id];
               const locked = g.access === 'pro' && !isPro;
               const meta = arenaMetaMap[arenaId];
               const bestScore =
@@ -504,74 +515,117 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                   : 0;
               const badgeCount = meta?.unlockedBadges.length ?? 0;
 
+              if (isBossHero) {
+                return (
+                  <article
+                    key={g.id}
+                    data-testid="flagship-card"
+                    data-arena-id={g.id}
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-[28px] border-2 border-amber-300/45 bg-gradient-to-br ${scene.grad} p-5 text-white shadow-[0_7px_0_rgba(16,8,34,0.65)] transition hover:-translate-y-0.5 sm:p-6 lg:order-first lg:col-span-7 lg:row-span-3`}
+                  >
+                    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.1]" style={PIXEL_GRID_BG} />
+
+                    <div className="relative z-[1] flex items-start justify-between gap-4">
+                      <div className="min-w-0 space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#ffd46b] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1c1008]">
+                            <Sparkles aria-hidden className="h-3 w-3" />
+                            Pixel Arena
+                          </span>
+                          {locked && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-black text-amber-300">
+                              <Lock aria-hidden className="h-2.5 w-2.5" />
+                              PRO
+                            </span>
+                          )}
+                        </div>
+                        <h2 className="text-[24px] font-black leading-tight sm:text-[28px]">{t(g.nameKey)}</h2>
+                        <p className="max-w-md text-[13px] font-semibold leading-relaxed text-white/85">{t(g.descKey)}</p>
+                      </div>
+                      <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border-2 border-white/25 bg-black/25 shadow-inner sm:h-32 sm:w-32">
+                        <PixelDragonMiniSvg />
+                      </div>
+                    </div>
+
+                    <div className="relative z-[1] mt-5 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-black/30 px-3 py-1.5 text-[12px] font-extrabold">
+                        <Trophy aria-hidden className="h-3.5 w-3.5 text-amber-300" />
+                        <span>{bestScore > 0 ? t('Kỷ lục: {n}', { n: bestScore }) : t('Chưa có kỷ lục')}</span>
+                        <span className="opacity-40">·</span>
+                        <Award aria-hidden className="h-3.5 w-3.5 text-amber-300" />
+                        <span>{badgeCount}</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-testid={`flagship-enter-${g.id}`}
+                        onClick={() => {
+                          if (needsSource(g) && !effectiveFor(g)) {
+                            pickGame(g);
+                          } else {
+                            launchGame(g);
+                          }
+                        }}
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border-2 border-[#1c1008] bg-gradient-to-b from-[#ffe082] via-[#ffd46b] to-[#e59429] px-6 text-[14px] font-black text-[#1c1008] shadow-[0_4px_0_#1c1008] transition hover:brightness-105 active:translate-y-0.5 active:shadow-[0_1px_0_#1c1008]"
+                      >
+                        <span>{locked ? t('Mở khoá Pro') : t('Vào Sảnh Đấu')}</span>
+                        <span aria-hidden>▶</span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              }
+
               return (
                 <article
                   key={g.id}
                   data-testid="flagship-card"
                   data-arena-id={g.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border-2 border-[#1c1008] bg-gradient-to-b from-[#2f1d13] via-[#26170f] to-[#1a0f0a] p-4 text-[#fff3de] shadow-[0_6px_0_rgba(0,0,0,0.45)] transition hover:-translate-y-1"
+                  className={`group relative flex items-center justify-between gap-3 overflow-hidden rounded-[22px] border-2 border-white/20 bg-gradient-to-r ${scene.grad} p-3.5 text-white shadow-[0_5px_0_rgba(12,10,28,0.5)] transition hover:-translate-y-0.5 lg:col-span-5`}
                 >
-                  {/* Viền màu biome phía trên + lưới pixel nền */}
-                  <div aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: col.bg }} />
-                  <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08]" style={PIXEL_GRID_BG} />
+                  <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.1]" style={PIXEL_GRID_BG} />
 
-                  <div className="relative z-[1]">
-                    <div className="flex items-start justify-between gap-2 pt-1">
-                      <span
-                        className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#1c1008] shadow-[0_4px_0_rgba(0,0,0,0.5)] transition-transform group-hover:-translate-y-0.5"
-                        style={{ background: col.bg, color: col.ink }}
-                      >
-                        <g.icon aria-hidden className="h-6 w-6" />
-                      </span>
-                      <div className="flex flex-wrap items-center justify-end gap-1">
-                        <span className="rounded-lg border-2 border-b-3 border-[#1c1008] bg-[#ffd46b] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1c1008]">
+                  <div className="relative z-[1] flex min-w-0 items-center gap-3">
+                    <span
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-black/30 shadow-[0_3px_0_rgba(0,0,0,0.4)]"
+                      style={{ background: col.bg, color: col.ink }}
+                    >
+                      <g.icon aria-hidden className="h-6 w-6" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="rounded-md bg-black/35 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-200">
                           Pixel Arena
                         </span>
                         {locked && (
-                          <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1c1008] bg-black/80 px-2 py-0.5 text-[10px] font-black text-amber-300">
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-black/70 px-1.5 py-0.5 text-[9px] font-black text-amber-300">
                             <Lock aria-hidden className="h-2.5 w-2.5" />
                             PRO
                           </span>
                         )}
                       </div>
+                      <h3 className="mt-0.5 truncate text-[16px] font-black leading-tight">{t(g.nameKey)}</h3>
+                      <p className="truncate text-[11px] font-bold text-white/80">
+                        {bestScore > 0 ? t('Kỷ lục: {n}', { n: bestScore }) : scene.emojis}
+                      </p>
                     </div>
-
-                    <h3 className="mt-3 text-[18px] font-extrabold leading-tight text-[#fff6e6]">
-                      {t(g.nameKey)}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-[12px] font-medium leading-relaxed text-[#dfd0bc]">
-                      {t(g.descKey)}
-                    </p>
                   </div>
 
-                  <div className="relative z-[1] mt-4 space-y-2.5">
-                    <div className="flex items-center justify-between rounded-xl border-2 border-[#4d301d] bg-[#140c08]/85 px-3 py-1.5 text-[11px] font-bold">
-                      <span className="inline-flex items-center gap-1 text-[#ffd46b]">
-                        <Trophy aria-hidden className="h-3.5 w-3.5" />
-                        {bestScore > 0 ? t('Kỷ lục: {n}', { n: bestScore }) : t('Chưa có kỷ lục')}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[#e8d5bc]">
-                        <Award aria-hidden className="h-3.5 w-3.5 text-amber-400" />
-                        {badgeCount}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      data-testid={`flagship-enter-${g.id}`}
-                      onClick={() => {
-                        if (needsSource(g) && !effectiveFor(g)) {
-                          pickGame(g);
-                        } else {
-                          launchGame(g);
-                        }
-                      }}
-                      className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#1c1008] bg-gradient-to-b from-[#ffe082] via-[#ffd46b] to-[#e59429] text-[13px] font-black text-[#1c1008] shadow-[0_4px_0_#1c1008] transition hover:brightness-105 active:translate-y-0.5 active:shadow-[0_1px_0_#1c1008]"
-                    >
-                      <span>{locked ? t('Mở khoá Pro') : t('Vào Sảnh Đấu')}</span>
-                      <span aria-hidden>→</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    data-testid={`flagship-enter-${g.id}`}
+                    onClick={() => {
+                      if (needsSource(g) && !effectiveFor(g)) {
+                        pickGame(g);
+                      } else {
+                        launchGame(g);
+                      }
+                    }}
+                    className="relative z-[1] inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-xl border-2 border-[#1c1008] bg-[#ffd46b] px-3.5 text-[12px] font-black text-[#1c1008] shadow-[0_3px_0_#1c1008] transition hover:brightness-105 active:translate-y-0.5"
+                  >
+                    <span>{locked ? t('Mở khoá Pro') : t('Chơi ngay')}</span>
+                    <span aria-hidden>▶</span>
+                  </button>
                 </article>
               );
             })}
@@ -579,56 +633,50 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
         </section>
       )}
 
-      {/* Tầng 2: Khu Chơi Nhanh (Quick Games) với thanh lọc 4 nút theo nhóm tuổi */}
-      <div data-testid="quick-games-section" className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="widget-label">{t('Chơi nhanh · {n} mini-game', { n: quickCount })}</p>
-          <h2 className="mt-0.5 text-[20px] font-extrabold tracking-[-0.02em] sm:text-[22px]">
-            {t('Khu Chơi Nhanh theo độ tuổi')}
-          </h2>
-        </div>
-        <div
-          className="flex flex-wrap items-center gap-2"
-          role="group"
-          aria-label={t('Lọc theo nhóm tuổi')}
-        >
-          <button
-            type="button"
-            data-testid="launcher-age-all"
-            aria-pressed={ageFilter === 'all'}
-            onClick={() => setAgeFilter('all')}
-            className={chip(ageFilter === 'all')}
-          >
-            {t('Tất cả')}
-          </button>
-          {([0, 1, 2] as const).map((age) => (
+      {/* ROW 3: Single Clean Filter Card (Age + Search + Compact Skill Pills) */}
+      <div
+        data-testid="quick-games-section"
+        className="mb-5 space-y-2.5 rounded-[22px] border-2 border-b-[5px] border-line border-b-zinc-300 bg-surface p-3.5 dark:border-zinc-700/80 dark:border-b-black/75"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('Lọc theo nhóm tuổi')}>
             <button
-              key={age}
               type="button"
-              data-testid={`launcher-age-${age}`}
-              aria-pressed={ageFilter === age}
-              onClick={() => setAgeFilter(age)}
-              className={chip(ageFilter === age)}
+              data-testid="launcher-age-all"
+              aria-pressed={ageFilter === 'all'}
+              onClick={() => setAgeFilter('all')}
+              className={chip(ageFilter === 'all')}
             >
-              {t(AGE_GROUP_LABELS[age])}
+              {t('Tất cả')}
             </button>
-          ))}
-        </div>
-      </div>
+            {([0, 1, 2] as const).map((age) => (
+              <button
+                key={age}
+                type="button"
+                data-testid={`launcher-age-${age}`}
+                aria-pressed={ageFilter === age}
+                onClick={() => setAgeFilter(age)}
+                className={chip(ageFilter === age)}
+              >
+                {t(AGE_GROUP_LABELS[age])}
+              </button>
+            ))}
+          </div>
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <label className="relative block">
-          <span className="sr-only">{t('Tìm trò chơi')}</span>
-          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('Tìm trò chơi')}
-            className="h-11 w-72 max-w-full rounded-2xl border-2 border-b-4 border-line border-b-zinc-300 bg-surface pl-10 pr-4 text-[14px] font-semibold text-ink outline-none placeholder:text-muted transition focus:border-[var(--accent)] focus:border-b-[var(--accent-strong)] dark:border-zinc-700/80 dark:border-b-black/70"
-          />
-        </label>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('Lọc trò chơi')}>
+          <label className="relative block w-full sm:w-64">
+            <span className="sr-only">{t('Tìm trò chơi')}</span>
+            <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('Tìm trò chơi')}
+              className="h-10 w-full rounded-xl border-2 border-b-[3px] border-line border-b-zinc-300 bg-soft pl-9 pr-3 text-[13px] font-bold text-ink outline-none placeholder:text-muted transition focus:border-[var(--accent)] focus:border-b-[var(--accent-strong)] dark:border-zinc-700/80 dark:border-b-black/70"
+            />
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-line/70 pt-2.5" role="group" aria-label={t('Lọc trò chơi')}>
           {(['all', ...GROUP_ORDER] as const).map((g) => (
             <button key={g} type="button" onClick={() => setGroup(g)} aria-pressed={group === g} className={chip(group === g)}>
               {g === 'all' ? t('Tất cả') : t(GROUP_TAB_KEY[g])} ({counts[g]})
