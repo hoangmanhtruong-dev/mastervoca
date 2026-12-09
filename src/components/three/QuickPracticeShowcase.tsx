@@ -221,11 +221,11 @@ export const WeeklyBossBanner: React.FC<{
 
       {/* Top status strip */}
       <div className="relative z-10 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5b349]/20 px-2.5 py-0.5 font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-[#ffd580] ring-1 ring-[#f5b349]/50">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5b349]/20 px-2.5 py-1 text-[11px] font-extrabold leading-normal uppercase tracking-wide text-[#ffd580] ring-1 ring-[#f5b349]/50">
           <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#fbbf24]" />
           {t('Sự kiện tuần {n} · Đang diễn ra', { n: weekNum })}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[10.5px] font-bold text-white/90 tabular-nums">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold leading-normal text-white/90 tabular-nums">
           <Clock aria-hidden className="h-3 w-3 text-[#ffd580]" />
           {countdown.days > 0
             ? t('Còn {d} ngày {h} giờ', { d: countdown.days, h: countdown.hours })

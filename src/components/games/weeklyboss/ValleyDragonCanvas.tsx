@@ -230,16 +230,16 @@ export const ValleyDragonCanvas: React.FC<ValleyDragonCanvasProps> = ({
       }
     }
 
-    // Hào quang & Mặt trăng / Mặt trời
+    // Hào quang & Mặt trăng / Mặt trời (căn giữa để không bị cắt khi object-cover)
     if (theme.halo) {
       ctx.fillStyle = theme.halo;
       ctx.beginPath();
-      ctx.arc(350, 49, 40, 0, Math.PI * 2);
+      ctx.arc(W / 2, 56, 44, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.fillStyle = theme.moon;
     ctx.beginPath();
-    ctx.arc(350, 49, 27, 0, Math.PI * 2);
+    ctx.arc(W / 2, 56, 28, 0, Math.PI * 2);
     ctx.fill();
 
     // 3 lớp núi / địa hình
@@ -254,13 +254,18 @@ export const ValleyDragonCanvas: React.FC<ValleyDragonCanvasProps> = ({
       ctx.fill();
     }
 
-    // Pixel-art Trùm
+    // Pixel-art Trùm (căn giữa khung để hiển thị trọn vẹn tay/cánh trên mọi tỷ lệ khung)
+    const pixelSize = 4;
+    const spriteCols = theme.art.reduce((max, r) => Math.max(max, r.length), 0);
+    const spriteRows = theme.art.length;
+    const startX = Math.round((W - spriteCols * pixelSize) / 2);
+    const startY = Math.max(16, Math.round((H - spriteRows * pixelSize) / 2) - 4);
     theme.art.forEach((row, j) => {
       for (let i = 0; i < row.length; i++) {
         const col = theme.palette[row[i]];
         if (col) {
           ctx!.fillStyle = col;
-          ctx!.fillRect(285 + i * 4, 35 + j * 4, 4, 4);
+          ctx!.fillRect(startX + i * pixelSize, startY + j * pixelSize, pixelSize, pixelSize);
         }
       }
     });

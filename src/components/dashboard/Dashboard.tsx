@@ -237,8 +237,8 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
     primary = { label: t('Ôn {n} từ đến hạn', { n: suggestion.count }), onClick: onReview };
   } else if (suggestion.kind === 'continue') {
     eyebrow = m.goalReached ? t('Học thêm tự chọn') : t('Bài đang học dở');
-    title = suggestion.topic.title;
-    subtitle = suggestion.topic.titleVi;
+    title = locale === 'en' ? suggestion.topic.title : (suggestion.topic.titleVi || suggestion.topic.title);
+    subtitle = locale === 'en' ? suggestion.topic.titleVi : suggestion.topic.title;
     lessonProgress = { done: suggestion.done, total: suggestion.total };
     primary = {
       label: t('Tiếp tục bài đang học'),
@@ -246,8 +246,8 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
     };
   } else {
     eyebrow = m.goalReached ? t('Học thêm tự chọn') : plan ? t('Bài tiếp theo trong lộ trình') : t('Bắt đầu chủ đề mới');
-    title = suggestion.topic.title;
-    subtitle = suggestion.topic.titleVi;
+    title = locale === 'en' ? suggestion.topic.title : (suggestion.topic.titleVi || suggestion.topic.title);
+    subtitle = locale === 'en' ? suggestion.topic.titleVi : suggestion.topic.title;
     lessonProgress = { done: 0, total: suggestion.total };
     primary = {
       label:
@@ -422,7 +422,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
                 onClick={onBuyShield}
                 disabled={shieldCount >= maxShields || spendableXp < SHIELD_COST_XP}
                 title={t('Mua ({n} XP)', { n: SHIELD_COST_XP })}
-                className="rounded-full bg-[#1C1400]/15 px-1.5 py-0.5 text-[10px] font-extrabold transition hover:bg-[#1C1400]/25 disabled:opacity-35"
+                className="inline-flex h-5 items-center gap-0.5 rounded-full border border-[#1C1400]/25 bg-[#1C1400]/15 px-1.5 text-[10px] font-black text-[#1C1400] transition hover:bg-[#1C1400]/25 disabled:opacity-55"
               >
                 +🛡️
               </button>
@@ -542,9 +542,9 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
       </header>
 
       {/* ROW 2: Hero Split (7 cols Weekly Boss | 5 cols Hard Words + Next Lesson) */}
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-12">
         {/* Left 7 cols: TRÙM CUỐI TUẦN Hero Centerpiece */}
-        <div className="lg:col-span-7">
+        <div className="flex flex-col lg:col-span-7">
           <WeeklyBossBanner
             stats={stats}
             isPro={isPro}
@@ -557,10 +557,10 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
         </div>
 
         {/* Right 5 cols: Stacked Từ khó cần ôn + Bài học tiếp theo */}
-        <div className="flex flex-col gap-3 lg:col-span-5">
+        <div className="flex h-full flex-col gap-3 lg:col-span-5">
           {/* Top: Từ khó cần ôn (w-hard) */}
           {hw ? (
-            <Widget className="flex flex-1 flex-col justify-between !p-3.5" i={1} label={t('Từ khó cần ôn')} testId="w-hard">
+            <Widget className="flex flex-1 flex-col justify-between p-3.5!" i={1} label={t('Từ khó cần ôn')} testId="w-hard">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <WidgetLabel className="flex items-center gap-1.5">
@@ -655,7 +655,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               </div>
             </Widget>
           ) : (
-            <Widget className="flex flex-1 flex-col justify-between !p-3.5" i={1} label={t('Sổ tay từ khó')} testId="w-hard">
+            <Widget className="flex flex-1 flex-col justify-between p-3.5!" i={1} label={t('Sổ tay từ khó')} testId="w-hard">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <WidgetLabel className="flex items-center gap-1.5">
@@ -693,15 +693,15 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
                 <button
                   type="button"
                   onClick={onOpenCustomVocab}
-                  className={`${compactPill} bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:brightness-110`}
+                  className={`${compactPill} border border-line/80 bg-soft text-ink hover:border-accent/50 hover:brightness-110`}
                 >
-                  <Plus aria-hidden className="h-3.5 w-3.5" />
+                  <Plus aria-hidden className="h-3.5 w-3.5 text-accent" />
                   {t('Thêm từ riêng')}
                 </button>
                 <button
                   type="button"
                   onClick={onOpenNotebook}
-                  className={`${compactPill} bg-soft text-ink hover:brightness-110`}
+                  className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
                 >
                   {t('Mở Sổ tay')}
                 </button>
@@ -710,53 +710,55 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
           )}
 
           {/* Bottom: Bài học tiếp theo (w-continue) */}
-          <Widget tone="blue" className="flex flex-1 flex-col justify-between !p-3.5" i={2} label={t('Gợi ý hôm nay')} testId="w-continue">
-            <div>
-              <WidgetLabel>{eyebrow}</WidgetLabel>
-              <h2 className="mt-1 truncate text-[19px] font-extrabold leading-tight tracking-[-0.025em] sm:text-[21px]" title={title}>
-                {title}
-              </h2>
-              {subtitle && <p className="mt-0.5 truncate text-[12.5px] font-medium text-white/85">{subtitle}</p>}
-
-              {lessonProgress && (
-                <div className="mt-2">
-                  <div className="flex items-center justify-between text-[11.5px] font-semibold text-white/85" data-testid="lesson-progress">
-                    <span>
-                      {lessonProgress.done > 0
-                        ? t('Đã thuộc {done}/{total} từ trong bài', { done: lessonProgress.done, total: lessonProgress.total })
-                        : t('{total} từ trong bài', { total: lessonProgress.total })}
-                    </span>
-                    {lessonProgress.done > 0 && (
-                      <span className="tabular-nums">
-                        {Math.round((lessonProgress.done / Math.max(1, lessonProgress.total)) * 100)}%
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/25"
-                    role="progressbar"
-                    aria-valuenow={lessonProgress.done}
-                    aria-valuemin={0}
-                    aria-valuemax={lessonProgress.total}
-                    aria-label={t('Tiến độ bài học')}
-                  >
-                    <div
-                      className="h-full rounded-full bg-white transition-all"
-                      style={{
-                        width: `${Math.max(lessonProgress.done > 0 ? 6 : 0, Math.round((lessonProgress.done / Math.max(1, lessonProgress.total)) * 100))}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
+          <Widget tone="blue" className="flex flex-1 flex-col justify-between overflow-visible! p-3.5!" i={2} label={t('Gợi ý hôm nay')} testId="w-continue">
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="min-w-0 flex-1">
+                <WidgetLabel>{eyebrow}</WidgetLabel>
+                <h2 className="mt-1 truncate text-[18px] font-extrabold leading-snug tracking-[-0.02em] sm:text-[19px]" title={title}>
+                  {title}
+                </h2>
+                {subtitle && <p className="mt-0.5 truncate text-[12px] font-medium text-white/85">{subtitle}</p>}
+              </div>
             </div>
 
-            <div className="mt-3">
+            {lessonProgress && (
+              <div className="mt-2">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-white/85" data-testid="lesson-progress">
+                  <span>
+                    {lessonProgress.done > 0
+                      ? t('Đã thuộc {done}/{total} từ trong bài', { done: lessonProgress.done, total: lessonProgress.total })
+                      : t('{total} từ trong bài', { total: lessonProgress.total })}
+                  </span>
+                  {lessonProgress.done > 0 && (
+                    <span className="tabular-nums">
+                      {Math.round((lessonProgress.done / Math.max(1, lessonProgress.total)) * 100)}%
+                    </span>
+                  )}
+                </div>
+                <div
+                  className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/25"
+                  role="progressbar"
+                  aria-valuenow={lessonProgress.done}
+                  aria-valuemin={0}
+                  aria-valuemax={lessonProgress.total}
+                  aria-label={t('Tiến độ bài học')}
+                >
+                  <div
+                    className="h-full rounded-full bg-white transition-all"
+                    style={{
+                      width: `${Math.max(lessonProgress.done > 0 ? 6 : 0, Math.round((lessonProgress.done / Math.max(1, lessonProgress.total)) * 100))}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="mt-2.5">
               <button
                 type="button"
                 data-testid="hero-primary-btn"
                 onClick={primary.onClick}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-extrabold text-[#1B3FD1] shadow-sm transition hover:bg-white/95 active:scale-95"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[12.5px] font-extrabold text-[#1B3FD1] shadow-sm transition hover:bg-white/95 active:scale-95"
               >
                 <Play aria-hidden className="h-3.5 w-3.5 fill-current" />
                 {primary.label}
@@ -769,7 +771,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
       {/* ROW 3: Compact 3-Column Bento keeping classic Home features */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {/* Col 1: Trí nhớ & SRS */}
-        <Widget className="flex flex-col justify-between !p-3.5" i={3} label={t('Trí nhớ')} testId="w-memory">
+        <Widget className="flex flex-col justify-between p-3.5!" i={3} label={t('Trí nhớ')} testId="w-memory">
           <div>
             <div className="flex items-center justify-between gap-2">
               <WidgetLabel className="flex items-center gap-1.5">
@@ -835,7 +837,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
 
         {/* Col 2: Cấp độ & Lộ trình */}
         {currentBand && (
-          <Widget className="flex flex-col justify-between !p-3.5" i={4} label={t('Cấp độ hiện tại')} testId="w-current-band">
+          <Widget className="flex flex-col justify-between p-3.5!" i={4} label={t('Cấp độ hiện tại')} testId="w-current-band">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <WidgetLabel>{t('Cấp độ hiện tại')}</WidgetLabel>
@@ -875,16 +877,16 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
                 type="button"
                 data-testid="open-roadmap"
                 onClick={onOpenRoadmap ?? onSetGoal ?? (() => onOpenBand(currentBand.band.id))}
-                className={`${compactPill} bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:brightness-110`}
+                className={`${compactPill} border border-line/80 bg-soft text-ink hover:border-accent/50 hover:brightness-110`}
               >
-                <Map aria-hidden className="h-3.5 w-3.5" />
+                <Map aria-hidden className="h-3.5 w-3.5 text-accent" />
                 {locale === 'en' ? 'Roadmap' : 'Lộ trình'}
               </button>
               <button
                 type="button"
                 data-testid="browse-levels"
                 onClick={onBrowseLevels}
-                className={`${compactPill} bg-soft text-ink hover:brightness-110`}
+                className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
               >
                 {locale === 'en' ? 'Switch Level' : 'Đổi cấp độ'}
               </button>
@@ -892,7 +894,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
                 type="button"
                 data-testid="open-current-band"
                 onClick={() => onOpenBand(currentBand.band.id)}
-                className={`${compactPill} bg-soft text-accent hover:brightness-110`}
+                className={`${compactPill} border border-line/60 bg-soft/60 text-accent hover:brightness-110`}
               >
                 {locale === 'en' ? 'Open' : 'Học ngay'} →
               </button>
@@ -901,12 +903,13 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
         )}
 
         {/* Col 3: 7 ngày qua & Lối tắt */}
-        <Widget className="flex flex-col justify-between !p-3.5" i={5} label={t('7 ngày qua')} testId="w-week">
+        <Widget className="flex flex-col justify-between p-3.5!" i={5} label={t('7 ngày qua')} testId="w-week">
           <div>
             <div className="flex items-center justify-between gap-2">
               <WidgetLabel>{t('7 ngày qua')}</WidgetLabel>
               <span className="text-[11px] font-bold tabular-nums text-muted">
-                <strong className="text-ink">{m.weekTotal}</strong> {t('từ')} · {t('Mục tiêu {n}', { n: m.goal })}
+                <strong className="text-ink">{m.weekTotal}</strong> {locale === 'en' ? 'words this week' : 'từ tuần này'}
+                <span className="sr-only"> · {t('Mục tiêu {n}', { n: m.goal })}</span>
               </span>
             </div>
 
@@ -956,20 +959,20 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             </div>
           </div>
 
-          {/* Quick Shortcuts */}
+          {/* Quick Shortcuts (unified secondary style so Hero CTA stays dominant) */}
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-line/60 pt-2">
             <button
               type="button"
               data-testid="all-modes"
               onClick={onOpenGames}
-              className={`${compactPill} bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:brightness-110`}
+              className={`${compactPill} border border-line/80 bg-soft text-ink hover:border-accent/50 hover:brightness-110`}
             >
               <span>🎮 {GAMES.length} {locale === 'en' ? 'Games' : 'Trò chơi'}</span>
             </button>
             <button
               type="button"
               onClick={onOpenNotebook}
-              className={`${compactPill} bg-soft text-ink hover:brightness-110`}
+              className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
             >
               <BookMarked aria-hidden className="h-3.5 w-3.5 text-accent" />
               <span>{t('Sổ tay')}</span>
@@ -978,7 +981,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               <button
                 type="button"
                 onClick={onOpenKids}
-                className={`${compactPill} bg-[#FFD60A]/25 text-ink hover:bg-[#FFD60A]/40`}
+                className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
               >
                 <span>🐣 {locale === 'en' ? 'Kids' : 'Bé Học'}</span>
               </button>
@@ -989,7 +992,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
 
       {/* Optional Slim Weekly League Strip (only when auth + league active) */}
       {authEnabled && leagueMode !== 'off' && (
-        <Widget className="!px-4 !py-2.5" i={6} label={t('Giải đấu tuần')} testId="w-league">
+        <Widget className="px-4! py-2.5!" i={6} label={t('Giải đấu tuần')} testId="w-league">
           {leagueMode === 'signin' || !league ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2.5">
