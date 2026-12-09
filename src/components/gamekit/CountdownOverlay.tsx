@@ -34,20 +34,28 @@ export const CountdownOverlay: React.FC<CountdownOverlayProps> = ({ onDone, fast
 
   const step = STEPS[idx] ?? 0;
   const label = step === 0 ? 'GO!' : String(step);
+  const isGo = step === 0;
 
   return (
     <div
       data-testid="gk-countdown"
       aria-live="assertive"
-      className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-[#0f172a]/25 backdrop-blur-[1px]"
+      className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center backdrop-blur-[1px]"
+      style={{ background: 'var(--gk-scrim)' }}
     >
       <div
         key={idx}
-        className="gk-pop select-none font-black tracking-tight text-white"
+        className="gk-pop flex min-w-[132px] select-none items-center justify-center rounded-[20px] border-[4px] px-8 py-3 font-black tracking-tight"
         style={{
-          fontSize: step === 0 ? 'clamp(76px, 14vw, 128px)' : 'clamp(96px, 18vw, 154px)',
-          textShadow: '0 8px 0 #1e3a8a, 0 16px 32px rgba(15,23,42,0.45)',
-          color: step === 0 ? '#ffd43b' : '#ffffff',
+          fontSize: isGo ? 'clamp(64px, 13vw, 112px)' : 'clamp(84px, 16vw, 136px)',
+          lineHeight: 1.05,
+          background: isGo ? '#58cc02' : 'var(--gk-surface)',
+          color: isGo ? '#ffffff' : 'var(--gk-ink)',
+          borderColor: isGo ? '#2c6e00' : 'var(--gk-border)',
+          boxShadow: isGo
+            ? 'inset 0 5px 0 rgba(255,255,255,0.35), 0 10px 0 #3d9900, 0 20px 38px rgba(2,6,23,0.45)'
+            : 'inset 0 5px 0 var(--gk-highlight), 0 10px 0 var(--gk-shadow), 0 20px 38px rgba(2,6,23,0.45)',
+          textShadow: isGo ? '0 4px 0 #2c6e00' : '0 4px 0 rgba(15, 23, 42, 0.25)',
         }}
       >
         {label}

@@ -1,18 +1,144 @@
-/* CSS riêng cho trò Chém chữ (SliceGame) */
+/* MasterVoca v11 — 3D-Pixel Voxel Fruit-Ninja Dojo styles for SliceGame */
 
-/* Hiệu ứng viền xanh dương khi kích hoạt làm chậm thời gian */
+:root {
+  --sl-surface: #ffffff;
+  --sl-surface-soft: #eef3ff;
+  --sl-ink: #13203d;
+  --sl-muted: #4b5c80;
+  --sl-border: #1e293b;
+  --sl-shadow: #0f172a;
+  --sl-highlight: rgba(255, 255, 255, 0.78);
+}
+
+.dark {
+  --sl-surface: #1b2234;
+  --sl-surface-soft: #252f47;
+  --sl-ink: #f8fafc;
+  --sl-muted: #94a3b8;
+  --sl-border: #475569;
+  --sl-shadow: #050811;
+  --sl-highlight: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== 3D-Pixel Voxel Stage, Progress, Buttons & Stat Cards ===== */
+.sl-stage {
+  border: 3px solid var(--sl-border);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.16),
+    0 6px 0 var(--sl-shadow),
+    0 16px 32px rgba(2, 6, 23, 0.35);
+}
+
+.sl-progressbar {
+  background: var(--sl-surface-soft);
+  border: 2.5px solid var(--sl-border);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.sl-progressbar-fill {
+  background: #58cc02;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.sl-prompt-banner {
+  background: rgba(11, 16, 48, 0.92);
+  border: 3px solid #38bdf8;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.2),
+    0 5px 0 #07102a,
+    0 10px 24px rgba(2, 6, 23, 0.45);
+}
+
+.sl-stat-card {
+  background: var(--sl-surface);
+  color: var(--sl-ink);
+  border: 2.5px solid var(--sl-border);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 3px 0 var(--sl-highlight),
+    0 5px 0 var(--sl-shadow);
+}
+
+.sl-stat-card-hot {
+  background: #ffd43b;
+  color: #1c1400;
+  border-color: #9a5b00;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.65),
+    0 5px 0 #b86e00;
+}
+
+.sl-overlay-card {
+  background: rgba(15, 23, 42, 0.92);
+  border: 3px solid #64748b;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.18),
+    0 6px 0 #020617;
+}
+
+.sl-btn-voxel {
+  font-weight: 900;
+  border-radius: 12px;
+  border: 2.5px solid var(--sl-border);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 var(--sl-btn-edge, var(--sl-shadow));
+  transition: transform 80ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 80ms ease, filter 120ms ease;
+  user-select: none;
+}
+
+.sl-btn-voxel:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.sl-btn-voxel:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 var(--sl-btn-edge, var(--sl-shadow));
+}
+
+.sl-btn-exit {
+  background: var(--sl-surface);
+  color: var(--sl-ink);
+  --sl-btn-edge: var(--sl-shadow);
+}
+
+.sl-btn-start {
+  background: #58cc02;
+  color: #ffffff;
+  border-color: #2c6e00;
+  --sl-btn-edge: #3d9900;
+}
+
+.sl-btn-potion {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+  border-color: #0c4a6e;
+  --sl-btn-edge: #075985;
+}
+
+/* Hiệu ứng viền băng voxel khi kích hoạt làm chậm thời gian */
 .sl-slow-active {
-  box-shadow: 0 0 0 3px #38bdf8, 0 0 28px rgba(56, 189, 248, 0.45);
-  border-color: #38bdf8 !important;
+  box-shadow:
+    0 0 0 3px #38bdf8,
+    0 6px 0 #075985,
+    0 0 28px rgba(56, 189, 248, 0.5);
+  border-color: #7dd3fc !important;
 }
 
 /* Vignette đỏ nhịp thở khi còn đúng 1 tim */
 @keyframes sl-breathe-warn {
-  0%, 100% {
-    box-shadow: inset 0 0 40px 10px rgba(239, 68, 68, 0.25);
+  0%,
+  100% {
+    box-shadow: inset 0 0 40px 10px rgba(239, 68, 68, 0.26);
   }
   50% {
-    box-shadow: inset 0 0 75px 22px rgba(239, 68, 68, 0.45);
+    box-shadow: inset 0 0 75px 22px rgba(239, 68, 68, 0.48);
   }
 }
 
@@ -23,11 +149,11 @@
 /* Lóe sáng viền xanh khi chém đúng */
 @keyframes sl-flash-green {
   0% {
-    box-shadow: inset 0 0 0 4px #22c55e, inset 0 0 32px rgba(34, 197, 94, 0.45);
+    box-shadow: inset 0 0 0 5px #58cc02, inset 0 0 32px rgba(88, 204, 2, 0.45);
     opacity: 1;
   }
   100% {
-    box-shadow: inset 0 0 0 0px #22c55e, inset 0 0 0px rgba(34, 197, 94, 0);
+    box-shadow: inset 0 0 0 0px #58cc02, inset 0 0 0px rgba(88, 204, 2, 0);
     opacity: 0;
   }
 }
@@ -39,7 +165,7 @@
 /* Lóe sáng viền đỏ khi chém nhầm */
 @keyframes sl-flash-red {
   0% {
-    box-shadow: inset 0 0 0 4px #ef4444, inset 0 0 32px rgba(239, 68, 68, 0.45);
+    box-shadow: inset 0 0 0 5px #ef4444, inset 0 0 32px rgba(239, 68, 68, 0.48);
     opacity: 1;
   }
   100% {
@@ -54,19 +180,22 @@
 
 /* Rung nhẹ khi chém nhầm */
 @keyframes sl-shake {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateX(0);
   }
-  20%, 60% {
+  20%,
+  60% {
     transform: translateX(-6px);
   }
-  40%, 80% {
+  40%,
+  80% {
     transform: translateX(6px);
   }
 }
 
 .fc-shake {
-  animation: sl-shake 0.4s ease-in-out;
+  animation: sl-shake 0.36s ease-in-out;
 }
 
 /* Điểm cộng nổi */
@@ -89,13 +218,25 @@
   animation: sl-delta-pop 0.8s ease-out forwards;
 }
 
-/* Giảm chuyển động theo thiết lập người dùng */
+/* Giảm chuyển động theo cả OS preference và data-reduce-motion */
+[data-reduce-motion='true'] .sl-vignette-warn,
+[data-reduce-motion='true'] .sl-flash-ok,
+[data-reduce-motion='true'] .sl-flash-bad,
+[data-reduce-motion='true'] .fc-shake,
+[data-reduce-motion='true'] .sl-delta-pop,
+[data-reduce-motion='true'] .sl-btn-voxel {
+  animation: none !important;
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sl-vignette-warn,
   .sl-flash-ok,
   .sl-flash-bad,
   .fc-shake,
-  .sl-delta-pop {
+  .sl-delta-pop,
+  .sl-btn-voxel {
     animation: none !important;
+    transition: none !important;
   }
 }

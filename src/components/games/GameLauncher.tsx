@@ -18,7 +18,7 @@ import { rankFeatured } from '@/lib/games/gameRank';
 import { Widget } from '@/components/widgets/primitives';
 import { QuickPracticeShowcase } from '@/components/three/QuickPracticeShowcase';
 import { Drawer } from '@/components/widgets/Drawer';
-import { Award, Crown, Flame, Heart, Lock, Play, Rocket, Search, Sparkles, Trophy, Zap } from 'lucide-react';
+import { Award, Compass, Crown, Flame, Gamepad2, Heart, Layers, Lock, Play, Rocket, Search, Sparkles, Trophy, Zap } from 'lucide-react';
 
 interface GameLauncherProps {
   /** Game chọn sẵn khi mở sảnh */
@@ -52,7 +52,26 @@ const NOUN: Record<TopicGameSupport['kind'], string> = {
   gridable: 'từ ghép được vào lưới',
 };
 
-const chip = (active: boolean) => `inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold tabular-nums transition active:scale-95 ${active ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-surface text-muted hover:text-ink'}`;
+const PIXEL_GRID_BG: React.CSSProperties = {
+  backgroundImage:
+    'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+  backgroundSize: '14px 14px',
+};
+
+const chip = (active: boolean) =>
+  `inline-flex h-10 items-center gap-1.5 rounded-2xl border-2 border-b-4 px-3.5 text-[13px] font-extrabold tabular-nums transition active:translate-y-0.5 ${
+    active
+      ? 'border-[var(--pill-on-bg)] border-b-black/40 bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] shadow-[0_2px_0_rgba(0,0,0,0.18)] dark:border-b-zinc-400'
+      : 'border-line border-b-zinc-300 bg-surface text-muted hover:border-ink/30 hover:text-ink dark:border-zinc-700/80 dark:border-b-black/70'
+  }`;
+
+const ageRangeBadge = (groups: readonly GameAgeGroup[]): string => {
+  if (groups.length === 0) return '0–10';
+  const min = groups[0] === 0 ? 0 : groups[0] === 1 ? 4 : 7;
+  const last = groups[groups.length - 1];
+  const max = last === 0 ? 3 : last === 1 ? 6 : 10;
+  return `${min}–${max}`;
+};
 
 /**
  * Trang Chơi: hàng chế độ nổi bật dạng widget lớn nhỏ xen kẽ, phần còn lại sau "Xem tất cả".
@@ -217,9 +236,36 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
     const ink = solid ? col.ink : undefined;
     const footer = isSel ? t('Đang chọn ✓') : needsSource(g) ? t('Chọn →') : `${t('Chơi ngay')} ▶`;
     const gg = gameGroup(g);
+    const voxelStyle: React.CSSProperties | undefined = solid
+      ? {
+          background: col.bg,
+          color: col.ink,
+          borderColor: 'rgba(0,0,0,0.2)',
+          borderBottomColor: 'rgba(0,0,0,0.42)',
+        }
+      : undefined;
+
     return (
       <li key={g.id} className={`${sizeCls} flex`}>
-        <Widget i={Math.min(i, 12)} className="group flex w-full flex-col" style={solid ? { background: col.bg, color: col.ink } : undefined} dataset={{ game: g.id }}>
+        <Widget
+          i={Math.min(i, 12)}
+          className={`group flex w-full flex-col rounded-[26px]! border-2 border-b-[6px] transition ${
+            solid
+              ? isSel
+                ? 'ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg)]'
+                : ''
+              : isSel
+              ? 'border-[var(--accent)] border-b-[var(--accent-strong)]'
+              : 'border-line border-b-zinc-300 dark:border-zinc-700/80 dark:border-b-black/75'
+          }`}
+          style={voxelStyle}
+          dataset={{ game: g.id }}
+        >
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 ${solid ? 'opacity-[0.07]' : 'opacity-[0.035] dark:opacity-[0.05]'}`}
+            style={PIXEL_GRID_BG}
+          />
           <button
             type="button"
             data-testid="game-card"
@@ -228,16 +274,28 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
             aria-label={t(g.nameKey)}
             onClick={() => pickGame(g)}
             onDoubleClick={() => quickPlay(g)}
-            className="absolute inset-0 z-0 rounded-[36px]"
+            className="absolute inset-0 z-0 rounded-[24px]"
           />
           <div className="pointer-events-none relative z-[1] flex h-full flex-col">
             <div className="flex items-start justify-between gap-2">
-              <span className="app-icon" style={{ background: solid ? `color-mix(in srgb, ${col.ink} 14%, transparent)` : col.bg, color: solid ? col.ink : col.ink, width: size === 'big' ? 72 : 56, height: size === 'big' ? 72 : 56 }}>
+              <span
+                className="app-icon rounded-2xl! border-2 border-black/25 shadow-[0_4px_0_rgba(0,0,0,0.28)] transition-transform group-hover:-translate-y-0.5"
+                style={{
+                  background: solid ? `color-mix(in srgb, ${col.ink} 14%, transparent)` : col.bg,
+                  color: col.ink,
+                  width: size === 'big' ? 72 : 56,
+                  height: size === 'big' ? 72 : 56,
+                }}
+              >
                 <g.icon aria-hidden className={size === 'big' ? 'h-9 w-9' : 'h-7 w-7'} />
               </span>
-              <span className="flex items-center gap-1">
+              <span className="flex items-center gap-1.5">
                 {locked && (
-                  <span data-testid="pro-badge" data-locked className="inline-flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 text-[11px] font-bold text-white">
+                  <span
+                    data-testid="pro-badge"
+                    data-locked
+                    className="inline-flex items-center gap-1 rounded-xl border-2 border-b-3 border-black bg-[#1c1008] px-2.5 py-0.5 text-[11px] font-black text-amber-300"
+                  >
                     <Lock aria-hidden className="h-3 w-3" />
                     PRO
                   </span>
@@ -246,21 +304,81 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
               </span>
             </div>
             <div className="mt-auto pt-5">
-              <p className="widget-label" style={{ color: 'inherit', opacity: 0.72 }}>
-                {t(GROUP_TAG_KEY[gg])}
-              </p>
-              <p className={`mt-1 font-extrabold leading-tight tracking-[-0.02em] ${size === 'big' ? 'text-[36px]' : size === 'wide' ? 'text-[26px]' : 'text-[20px]'}`}>{t(g.nameKey)}</p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <p
+                  className="widget-label inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px]! font-extrabold! tracking-[0.06em]!"
+                  style={
+                    solid
+                      ? {
+                          color: col.ink,
+                          borderColor: `color-mix(in srgb, ${col.ink} 24%, transparent)`,
+                          background: `color-mix(in srgb, ${col.ink} 12%, transparent)`,
+                        }
+                      : {
+                          color: 'var(--ink-soft)',
+                          borderColor: 'var(--line)',
+                          background: 'var(--soft)',
+                        }
+                  }
+                >
+                  {t(GROUP_TAG_KEY[gg])}
+                </p>
+                <span
+                  aria-hidden
+                  className="inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-extrabold tabular-nums"
+                  style={
+                    solid
+                      ? {
+                          color: col.ink,
+                          borderColor: `color-mix(in srgb, ${col.ink} 22%, transparent)`,
+                          background: `color-mix(in srgb, ${col.ink} 10%, transparent)`,
+                        }
+                      : {
+                          color: 'var(--muted)',
+                          borderColor: 'var(--line)',
+                          background: 'var(--soft)',
+                        }
+                  }
+                >
+                  {ageRangeBadge(g.ageGroups)}
+                </span>
+              </div>
+              <p className={`mt-2 font-extrabold leading-tight tracking-[-0.02em] ${size === 'big' ? 'text-[34px]' : size === 'wide' ? 'text-[25px]' : 'text-[20px]'}`}>{t(g.nameKey)}</p>
               {size !== 'small' && <p className="mt-1.5 line-clamp-2 text-[14px] font-medium opacity-85">{t(g.descKey)}</p>}
               {size === 'big' && (
                 <ul className="mt-3 flex flex-wrap gap-2" aria-hidden>
                   {RULE_PILLS[g.id].map((p) => (
-                    <li key={p} className="rounded-full px-3 py-1 text-[12px] font-semibold" style={{ background: `color-mix(in srgb, ${col.ink} 14%, transparent)` }}>
+                    <li
+                      key={p}
+                      className="rounded-xl border border-b-2 px-3 py-1 text-[12px] font-bold"
+                      style={{
+                        borderColor: `color-mix(in srgb, ${col.ink} 24%, transparent)`,
+                        background: `color-mix(in srgb, ${col.ink} 14%, transparent)`,
+                      }}
+                    >
                       {t(p)}
                     </li>
                   ))}
                 </ul>
               )}
-              <span className="mt-4 inline-flex h-10 items-center rounded-full px-4 text-[13px] font-bold" style={{ background: solid ? `color-mix(in srgb, ${col.ink} 16%, transparent)` : 'var(--soft)' }}>
+              <span
+                className={`mt-4 inline-flex h-10 items-center rounded-xl border-2 border-b-4 px-4 text-[13px] font-extrabold transition-transform group-hover:-translate-y-0.5 ${
+                  solid
+                    ? ''
+                    : isSel
+                    ? 'border-[var(--accent)] border-b-[var(--accent-strong)] bg-[var(--accent)] text-white'
+                    : 'border-line border-b-zinc-300 bg-soft text-ink dark:border-zinc-700 dark:border-b-black/70'
+                }`}
+                style={
+                  solid
+                    ? {
+                        borderColor: `color-mix(in srgb, ${col.ink} 28%, transparent)`,
+                        borderBottomColor: `color-mix(in srgb, ${col.ink} 45%, transparent)`,
+                        background: `color-mix(in srgb, ${col.ink} 16%, transparent)`,
+                      }
+                    : undefined
+                }
+              >
                 {footer}
               </span>
             </div>
@@ -271,24 +389,73 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
   };
 
   const sourceRowCls = (active: boolean, disabled: boolean) =>
-    `flex w-full items-center justify-between gap-2 rounded-[20px] p-3.5 text-left text-[14px] transition ${disabled ? 'cursor-not-allowed bg-soft opacity-50' : active ? 'bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] ring-2 ring-[var(--accent)]' : 'bg-soft hover:brightness-110'}`;
+    `flex w-full items-center justify-between gap-2 rounded-2xl border-2 border-b-4 p-3.5 text-left text-[14px] transition ${
+      disabled
+        ? 'cursor-not-allowed border-line/60 bg-soft opacity-50'
+        : active
+        ? 'border-[var(--accent)] border-b-[var(--accent-strong)] bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-ink active:translate-y-0.5'
+        : 'border-line border-b-zinc-300 bg-soft text-ink hover:border-ink/30 active:translate-y-0.5 dark:border-zinc-700/80 dark:border-b-black/70'
+    }`;
 
   const gcol = GAME_COLOR[game.id];
+  const activeBandInfo = LEVEL_BANDS.find((b) => b.id === band);
+  const activeSourceLabel =
+    source?.topic?.title ??
+    (effective === 'hard'
+      ? t('Từ khó trong Sổ tay ({n} từ)', { n: hardWords.length })
+      : resume?.tp.title ?? bandTopics[0]?.title ?? t('Sẵn sàng khởi hành'));
 
   return (
     <section className="pb-2">
-      <div className="mb-7 mt-2 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-5 mt-2 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="widget-label">{t('Luyện tập')}</p>
-          <h1 className="mt-2 text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">{t('Đấu trường Từ vựng ({n} chế độ)', { n: GAMES.length })}</h1>
+          <p className="widget-label flex items-center gap-1.5">
+            <Gamepad2 aria-hidden className="h-3.5 w-3.5 text-[var(--accent)]" />
+            {t('Luyện tập')}
+          </p>
+          <h1 className="mt-2 text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">{t('Đấu trường Từ vựng ({n} chế độ)', { n: GAMES.length })}</h1>
           <p className="mt-2 text-[15px] font-medium text-muted">{t('Bấm một lần để chọn nguồn từ, bấm đúp để chơi ngay với nguồn từ dùng gần nhất')}</p>
         </div>
         {onOpenLeaderboard && (
-          <button type="button" onClick={onOpenLeaderboard} className="inline-flex h-12 items-center gap-2 rounded-full bg-surface px-5 text-[14px] font-bold transition hover:bg-soft active:scale-95">
+          <button
+            type="button"
+            onClick={onOpenLeaderboard}
+            className="inline-flex h-12 items-center gap-2 rounded-2xl border-2 border-b-4 border-amber-500/45 border-b-amber-600/60 bg-surface px-5 text-[14px] font-extrabold text-ink shadow-[0_2px_0_rgba(0,0,0,0.08)] transition hover:border-amber-500 active:translate-y-0.5"
+          >
             <Trophy aria-hidden className="h-4 w-4 text-[var(--meaning)]" />
             {t('Bảng xếp hạng')}
           </button>
         )}
+      </div>
+
+      {/* Thanh ngữ cảnh nhanh 3D-Pixel: Cấp độ + Chủ đề đang chọn (không trùng role="tablist" của Drawer) */}
+      <div
+        data-testid="arcade-context-bar"
+        className="relative mb-6 flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[22px] border-2 border-b-[5px] border-line border-b-zinc-300 bg-surface px-4 py-3 shadow-sm dark:border-zinc-700/80 dark:border-b-black/75"
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style={PIXEL_GRID_BG} />
+        <div className="relative z-[1] flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-3 border-[var(--accent-strong)]/40 bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] px-3 py-1 text-[12px] font-black text-[var(--accent)]">
+            <Layers aria-hidden className="h-3.5 w-3.5" />
+            <span>{activeBandInfo ? activeBandInfo.title : band}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-3 border-line bg-soft px-3 py-1 text-[12px] font-bold text-ink">
+            <Compass aria-hidden className="h-3.5 w-3.5 text-[var(--ok)]" />
+            <span className="text-muted">{t('Chủ đề')}:</span>
+            <span className="max-w-[200px] truncate font-extrabold">{activeSourceLabel}</span>
+          </span>
+        </div>
+        <div className="relative z-[1] flex flex-wrap items-center gap-2 text-[12px] font-bold tabular-nums">
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-b-2 border-line bg-soft px-2.5 py-1 text-ink">
+            <Sparkles aria-hidden className="h-3.5 w-3.5 text-[var(--meaning)]" />
+            <span className="text-muted">{t('Từ đã thuộc')}:</span>
+            <span className="font-extrabold">{records.learned}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-b-2 border-line bg-soft px-2.5 py-1 text-ink">
+            <Flame aria-hidden className="h-3.5 w-3.5 text-bad" />
+            <span className="font-extrabold">{hardWords.length}</span>
+          </span>
+        </div>
       </div>
 
       {!filtering && (
@@ -305,7 +472,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
       {/* Tầng 1: 4 Đấu trường Pixel nổi bật (Flagship Pixel Arenas) */}
       {!filtering && (
         <section data-testid="flagship-arenas-section" className="mb-8">
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="widget-label flex items-center gap-1.5">
                 <Sparkles aria-hidden className="h-3.5 w-3.5 text-amber-500" />
@@ -315,13 +482,13 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                 {t('4 Đấu trường Pixel nổi bật')}
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-[12px] font-bold text-amber-700 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-3 border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[12px] font-extrabold text-amber-800 dark:text-amber-300">
               <Trophy aria-hidden className="h-3.5 w-3.5" />
               {t('Có BXH Gia đình & Huy hiệu')}
             </span>
           </div>
 
-          <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {flagshipArenas.map((g) => {
               const arenaId = g.id as PixelArenaId;
               const col = GAME_COLOR[g.id];
@@ -342,22 +509,26 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                   key={g.id}
                   data-testid="flagship-card"
                   data-arena-id={g.id}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-[26px] border-2 border-[#341f12]/30 bg-gradient-to-br from-[#2a1a12] via-[#362217] to-[#1e120c] p-4 text-[#fff3de] shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border-2 border-[#1c1008] bg-gradient-to-b from-[#2f1d13] via-[#26170f] to-[#1a0f0a] p-4 text-[#fff3de] shadow-[0_6px_0_rgba(0,0,0,0.45)] transition hover:-translate-y-1"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
+                  {/* Viền màu biome phía trên + lưới pixel nền */}
+                  <div aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: col.bg }} />
+                  <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08]" style={PIXEL_GRID_BG} />
+
+                  <div className="relative z-[1]">
+                    <div className="flex items-start justify-between gap-2 pt-1">
                       <span
-                        className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#1c1008]"
+                        className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#1c1008] shadow-[0_4px_0_rgba(0,0,0,0.5)] transition-transform group-hover:-translate-y-0.5"
                         style={{ background: col.bg, color: col.ink }}
                       >
                         <g.icon aria-hidden className="h-6 w-6" />
                       </span>
                       <div className="flex flex-wrap items-center justify-end gap-1">
-                        <span className="rounded-full bg-[#ffd46b] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#1c1008]">
+                        <span className="rounded-lg border-2 border-b-3 border-[#1c1008] bg-[#ffd46b] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#1c1008]">
                           Pixel Arena
                         </span>
                         {locked && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white">
+                          <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1c1008] bg-black/80 px-2 py-0.5 text-[10px] font-black text-amber-300">
                             <Lock aria-hidden className="h-2.5 w-2.5" />
                             PRO
                           </span>
@@ -365,21 +536,21 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                       </div>
                     </div>
 
-                    <h3 className="mt-3 text-[18px] font-extrabold leading-tight text-[#fff3de]">
+                    <h3 className="mt-3 text-[18px] font-extrabold leading-tight text-[#fff6e6]">
                       {t(g.nameKey)}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-[12px] font-medium leading-relaxed text-[#d6bfa3]">
+                    <p className="mt-1 line-clamp-2 text-[12px] font-medium leading-relaxed text-[#dfd0bc]">
                       {t(g.descKey)}
                     </p>
                   </div>
 
-                  <div className="mt-4 space-y-2.5">
-                    <div className="flex items-center justify-between rounded-xl border border-[#5c3a24] bg-[#1a100a]/70 px-3 py-1.5 text-[11px] font-bold">
+                  <div className="relative z-[1] mt-4 space-y-2.5">
+                    <div className="flex items-center justify-between rounded-xl border-2 border-[#4d301d] bg-[#140c08]/85 px-3 py-1.5 text-[11px] font-bold">
                       <span className="inline-flex items-center gap-1 text-[#ffd46b]">
                         <Trophy aria-hidden className="h-3.5 w-3.5" />
                         {bestScore > 0 ? t('Kỷ lục: {n}', { n: bestScore }) : t('Chưa có kỷ lục')}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[#d6bfa3]">
+                      <span className="inline-flex items-center gap-1 text-[#e8d5bc]">
                         <Award aria-hidden className="h-3.5 w-3.5 text-amber-400" />
                         {badgeCount}
                       </span>
@@ -395,7 +566,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                           launchGame(g);
                         }
                       }}
-                      className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#1c1008] bg-gradient-to-b from-[#ffd46b] to-[#e59429] text-[13px] font-black text-[#1c1008] shadow-[0_2px_0_#1c1008] transition hover:brightness-105 active:translate-y-0.5"
+                      className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#1c1008] bg-gradient-to-b from-[#ffe082] via-[#ffd46b] to-[#e59429] text-[13px] font-black text-[#1c1008] shadow-[0_4px_0_#1c1008] transition hover:brightness-105 active:translate-y-0.5 active:shadow-[0_1px_0_#1c1008]"
                     >
                       <span>{locked ? t('Mở khoá Pro') : t('Vào Sảnh Đấu')}</span>
                       <span aria-hidden>→</span>
@@ -417,7 +588,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
           </h2>
         </div>
         <div
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex flex-wrap items-center gap-2"
           role="group"
           aria-label={t('Lọc theo nhóm tuổi')}
         >
@@ -454,7 +625,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('Tìm trò chơi')}
-            className="h-11 w-72 max-w-full rounded-full bg-surface pl-10 pr-4 text-[14px] font-medium text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-[var(--accent)]"
+            className="h-11 w-72 max-w-full rounded-2xl border-2 border-b-4 border-line border-b-zinc-300 bg-surface pl-10 pr-4 text-[14px] font-semibold text-ink outline-none placeholder:text-muted transition focus:border-[var(--accent)] focus:border-b-[var(--accent-strong)] dark:border-zinc-700/80 dark:border-b-black/70"
           />
         </label>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('Lọc trò chơi')}>
@@ -475,7 +646,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
       </div>
 
       {visible.length === 0 ? (
-        <p role="status" className="widget p-8 text-center text-[15px] font-medium text-muted">
+        <p role="status" className="widget rounded-[26px]! border-2 border-b-[6px] border-line p-8 text-center text-[15px] font-semibold text-muted dark:border-zinc-700/80">
           {favOnly && !query && group === 'all' ? t('Chưa có game yêu thích. Bấm biểu tượng trái tim trên một game để ghim nó lên đầu.') : t('Không tìm thấy trò chơi phù hợp.')}
         </p>
       ) : filtering ? (
@@ -484,10 +655,15 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
         <ul className="bento">
           {featured.map((g, i) => tile(g, FEATURED[i].size, i, true))}
           <li className="c2 flex">
-            <Widget i={featured.length} onClick={() => setShowAll((v) => !v)} className="flex w-full flex-col justify-between" testId="show-all">
+            <Widget
+              i={featured.length}
+              onClick={() => setShowAll((v) => !v)}
+              className="flex w-full flex-col justify-between rounded-[26px]! border-2 border-b-[6px] border-dashed border-line border-b-zinc-300 dark:border-zinc-700 dark:border-b-black/75"
+              testId="show-all"
+            >
               <span className="widget-label">{showAll ? t('Thu gọn') : t('Xem tất cả')}</span>
               <span>
-                <span className="block text-[28px] font-extrabold leading-tight tracking-[-0.02em]">{showAll ? t('Chỉ hiện chế độ nổi bật') : t('Xem tất cả {n} chế độ', { n: GAMES.length })}</span>
+                <span className="block text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{showAll ? t('Chỉ hiện chế độ nổi bật') : t('Xem tất cả {n} chế độ', { n: GAMES.length })}</span>
                 {!showAll && <span className="mt-1.5 block text-[14px] font-medium text-muted">{t('Còn {n} chế độ khác', { n: rest.length })}</span>}
               </span>
             </Widget>
@@ -502,7 +678,10 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
           onClose={() => setDrawer(false)}
           header={
             <div className="flex items-start gap-3">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px]" style={{ background: gcol.bg, color: gcol.ink }}>
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-black/25 shadow-[0_4px_0_rgba(0,0,0,0.28)]"
+                style={{ background: gcol.bg, color: gcol.ink }}
+              >
                 <game.icon aria-hidden className="h-7 w-7" />
               </span>
               <div className="min-w-0">
@@ -520,7 +699,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                 launchGame(game);
               }}
               disabled={needsSource(game) && !source}
-              className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#2B5CFF] text-[16px] font-extrabold text-white transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-b-[6px] border-[#1d42cc] bg-[#2B5CFF] text-[16px] font-extrabold text-white shadow-[0_2px_0_rgba(0,0,0,0.2)] transition hover:brightness-110 active:translate-y-0.5 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {launchLocked ? <Lock aria-hidden className="h-5 w-5" /> : <Play aria-hidden className="h-5 w-5 fill-current" />}
               <span className="truncate">{launchLocked ? t('Mở khoá Pro để chơi {name}', { name: t(game.nameKey) }) : t('BẮT ĐẦU CHƠI: {name}', { name: t(game.nameKey) })}</span>
@@ -530,7 +709,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
           <p className="text-[14px] font-medium leading-relaxed text-muted">{t(game.descKey)}</p>
           <ul className="mt-3 flex flex-wrap gap-2" aria-label={t('Luật chơi nhanh')}>
             {RULE_PILLS[game.id].map((p) => (
-              <li key={p} className="rounded-full bg-soft px-3 py-1 text-[12px] font-semibold text-muted">
+              <li key={p} className="rounded-xl border border-b-2 border-line bg-soft px-3 py-1 text-[12px] font-bold text-ink/80">
                 {t(p)}
               </li>
             ))}
@@ -539,17 +718,17 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
           {needsSource(game) ? (
             <div className="mt-6">
               <h3 className="widget-label">{t('Chọn nguồn từ vựng để chơi')}</h3>
-              <div className="mt-3 space-y-2">
+              <div className="mt-3 space-y-2.5">
                 {(() => {
                   const sup = supportFor(game, hardWords);
                   const dis = !sup.ok;
                   return (
                     <button type="button" data-testid="source-hard" disabled={dis} onClick={() => rememberSource('hard')} aria-pressed={effective === 'hard'} className={sourceRowCls(effective === 'hard', dis)}>
-                      <span className="flex min-w-0 items-center gap-2 font-semibold">
+                      <span className="flex min-w-0 items-center gap-2 font-bold">
                         <Flame aria-hidden className="h-4 w-4 shrink-0 text-bad" />
                         <span className="truncate">{t('Từ khó trong Sổ tay ({n} từ)', { n: hardWords.length })}</span>
                       </span>
-                      {dis && <span className="shrink-0 text-[11px] font-semibold text-bad">{hardWords.length === 0 ? t('Chưa có') : t('Chưa đủ từ')}</span>}
+                      {dis && <span className="shrink-0 text-[11px] font-bold text-bad">{hardWords.length === 0 ? t('Chưa có') : t('Chưa đủ từ')}</span>}
                     </button>
                   );
                 })()}
@@ -558,7 +737,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                     const dis = !supportFor(game, resume.tp.words).ok;
                     return (
                       <button type="button" data-testid="source-resume" disabled={dis} onClick={() => rememberSource('resume')} aria-pressed={effective === 'resume'} className={sourceRowCls(effective === 'resume', dis)}>
-                        <span className="flex min-w-0 items-center gap-2 font-semibold">
+                        <span className="flex min-w-0 items-center gap-2 font-bold">
                           <Zap aria-hidden className="h-4 w-4 shrink-0 text-[var(--meaning)]" />
                           <span className="truncate">{t('Từ đang học dở ({title} • {done}/{total})', { title: resume.tp.title, done: resume.p.done, total: resume.p.total })}</span>
                         </span>
@@ -569,12 +748,23 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
 
               <div className="mt-4 flex gap-1.5" role="tablist" aria-label={t('Cấp độ')}>
                 {LEVEL_BANDS.map((b) => (
-                  <button key={b.id} type="button" role="tab" aria-selected={b.id === band} onClick={() => onSelectBand(b.id)} className={`h-9 flex-1 rounded-full text-[12px] font-bold tabular-nums transition ${b.id === band ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-soft text-muted hover:text-ink'}`}>
+                  <button
+                    key={b.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={b.id === band}
+                    onClick={() => onSelectBand(b.id)}
+                    className={`h-10 flex-1 rounded-xl border-2 border-b-4 text-[12px] font-extrabold tabular-nums transition active:translate-y-0.5 ${
+                      b.id === band
+                        ? 'border-[var(--pill-on-bg)] border-b-black/40 bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] dark:border-b-zinc-400'
+                        : 'border-line border-b-zinc-300 bg-soft text-muted hover:text-ink dark:border-zinc-700/80 dark:border-b-black/70'
+                    }`}
+                  >
                     {b.title.replace('Band ', '')}
                   </button>
                 ))}
               </div>
-              <ul className="mt-3 space-y-2" aria-label={t('Chủ đề')}>
+              <ul className="mt-3 space-y-2.5" aria-label={t('Chủ đề')}>
                 {bandTopics.map((tp) => {
                   const sup = supportFor(game, tp.words);
                   const locked = lockedTopicIds.has(tp.id);
@@ -592,12 +782,12 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                         className={sourceRowCls(effective === key, !sup.ok && !locked)}
                       >
                         <span className="min-w-0">
-                          <span className="block truncate font-semibold" title={tp.title}>
+                          <span className="block truncate font-bold" title={tp.title}>
                             {tp.title}
                           </span>
                           {!sup.ok && !locked && <span className="block truncate text-[11px] font-medium text-bad">{reason(sup)}</span>}
                         </span>
-                        {locked ? <Lock aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted" /> : <span className="shrink-0 text-[12px] font-semibold tabular-nums text-muted">{p.done}/{p.total}</span>}
+                        {locked ? <Lock aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted" /> : <span className="shrink-0 rounded-lg border border-line bg-surface px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-muted">{p.done}/{p.total}</span>}
                       </button>
                     </li>
                   );
@@ -605,7 +795,7 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
               </ul>
             </div>
           ) : (
-            <div data-testid="special-info" className="mt-6 rounded-[26px] bg-soft p-5">
+            <div data-testid="special-info" className="mt-6 rounded-[24px] border-2 border-b-[6px] border-line border-b-zinc-300 bg-soft p-5 dark:border-zinc-700/80 dark:border-b-black/75">
               <h3 className="widget-label">{t('Thông tin đấu trường')}</h3>
               {specialInfo().lines.map((l) => (
                 <p key={l} className="mt-2 text-[14px] font-medium leading-relaxed">
@@ -613,12 +803,12 @@ export const GameLauncher: React.FC<GameLauncherProps> = ({ selected, isPro, top
                 </p>
               ))}
               {specialInfo().best && (
-                <p className="mt-4 flex items-center justify-between rounded-[18px] bg-surface px-4 py-3 text-[14px]">
-                  <span className="font-medium text-muted">{specialInfo().best![0]}</span>
-                  <span className="text-[20px] font-extrabold tabular-nums">{specialInfo().best![1]}</span>
+                <p className="mt-4 flex items-center justify-between rounded-2xl border-2 border-b-4 border-line bg-surface px-4 py-3 text-[14px] dark:border-zinc-700/80">
+                  <span className="font-bold text-muted">{specialInfo().best![0]}</span>
+                  <span className="text-[20px] font-black tabular-nums">{specialInfo().best![1]}</span>
                 </p>
               )}
-              <p className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ok">
+              <p className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-ok">
                 <Rocket aria-hidden className="h-3.5 w-3.5" />
                 {t('Sẵn sàng khởi hành')}
               </p>

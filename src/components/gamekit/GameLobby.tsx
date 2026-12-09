@@ -5,6 +5,7 @@ import './gamekit.css';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { formatInt } from '@/lib/core/format';
 import { ArrowLeft, Play, Trophy } from 'lucide-react';
+import { VoxelButton } from './VoxelButton';
 
 export interface DifficultyOption {
   id: string;
@@ -46,38 +47,62 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
   return (
     <div
       data-testid="gk-lobby"
-      className="absolute inset-0 z-30 flex items-center justify-center bg-[#0f172a]/35 p-4 backdrop-blur-[2px]"
+      className="absolute inset-0 z-30 flex items-center justify-center p-4 backdrop-blur-[2px]"
+      style={{ background: 'var(--gk-scrim)' }}
     >
       <div className="gk-panel relative w-full max-w-md p-6 text-center">
         <button
           type="button"
           onClick={onExit}
           aria-label={t('Quay lại')}
-          className="absolute left-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1e3a8a]/20 bg-[#eef4ff] text-[#1e3a8a] transition hover:bg-[#dbeafe] active:scale-95"
+          className="gk-btn gk-btn-alt absolute left-4 top-4 inline-flex h-9 w-9 items-center justify-center p-0"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
 
         {badge && (
-          <span className="inline-flex items-center rounded-full bg-[#fff4d6] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#b45309] ring-1 ring-[#f59e0b]/40">
+          <span
+            className="inline-flex items-center rounded-[8px] border-2 px-3 py-0.5 text-[11px] font-black uppercase tracking-wider"
+            style={{
+              background: 'var(--gk-chip-amber-bg)',
+              color: 'var(--gk-chip-amber-ink)',
+              borderColor: 'var(--gk-border)',
+            }}
+          >
             {badge}
           </span>
         )}
 
-        <div className="mx-auto mt-2 flex h-16 w-16 items-center justify-center rounded-[22px] border-[3px] border-[#1e3a8a] bg-[#e8f4ff] text-3xl shadow-[0_5px_0_#1e3a8a]">
+        <div
+          className="mx-auto mt-2 flex h-16 w-16 items-center justify-center rounded-[14px] border-[3px] text-3xl"
+          style={{
+            background: 'var(--gk-surface-soft)',
+            borderColor: 'var(--gk-border)',
+            boxShadow: 'inset 0 3px 0 var(--gk-highlight), 0 5px 0 var(--gk-shadow)',
+          }}
+        >
           {icon}
         </div>
 
-        <h2 className="mt-3 text-2xl font-black tracking-tight text-[#1e3a8a] sm:text-[26px]">
+        <h2
+          className="mt-3 text-2xl font-black tracking-tight sm:text-[26px]"
+          style={{ color: 'var(--gk-ink)' }}
+        >
           {title}
         </h2>
-        {subtitle && <p className="mt-1 text-xs font-semibold text-[#1e3a8a]/70">{subtitle}</p>}
+        {subtitle && (
+          <p className="mt-1 text-xs font-bold" style={{ color: 'var(--gk-muted)' }}>
+            {subtitle}
+          </p>
+        )}
 
         {/* Luật chơi 3 dòng */}
-        <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f3f7ff] p-3.5 text-left text-[13px] font-bold text-[#1e3a8a]">
+        <ul className="gk-subpanel mt-4 space-y-1.5 p-3.5 text-left text-[13px] font-bold">
           {rules.slice(0, 3).map((r, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1e3a8a] text-[11px] font-black text-white">
+              <span
+                className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] border border-[var(--gk-border)] bg-[#2b5cff] text-[11px] font-black text-white shadow-[0_2px_0_#16308f]"
+              >
                 {i + 1}
               </span>
               <span className="leading-snug">{r}</span>
@@ -108,25 +133,30 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
         )}
 
         {/* Kỷ lục & thông tin bộ từ */}
-        <div className="mt-4 flex items-center justify-between px-1 text-xs font-extrabold text-[#1e3a8a]/80">
+        <div
+          className="mt-4 flex items-center justify-between px-1 text-xs font-extrabold"
+          style={{ color: 'var(--gk-muted)' }}
+        >
           <span className="inline-flex items-center gap-1.5 tabular-nums">
             <Trophy className="h-4 w-4 text-[#f59e0b]" />
             {bestScore && bestScore > 0
               ? t('Kỷ lục: {n}', { n: formatInt(bestScore, locale) })
               : t('Chưa có kỷ lục')}
           </span>
-          {metaLabel && <span className="truncate max-w-[55%]">{metaLabel}</span>}
+          {metaLabel && <span className="max-w-[55%] truncate">{metaLabel}</span>}
         </div>
 
-        <button
-          type="button"
+        <VoxelButton
+          variant="go"
+          size="lg"
+          fullWidth
           data-testid="gk-start-btn"
           onClick={onStart}
-          className="gk-btn gk-btn-go mt-4 inline-flex w-full items-center justify-center gap-2 py-3.5 text-base tracking-wide"
+          className="mt-4"
         >
           <Play className="h-5 w-5 fill-current" />
           {t('Bắt đầu')}
-        </button>
+        </VoxelButton>
       </div>
     </div>
   );

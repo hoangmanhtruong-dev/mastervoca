@@ -31,6 +31,7 @@ import {
 } from '@/components/island/GameStatusIsland';
 import { useIslandNotice } from '@/hooks/useIslandNotice';
 import { Ring, WidgetLabel } from '@/components/widgets/primitives';
+import { PixelBurst } from '@/components/fx/PixelBurst';
 import { ArrowRight, Heart, Sparkles, Volume2, X } from 'lucide-react';
 import './balloon.css';
 
@@ -84,7 +85,7 @@ interface SceneProps {
   t: (key: string, params?: Record<string, string | number>) => string;
 }
 
-/** Cảnh khinh khí cầu hoàng hôn 3D: tán nhiều múi, giỏ mây, biểu cảm nhân vật, bãi gai và thước đo khoảng cách */
+/** Cảnh Voxel Sky-Island Balloon Adventure 3D-Pixel: trời hoàng hôn phân tầng, đảo bay, khinh khí cầu voxel, phi công 5 biểu cảm, bãi gai pha lê & thước đo độ cao */
 const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex, t }) => {
   const left = MAX_WRONG - wrong;
   const mood = characterMood(wrong, lost ? 'lost' : won ? 'won' : 'playing');
@@ -99,8 +100,18 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
         ? 'bl-balloon-soar'
         : 'bl-balloon-sway';
 
-  // Vị trí con trỏ thước đo độ cao (32px ở mức cao nhất, 168px ở mức nguy hiểm sát gai)
+  // Vị trí con trỏ thước đo độ cao (34px ở mức cao nhất, 168px ở mức nguy hiểm sát gai)
   const gaugePointerY = Math.min(168, 34 + wrong * 22);
+  const gaugeColor = wrong >= 5 ? '#ef4444' : wrong >= 3 ? '#f59e0b' : '#22c55e';
+  const altitudeSegColors = [
+    '#22c55e',
+    '#34d399',
+    '#38bdf8',
+    '#38bdf8',
+    '#fbbf24',
+    '#f97316',
+    '#ef4444',
+  ];
 
   return (
     <svg
@@ -108,163 +119,122 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
       className="h-full w-full select-none"
       role="img"
       aria-label={`${left}/${MAX_WRONG}`}
+      shapeRendering="crispEdges"
     >
-      <defs>
-        {/* Bầu trời hoàng hôn rực rỡ */}
-        <linearGradient id="bl-sunset-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#120e26" />
-          <stop offset="35%" stopColor="#3b1647" />
-          <stop offset="65%" stopColor="#84224c" />
-          <stop offset="85%" stopColor="#d85028" />
-          <stop offset="100%" stopColor="#f59e0b" />
-        </linearGradient>
+      {/* ================= BẦU TRỜI HOÀNG HÔN STEPPED-PIXEL ================= */}
+      <rect x="0" y="0" width="320" height="40" fill="#140f2d" />
+      <rect x="0" y="40" width="320" height="36" fill="#2c1646" />
+      <rect x="0" y="76" width="320" height="36" fill="#5b1c50" />
+      <rect x="0" y="112" width="320" height="36" fill="#9f2a4b" />
+      <rect x="0" y="148" width="320" height="34" fill="#d94e2a" />
+      <rect x="0" y="182" width="320" height="58" fill="#f59e0b" />
 
-        {/* Quầng sáng mặt trời lặn ở chân trời */}
-        <radialGradient id="bl-sun-glow" cx="55%" cy="80%" r="55%">
-          <stop offset="0%" stopColor="#ffeaa7" stopOpacity="0.9" />
-          <stop offset="35%" stopColor="#f39c12" stopOpacity="0.6" />
-          <stop offset="70%" stopColor="#e74c3c" stopOpacity="0.2" />
-          <stop offset="100%" stopColor="#2c3e50" stopOpacity="0" />
-        </radialGradient>
-
-        {/* Thước đo khoảng cách an toàn -> nguy hiểm */}
-        <linearGradient id="bl-altitude-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#10b981" />
-          <stop offset="35%" stopColor="#38bdf8" />
-          <stop offset="70%" stopColor="#f59e0b" />
-          <stop offset="100%" stopColor="#ef4444" />
-        </linearGradient>
-
-        {/* Sương mù lượn trên bãi gai */}
-        <linearGradient id="bl-fog-sunset" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f59e0b" stopOpacity="0" />
-          <stop offset="50%" stopColor="#e11d48" stopOpacity="0.2" />
-          <stop offset="100%" stopColor="#160a1c" stopOpacity="0.65" />
-        </linearGradient>
-
-        {/* 3D Shading của quả cầu chính */}
-        <radialGradient id="bl-envelope-volume" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
-          <stop offset="45%" stopColor="#000000" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0.55" />
-        </radialGradient>
-
-        {/* Các múi khí cầu có bóng khối */}
-        <linearGradient id="bl-gore-rose" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#e11d48" />
-          <stop offset="50%" stopColor="#fb7185" />
-          <stop offset="100%" stopColor="#be123c" />
-        </linearGradient>
-        <linearGradient id="bl-gore-amber" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#d97706" />
-          <stop offset="50%" stopColor="#fbbf24" />
-          <stop offset="100%" stopColor="#b45309" />
-        </linearGradient>
-        <linearGradient id="bl-gore-purple" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#7c3aed" />
-          <stop offset="50%" stopColor="#a78bfa" />
-          <stop offset="100%" stopColor="#6d28d9" />
-        </linearGradient>
-        <linearGradient id="bl-gore-teal" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#059669" />
-          <stop offset="50%" stopColor="#34d399" />
-          <stop offset="100%" stopColor="#047857" />
-        </linearGradient>
-
-        {/* Ngọn lửa đầu đốt */}
-        <linearGradient id="bl-flame-grad" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="40%" stopColor="#fbbf24" />
-          <stop offset="100%" stopColor="#ef4444" />
-        </linearGradient>
-
-        {/* Giỏ mây đan */}
-        <linearGradient id="bl-basket-rim" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#78350f" />
-          <stop offset="50%" stopColor="#b45309" />
-          <stop offset="100%" stopColor="#78350f" />
-        </linearGradient>
-      </defs>
-
-      {/* Bầu trời hoàng hôn */}
-      <rect width="320" height="240" rx="20" fill="url(#bl-sunset-sky)" />
-
-      {/* Mặt trời lặn đỏ rực */}
-      <circle cx="175" cy="190" r="54" fill="url(#bl-sun-glow)" />
-      <circle cx="175" cy="190" r="28" fill="#ffeaa7" opacity="0.6" />
-
-      {/* Các ngôi sao sớm lấp lánh trên đỉnh trời */}
-      <circle cx="45" cy="22" r="1.3" fill="#ffffff" className="bl-star-1" />
-      <circle cx="110" cy="16" r="1.1" fill="#ffffff" className="bl-star-2" />
-      <circle cx="215" cy="18" r="1.2" fill="#ffffff" className="bl-star-3" />
-      <circle cx="280" cy="28" r="1.4" fill="#ffffff" className="bl-star-4" />
-      <circle cx="295" cy="65" r="1" fill="#ffffff" className="bl-star-5" />
-
-      {/* Dãy núi xa ở chân trời */}
-      <path
-        d="M 28 196 Q 70 178 120 188 T 210 180 T 290 186 T 320 192 L 320 240 L 28 240 Z"
-        fill="#26102f"
-        opacity="0.85"
-      />
-
-      {/* Các lớp mây hoàng hôn trôi parallax */}
-      <g className="bl-cloud-far" opacity="0.35">
-        <ellipse cx="65" cy="45" rx="32" ry="8" fill="#fda4af" />
-        <ellipse cx="85" cy="40" rx="22" ry="7" fill="#fda4af" />
-        <ellipse cx="250" cy="72" rx="36" ry="9" fill="#fda4af" />
-        <ellipse cx="275" cy="68" rx="24" ry="8" fill="#fda4af" />
-      </g>
-      <g className="bl-cloud-mid" opacity="0.4">
-        <ellipse cx="140" cy="85" rx="42" ry="10" fill="#fbcfe8" />
-        <ellipse cx="165" cy="80" rx="28" ry="9" fill="#fed7aa" />
+      {/* Dải pixel dither chuyển màu chân trời */}
+      <g opacity="0.55">
+        <rect x="44" y="38" width="16" height="4" fill="#2c1646" />
+        <rect x="128" y="38" width="24" height="4" fill="#2c1646" />
+        <rect x="232" y="38" width="18" height="4" fill="#2c1646" />
+        <rect x="64" y="74" width="22" height="4" fill="#5b1c50" />
+        <rect x="196" y="74" width="28" height="4" fill="#5b1c50" />
+        <rect x="92" y="110" width="24" height="4" fill="#9f2a4b" />
+        <rect x="248" y="110" width="20" height="4" fill="#9f2a4b" />
+        <rect x="52" y="146" width="26" height="4" fill="#d94e2a" />
+        <rect x="210" y="146" width="30" height="4" fill="#d94e2a" />
       </g>
 
-      {/* ================= THƯỚC ĐO KHOẢNG CÁCH (AN TOÀN -> NGUY HIỂM) ================= */}
+      {/* ================= MẶT TRỜI PIXEL KHỐI VUÔNG ================= */}
+      <g>
+        <rect x="143" y="156" width="64" height="46" fill="#f97316" opacity="0.32" />
+        <rect x="151" y="162" width="48" height="40" fill="#fb923c" opacity="0.55" />
+        <rect x="157" y="168" width="36" height="34" fill="#fbbf24" />
+        <rect x="161" y="164" width="28" height="4" fill="#fbbf24" />
+        <rect x="163" y="172" width="24" height="24" fill="#fef08a" />
+        <rect x="167" y="176" width="8" height="6" fill="#ffffff" opacity="0.85" />
+      </g>
+
+      {/* ================= SAO PIXEL LẤP LÁNH ================= */}
+      <rect x="46" y="18" width="3" height="3" fill="#ffffff" className="bl-star-1" />
+      <rect x="108" y="12" width="2" height="2" fill="#fef08a" className="bl-star-2" />
+      <rect x="214" y="16" width="3" height="3" fill="#ffffff" className="bl-star-3" />
+      <rect x="278" y="24" width="3" height="3" fill="#fef08a" className="bl-star-4" />
+      <rect x="294" y="56" width="2" height="2" fill="#ffffff" className="bl-star-5" />
+      <rect x="84" y="30" width="2" height="2" fill="#fda4af" className="bl-star-3" />
+
+      {/* ================= ĐẢO BAY VOXEL XA Ở CHÂN TRỜI ================= */}
+      <g opacity="0.88">
+        {/* Đảo bay trái */}
+        <rect x="44" y="158" width="36" height="5" fill="#22c55e" />
+        <rect x="44" y="158" width="36" height="2" fill="#4ade80" />
+        <rect x="48" y="163" width="28" height="7" fill="#78350f" />
+        <rect x="54" y="170" width="16" height="6" fill="#475569" />
+        <rect x="58" y="176" width="8" height="4" fill="#334155" />
+        {/* Cây pixel nhỏ trên đảo trái */}
+        <rect x="54" y="152" width="4" height="6" fill="#78350f" />
+        <rect x="50" y="144" width="12" height="8" fill="#16a34a" />
+        <rect x="52" y="142" width="8" height="3" fill="#4ade80" />
+
+        {/* Đảo bay phải */}
+        <rect x="250" y="144" width="42" height="5" fill="#22c55e" />
+        <rect x="250" y="144" width="42" height="2" fill="#4ade80" />
+        <rect x="254" y="149" width="34" height="8" fill="#78350f" />
+        <rect x="260" y="157" width="22" height="6" fill="#475569" />
+        <rect x="266" y="163" width="10" height="5" fill="#334155" />
+        {/* Cây pixel trên đảo phải */}
+        <rect x="274" y="138" width="4" height="6" fill="#78350f" />
+        <rect x="270" y="130" width="12" height="8" fill="#15803d" />
+        <rect x="272" y="128" width="8" height="3" fill="#4ade80" />
+      </g>
+
+      {/* ================= MÂY VOXEL 3D TRÔI PARALLAX ================= */}
+      <g className="bl-cloud-far" opacity="0.45">
+        <rect x="46" y="42" width="36" height="10" fill="#fda4af" />
+        <rect x="54" y="36" width="20" height="6" fill="#ffe4e6" />
+        <rect x="46" y="50" width="36" height="3" fill="#be123c" opacity="0.45" />
+
+        <rect x="236" y="66" width="44" height="10" fill="#fda4af" />
+        <rect x="246" y="60" width="24" height="6" fill="#ffe4e6" />
+        <rect x="236" y="74" width="44" height="3" fill="#be123c" opacity="0.45" />
+      </g>
+      <g className="bl-cloud-mid" opacity="0.52">
+        <rect x="116" y="84" width="48" height="11" fill="#fed7aa" />
+        <rect x="128" y="78" width="26" height="6" fill="#fff7ed" />
+        <rect x="116" y="93" width="48" height="3" fill="#c2410c" opacity="0.4" />
+      </g>
+
+      {/* ================= THƯỚC ĐO KHOẢNG CÁCH VOXEL (AN TOÀN -> NGUY HIỂM) ================= */}
       <g aria-label={t('Thước đo khoảng cách')}>
-        {/* Hộp rãnh kính mờ */}
-        <rect
-          x="10"
-          y="22"
-          width="16"
-          height="164"
-          rx="8"
-          fill="#0c071a"
-          fillOpacity="0.75"
-          stroke="rgba(255, 255, 255, 0.2)"
-          strokeWidth="1"
-        />
+        {/* Khung hộp pixel 3D */}
+        <rect x="9" y="23" width="18" height="164" fill="#050811" />
+        <rect x="8" y="22" width="18" height="162" fill="#0f172a" stroke="#475569" strokeWidth="1.5" />
 
-        {/* Vạch gradient độ cao */}
-        <rect
-          x="16.5"
-          y="34"
-          width="3"
-          height="138"
-          rx="1.5"
-          fill="url(#bl-altitude-grad)"
-          opacity="0.9"
-        />
-
-        {/* Các nấc chia khoảng cách */}
-        {Array.from({ length: 7 }, (_, idx) => (
-          <line
-            key={idx}
-            x1="12"
-            y1={34 + idx * 23}
-            x2="15"
-            y2={34 + idx * 23}
-            stroke="#ffffff"
-            strokeWidth="1"
-            opacity="0.45"
-          />
+        {/* Các đốt pixel phân đoạn độ cao */}
+        {altitudeSegColors.map((segCol, idx) => (
+          <g key={idx}>
+            <rect
+              x="14"
+              y={32 + idx * 20}
+              width="6"
+              height="16"
+              fill={segCol}
+              opacity="0.92"
+            />
+            <rect
+              x="14"
+              y={32 + idx * 20}
+              width="2"
+              height="16"
+              fill="#ffffff"
+              opacity="0.28"
+            />
+          </g>
         ))}
 
         {/* Chữ nhãn: An toàn ở trên, Nguy hiểm ở đáy */}
         <text
           x="18"
-          y="18"
+          y="17"
           textAnchor="middle"
-          fill="#34d399"
+          fill="#4ade80"
           fontSize="6"
           fontWeight="bold"
           letterSpacing="0.2"
@@ -275,7 +245,7 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
           x="18"
           y="198"
           textAnchor="middle"
-          fill="#ef4444"
+          fill="#f87171"
           fontSize="5.5"
           fontWeight="bold"
           letterSpacing="0.2"
@@ -283,82 +253,76 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
           {t('Nguy hiểm')}
         </text>
 
-        {/* Mũi tên con trỏ độ cao của khinh khí cầu */}
+        {/* Con trỏ pixel độ cao khinh khí cầu */}
         <g
           style={{
             transform: `translateY(${gaugePointerY - 34}px)`,
-            transition: 'transform 0.6s cubic-bezier(.3,1.3,.5,1)',
+            transition: 'transform 0.55s cubic-bezier(.3,1.3,.5,1)',
           }}
         >
           <polygon
-            points="29,34 23,31 23,37"
-            fill={wrong >= 5 ? '#ef4444' : wrong >= 3 ? '#f59e0b' : '#34d399'}
+            points="31,34 25,30 25,38"
+            fill={gaugeColor}
             className={wrong >= 5 ? 'bl-gauge-danger' : ''}
           />
-          <circle
-            cx="18"
-            cy="34"
-            r="3"
-            fill={wrong >= 5 ? '#ef4444' : wrong >= 3 ? '#f59e0b' : '#34d399'}
+          <rect
+            x="13"
+            y="30"
+            width="8"
+            height="8"
+            fill={gaugeColor}
             stroke="#ffffff"
-            strokeWidth="1"
+            strokeWidth="1.2"
             className={wrong >= 5 ? 'bl-gauge-danger' : ''}
           />
         </g>
       </g>
 
-      {/* ================= BÃI GAI / NÚI NHỌN NGUY HIỂM Ở ĐÁY ================= */}
-      {/* Sương mù dày quanh bãi gai */}
-      <rect y="180" width="320" height="42" fill="url(#bl-fog-sunset)" />
-
-      {/* Dãy gai / chông nhọn 3D */}
+      {/* ================= HẺM NÚI GAI PHA LÊ VOXEL Ở ĐÁY ================= */}
       <g>
-        {/* Nền bãi đá tối */}
-        <rect y="218" width="320" height="22" fill="#140a1c" />
-        {/* Các mũi gai sắc nhọn đa giác hai mặt sáng tối */}
+        {/* Sương đỏ pixel */}
+        <rect x="0" y="196" width="320" height="24" fill="#881337" opacity="0.28" />
+        {/* Nền đá obsidian voxel */}
+        <rect x="0" y="218" width="320" height="22" fill="#11091f" />
+        <rect x="0" y="218" width="320" height="3" fill="#2e1065" />
+
+        {/* 15 trụ gai pha lê voxel bậc thang */}
         {Array.from({ length: 15 }, (_, i) => {
-          const sx = 28 + i * 19;
-          const spikeH = 26 + (i % 3) * 6;
-          const tipY = 222 - spikeH;
+          const sx = 32 + i * 19;
+          const tier = i % 3;
+          const baseH = 14 + tier * 5;
+          const topY = 220 - baseH - 12;
           return (
             <g key={i}>
-              {/* Mặt trái nhận sáng hoàng hôn */}
-              <polygon
-                points={`${sx - 9},222 ${sx},${tipY} ${sx},222`}
-                fill="#4a1f3d"
-                stroke="#63254e"
-                strokeWidth="0.5"
-              />
-              {/* Mặt phải chìm trong bóng tối */}
-              <polygon
-                points={`${sx},222 ${sx},${tipY} ${sx + 9},222`}
-                fill="#200d23"
-                stroke="#331437"
-                strokeWidth="0.5"
-              />
-              {/* Tia sáng phản quang đỏ rực trên đỉnh nhọn */}
-              <circle cx={sx} cy={tipY} r="1" fill="#f43f5e" opacity="0.8" />
+              {/* Tầng đáy gai */}
+              <rect x={sx - 7} y={220 - baseH} width="7" height={baseH} fill="#701a75" />
+              <rect x={sx} y={220 - baseH} width="7" height={baseH} fill="#2e1065" />
+              {/* Tầng giữa gai */}
+              <rect x={sx - 4} y={topY + 4} width="4" height="8" fill="#be185d" />
+              <rect x={sx} y={topY + 4} width="4" height="8" fill="#4c0519" />
+              {/* Đỉnh pha lê phát sáng */}
+              <rect x={sx - 2} y={topY} width="4" height="4" fill="#fb7185" />
+              <rect x={sx - 2} y={topY} width="2" height="2" fill="#ffe4e6" />
             </g>
           );
         })}
       </g>
 
-      {/* ================= CỤM KHINH KHÍ CẦU TO Ở GIỮA ================= */}
+      {/* ================= CỤM KHINH KHÍ CẦU 3D-PIXEL VOXEL ================= */}
       <g
         className={basketClass}
         style={{
           transform: `translateY(${balloonYOffset}px)`,
-          transition: 'transform 0.6s cubic-bezier(.3,1.3,.5,1)',
+          transition: 'transform 0.55s cubic-bezier(.3,1.3,.5,1)',
         }}
       >
-        {/* Các quả bóng màu nhỏ xếp trên đỉnh giữ khinh khí cầu */}
+        {/* 6 bóng pixel mini trên đỉnh */}
         <g id="bl-top-balloons">
           {Array.from({ length: MAX_WRONG }, (_, i) => {
             const popped = i < wrong;
             const isJustPopped = i === lastPoppedIndex;
-            // Vị trí 6 bóng xếp vòng cung trên đỉnh vòm khí cầu (từ x=135 đến x=215)
             const bx = 135 + i * 16;
-            const by = 25 + Math.abs(i - 2.5) * 3.5;
+            const by = 24 + Math.abs(i - 2.5) * 3.5;
             const balloonColor = BALLOON_COLORS[i % BALLOON_COLORS.length];
 
             return (
@@ -367,43 +331,35 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
                 className={popped ? 'bl-balloon-popped' : ''}
                 style={{ transformOrigin: `${bx}px ${by}px` }}
               >
-                {/* Dây buộc từ quả bóng xuống đỉnh nắp khí cầu */}
+                {/* Dây buộc pixel */}
                 <line
                   x1={bx}
-                  y1={by + 11}
+                  y1={by + 8}
                   x2="175"
                   y2="50"
-                  stroke="#ffffff"
-                  strokeWidth="0.8"
-                  opacity="0.4"
-                />
-
-                {/* Quả bóng 3D */}
-                <ellipse cx={bx} cy={by} rx="7.5" ry="9.5" fill={balloonColor} />
-                {/* Đốm phản quang tạo khối cầu tròn */}
-                <ellipse
-                  cx={bx - 2.5}
-                  cy={by - 3}
-                  rx="2.2"
-                  ry="3.2"
-                  fill="#ffffff"
+                  stroke="#e2e8f0"
+                  strokeWidth="1.1"
                   opacity="0.55"
                 />
-                {/* Nút thắt bóng */}
-                <polygon
-                  points={`${bx - 1.5},${by + 10} ${bx + 1.5},${by + 10} ${bx},${by + 8.5}`}
-                  fill={balloonColor}
-                />
 
-                {/* Mảnh vỡ nổ tung thật sự bụp văng ra các hướng */}
+                {/* Khối bóng voxel vuông vát góc */}
+                <rect x={bx - 7} y={by - 7} width="14" height="14" fill="#0f172a" />
+                <rect x={bx - 6} y={by - 6} width="12" height="12" fill={balloonColor} />
+                {/* Highlight góc trên trái */}
+                <rect x={bx - 5} y={by - 5} width="4" height="3" fill="#ffffff" opacity="0.65" />
+                {/* Bóng đổ đáy phải */}
+                <rect x={bx - 6} y={by + 3} width="12" height="3" fill="#0f172a" opacity="0.25" />
+                {/* Nút buộc pixel */}
+                <rect x={bx - 2} y={by + 6} width="4" height="2" fill={balloonColor} />
+
+                {/* Mảnh vỡ pixel vuông văng tung toé khi nổ */}
                 {isJustPopped && (
                   <g className="bl-shards-group">
-                    {/* Tia toả nhanh */}
                     <g className="bl-burst-ray">
                       {Array.from({ length: 8 }, (_, rayIdx) => {
                         const angle = (rayIdx * 45 * Math.PI) / 180;
                         const r1 = 8;
-                        const r2 = 22;
+                        const r2 = 20;
                         return (
                           <line
                             key={rayIdx}
@@ -412,26 +368,28 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
                             x2={bx + Math.cos(angle) * r2}
                             y2={by + Math.sin(angle) * r2}
                             stroke={balloonColor}
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
+                            strokeWidth="2"
                           />
                         );
                       })}
                     </g>
 
-                    {/* Các mảnh vụn đa giác bay văng */}
                     {Array.from({ length: 6 }, (_, sIdx) => {
                       const sAngle = (sIdx * 60 * Math.PI) / 180;
                       const dist = 26;
                       const sx = Math.cos(sAngle) * dist;
                       const sy = Math.sin(sAngle) * dist;
+                      const sz = sIdx % 2 === 0 ? 5 : 3.5;
                       return (
-                        <circle
+                        <rect
                           key={sIdx}
-                          cx={bx}
-                          cy={by}
-                          r={sIdx % 2 === 0 ? 2 : 1.2}
+                          x={bx - sz / 2}
+                          y={by - sz / 2}
+                          width={sz}
+                          height={sz}
                           fill={balloonColor}
+                          stroke="#0f172a"
+                          strokeWidth="0.6"
                           className="bl-shard"
                           style={
                             {
@@ -450,243 +408,230 @@ const Scene: React.FC<SceneProps> = ({ wrong, lost, won, shake, lastPoppedIndex,
           })}
         </g>
 
-        {/* Tán khí cầu to ở giữa nhiều múi 3D */}
+        {/* Tán khinh khí cầu 3D-Pixel Voxel */}
         <g id="bl-main-envelope">
-          {/* Nắp đỉnh khí cầu (Crown cap) */}
-          <ellipse cx="175" cy="51" rx="14" ry="4" fill="#fbbf24" stroke="#d97706" strokeWidth="1" />
+          {/* Nắp đỉnh vàng khối pixel */}
+          <rect x="163" y="46" width="24" height="5" fill="#0f172a" />
+          <rect x="165" y="47" width="20" height="4" fill="#fbbf24" />
+          <rect x="167" y="47" width="8" height="2" fill="#fef08a" />
 
-          {/* Vỏ tán khí cầu - Hình dáng quả lê 3D đặc trưng */}
-          <g>
-            {/* Múi 1 (Trái cùng - Đỏ hoa hồng chìm trong bóng) */}
-            <path
-              d="M 175 51 C 148 51 138 72 142 96 C 145 109 158 122 165 125 L 175 125 Z"
-              fill="url(#bl-gore-rose)"
-            />
-            {/* Múi 2 (Trái giữa - Vàng hoàng hôn rực rỡ) */}
-            <path
-              d="M 175 51 C 158 51 150 72 153 96 C 156 109 164 122 170 125 L 175 125 Z"
-              fill="url(#bl-gore-amber)"
-            />
-            {/* Múi 3 (Múi chính giữa - Tím hoàng gia) */}
-            <path
-              d="M 175 51 C 168 51 164 72 166 96 C 168 109 172 122 175 125 C 178 122 182 109 184 96 C 186 72 182 51 175 51 Z"
-              fill="url(#bl-gore-purple)"
-            />
-            {/* Múi 4 (Phải giữa - Xanh ngọc) */}
-            <path
-              d="M 175 51 C 192 51 200 72 197 96 C 194 109 186 122 180 125 L 175 125 Z"
-              fill="url(#bl-gore-teal)"
-            />
-            {/* Múi 5 (Phải cùng - Hồng thắm) */}
-            <path
-              d="M 175 51 C 202 51 212 72 208 96 C 205 109 192 122 185 125 L 175 125 Z"
-              fill="url(#bl-gore-rose)"
-            />
+          {/* Viền đen ngoài khối cầu bậc thang */}
+          <rect x="151" y="51" width="48" height="8" fill="#0f172a" />
+          <rect x="143" y="59" width="64" height="34" fill="#0f172a" />
+          <rect x="149" y="93" width="52" height="16" fill="#0f172a" />
+          <rect x="157" y="109" width="36" height="12" fill="#0f172a" />
+          <rect x="163" y="121" width="24" height="5" fill="#0f172a" />
 
-            {/* Lớp phủ khối cầu 3D (Ánh sáng & bóng đổ cong) */}
-            <path
-              d="M 175 51 C 142 51 135 74 140 98 C 144 113 162 124 175 125 C 188 124 206 113 210 98 C 215 74 208 51 175 51 Z"
-              fill="url(#bl-envelope-volume)"
-              style={{ mixBlendMode: 'multiply' }}
-            />
+          {/* Tầng 1 (Trên: y=53..59) */}
+          <rect x="153" y="53" width="11" height="6" fill="#f43f5e" />
+          <rect x="164" y="53" width="11" height="6" fill="#fbbf24" />
+          <rect x="175" y="53" width="11" height="6" fill="#8b5cf6" />
+          <rect x="186" y="53" width="11" height="6" fill="#10b981" />
 
-            {/* Viền bóng sáng cong theo tán */}
-            <path
-              d="M 152 64 C 146 76 146 94 150 108"
-              stroke="#ffffff"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              opacity="0.35"
-              fill="none"
-            />
-          </g>
+          {/* Tầng 2 (Thân rộng: y=59..93) */}
+          <rect x="145" y="59" width="12" height="34" fill="#f43f5e" />
+          <rect x="157" y="59" width="12" height="34" fill="#fbbf24" />
+          <rect x="169" y="59" width="12" height="34" fill="#8b5cf6" />
+          <rect x="181" y="59" width="12" height="34" fill="#10b981" />
+          <rect x="193" y="59" width="12" height="34" fill="#38bdf8" />
+
+          {/* Tầng 3 (Thu gọn: y=93..109) */}
+          <rect x="151" y="93" width="10" height="16" fill="#e11d48" />
+          <rect x="161" y="93" width="10" height="16" fill="#f59e0b" />
+          <rect x="171" y="93" width="10" height="16" fill="#7c3aed" />
+          <rect x="181" y="93" width="10" height="16" fill="#059669" />
+          <rect x="191" y="93" width="8" height="16" fill="#0284c7" />
+
+          {/* Tầng 4 (Cổ bầu: y=109..121) */}
+          <rect x="159" y="109" width="8" height="12" fill="#be123c" />
+          <rect x="167" y="109" width="8" height="12" fill="#d97706" />
+          <rect x="175" y="109" width="8" height="12" fill="#6d28d9" />
+          <rect x="183" y="109" width="8" height="12" fill="#047857" />
+
+          {/* Dải highlight pixel bên trái & bóng tối 3D bên phải */}
+          <rect x="148" y="62" width="4" height="24" fill="#ffffff" opacity="0.42" />
+          <rect x="154" y="55" width="4" height="4" fill="#ffffff" opacity="0.35" />
+          <rect x="199" y="59" width="6" height="34" fill="#0f172a" opacity="0.28" />
+          <rect x="193" y="93" width="6" height="16" fill="#0f172a" opacity="0.28" />
+          <rect x="185" y="109" width="6" height="12" fill="#0f172a" opacity="0.28" />
 
           {/* Vành cổ tán khí cầu (Skirt) */}
-          <path
-            d="M 163 124 Q 175 127 187 124 L 186 128 Q 175 131 164 128 Z"
-            fill="#d97706"
-            stroke="#92400e"
-            strokeWidth="0.8"
-          />
+          <rect x="165" y="121" width="20" height="4" fill="#f59e0b" />
+          <rect x="165" y="124" width="20" height="2" fill="#92400e" />
 
-          {/* Đầu đốt lửa (Burner) và ngọn lửa bập bùng */}
+          {/* Đầu đốt & ngọn lửa pixel bập bùng */}
           <g>
-            <rect x="171" y="131" width="8" height="4" rx="1.5" fill="#4b5563" stroke="#1f2937" strokeWidth="0.8" />
-            {/* Ngọn lửa bốc lên tán */}
-            <path
-              d="M 173 131 Q 175 121 177 131 Z"
-              fill="url(#bl-flame-grad)"
-              className="bl-flame"
-            />
+            <rect x="171" y="129" width="8" height="4" fill="#334155" stroke="#0f172a" strokeWidth="1" />
+            <g className="bl-flame">
+              <rect x="172" y="124" width="6" height="5" fill="#f97316" />
+              <rect x="173" y="121" width="4" height="4" fill="#fde047" />
+              <rect x="174" y="126" width="2" height="3" fill="#38bdf8" />
+            </g>
           </g>
 
-          {/* 4 dây cáp chịu lực nối tán với 4 góc giỏ mây */}
-          <line x1="164" y1="126" x2="161" y2="142" stroke="#e5e7eb" strokeWidth="1.1" opacity="0.8" />
-          <line x1="168" y1="126" x2="165" y2="142" stroke="#e5e7eb" strokeWidth="0.9" opacity="0.8" />
-          <line x1="182" y1="126" x2="185" y2="142" stroke="#e5e7eb" strokeWidth="0.9" opacity="0.8" />
-          <line x1="186" y1="126" x2="189" y2="142" stroke="#e5e7eb" strokeWidth="1.1" opacity="0.8" />
+          {/* 4 dây cáp chịu lực nối tán với giỏ */}
+          <line x1="164" y1="125" x2="160" y2="142" stroke="#cbd5e1" strokeWidth="1.2" />
+          <line x1="169" y1="125" x2="165" y2="142" stroke="#cbd5e1" strokeWidth="1" />
+          <line x1="181" y1="125" x2="185" y2="142" stroke="#cbd5e1" strokeWidth="1" />
+          <line x1="186" y1="125" x2="190" y2="142" stroke="#cbd5e1" strokeWidth="1.2" />
         </g>
 
-        {/* ================= GIỎ MÂY ĐAN VÀ NHÂN VẬT ================= */}
+        {/* ================= GIỎ VOXEL VÀ PHI CÔNG KHỐI VUÔNG ================= */}
         <g id="bl-basket-group">
-          {/* Bao cát giữ thăng bằng treo hai bên giỏ */}
-          <ellipse cx="157" cy="151" rx="2.5" ry="4" fill="#d97706" />
-          <ellipse cx="193" cy="151" rx="2.5" ry="4" fill="#d97706" />
+          {/* Bao cát pixel hai bên giỏ */}
+          <rect x="154" y="148" width="5" height="7" fill="#d97706" stroke="#0f172a" strokeWidth="1" />
+          <rect x="191" y="148" width="5" height="7" fill="#d97706" stroke="#0f172a" strokeWidth="1" />
 
-          {/* Nhân vật nhỏ đứng trong giỏ thò đầu lên */}
+          {/* Phi công Voxel 5 biểu cảm */}
           <g id="bl-character">
-            {/* Đầu nhân vật */}
-            <circle cx="175" cy="136" r="10.5" fill="#38bdf8" />
+            {/* Đầu khối vuông voxel */}
+            <rect x="165" y="126" width="20" height="17" fill="#0f172a" />
+            <rect x="166" y="127" width="18" height="15" fill="#38bdf8" />
+            <rect x="166" y="127" width="4" height="15" fill="#7dd3fc" opacity="0.5" />
 
-            {/* Mũ phi công / tóc */}
-            <path
-              d="M 166 134 C 166 127 175 125 184 134 Z"
-              fill="#1e293b"
-            />
-            {/* Kính phi công trên trán */}
-            <g>
-              <rect x="169" y="128" width="5.5" height="4" rx="1.5" fill="#e2e8f0" stroke="#0f172a" strokeWidth="0.8" />
-              <rect x="175.5" y="128" width="5.5" height="4" rx="1.5" fill="#e2e8f0" stroke="#0f172a" strokeWidth="0.8" />
-              <line x1="174" y1="130" x2="176" y2="130" stroke="#0f172a" strokeWidth="0.8" />
-            </g>
+            {/* Mũ phi công pixel */}
+            <rect x="165" y="125" width="20" height="5" fill="#1e293b" />
+            <rect x="165" y="128" width="3" height="6" fill="#1e293b" />
+            <rect x="182" y="128" width="3" height="6" fill="#1e293b" />
 
-            {/* BIỂU CẢM MẶT THAY ĐỔI THEO SỐ BÓNG CÒN LẠI (bình thản -> lo -> hoảng) */}
+            {/* Kính phi công pixel */}
+            <rect x="168" y="126" width="6" height="4" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1" />
+            <rect x="176" y="126" width="6" height="4" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1" />
+            <rect x="169" y="127" width="2" height="2" fill="#38bdf8" />
+            <rect x="177" y="127" width="2" height="2" fill="#38bdf8" />
+
             {mood === 'calm' && (
               <g>
-                {/* Mắt bình thản vui vẻ */}
-                <circle cx="171.5" cy="136" r="1.6" fill="#0f172a" />
-                <circle cx="178.5" cy="136" r="1.6" fill="#0f172a" />
-                <circle cx="171" cy="135.5" r="0.6" fill="#ffffff" />
-                <circle cx="178" cy="135.5" r="0.6" fill="#ffffff" />
-                {/* Miệng mỉm cười */}
-                <path d="M 172.5 140 Q 175 142.5 177.5 140" stroke="#0f172a" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-                {/* Má hồng nhẹ */}
-                <circle cx="168" cy="139" r="1.5" fill="#f43f5e" opacity="0.45" />
-                <circle cx="182" cy="139" r="1.5" fill="#f43f5e" opacity="0.45" />
+                <rect x="170" y="133" width="3" height="3" fill="#0f172a" />
+                <rect x="177" y="133" width="3" height="3" fill="#0f172a" />
+                <rect x="170" y="133" width="1" height="1" fill="#ffffff" />
+                <rect x="177" y="133" width="1" height="1" fill="#ffffff" />
+                <rect x="172" y="138" width="6" height="2" fill="#0f172a" />
+                <rect x="167" y="137" width="2" height="2" fill="#fb7185" opacity="0.7" />
+                <rect x="181" y="137" width="2" height="2" fill="#fb7185" opacity="0.7" />
               </g>
             )}
 
             {mood === 'worried' && (
               <g>
-                {/* Lông mày nhíu lo lắng */}
-                <path d="M 169.5 133 L 173 134.5 M 180.5 133 L 177 134.5" stroke="#0f172a" strokeWidth="1.1" strokeLinecap="round" />
-                <circle cx="171.5" cy="136.5" r="1.5" fill="#0f172a" />
-                <circle cx="178.5" cy="136.5" r="1.5" fill="#0f172a" />
-                {/* Miệng lượn sóng lo lắng */}
-                <path d="M 172.5 141 Q 175 138.5 177.5 141" stroke="#0f172a" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-                {/* Giọt mồ hôi lo sợ trên trán */}
-                <path d="M 183 131 Q 185 128 185 132 Q 185 135 183 135 Q 181 135 181 132 Z" fill="#38bdf8" />
+                <rect x="169" y="131" width="4" height="1.5" fill="#0f172a" />
+                <rect x="177" y="131" width="4" height="1.5" fill="#0f172a" />
+                <rect x="170" y="134" width="3" height="3" fill="#0f172a" />
+                <rect x="177" y="134" width="3" height="3" fill="#0f172a" />
+                <rect x="172" y="139" width="6" height="1.5" fill="#0f172a" />
+                <rect x="173" y="138" width="4" height="1" fill="#0f172a" />
+                {/* Giọt mồ hôi pixel */}
+                <rect x="185" y="130" width="3" height="4" fill="#38bdf8" stroke="#0f172a" strokeWidth="0.6" />
               </g>
             )}
 
             {mood === 'panicked' && (
               <g>
-                {/* Mắt mở to hoảng sợ */}
-                <circle cx="171.5" cy="135.5" r="2.6" fill="#ffffff" stroke="#0f172a" strokeWidth="0.8" />
-                <circle cx="171.5" cy="135.5" r="1.1" fill="#0f172a" />
-                <circle cx="178.5" cy="135.5" r="2.6" fill="#ffffff" stroke="#0f172a" strokeWidth="0.8" />
-                <circle cx="178.5" cy="135.5" r="1.1" fill="#0f172a" />
-                {/* Miệng há hốc hoảng loạn */}
-                <ellipse cx="175" cy="141" rx="2.4" ry="3.2" fill="#881337" stroke="#0f172a" strokeWidth="0.9" />
-                {/* Mồ hôi bắn ra hai bên */}
-                <circle cx="185" cy="131" r="1.2" fill="#38bdf8" />
-                <circle cx="165" cy="132" r="1.2" fill="#38bdf8" />
+                <rect x="169" y="132" width="5" height="5" fill="#ffffff" stroke="#0f172a" strokeWidth="0.8" />
+                <rect x="171" y="134" width="2" height="2" fill="#0f172a" />
+                <rect x="176" y="132" width="5" height="5" fill="#ffffff" stroke="#0f172a" strokeWidth="0.8" />
+                <rect x="178" y="134" width="2" height="2" fill="#0f172a" />
+                {/* Miệng há vuông */}
+                <rect x="173" y="138" width="4" height="4" fill="#881337" stroke="#0f172a" strokeWidth="0.8" />
+                {/* Mồ hôi bắn hai bên */}
+                <rect x="186" y="130" width="3" height="3" fill="#38bdf8" />
+                <rect x="161" y="131" width="3" height="3" fill="#38bdf8" />
               </g>
             )}
 
             {mood === 'crashed' && (
               <g>
-                {/* Mắt chữ X chóng mặt vì đâm trúng gai */}
-                <path d="M 169.5 134.5 L 173.5 138.5 M 173.5 134.5 L 169.5 138.5" stroke="#0f172a" strokeWidth="1.4" strokeLinecap="round" />
-                <path d="M 176.5 134.5 L 180.5 138.5 M 180.5 134.5 L 176.5 138.5" stroke="#0f172a" strokeWidth="1.4" strokeLinecap="round" />
-                {/* Miệng mếu ngất xỉu */}
-                <path d="M 172.5 142 Q 175 139 177.5 142" stroke="#0f172a" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-                {/* Vòng xoay sao trên đầu */}
-                <path d="M 172 124 Q 175 121 178 124 T 175 127" fill="none" stroke="#fbbf24" strokeWidth="1" strokeLinecap="round" />
+                {/* Mắt X pixel */}
+                <path d="M 169 133 L 173 137 M 173 133 L 169 137" stroke="#0f172a" strokeWidth="1.6" />
+                <path d="M 177 133 L 181 137 M 181 133 L 177 137" stroke="#0f172a" strokeWidth="1.6" />
+                <rect x="172" y="139" width="6" height="2" fill="#0f172a" />
+                {/* Sao choáng pixel */}
+                <rect x="170" y="121" width="3" height="3" fill="#fbbf24" />
+                <rect x="177" y="120" width="3" height="3" fill="#fde047" />
               </g>
             )}
 
             {mood === 'celebrating' && (
               <g>
-                {/* Mắt sao ăn mừng chiến thắng */}
-                <path d="M 171.5 134 L 171.5 138 M 169.5 136 L 173.5 136" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
-                <path d="M 178.5 134 L 178.5 138 M 176.5 136 L 180.5 136" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
-                {/* Nụ cười tươi rạng rỡ */}
-                <path d="M 172 139.5 Q 175 144 178 139.5 Z" fill="#e11d48" stroke="#0f172a" strokeWidth="0.8" />
-                {/* Hai tay giơ cao reo hò */}
-                <path d="M 164 144 Q 160 137 158 131 M 186 144 Q 190 137 192 131" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+                {/* Mắt sao vàng pixel */}
+                <rect x="170" y="133" width="3" height="3" fill="#f59e0b" />
+                <rect x="177" y="133" width="3" height="3" fill="#f59e0b" />
+                <rect x="171" y="134" width="1" height="1" fill="#fef08a" />
+                <rect x="178" y="134" width="1" height="1" fill="#fef08a" />
+                {/* Nụ cười rộng */}
+                <rect x="171" y="138" width="8" height="3" fill="#e11d48" stroke="#0f172a" strokeWidth="0.8" />
+                {/* Hai tay pixel giơ cao ăn mừng */}
+                <rect x="158" y="131" width="4" height="11" fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
+                <rect x="188" y="131" width="4" height="11" fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
               </g>
             )}
 
-            {/* Hai bàn tay bám vành giỏ khi không reo hò */}
+            {/* Hai tay bám vành giỏ */}
             {mood !== 'celebrating' && (
               <g>
-                <circle cx="166" cy="143" r="2" fill="#38bdf8" stroke="#0f172a" strokeWidth="0.7" />
-                <circle cx="184" cy="143" r="2" fill="#38bdf8" stroke="#0f172a" strokeWidth="0.7" />
+                <rect x="163" y="140" width="4" height="4" fill="#38bdf8" stroke="#0f172a" strokeWidth="0.9" />
+                <rect x="183" y="140" width="4" height="4" fill="#38bdf8" stroke="#0f172a" strokeWidth="0.9" />
               </g>
             )}
           </g>
 
-          {/* Thân giỏ mây đan 3D */}
-          <rect x="159" y="142" width="32" height="23" rx="4" fill="#92400e" stroke="#451a03" strokeWidth="1.2" />
-          {/* Thanh vành giỏ phía trên */}
-          <rect x="158" y="141" width="34" height="4" rx="2" fill="url(#bl-basket-rim)" stroke="#451a03" strokeWidth="0.8" />
-          {/* Họa tiết nan mây đan đan chéo */}
-          <path
-            d="M 159 148 h 32 M 159 154 h 32 M 159 160 h 32"
-            stroke="#5c2605"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 165 144 v 21 M 171 144 v 21 M 179 144 v 21 M 185 144 v 21"
-            stroke="#5c2605"
-            strokeWidth="1"
-            opacity="0.7"
-          />
+          {/* Thân giỏ mây đan 3D-Pixel */}
+          <rect x="158" y="142" width="34" height="24" fill="#0f172a" />
+          <rect x="160" y="144" width="30" height="20" fill="#92400e" />
+          {/* Vành trên giỏ */}
+          <rect x="157" y="141" width="36" height="5" fill="#b45309" stroke="#0f172a" strokeWidth="1.2" />
+          <rect x="159" y="142" width="14" height="2" fill="#f59e0b" opacity="0.65" />
+          {/* Hoạ tiết gạch đan pixel */}
+          <rect x="162" y="148" width="6" height="4" fill="#b45309" />
+          <rect x="172" y="148" width="6" height="4" fill="#b45309" />
+          <rect x="182" y="148" width="6" height="4" fill="#78350f" />
+          <rect x="167" y="154" width="6" height="4" fill="#b45309" />
+          <rect x="177" y="154" width="6" height="4" fill="#78350f" />
+          <rect x="162" y="159" width="6" height="4" fill="#78350f" />
+          <rect x="172" y="159" width="6" height="4" fill="#b45309" />
+          <rect x="182" y="159" width="6" height="4" fill="#78350f" />
         </g>
       </g>
 
-      {/* ================= PHÁO HOA ĂN MỪNG KHI THẮNG ================= */}
+      {/* ================= PHÁO HOA PIXEL ĂN MỪNG KHI THẮNG ================= */}
       {won && (
         <g id="bl-fireworks" className="bl-firework pointer-events-none">
-          {/* Pháo hoa trái: Vàng & Hồng */}
-          <g transform="translate(85, 60)">
+          <g transform="translate(84, 58)">
             {Array.from({ length: 8 }, (_, fi) => {
               const fa = (fi * 45 * Math.PI) / 180;
               return (
-                <line
+                <rect
                   key={fi}
-                  x1={Math.cos(fa) * 4}
-                  y1={Math.sin(fa) * 4}
-                  x2={Math.cos(fa) * 22}
-                  y2={Math.sin(fa) * 22}
-                  stroke="#fbbf24"
-                  strokeWidth="2"
-                  strokeLinecap="round"
+                  x={Math.cos(fa) * 16 - 2.5}
+                  y={Math.sin(fa) * 16 - 2.5}
+                  width="5"
+                  height="5"
+                  fill={fi % 2 === 0 ? '#fbbf24' : '#fb7185'}
+                  stroke="#0f172a"
+                  strokeWidth="0.6"
                 />
               );
             })}
-            <circle cx="0" cy="0" r="3" fill="#fb7185" />
+            <rect x="-3" y="-3" width="6" height="6" fill="#fef08a" />
           </g>
 
-          {/* Pháo hoa phải: Xanh & Tím */}
-          <g transform="translate(265, 45)">
+          <g transform="translate(264, 46)">
             {Array.from({ length: 8 }, (_, fi) => {
               const fa = (fi * 45 * Math.PI) / 180;
               return (
-                <line
+                <rect
                   key={fi}
-                  x1={Math.cos(fa) * 4}
-                  y1={Math.sin(fa) * 4}
-                  x2={Math.cos(fa) * 20}
-                  y2={Math.sin(fa) * 20}
-                  stroke="#38bdf8"
-                  strokeWidth="2"
-                  strokeLinecap="round"
+                  x={Math.cos(fa) * 15 - 2.5}
+                  y={Math.sin(fa) * 15 - 2.5}
+                  width="5"
+                  height="5"
+                  fill={fi % 2 === 0 ? '#38bdf8' : '#a78bfa'}
+                  stroke="#0f172a"
+                  strokeWidth="0.6"
                 />
               );
             })}
-            <circle cx="0" cy="0" r="3" fill="#a78bfa" />
+            <rect x="-3" y="-3" width="6" height="6" fill="#ffffff" />
           </g>
         </g>
       )}
@@ -724,6 +669,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
   const [shakeBasket, setShakeBasket] = useState(false);
   const [lastPoppedIndex, setLastPoppedIndex] = useState<number | null>(null);
   const [repeatedKey, setRepeatedKey] = useState<string | null>(null);
+  const [burstTick, setBurstTick] = useState(0);
 
   const stateRef = useRef(state);
   const pausedRef = useRef(paused);
@@ -815,6 +761,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
           setBestStreak((b) => Math.max(b, c));
           setScore(tracker.score);
           setSolvedWords((s) => s + 1);
+          setBurstTick((n) => n + 1);
           onStatsUpdate(StorageService.recordWordSuccess(current.id, c));
           soundService.playVictorySound();
           haptic([30, 50, 30]);
@@ -1006,7 +953,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
       <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <button
           onClick={onExit}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm font-semibold text-muted transition hover:text-ink active:scale-95"
+          className="bl-voxel-btn inline-flex h-9 items-center gap-1.5 bg-surface px-3.5 text-sm font-extrabold text-muted hover:text-ink"
         >
           <X className="h-4 w-4" />
           {t('Thoát')}
@@ -1026,7 +973,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
           />
         </div>
 
-        <div className="flex items-center gap-3 text-sm font-semibold tabular-nums text-ink">
+        <div className="bl-voxel-cube flex items-center gap-3 px-3 py-1 text-sm font-extrabold tabular-nums text-ink">
           <span>{t('Từ {i} / {n}', { i: index + 1, n: queue.length })}</span>
         </div>
       </div>
@@ -1034,18 +981,18 @@ const BalloonRescueGame: React.FC<GameProps> = ({
       {imeWarning && (
         <div
           role="alert"
-          className="mt-2 rounded-xl border border-sun/60 bg-sun px-4 py-2 text-center text-sm font-bold text-[#262c57]"
+          className="mt-2 rounded-xl border-2 border-[#9a4f00] bg-sun px-4 py-2 text-center text-sm font-extrabold text-[#262c57] shadow-[0_3px_0_#9a4f00]"
         >
           {t('Bàn phím đang ở chế độ bộ gõ (IME). Hãy chuyển sang bàn phím tiếng Anh để chơi.')}
         </div>
       )}
 
-      {/* Lưới Bento 1 màn hình: Cột trái (Cảnh hoàng hôn 3D + Nghĩa vàng + Ô chữ gạch kính + Chữ sai) | Cột phải (Gợi ý + 6 Widgets + Bàn phím kính) */}
+      {/* Lưới Bento Voxel 1 màn hình: Cột trái (Cảnh Voxel + Nghĩa + Ô chữ 3D-Pixel + Chữ sai) | Cột phải (Gợi ý + 6 Widgets Voxel + Bàn phím 3D-Pixel) */}
       <div className="mt-2.5 grid gap-2.5 lg:mt-6 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-3.5">
         {/* Cột trái */}
-        <section className="flex flex-col justify-between rounded-[32px] bg-surface p-3.5 shadow-card lg:col-span-7 xl:col-span-7 lg:min-h-0">
-          {/* Cảnh hoàng hôn 3D */}
-          <div className="relative flex min-h-[195px] flex-1 items-center justify-center overflow-hidden rounded-[24px] bg-[#120e26] sm:min-h-[220px]">
+        <section className="bl-voxel-panel flex flex-col justify-between p-3.5 lg:col-span-7 xl:col-span-7 lg:min-h-0">
+          {/* Cảnh Voxel Sky-Island */}
+          <div className="relative flex min-h-[195px] flex-1 items-center justify-center overflow-hidden rounded-[14px] border-2 border-[var(--bl-border)] bg-[#140f2d] shadow-[inset_0_3px_0_rgba(255,255,255,0.12)] sm:min-h-[220px]">
             <Scene
               wrong={state.wrong}
               lost={state.status === 'lost'}
@@ -1055,7 +1002,9 @@ const BalloonRescueGame: React.FC<GameProps> = ({
               t={t}
             />
 
-            {/* Pháo giấy confetti khi thắng từ */}
+            <PixelBurst trigger={burstTick} color="#58cc02" />
+
+            {/* Pháo giấy confetti vuông 3D-pixel khi thắng từ */}
             {state.status === 'won' && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                 {CONFETTI_PIECES.map((p, idx) => (
@@ -1075,20 +1024,20 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             )}
           </div>
 
-          {/* Nghĩa tiếng Việt màu vàng hiển thị ngay trên các ô chữ gạch kính */}
+          {/* Nghĩa tiếng Việt nổi bật trên dải ô chữ 3D-Pixel */}
           <div className="mt-2 flex items-center justify-center gap-2">
-            <span className="text-center font-extrabold text-sm sm:text-base text-[var(--meaning,#FFD60A)] tracking-wide">
+            <span className="rounded-lg border-2 border-[var(--bl-meaning-border)] bg-[var(--bl-meaning-bg)] px-3 py-0.5 text-center text-sm font-extrabold tracking-wide text-[var(--bl-meaning-ink)] sm:text-base">
               {meaning(current)}
             </span>
           </div>
 
           {/* Dòng trạng thái bóng còn lại */}
-          <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted" aria-live="polite">
+          <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold text-muted" aria-live="polite">
             <Heart className="h-3.5 w-3.5 fill-bad text-bad" />
             <span>{t('Còn {n} bóng', { n: hearts })}</span>
           </p>
 
-          {/* Dải ô chữ cái như những viên gạch kính */}
+          {/* Dải ô chữ cái 3D-Pixel */}
           <div className="mt-1.5 flex flex-wrap justify-center gap-1.5 sm:gap-2" aria-label={t('Từ cần đoán')}>
             {masked.map((m, i) =>
               m.ch === ' ' ? (
@@ -1096,12 +1045,12 @@ const BalloonRescueGame: React.FC<GameProps> = ({
               ) : (
                 <span
                   key={i}
-                  className={`relative flex h-10 w-8 items-center justify-center rounded-xl font-mono text-lg font-extrabold uppercase transition-all backdrop-blur-md sm:h-11 sm:w-9 sm:text-xl ${
+                  className={`bl-letter-slot relative flex h-10 w-8 items-center justify-center font-mono text-lg font-black uppercase transition-all sm:h-11 sm:w-9 sm:text-xl ${
                     m.revealed
                       ? state.status === 'lost' && !state.guessed.includes(m.ch)
-                        ? 'border-2 border-bad bg-bad/20 text-bad shadow-[0_0_12px_rgba(224,53,43,0.3)] bl-flip'
-                        : 'border-2 border-ok bg-ok/20 text-ok shadow-[0_0_12px_rgba(31,168,74,0.3)] bl-flip'
-                      : 'border-2 border-line/80 bg-surface/80 text-transparent shadow-sm'
+                        ? 'bl-letter-slot-bad bg-bad/20 text-bad bl-flip'
+                        : 'bl-letter-slot-ok bg-ok/20 text-ok bl-flip'
+                      : 'text-transparent'
                   }`}
                   style={{ animationDelay: `${(i % 8) * 50}ms` }}
                 >
@@ -1112,8 +1061,8 @@ const BalloonRescueGame: React.FC<GameProps> = ({
           </div>
 
           {/* Dòng hướng dẫn một câu */}
-          <div className="mt-1.5 mx-auto flex items-center justify-center gap-1.5 px-3 py-0.5 rounded-full bg-soft/80 border border-line/50 text-[11px] text-muted font-medium sm:text-xs">
-            <Sparkles className="h-3 w-3 text-brand shrink-0" />
+          <div className="mx-auto mt-1.5 flex items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--bl-border)]/40 bg-soft/80 px-3 py-0.5 text-[11px] font-semibold text-muted sm:text-xs">
+            <Sparkles className="h-3 w-3 shrink-0 text-brand" />
             <span>{t('Đoán chữ cái. Sai một chữ sẽ nổ một bóng - giữ khinh khí cầu bay!')}</span>
           </div>
 
@@ -1126,7 +1075,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
                   {wrongs.map((c) => (
                     <span
                       key={c}
-                      className="delta-pop inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-bad/20 px-1 font-mono text-xs font-bold uppercase text-bad"
+                      className="delta-pop inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-bad/50 bg-bad/20 px-1 font-mono text-xs font-extrabold uppercase text-bad"
                     >
                       {c}
                     </span>
@@ -1139,12 +1088,12 @@ const BalloonRescueGame: React.FC<GameProps> = ({
 
         {/* Cột phải */}
         <section className="flex flex-col justify-between gap-2 lg:col-span-5 xl:col-span-5 lg:min-h-0">
-          {/* Thẻ Gợi ý Bento */}
-          <div className="rounded-[24px] bg-surface p-3 shadow-card">
+          {/* Thẻ Gợi ý Voxel */}
+          <div className="bl-voxel-panel p-3">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted">{t('Gợi ý')}</p>
-                <p className="mt-0.5 text-base font-semibold text-[var(--meaning,#FFD60A)]">{meaning(current)}</p>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-muted">{t('Gợi ý')}</p>
+                <p className="mt-0.5 text-base font-semibold text-[var(--bl-meaning-ink)]">{meaning(current)}</p>
                 <p className="mt-0.5 text-xs text-muted">
                   {current.partOfSpeech} · {current.ipa}
                 </p>
@@ -1154,38 +1103,38 @@ const BalloonRescueGame: React.FC<GameProps> = ({
                 onClick={() => soundService.speakWord(current.word)}
                 aria-label={t('Nghe phát âm')}
                 title={`${t('Nghe phát âm')} (L)`}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-line active:scale-95"
+                className="bl-voxel-btn flex h-9 w-9 shrink-0 items-center justify-center bg-soft text-ink"
               >
                 <Volume2 className="h-4 w-4" />
               </button>
             </div>
 
             {/* Hàng quyền trợ giúp */}
-            <div className="mt-2 flex items-center justify-between border-t border-line/60 pt-2">
+            <div className="mt-2 flex items-center justify-between border-t-2 border-[var(--bl-border)]/20 pt-2">
               <button
                 type="button"
                 onClick={giveHint}
                 disabled={hintsRemaining <= 0 || state.status !== 'playing'}
-                className="flex h-7 items-center gap-1.5 rounded-full bg-soft px-3 text-xs font-bold text-ink transition hover:bg-line active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                className="bl-voxel-btn flex h-8 items-center gap-1.5 bg-soft px-3 text-xs font-extrabold text-ink disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Sparkles className="h-3.5 w-3.5 text-brand" />
                 <span>{t('Gợi ý chữ (H)')}</span>
-                <span className="ml-1 rounded-full bg-surface px-1.5 py-0.2 text-[10px] font-extrabold tabular-nums">
+                <span className="ml-1 rounded-md border border-[var(--bl-border)]/40 bg-surface px-1.5 py-0.2 text-[10px] font-black tabular-nums">
                   {hintsRemaining}
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Lưới 6 widget thông số Bento */}
+          {/* Lưới 6 khối thông số Voxel Bento */}
           <div className="grid grid-cols-3 gap-2">
             {/* 1: bl-stat-solved */}
             <div
               data-testid="bl-stat-solved"
-              className="flex flex-col justify-between rounded-2xl bg-surface p-2 shadow-card"
+              className="bl-voxel-cube flex flex-col justify-between p-2"
             >
               <WidgetLabel>{t('Đã cứu')}</WidgetLabel>
-              <span className="text-sm font-extrabold tabular-nums text-ink sm:text-base">
+              <span className="text-sm font-black tabular-nums text-ink sm:text-base">
                 {solvedWords} / {queue.length}
               </span>
             </div>
@@ -1193,16 +1142,16 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             {/* 2: bl-stat-balloons */}
             <div
               data-testid="bl-stat-balloons"
-              className="flex flex-col justify-between rounded-2xl bg-surface p-2 shadow-card"
+              className="bl-voxel-cube flex flex-col justify-between p-2"
             >
               <WidgetLabel>{t('Bóng còn lại')}</WidgetLabel>
               <div className="flex items-baseline justify-between">
-                <span className="text-sm font-extrabold tabular-nums text-ink sm:text-base">{hearts}</span>
+                <span className="text-sm font-black tabular-nums text-ink sm:text-base">{hearts}</span>
                 <div className="flex items-center gap-0.5">
                   {BALLOON_COLORS.map((col, idx) => (
                     <span
                       key={idx}
-                      className="h-1.5 w-1.5 rounded-full transition-opacity sm:h-2 sm:w-2"
+                      className="h-2 w-2 rounded-[2px] border border-[#0f172a]/40 transition-opacity"
                       style={{ backgroundColor: col, opacity: idx < hearts ? 1 : 0.2 }}
                     />
                   ))}
@@ -1213,14 +1162,14 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             {/* 3: bl-stat-accuracy */}
             <div
               data-testid="bl-stat-accuracy"
-              className="flex flex-col justify-between rounded-2xl bg-surface p-2 shadow-card"
+              className="bl-voxel-cube flex flex-col justify-between p-2"
             >
               <WidgetLabel>{t('Đoán đúng')}</WidgetLabel>
               <div className="flex items-center gap-1.5">
                 <Ring value={summary.accuracy / 100} size={26} stroke={3} color="var(--ok)">
                   <span className="text-[9px] font-bold text-ink">{summary.accuracy}%</span>
                 </Ring>
-                <span className="text-[11px] tabular-nums text-muted">
+                <span className="text-[11px] font-bold tabular-nums text-muted">
                   {summary.hits}/{summary.guesses}
                 </span>
               </div>
@@ -1229,16 +1178,16 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             {/* 4: bl-stat-streak */}
             <div
               data-testid="bl-stat-streak"
-              className={`flex flex-col justify-between rounded-2xl p-2 shadow-card transition-colors ${
-                combo >= 3 ? 'bg-[#FFD60A] text-[#1C1400]' : 'bg-surface text-ink'
+              className={`flex flex-col justify-between p-2 transition-colors ${
+                combo >= 3 ? 'bl-voxel-cube-streak' : 'bl-voxel-cube text-ink'
               }`}
             >
-              <WidgetLabel className={combo >= 3 ? '!text-[#1C1400]/70' : ''}>{t('Chuỗi')}</WidgetLabel>
+              <WidgetLabel className={combo >= 3 ? '!text-[#1C1400]/75' : ''}>{t('Chuỗi')}</WidgetLabel>
               <div className="flex items-baseline justify-between">
-                <span className="text-sm font-extrabold tabular-nums sm:text-base">
+                <span className="text-sm font-black tabular-nums sm:text-base">
                   {combo >= 2 ? `×${combo}` : combo}
                 </span>
-                <span className="text-[10px] font-semibold opacity-75 tabular-nums">
+                <span className="text-[10px] font-bold opacity-80 tabular-nums">
                   {t('Tốt nhất ×{n}', { n: bestStreak })}
                 </span>
               </div>
@@ -1247,10 +1196,10 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             {/* 5: bl-stat-xp */}
             <div
               data-testid="bl-stat-xp"
-              className="flex flex-col justify-between rounded-2xl bg-surface p-2 shadow-card"
+              className="bl-voxel-cube flex flex-col justify-between p-2"
             >
               <WidgetLabel>{t('XP')}</WidgetLabel>
-              <span className="text-sm font-extrabold tabular-nums text-ink sm:text-base">
+              <span className="text-sm font-black tabular-nums text-ink sm:text-base">
                 +{formatInt(tracker.xp, locale)}
               </span>
             </div>
@@ -1258,24 +1207,24 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             {/* 6: bl-stat-hints */}
             <div
               data-testid="bl-stat-hints"
-              className="flex flex-col justify-between rounded-2xl bg-surface p-2 shadow-card"
+              className="bl-voxel-cube flex flex-col justify-between p-2"
             >
               <WidgetLabel>{t('Gợi ý còn')}</WidgetLabel>
-              <span className="text-sm font-extrabold tabular-nums text-ink sm:text-base">
+              <span className="text-sm font-black tabular-nums text-ink sm:text-base">
                 {hintsRemaining} / {HINTS_PER_ROUND}
               </span>
             </div>
           </div>
 
-          {/* Phản hồi khi xong từ hoặc Bàn phím ảo bằng phím kính */}
+          {/* Phản hồi khi xong từ hoặc Bàn phím ảo 3D-Pixel QWERTY */}
           {finishedWord ? (
             <div
               role="status"
-              className={`rounded-[24px] p-3.5 text-center shadow-card transition-all ${
-                state.status === 'won' ? 'bg-ok/15 text-ok' : 'bg-bad/15 text-bad'
+              className={`bl-voxel-panel p-3.5 text-center transition-all ${
+                state.status === 'won' ? '!border-[#15803d] bg-ok/15 text-ok' : '!border-[#b91c1c] bg-bad/15 text-bad'
               }`}
             >
-              <p className="text-base font-extrabold">
+              <p className="text-base font-black">
                 {state.status === 'won'
                   ? t('Giải cứu thành công!')
                   : t('Khinh khí cầu đã rơi! Đáp án là "{w}".', { w: current.word })}
@@ -1290,7 +1239,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
                     }
                     next();
                   }}
-                  className="mx-auto mt-2.5 flex h-9 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-white hover:brightness-110 active:scale-95"
+                  className="bl-voxel-btn mx-auto mt-2.5 flex h-9 items-center gap-2 !border-[#16308f] bg-brand px-5 text-sm font-extrabold text-white"
                 >
                   {index + 1 < queue.length ? t('Từ tiếp theo (Enter)') : t('Xem kết quả (Enter)')}
                   <ArrowRight className="h-4 w-4" />
@@ -1301,7 +1250,7 @@ const BalloonRescueGame: React.FC<GameProps> = ({
             </div>
           ) : (
             <div
-              className="select-none space-y-1 rounded-[24px] bg-surface/90 backdrop-blur-md p-2 shadow-card"
+              className="bl-voxel-panel select-none space-y-1.5 p-2.5"
               aria-label={t('Bàn phím ảo')}
             >
               {KEYS.map((row) => (
@@ -1317,12 +1266,12 @@ const BalloonRescueGame: React.FC<GameProps> = ({
                         key={k}
                         disabled={used}
                         onClick={() => guess(k)}
-                        className={`h-8 flex-1 rounded-xl text-xs font-bold uppercase backdrop-blur-sm transition active:scale-95 sm:h-9 sm:text-sm ${
+                        className={`bl-keycap h-8 flex-1 text-xs font-black uppercase sm:h-9 sm:text-sm ${
                           hit
-                            ? 'bg-ok text-white bl-key-hit border border-ok/80 shadow-[0_0_10px_rgba(31,168,74,0.35)]'
+                            ? 'bg-ok text-white bl-keycap-hit bl-key-hit'
                             : used
-                              ? `bg-bad/20 text-bad opacity-60 border border-bad/30 ${isLastMiss ? 'bl-key-miss' : ''}`
-                              : 'bg-soft/75 text-ink border border-line/60 hover:-translate-y-0.5 hover:bg-line/80'
+                              ? `bg-bad/20 text-bad opacity-65 bl-keycap-miss ${isLastMiss ? 'bl-key-miss' : ''}`
+                              : 'bl-keycap-idle text-ink'
                         } ${isRepeat ? 'bl-key-repeat ring-2 ring-sun' : ''}`}
                       >
                         {k}

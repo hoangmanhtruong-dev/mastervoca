@@ -1,4 +1,156 @@
-/* Hiệu ứng chuyên biệt cho trò Cứu khinh khí cầu (BalloonRescueGame) */
+/* MasterVoca v11 — 3D-Pixel Voxel styles for BalloonRescueGame (Minecraft × Crossy Road × Duolingo) */
+
+:root {
+  --bl-card-bg: #ffffff;
+  --bl-card-soft: #eef4ff;
+  --bl-border: #1e293b;
+  --bl-shadow: #0f172a;
+  --bl-highlight: rgba(255, 255, 255, 0.85);
+  --bl-slot-bg: #f1f5f9;
+  --bl-slot-edge: #94a3b8;
+  --bl-key-bg: #f8fafc;
+  --bl-key-hover: #e2e8f0;
+  --bl-key-edge: #94a3b8;
+  --bl-meaning-ink: #b45309;
+  --bl-meaning-bg: #fef3c7;
+  --bl-meaning-border: #d97706;
+}
+
+.dark {
+  --bl-card-bg: #1b2234;
+  --bl-card-soft: #252f47;
+  --bl-border: #475569;
+  --bl-shadow: #050811;
+  --bl-highlight: rgba(255, 255, 255, 0.1);
+  --bl-slot-bg: #111827;
+  --bl-slot-edge: #050811;
+  --bl-key-bg: #252f47;
+  --bl-key-hover: #334155;
+  --bl-key-edge: #0c1220;
+  --bl-meaning-ink: #fde047;
+  --bl-meaning-bg: rgba(250, 204, 21, 0.14);
+  --bl-meaning-border: rgba(250, 204, 21, 0.55);
+}
+
+/* 3D-Pixel Voxel Panel & Stat Cube */
+.bl-voxel-panel {
+  background: var(--bl-card-bg);
+  border: 3px solid var(--bl-border);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 3px 0 var(--bl-highlight),
+    0 5px 0 var(--bl-shadow);
+}
+
+.bl-voxel-cube {
+  background: var(--bl-card-bg);
+  border: 2.5px solid var(--bl-border);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 0 var(--bl-highlight),
+    0 4px 0 var(--bl-shadow);
+}
+
+.bl-voxel-cube-streak {
+  background: #facc15;
+  color: #1c1400;
+  border: 2.5px solid #854d0e;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 4px 0 #713f12;
+}
+
+.bl-voxel-btn {
+  border: 2px solid var(--bl-border);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 var(--bl-highlight),
+    0 4px 0 var(--bl-shadow);
+  transition:
+    transform 80ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 80ms ease,
+    filter 120ms ease;
+}
+
+.bl-voxel-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.bl-voxel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 var(--bl-highlight),
+    0 2px 0 var(--bl-shadow);
+}
+
+/* 3D-Pixel Letter Block */
+.bl-letter-slot {
+  border: 2.5px solid var(--bl-border);
+  border-radius: 10px;
+  background: var(--bl-slot-bg);
+  box-shadow:
+    inset 0 2px 0 var(--bl-highlight),
+    0 4px 0 var(--bl-slot-edge);
+}
+
+.bl-letter-slot-ok {
+  border-color: #15803d;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 #166534;
+}
+
+.bl-letter-slot-bad {
+  border-color: #b91c1c;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 4px 0 #7f1d1d;
+}
+
+/* 3D-Pixel Tactile QWERTY Keycaps */
+.bl-keycap {
+  border-radius: 10px;
+  border: 2px solid var(--bl-border);
+  box-shadow:
+    inset 0 2px 0 var(--bl-highlight),
+    0 4px 0 var(--bl-key-edge);
+  transition:
+    transform 75ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 75ms ease,
+    background-color 120ms ease;
+}
+
+.bl-keycap-idle {
+  background: var(--bl-key-bg);
+}
+
+.bl-keycap-idle:hover:not(:disabled) {
+  background: var(--bl-key-hover);
+  transform: translateY(-1px);
+}
+
+.bl-keycap-idle:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 var(--bl-highlight),
+    0 2px 0 var(--bl-key-edge);
+}
+
+.bl-keycap-hit {
+  border-color: #15803d;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 #166534;
+}
+
+.bl-keycap-miss {
+  border-color: rgba(220, 38, 38, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 0 rgba(127, 29, 29, 0.5);
+  transform: translateY(2px);
+}
 
 /* Lắc lư tự nhiên của khinh khí cầu theo luồng gió */
 @keyframes bl-sway {
@@ -72,7 +224,7 @@
     opacity: 1;
   }
   30% {
-    transform: scale(1.22);
+    transform: scale(1.24);
     opacity: 0.95;
   }
   100% {
@@ -85,7 +237,7 @@
   animation: bl-pop-anim 0.35s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
 }
 
-/* Mảnh vỡ bóng nổ văng ra 8 hướng */
+/* Mảnh vỡ pixel vuông văng ra các hướng */
 @keyframes bl-shard-anim {
   0% {
     opacity: 1;
@@ -93,7 +245,7 @@
   }
   100% {
     opacity: 0;
-    transform: translate(var(--sx), var(--sy)) scale(0.2) rotate(var(--srot));
+    transform: translate(var(--sx), var(--sy)) scale(0.25) rotate(var(--srot));
   }
 }
 
@@ -119,24 +271,24 @@
   transform-origin: center;
 }
 
-/* Đầu đốt lửa bập bùng */
+/* Đầu đốt lửa pixel bập bùng */
 @keyframes bl-flame-anim {
   0%, 100% {
     transform: scaleY(1) scaleX(1);
-    opacity: 0.85;
+    opacity: 0.9;
   }
   50% {
-    transform: scaleY(1.25) scaleX(0.92);
+    transform: scaleY(1.28) scaleX(0.92);
     opacity: 1;
   }
 }
 
 .bl-flame {
-  animation: bl-flame-anim 0.28s ease-in-out infinite alternate;
-  transform-origin: 175px 126px;
+  animation: bl-flame-anim 0.24s steps(3, end) infinite alternate;
+  transform-origin: 175px 128px;
 }
 
-/* Mây hoàng hôn trôi parallax */
+/* Mây voxel trôi parallax */
 @keyframes bl-cloud-far-drift {
   0% { transform: translateX(0); }
   50% { transform: translateX(18px); }
@@ -159,17 +311,17 @@
 .bl-cloud-mid { animation: bl-cloud-mid-drift 18s ease-in-out infinite; }
 .bl-cloud-front { animation: bl-cloud-front-drift 12s ease-in-out infinite; }
 
-/* Sao lấp lánh lúc hoàng hôn */
+/* Sao pixel lấp lánh lúc hoàng hôn */
 @keyframes bl-star-twinkle {
-  0%, 100% { opacity: 0.2; transform: scale(0.8); }
-  50% { opacity: 0.9; transform: scale(1.3); }
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
 }
 
-.bl-star-1 { animation: bl-star-twinkle 2.5s ease-in-out infinite; }
-.bl-star-2 { animation: bl-star-twinkle 3.2s ease-in-out infinite 0.7s; }
-.bl-star-3 { animation: bl-star-twinkle 2.8s ease-in-out infinite 1.4s; }
-.bl-star-4 { animation: bl-star-twinkle 3.6s ease-in-out infinite 0.4s; }
-.bl-star-5 { animation: bl-star-twinkle 4.1s ease-in-out infinite 1.9s; }
+.bl-star-1 { animation: bl-star-twinkle 2.5s steps(3, end) infinite; }
+.bl-star-2 { animation: bl-star-twinkle 3.2s steps(3, end) infinite 0.7s; }
+.bl-star-3 { animation: bl-star-twinkle 2.8s steps(3, end) infinite 1.4s; }
+.bl-star-4 { animation: bl-star-twinkle 3.6s steps(3, end) infinite 0.4s; }
+.bl-star-5 { animation: bl-star-twinkle 4.1s steps(3, end) infinite 1.9s; }
 
 /* Thước đo độ cao: cảnh báo nhấp nháy khi nguy hiểm */
 @keyframes bl-gauge-pulse-anim {
@@ -181,14 +333,14 @@
   animation: bl-gauge-pulse-anim 0.8s ease-in-out infinite;
 }
 
-/* Ô chữ kính lật 3D */
+/* Ô chữ voxel lật 3D */
 @keyframes bl-letter-flip-in {
   0% {
-    transform: perspective(500px) rotateY(90deg) scale(0.9);
+    transform: perspective(500px) rotateY(90deg) scale(0.88);
     opacity: 0;
   }
   60% {
-    transform: perspective(500px) rotateY(-10deg) scale(1.05);
+    transform: perspective(500px) rotateY(-10deg) scale(1.06);
     opacity: 1;
   }
   100% {
@@ -198,32 +350,32 @@
 }
 
 .bl-flip {
-  animation: bl-letter-flip-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: bl-letter-flip-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* Phím ảo hiệu ứng */
 @keyframes bl-key-pulse {
-  0% { transform: scale(0.94); }
+  0% { transform: scale(0.92); }
   50% { transform: scale(1.06); }
   100% { transform: scale(1); }
 }
 
 .bl-key-hit {
-  animation: bl-key-pulse 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: bl-key-pulse 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes bl-key-shake-anim {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
+  0%, 100% { transform: translateX(0) translateY(2px); }
+  25% { transform: translateX(-3px) translateY(2px); }
+  75% { transform: translateX(3px) translateY(2px); }
 }
 
 .bl-key-miss {
-  animation: bl-key-shake-anim 0.35s ease-in-out;
+  animation: bl-key-shake-anim 0.32s ease-in-out;
 }
 
 @keyframes bl-key-repeat-anim {
-  0%, 100% { opacity: 0.6; }
+  0%, 100% { opacity: 0.65; }
   50% { opacity: 1; filter: brightness(1.3); }
 }
 
@@ -231,35 +383,36 @@
   animation: bl-key-repeat-anim 0.3s ease-out;
 }
 
-/* Pháo hoa nổ khi thắng */
+/* Pháo hoa pixel nổ khi thắng */
 @keyframes bl-firework-burst-anim {
   0% {
-    transform: scale(0.1);
+    transform: scale(0.15);
     opacity: 1;
   }
   70% {
     opacity: 0.95;
   }
   100% {
-    transform: scale(1.2);
+    transform: scale(1.25);
     opacity: 0;
   }
 }
 
 .bl-firework {
-  animation: bl-firework-burst-anim 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  animation: bl-firework-burst-anim 1.15s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
   transform-origin: center;
 }
 
-/* Pháo giấy confetti */
+/* Pháo giấy confetti vuông 3D-pixel */
 .bl-confetti {
   position: absolute;
   top: -12px;
   left: var(--x);
-  width: 7px;
-  height: 11px;
+  width: 8px;
+  height: 8px;
   background-color: var(--color);
-  border-radius: 2px;
+  border: 1px solid rgba(15, 23, 42, 0.55);
+  border-radius: 1px;
   opacity: 0.95;
   transform: rotate(var(--rot));
   animation: bl-confetti-drop var(--duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay) forwards;
@@ -267,19 +420,48 @@
 
 @keyframes bl-confetti-drop {
   0% {
-    transform: translateY(0) rotate(0deg) scale(0.7);
+    transform: translateY(0) rotate(0deg) scale(0.75);
     opacity: 1;
   }
   80% {
-    opacity: 0.9;
+    opacity: 0.92;
   }
   100% {
-    transform: translateY(270px) rotate(720deg) scale(1);
+    transform: translateY(270px) rotate(540deg) scale(1);
     opacity: 0;
   }
 }
 
-/* Giảm chuyển động cho người dùng cần trợ năng */
+/* Giảm chuyển động cho người dùng cần trợ năng (OS preference + app setting) */
+[data-reduce-motion='true'] .bl-balloon-sway,
+[data-reduce-motion='true'] .bl-basket-shake,
+[data-reduce-motion='true'] .bl-basket-crash,
+[data-reduce-motion='true'] .bl-balloon-soar,
+[data-reduce-motion='true'] .bl-basket-bounce,
+[data-reduce-motion='true'] .bl-star-1,
+[data-reduce-motion='true'] .bl-star-2,
+[data-reduce-motion='true'] .bl-star-3,
+[data-reduce-motion='true'] .bl-star-4,
+[data-reduce-motion='true'] .bl-star-5,
+[data-reduce-motion='true'] .bl-cloud-far,
+[data-reduce-motion='true'] .bl-cloud-mid,
+[data-reduce-motion='true'] .bl-cloud-front,
+[data-reduce-motion='true'] .bl-flame,
+[data-reduce-motion='true'] .bl-gauge-danger,
+[data-reduce-motion='true'] .bl-flip,
+[data-reduce-motion='true'] .bl-key-hit,
+[data-reduce-motion='true'] .bl-key-miss,
+[data-reduce-motion='true'] .bl-key-repeat,
+[data-reduce-motion='true'] .bl-firework,
+[data-reduce-motion='true'] .bl-confetti {
+  animation: none !important;
+}
+
+[data-reduce-motion='true'] .bl-voxel-btn,
+[data-reduce-motion='true'] .bl-keycap {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bl-balloon-sway,
   .bl-basket-shake,
@@ -303,5 +485,10 @@
   .bl-firework,
   .bl-confetti {
     animation: none !important;
+  }
+
+  .bl-voxel-btn,
+  .bl-keycap {
+    transition: none !important;
   }
 }

@@ -1,0 +1,234 @@
+/* MasterVoca v11 — FlipMatchGame 3D-Pixel Voxel Styles (Minecraft × Crossy Road × Duolingo) */
+
+.fm-arena {
+  --fm-surface: #ffffff;
+  --fm-surface-soft: #eef3ff;
+  --fm-tray-bg: #e2e8f0;
+  --fm-tray-grid: rgba(30, 41, 59, 0.06);
+  --fm-ink: #13203d;
+  --fm-muted: #4b5c80;
+  --fm-border: #1e293b;
+  --fm-shadow: #0f172a;
+  --fm-highlight: rgba(255, 255, 255, 0.78);
+
+  /* Mystery Block ? card back */
+  --fm-back-top: #fbbf24;
+  --fm-back-bot: #f59e0b;
+  --fm-back-border: #78350f;
+  --fm-back-edge: #b45309;
+  --fm-back-rivet: #92400e;
+
+  /* Word (sky-blue) vs Meaning (sunny-amber) front faces */
+  --fm-word-bg: #f0f9ff;
+  --fm-word-border: #0284c7;
+  --fm-word-edge: #0369a1;
+  --fm-word-bar: #38bdf8;
+
+  --fm-meaning-bg: #fffbeb;
+  --fm-meaning-border: #d97706;
+  --fm-meaning-edge: #b45309;
+  --fm-meaning-bar: #fbbf24;
+
+  /* Matched / Miss states */
+  --fm-ok-bg: #dcfce7;
+  --fm-ok-edge: #15803d;
+  --fm-bad-bg: #ffe4e6;
+  --fm-bad-edge: #b91c1c;
+}
+
+.dark .fm-arena {
+  --fm-surface: #1b2234;
+  --fm-surface-soft: #252f47;
+  --fm-tray-bg: #111827;
+  --fm-tray-grid: rgba(148, 163, 184, 0.06);
+  --fm-ink: #f8fafc;
+  --fm-muted: #94a3b8;
+  --fm-border: #475569;
+  --fm-shadow: #050811;
+  --fm-highlight: rgba(255, 255, 255, 0.12);
+
+  /* Mystery Block ? card back (dark mode safe) */
+  --fm-back-top: #f59e0b;
+  --fm-back-bot: #d97706;
+  --fm-back-border: #451a03;
+  --fm-back-edge: #78350f;
+  --fm-back-rivet: #451a03;
+
+  /* Word (sky-blue) vs Meaning (sunny-amber) front faces */
+  --fm-word-bg: #0f253d;
+  --fm-word-border: #38bdf8;
+  --fm-word-edge: #0369a1;
+  --fm-word-bar: #38bdf8;
+
+  --fm-meaning-bg: #2e210a;
+  --fm-meaning-border: #fbbf24;
+  --fm-meaning-edge: #b45309;
+  --fm-meaning-bar: #fbbf24;
+
+  --fm-ok-bg: rgba(34, 197, 94, 0.18);
+  --fm-ok-edge: #166534;
+  --fm-bad-bg: rgba(244, 63, 94, 0.2);
+  --fm-bad-edge: #9f1239;
+}
+
+/* Header Exit & Moves Pill */
+.fm-voxel-exit {
+  background: var(--fm-surface);
+  color: var(--fm-muted);
+  border: 2.5px solid var(--fm-border);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 var(--fm-highlight),
+    0 4px 0 var(--fm-shadow);
+  transition: transform 80ms ease, box-shadow 80ms ease, color 120ms ease;
+}
+
+.fm-voxel-exit:hover {
+  color: var(--fm-ink);
+}
+
+.fm-voxel-exit:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 var(--fm-highlight),
+    0 2px 0 var(--fm-shadow);
+}
+
+.fm-moves-badge {
+  background: var(--fm-surface);
+  color: var(--fm-ink);
+  border: 2.5px solid var(--fm-border);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 var(--fm-highlight),
+    0 4px 0 var(--fm-shadow);
+}
+
+/* Progress Blocks Strip */
+.fm-progress-pip {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  border: 2px solid var(--fm-border);
+  background: var(--fm-surface-soft);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.fm-progress-pip--on {
+  background: #58cc02;
+  border-color: #166534;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Voxel Treasure-Tile Memory Board Tray */
+.fm-board-frame {
+  position: relative;
+  background-color: var(--fm-tray-bg);
+  background-image:
+    linear-gradient(to right, var(--fm-tray-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fm-tray-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 3px solid var(--fm-border);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow:
+    inset 0 4px 0 var(--fm-highlight),
+    0 7px 0 var(--fm-shadow),
+    0 20px 40px -14px rgba(2, 6, 23, 0.4);
+}
+
+/* 3D-Pixel Mystery Block ? Card Back */
+.fm-card-back {
+  background: linear-gradient(180deg, var(--fm-back-top) 0%, var(--fm-back-bot) 100%);
+  border: 2.5px solid var(--fm-back-border);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -3px 0 rgba(120, 53, 15, 0.22),
+    0 5px 0 var(--fm-back-edge);
+  transition: filter 120ms ease, box-shadow 100ms ease;
+}
+
+.group:hover:not(:disabled) .fm-card-back {
+  filter: brightness(1.07);
+}
+
+.fm-rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--fm-back-rivet);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+/* Tactile Voxel Card Front Face */
+.fm-card-front {
+  border-radius: 14px;
+  border-width: 2.5px;
+  border-style: solid;
+  overflow: visible;
+}
+
+.fm-card-front--word {
+  background: var(--fm-word-bg);
+  border-color: var(--fm-word-border);
+  color: var(--fm-ink);
+  box-shadow:
+    inset 0 4px 0 var(--fm-word-bar),
+    0 5px 0 var(--fm-word-edge);
+}
+
+.fm-card-front--meaning {
+  background: var(--fm-meaning-bg);
+  border-color: var(--fm-meaning-border);
+  color: var(--fm-ink);
+  box-shadow:
+    inset 0 4px 0 var(--fm-meaning-bar),
+    0 5px 0 var(--fm-meaning-edge);
+}
+
+.fm-card-front--matched {
+  background: var(--fm-ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 var(--fm-ok-edge);
+}
+
+.fm-card-front--miss {
+  background: var(--fm-bad-bg);
+  border-color: var(--bad);
+  color: var(--fm-ink);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.2),
+    0 4px 0 var(--fm-bad-edge);
+}
+
+/* Square Pixel Confetti Override for .fc-spark inside FlipMatchGame */
+.fm-arena .fc-spark {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 2px;
+  border: 1px solid rgba(15, 23, 42, 0.45);
+}
+
+/* Reduced Motion support */
+[data-reduce-motion='true'] .fm-voxel-exit,
+[data-reduce-motion='true'] .fm-card-back,
+[data-reduce-motion='true'] .fm-progress-pip,
+[data-reduce-motion='true'] .fc-flip {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-voxel-exit,
+  .fm-card-back,
+  .fm-progress-pip,
+  .fc-flip {
+    transition: none !important;
+  }
+}

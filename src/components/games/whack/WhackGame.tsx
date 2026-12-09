@@ -17,6 +17,7 @@ import {
   IslandTimer,
 } from '@/components/island/GameStatusIsland';
 import { useIslandNotice } from '@/hooks/useIslandNotice';
+import { PixelBurst, useHitShake } from '@/components/fx/PixelBurst';
 import {
   FREEZE_DURATION_MS,
   HOLES,
@@ -33,7 +34,7 @@ import {
   planSpawn,
   whackAccuracy,
 } from '@/lib/games/whack';
-import { Flame, Hammer, Heart, Snowflake, X } from 'lucide-react';
+import { Flame, Heart, Snowflake, X } from 'lucide-react';
 
 interface Mole {
   hole: number;
@@ -54,9 +55,125 @@ function haptic(pattern: number | number[]) {
   }
 }
 
+/** Voxel Pixel Mole SVG — blocky Minecraft × Crossy Road mole with reactive eyes (^_^ on ok, X_X on bad) */
+const VoxelMoleSvg: React.FC<{ hit: 'ok' | 'bad' | null }> = ({ hit }) => (
+  <svg
+    viewBox="0 0 64 48"
+    className="wk-mole-svg"
+    shapeRendering="crispEdges"
+    aria-hidden="true"
+  >
+    {/* Blocky ears */}
+    <rect x="6" y="6" width="10" height="10" fill="#4a2a14" />
+    <rect x="8" y="8" width="6" height="6" fill="#9c643c" />
+    <rect x="10" y="10" width="4" height="4" fill="#e6b08a" />
+    <rect x="48" y="6" width="10" height="10" fill="#4a2a14" />
+    <rect x="50" y="8" width="6" height="6" fill="#9c643c" />
+    <rect x="50" y="10" width="4" height="4" fill="#e6b08a" />
+
+    {/* Head outer outline */}
+    <rect x="10" y="4" width="44" height="42" fill="#3a2010" />
+    {/* Head main voxel body */}
+    <rect x="12" y="6" width="40" height="38" fill="#8b5732" />
+    {/* Top bevel highlight */}
+    <rect x="12" y="6" width="40" height="5" fill="#ad7348" />
+    {/* Right side 3D shade */}
+    <rect x="46" y="11" width="6" height="33" fill="#6d4123" />
+
+    {/* Snout / muzzle voxel block */}
+    <rect x="18" y="24" width="28" height="16" fill="#d9a87e" />
+    <rect x="18" y="24" width="28" height="3" fill="#f0c7a3" />
+    {/* Pink pixel nose */}
+    <rect x="27" y="22" width="10" height="6" fill="#ff7aa2" />
+    <rect x="29" y="22" width="4" height="2" fill="#ffb8ce" />
+
+    {/* Reactive Pixel Eyes */}
+    {hit === 'ok' ? (
+      <>
+        {/* Happy ^_^ pixel eyes */}
+        <rect x="16" y="16" width="3" height="3" fill="#1e1008" />
+        <rect x="19" y="13" width="4" height="3" fill="#1e1008" />
+        <rect x="23" y="16" width="3" height="3" fill="#1e1008" />
+
+        <rect x="38" y="16" width="3" height="3" fill="#1e1008" />
+        <rect x="41" y="13" width="4" height="3" fill="#1e1008" />
+        <rect x="45" y="16" width="3" height="3" fill="#1e1008" />
+
+        {/* Rosy cheeks */}
+        <rect x="14" y="21" width="4" height="3" fill="#ff8fab" />
+        <rect x="46" y="21" width="4" height="3" fill="#ff8fab" />
+        {/* Happy smile */}
+        <rect x="26" y="32" width="12" height="3" fill="#4a2611" />
+        <rect x="28" y="35" width="8" height="2" fill="#ff7aa2" />
+      </>
+    ) : hit === 'bad' ? (
+      <>
+        {/* Dizzy X_X pixel eyes */}
+        <rect x="17" y="13" width="3" height="3" fill="#7f1d1d" />
+        <rect x="23" y="13" width="3" height="3" fill="#7f1d1d" />
+        <rect x="20" y="16" width="3" height="3" fill="#7f1d1d" />
+        <rect x="17" y="19" width="3" height="3" fill="#7f1d1d" />
+        <rect x="23" y="19" width="3" height="3" fill="#7f1d1d" />
+
+        <rect x="38" y="13" width="3" height="3" fill="#7f1d1d" />
+        <rect x="44" y="13" width="3" height="3" fill="#7f1d1d" />
+        <rect x="41" y="16" width="3" height="3" fill="#7f1d1d" />
+        <rect x="38" y="19" width="3" height="3" fill="#7f1d1d" />
+        <rect x="44" y="19" width="3" height="3" fill="#7f1d1d" />
+
+        {/* Frown */}
+        <rect x="27" y="33" width="10" height="3" fill="#4a2611" />
+        <rect x="25" y="35" width="3" height="2" fill="#4a2611" />
+        <rect x="36" y="35" width="3" height="2" fill="#4a2611" />
+      </>
+    ) : (
+      <>
+        {/* Cute blocky eyes with white glint */}
+        <rect x="18" y="14" width="6" height="6" fill="#180d06" />
+        <rect x="19" y="15" width="2" height="2" fill="#ffffff" />
+        <rect x="40" y="14" width="6" height="6" fill="#180d06" />
+        <rect x="41" y="15" width="2" height="2" fill="#ffffff" />
+        {/* Cute tiny tooth smile */}
+        <rect x="27" y="32" width="10" height="2" fill="#4a2611" />
+        <rect x="30" y="34" width="4" height="3" fill="#ffffff" />
+      </>
+    )}
+
+    {/* Little voxel paws gripping sign */}
+    <rect x="12" y="36" width="8" height="6" fill="#d9a87e" />
+    <rect x="12" y="36" width="8" height="2" fill="#f0c7a3" />
+    <rect x="44" y="36" width="8" height="6" fill="#d9a87e" />
+    <rect x="44" y="36" width="8" height="2" fill="#f0c7a3" />
+  </svg>
+);
+
+/** Chunky 3D-Pixel Voxel Mallet cursor SVG */
+const VoxelMalletSvg: React.FC = () => (
+  <svg
+    width="52"
+    height="52"
+    viewBox="0 0 32 32"
+    shapeRendering="crispEdges"
+    aria-hidden="true"
+  >
+    {/* Mallet Head */}
+    <rect x="4" y="3" width="18" height="12" fill="#1e293b" />
+    <rect x="6" y="5" width="14" height="8" fill="#d97706" />
+    <rect x="6" y="5" width="14" height="3" fill="#fbbf24" />
+    <rect x="6" y="11" width="14" height="2" fill="#92400e" />
+    {/* Iron side caps */}
+    <rect x="4" y="5" width="3" height="8" fill="#94a3b8" />
+    <rect x="19" y="5" width="3" height="8" fill="#64748b" />
+    {/* Wooden Handle */}
+    <rect x="13" y="15" width="6" height="14" fill="#3a2010" />
+    <rect x="14" y="15" width="4" height="12" fill="#b45309" />
+    <rect x="14" y="15" width="2" height="12" fill="#d97706" />
+  </svg>
+);
+
 /**
  * Đập chuột (WhackGame): từ trồi lên từ 9 lỗ; chỉ đập những từ thuộc đúng chủ đề đang hỏi.
- * Chuẩn Dynamic Island, bento 6 widget, hiệu ứng mô đất, búa vung và đóng băng.
+ * Phong cách 3D-Pixel Voxel Meadow (Minecraft × Crossy Road × Duolingo).
  */
 const WhackGame: React.FC<GameProps> = ({
   words,
@@ -99,9 +216,10 @@ const WhackGame: React.FC<GameProps> = ({
   // Hiệu ứng tương tác
   const [hammerHole, setHammerHole] = useState<{ hole: number; id: number } | null>(null);
   const [wrongHole, setWrongHole] = useState<{ hole: number; id: number } | null>(null);
-  const [deltaPop, setDeltaPop] = useState<{ hole: number; points: number; id: number } | null>(null);
+  const [deltaPop, setDeltaPop] = useState<{ hole: number; points: number; combo: number; id: number } | null>(null);
 
   const { notice, notify } = useIslandNotice();
+  const { shakeClass, triggerShake } = useHitShake(280);
 
   const molesRef = useRef<Mole[]>([]);
   const elapsed = useRef(0);
@@ -273,15 +391,15 @@ const WhackGame: React.FC<GameProps> = ({
         soundService.playHitSound(combo);
         haptic(15);
 
-        // Hiệu ứng búa và nổ điểm
+        // Hiệu ứng búa và nổ pixel + điểm
         const eventId = ++eventSeqRef.current;
         setHammerHole({ hole, id: eventId });
-        setDeltaPop({ hole, points: pts, id: eventId });
+        setDeltaPop({ hole, points: pts, combo: streakRef.current, id: eventId });
         if (hammerTimerRef.current) clearTimeout(hammerTimerRef.current);
         hammerTimerRef.current = setTimeout(() => {
           setHammerHole(null);
           setDeltaPop(null);
-        }, 450);
+        }, 460);
 
         if (!learned.current.has(m.word.id)) {
           learned.current.add(m.word.id);
@@ -317,6 +435,7 @@ const WhackGame: React.FC<GameProps> = ({
         setLives(currentLives);
         soundService.playErrorSound();
         haptic(45);
+        triggerShake();
 
         const eventId = ++eventSeqRef.current;
         setWrongHole({ hole, id: eventId });
@@ -349,16 +468,16 @@ const WhackGame: React.FC<GameProps> = ({
         }
       }
     },
-    [started, tracker, meaning]
+    [started, tracker, meaning, triggerShake]
   );
 
-  // Búa gỗ đi theo con trỏ chuột (không qua state để không render lại mỗi lần di chuột)
+  // Búa voxel đi theo con trỏ chuột (không qua state để không render lại mỗi lần di chuột)
   const moveHammer = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = hammerRef.current;
     if (!el || e.pointerType !== 'mouse') return;
     const box = e.currentTarget.getBoundingClientRect();
     el.style.opacity = '1';
-    el.style.transform = `translate(${e.clientX - box.left - 8}px, ${e.clientY - box.top - 34}px)`;
+    el.style.transform = `translate(${e.clientX - box.left - 12}px, ${e.clientY - box.top - 36}px)`;
   };
   const hideHammer = () => {
     if (hammerRef.current) hammerRef.current.style.opacity = '0';
@@ -447,13 +566,13 @@ const WhackGame: React.FC<GameProps> = ({
         <button
           type="button"
           onClick={onExit}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-muted shadow-xs transition hover:text-ink active:scale-95"
+          className="wk-btn-voxel wk-btn-exit inline-flex h-9 items-center gap-1.5 px-4 text-sm"
         >
           <X className="h-4 w-4" />
           <span>{t('Thoát')}</span>
         </button>
 
-        {/* Dynamic Island: giữa đỉnh trên sm, xuống hàng riêng dưới sm */}
+        {/* Dynamic Island: giữa đỉnh trên sm, xuống hàng riêng dưới sm (ZERO button bên trong) */}
         <div className="max-sm:order-3 max-sm:flex max-sm:w-full max-sm:justify-center sm:absolute sm:left-1/2 sm:top-0 sm:-translate-x-1/2">
           <GameStatusIsland
             testIdPrefix="wh"
@@ -475,12 +594,12 @@ const WhackGame: React.FC<GameProps> = ({
           />
         </div>
 
-        {/* Góc phải: Text điểm và aria-label mạng để test cũ tìm thấy */}
-        <div className="flex items-center gap-3 text-sm font-semibold tabular-nums text-ink">
+        {/* Góc phải: Text điểm và aria-label mạng để test tìm thấy */}
+        <div className="flex items-center gap-3 text-sm font-extrabold tabular-nums text-ink">
           <span>
             {t('Điểm')}: {score}
           </span>
-          <span className="flex items-center" aria-label={t('{n} mạng', { n: lives })}>
+          <span className="flex items-center gap-0.5" aria-label={t('{n} mạng', { n: lives })}>
             {Array.from({ length: LIVES }, (_, i) => (
               <Heart
                 key={i}
@@ -493,21 +612,24 @@ const WhackGame: React.FC<GameProps> = ({
 
       {unplayable ? (
         <div className="flex flex-1 items-center justify-center py-8">
-          <p className="rounded-2xl border border-line bg-surface p-6 text-center text-muted">
+          <p className="wk-panel p-6 text-center text-sm font-bold text-muted">
             {t('Không đủ từ để chơi trò này.')}
           </p>
         </div>
       ) : !started ? (
         <div className="flex flex-1 items-center justify-center py-8">
-          <div className="w-full max-w-md rounded-[36px] bg-surface p-8 text-center shadow-card">
-            <h2 className="text-2xl font-extrabold text-brand sm:text-3xl">
+          <div className="wk-panel w-full max-w-md p-8 text-center">
+            <div className="mx-auto mb-3 flex justify-center">
+              <VoxelMoleSvg hit={null} />
+            </div>
+            <h2 className="text-2xl font-black text-brand sm:text-3xl">
               {t('Đập chuột')}
             </h2>
-            <div className="mt-3 inline-block rounded-2xl border border-accent bg-soft px-4 py-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">
+            <div className="mt-3 inline-block rounded-xl border-2 border-accent bg-soft px-4 py-2">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-muted">
                 {t('Chỉ đập các từ thuộc chủ đề')}
               </p>
-              <p className="mt-0.5 text-lg font-extrabold text-brand">{topicLabel}</p>
+              <p className="mt-0.5 text-lg font-black text-brand">{topicLabel}</p>
             </div>
             <p className="mx-auto mt-4 text-sm leading-relaxed text-muted">
               {t(
@@ -517,7 +639,7 @@ const WhackGame: React.FC<GameProps> = ({
             <button
               type="button"
               onClick={start}
-              className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-[#2B5CFF] px-8 text-base font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95"
+              className="wk-btn-voxel wk-btn-start mt-6 inline-flex h-12 items-center justify-center px-8 text-base"
             >
               {t('Bắt đầu')} (Enter)
             </button>
@@ -527,7 +649,7 @@ const WhackGame: React.FC<GameProps> = ({
         <div className="mt-3 lg:mt-10 flex flex-1 flex-col gap-4 overflow-y-auto lg:min-h-0 lg:flex-row lg:gap-6 lg:overflow-hidden">
           {/* Cột trái (rộng ~ 2/3): Thanh thời gian + Thẻ chủ đề + Lưới 9 lỗ + Nút đóng băng */}
           <div className="flex flex-1 flex-col justify-between gap-3 lg:min-h-0 lg:w-2/3">
-            {/* Thanh thời gian mảnh (duy nhất có role="progressbar") */}
+            {/* Thanh thời gian voxel (duy nhất có role="progressbar") */}
             <div>
               <div
                 role="progressbar"
@@ -535,15 +657,15 @@ const WhackGame: React.FC<GameProps> = ({
                 aria-valuemin={0}
                 aria-valuemax={ROUND_SECONDS}
                 aria-label={t('Thời gian còn lại')}
-                className="h-2 w-full overflow-hidden rounded-full bg-line"
+                className="wk-timebar h-3 w-full overflow-hidden"
               >
                 <div
-                  className={`h-full rounded-full transition-[width] duration-100 ${
+                  className={`wk-timebar-fill h-full transition-[width] duration-100 ${
                     islandLevel === 'critical'
                       ? 'bg-bad'
                       : islandLevel === 'warn'
                       ? 'bg-[#FF9F0A]'
-                      : 'bg-accent'
+                      : 'bg-[#58cc02]'
                   }`}
                   style={{ width: `${(timeLeft / ROUND_SECONDS) * 100}%` }}
                 />
@@ -551,16 +673,16 @@ const WhackGame: React.FC<GameProps> = ({
             </div>
 
             {/* Thẻ nhắc chủ đề cần đập */}
-            <div className="rounded-2xl border-2 border-accent bg-surface p-3 text-center shadow-card">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted">
+            <div className="wk-topic-banner p-3 text-center">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-muted">
                 {t('Chỉ đập các từ thuộc chủ đề')}
               </p>
-              <p className="mt-0.5 text-lg font-extrabold text-brand sm:text-xl">{topicLabel}</p>
+              <p className="mt-0.5 text-lg font-black text-brand sm:text-xl">{topicLabel}</p>
             </div>
 
-            {/* Sân cỏ 3D: 9 hang đập chuột, búa theo con trỏ */}
+            {/* Sân cỏ 3D-Pixel Voxel Meadow: 9 hang đập chuột, búa voxel theo con trỏ */}
             <div
-              className="wk-field relative flex flex-1 flex-col justify-center p-3 sm:p-5 lg:min-h-0"
+              className={`wk-field relative flex flex-1 flex-col justify-center p-3 sm:p-5 lg:min-h-0 ${shakeClass}`}
               onPointerMove={moveHammer}
               onPointerLeave={hideHammer}
               onPointerDown={swingHammer}
@@ -573,20 +695,20 @@ const WhackGame: React.FC<GameProps> = ({
                 <span className="wk-fence" />
               </div>
 
-              {/* Lớp băng xanh phủ khung khi kích hoạt đóng băng */}
+              {/* Lớp băng tinh thể voxel khi kích hoạt đóng băng */}
               {isFrozenState && (
                 <div
                   aria-hidden="true"
-                  className="whack-frozen-overlay pointer-events-none absolute inset-0 z-30 flex items-center justify-center rounded-[28px]"
+                  className="whack-frozen-overlay pointer-events-none absolute inset-0 z-30 flex items-center justify-center rounded-[17px]"
                 >
-                  <div className="flex items-center gap-1.5 rounded-full bg-[#2B5CFF]/60 px-4 py-1.5 font-extrabold text-white shadow-md backdrop-blur-xs">
+                  <div className="wk-frost-badge flex items-center gap-1.5 px-4 py-1.5 font-black text-white">
                     <Snowflake className="h-4 w-4 animate-spin" />
                     <span className="text-xs uppercase tracking-wider">{t('Đang đóng băng')}</span>
                   </div>
                 </div>
               )}
 
-              {/* Lưới 9 hang (đứng đầu trong danh sách button để index khớp 0..8); hàng sau nhỏ hơn tạo chiều sâu */}
+              {/* Lưới 9 hang (PHẢI đứng ngay sau nút Thoát trong DOM để index 0..8 khớp QWE/ASD/ZXC) */}
               <div className="wk-grid relative z-10 grid grid-cols-3 gap-x-3 sm:gap-x-6">
                 {Array.from({ length: HOLES }, (_, hole) => {
                   const m = moles.find((x) => x.hole === hole);
@@ -606,12 +728,12 @@ const WhackGame: React.FC<GameProps> = ({
                     >
                       <span className="wk-hole-back" aria-hidden="true" />
 
-                      {/* Phím gợi ý nhỏ */}
+                      {/* Phím gợi ý voxel */}
                       <span className="wk-key" aria-hidden="true">
                         {holeLabel(hole)}
                       </span>
 
-                      {/* Chú chuột chui lên từ hang, cầm biển gỗ ghi từ */}
+                      {/* Chú chuột voxel chui lên từ hang, cầm biển gỗ vát cạnh */}
                       {m && (
                         <span className="wk-mole-clip">
                           <span
@@ -624,25 +746,12 @@ const WhackGame: React.FC<GameProps> = ({
                             }`}
                           >
                             <span className="wk-sign">{m.word.word}</span>
-                            <svg viewBox="0 0 64 54" className="wk-mole-svg" aria-hidden="true">
-                              <ellipse cx="32" cy="34" rx="25" ry="20" fill="#8a5a3c" />
-                              <ellipse cx="32" cy="40" rx="15" ry="11" fill="#c89a72" />
-                              <circle cx="22" cy="26" r="3.2" fill="#1f1209" />
-                              <circle cx="42" cy="26" r="3.2" fill="#1f1209" />
-                              <circle cx="23" cy="25" r="1" fill="#fff" />
-                              <circle cx="43" cy="25" r="1" fill="#fff" />
-                              <ellipse cx="32" cy="33" rx="5" ry="3.6" fill="#ff8fa3" />
-                              <path d="M28 41 q4 4 8 0" stroke="#4a2e1d" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-                              <circle cx="11" cy="17" r="6" fill="#8a5a3c" />
-                              <circle cx="53" cy="17" r="6" fill="#8a5a3c" />
-                              <circle cx="11" cy="17" r="3" fill="#c89a72" />
-                              <circle cx="53" cy="17" r="3" fill="#c89a72" />
-                            </svg>
+                            <VoxelMoleSvg hit={m.hit} />
                           </span>
                         </span>
                       )}
 
-                      {/* Mép cỏ phía trước che chân chuột */}
+                      {/* Mép bậc cỏ + đất voxel phía trước che chân chuột */}
                       <span className="wk-lip" aria-hidden="true" />
 
                       {/* Dấu X đỏ khi đập nhầm */}
@@ -652,11 +761,11 @@ const WhackGame: React.FC<GameProps> = ({
                           className="whack-wrong-mark pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
                           aria-hidden="true"
                         >
-                          <X className="h-10 w-10 text-bad" />
+                          <X className="h-10 w-10 stroke-[3] text-bad drop-shadow-[0_2px_0_#0f172a]" />
                         </span>
                       )}
 
-                      {/* Tia sáng khi đập đúng */}
+                      {/* Nổ hạt pixel vuông + vòng sáng khi đập đúng */}
                       {isHammer && (
                         <span
                           key={`ham-${hammerHole.id}`}
@@ -664,17 +773,19 @@ const WhackGame: React.FC<GameProps> = ({
                           aria-hidden="true"
                         >
                           <span className="whack-spark-ring" />
+                          <PixelBurst trigger={hammerHole.id} color="#58cc02" />
                         </span>
                       )}
 
-                      {/* Chip điểm nổi lên */}
+                      {/* Chip điểm voxel nổi lên */}
                       {pop && (
                         <span
                           key={`pop-${pop.id}`}
-                          className="delta-pop whack-pop-score pointer-events-none absolute -top-1 z-30 rounded-full bg-ok px-2 py-0.5 text-xs font-black text-white shadow-md"
+                          className="delta-pop whack-pop-score pointer-events-none absolute -top-2 z-30 bg-[#58cc02] px-2 py-0.5 text-xs font-black text-white"
                           aria-hidden="true"
                         >
                           +{pop.points}
+                          {pop.combo >= 3 ? ` ×${pop.combo}` : ''}
                         </span>
                       )}
                     </button>
@@ -682,46 +793,46 @@ const WhackGame: React.FC<GameProps> = ({
                 })}
               </div>
 
-              {/* Búa gỗ đi theo con trỏ (chỉ hiện trên thiết bị có chuột) */}
+              {/* Búa voxel đi theo con trỏ (chỉ hiện trên thiết bị có chuột) */}
               <div ref={hammerRef} className="wk-hammer" aria-hidden="true">
-                <Hammer className="h-11 w-11" />
+                <VoxelMalletSvg />
               </div>
 
-              {/* Nút Đóng băng (F) */}
-              <div className="relative z-10 mt-2 flex items-center justify-between">
+              {/* Nút Đóng băng (F) — đặt SAU 9 nút hang */}
+              <div className="relative z-10 mt-2 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   data-testid="wh-btn-freeze"
                   onClick={triggerFreeze}
                   disabled={freezesLeft <= 0 || isFrozenState}
                   aria-label={t('Đóng băng (F)')}
-                  className="wk-glass inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-bold text-white transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="wk-btn-voxel wk-btn-freeze inline-flex h-9 items-center gap-2 px-4 text-xs disabled:cursor-not-allowed disabled:opacity-45"
                 >
-                  <Snowflake className="h-4 w-4 text-[#9fd0ff]" />
+                  <Snowflake className="h-4 w-4 text-[#e0f2fe]" />
                   <span>{t('Đóng băng (F)')}</span>
-                  <span className="rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-mono">
+                  <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px]">
                     {freezesLeft}/{MAX_FREEZES}
                   </span>
                 </button>
-                <span className="wk-glass rounded-full px-3 py-1.5 text-xs font-semibold text-white">
+                <span className="wk-glass px-3 py-1.5 text-xs font-bold text-white">
                   {t('Đóng băng còn {n}/2', { n: freezesLeft })}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Cột phải (~1/3): Lưới 6 widget thông số iOS bento */}
+          {/* Cột phải (~1/3): Lưới 6 khối thông số 3D-Pixel Voxel */}
           <div className="grid grid-cols-2 gap-3 lg:w-1/3 lg:auto-rows-min">
             {/* 1. Widget Đã đập đúng */}
             <section
               data-testid="wh-stat-hits"
-              className="widget flex flex-col justify-between rounded-[26px] bg-soft p-4"
+              className="wk-stat-card flex flex-col justify-between p-4"
             >
               <WidgetLabel>{t('Đã đập đúng')}</WidgetLabel>
               <div className="my-1">
-                <span className="widget-num text-3xl font-extrabold text-ink">{hits}</span>
+                <span className="widget-num text-3xl font-black text-ink">{hits}</span>
               </div>
-              <p className="text-[11px] font-semibold text-muted">
+              <p className="text-[11px] font-bold text-muted">
                 {t('{n} lần đập', { n: hits + misses })}
               </p>
             </section>
@@ -729,12 +840,12 @@ const WhackGame: React.FC<GameProps> = ({
             {/* 2. Widget Mạng (Lives) */}
             <section
               data-testid="wh-stat-lives"
-              className="widget flex flex-col justify-between rounded-[26px] bg-soft p-4"
+              className="wk-stat-card flex flex-col justify-between p-4"
             >
               <WidgetLabel>{t('Mạng')}</WidgetLabel>
               <div className="my-1 flex items-center gap-1.5">
-                <span className="widget-num text-3xl font-extrabold text-bad">{lives}</span>
-                <span className="text-sm font-bold text-muted">/{LIVES}</span>
+                <span className="widget-num text-3xl font-black text-bad">{lives}</span>
+                <span className="text-sm font-extrabold text-muted">/{LIVES}</span>
               </div>
               <div className="flex items-center gap-1" aria-hidden="true">
                 {Array.from({ length: LIVES }, (_, i) => (
@@ -749,13 +860,13 @@ const WhackGame: React.FC<GameProps> = ({
             {/* 3. Widget Chính xác */}
             <section
               data-testid="wh-stat-accuracy"
-              className="widget flex flex-col items-center justify-center rounded-[26px] bg-soft p-4 text-center"
+              className="wk-stat-card flex flex-col items-center justify-center p-4 text-center"
             >
               <WidgetLabel>{t('Chính xác')}</WidgetLabel>
               <span className="sr-only">{accuracy}%</span>
               <div className="mt-2" aria-hidden="true">
                 <Ring value={accuracy / 100} size={76} stroke={8} color="var(--ok)">
-                  <span className="widget-num text-lg text-ink">{accuracy}%</span>
+                  <span className="widget-num text-lg font-black text-ink">{accuracy}%</span>
                 </Ring>
               </div>
             </section>
@@ -763,21 +874,23 @@ const WhackGame: React.FC<GameProps> = ({
             {/* 4. Widget Chuỗi */}
             <section
               data-testid="wh-stat-streak"
-              className={`widget flex flex-col justify-between rounded-[26px] bg-soft p-4 transition-colors ${
-                streak >= 3 ? 'widget--yellow' : ''
+              className={`wk-stat-card flex flex-col justify-between p-4 transition-colors ${
+                streak >= 3 ? 'wk-stat-card-hot' : ''
               }`}
             >
               <div className="flex items-center justify-between">
-                <WidgetLabel>{t('Chuỗi')}</WidgetLabel>
+                <WidgetLabel className={streak >= 3 ? '!text-[#1C1400]/75' : ''}>
+                  {t('Chuỗi')}
+                </WidgetLabel>
                 <Flame
                   className="h-4 w-4"
                   style={{ color: streak >= 3 ? '#1C1400' : '#FF9F0A' }}
                 />
               </div>
               <div className="my-1">
-                <span className="widget-num text-3xl font-extrabold">{streak}</span>
+                <span className="widget-num text-3xl font-black">{streak}</span>
               </div>
-              <p className="text-[11px] font-semibold opacity-75">
+              <p className="text-[11px] font-bold opacity-80">
                 {t('Tốt nhất ×{n}', { n: bestStreak })}
               </p>
             </section>
@@ -785,13 +898,13 @@ const WhackGame: React.FC<GameProps> = ({
             {/* 5. Widget XP */}
             <section
               data-testid="wh-stat-xp"
-              className="widget flex flex-col justify-between rounded-[26px] bg-soft p-4"
+              className="wk-stat-card flex flex-col justify-between p-4"
             >
               <WidgetLabel>{t('Kinh nghiệm')}</WidgetLabel>
               <div className="my-1">
-                <span className="widget-num text-3xl font-extrabold text-[#2B5CFF]">+{xp}</span>
+                <span className="widget-num text-3xl font-black text-[#2B5CFF]">+{xp}</span>
               </div>
-              <p className="text-[11px] font-semibold text-muted">
+              <p className="text-[11px] font-bold text-muted">
                 <span>{t('Điểm')}</span> <span>{score}</span>
               </p>
             </section>
@@ -799,18 +912,18 @@ const WhackGame: React.FC<GameProps> = ({
             {/* 6. Widget Đóng băng */}
             <section
               data-testid="wh-stat-freeze"
-              className="widget flex flex-col justify-between rounded-[26px] bg-soft p-4"
+              className="wk-stat-card flex flex-col justify-between p-4"
             >
               <div className="flex items-center justify-between">
                 <WidgetLabel>{t('Đóng băng')}</WidgetLabel>
-                <Snowflake className="h-4 w-4 text-[#5AA2FF]" />
+                <Snowflake className="h-4 w-4 text-[#38bdf8]" />
               </div>
               <div className="my-1">
-                <span className="widget-num text-2xl font-extrabold text-ink">
+                <span className="widget-num text-2xl font-black text-ink">
                   {freezesLeft}/{MAX_FREEZES}
                 </span>
               </div>
-              <p className="text-[11px] font-semibold text-muted">
+              <p className="text-[11px] font-bold text-muted">
                 {t('Đóng băng còn {n}/2', { n: freezesLeft })}
               </p>
             </section>

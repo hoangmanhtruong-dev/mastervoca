@@ -24,6 +24,7 @@ import {
 } from '@/lib/games/quiz';
 import { AUTO_ADVANCE_MS, shouldAutoAdvance } from '@/lib/core/autoAdvance';
 import { QuizIsland, type QuizNotice } from '@/components/island/QuizIsland';
+import { PixelBurst, useHitShake } from '@/components/fx/PixelBurst';
 import {
   ArrowRight,
   Check,
@@ -36,6 +37,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import './quiz.css';
 
 interface QuizArenaProps {
   words: VocabWord[];
@@ -57,6 +59,87 @@ function haptic(pattern: number | number[]) {
 }
 
 const SPARKS = Array.from({ length: 8 }, (_, i) => i * 45);
+
+type MascotMood = 'idle' | 'happy' | 'fire' | 'oops';
+
+/** Mini 3D-Pixel voxel owl/cube mascot reacting to combo & answer state */
+const QuizMascotBadge: React.FC<{ mood: MascotMood }> = ({ mood }) => {
+  const badgeClass =
+    mood === 'fire'
+      ? 'qz-mascot-badge qz-mascot-badge--fire'
+      : mood === 'happy'
+      ? 'qz-mascot-badge qz-mascot-badge--happy'
+      : mood === 'oops'
+      ? 'qz-mascot-badge qz-mascot-badge--oops'
+      : 'qz-mascot-badge';
+
+  const bodyFill =
+    mood === 'fire'
+      ? '#f59e0b'
+      : mood === 'happy'
+      ? '#58cc02'
+      : mood === 'oops'
+      ? '#ef4444'
+      : '#3b82f6';
+  const bodyShade =
+    mood === 'fire'
+      ? '#b45309'
+      : mood === 'happy'
+      ? '#3d9900'
+      : mood === 'oops'
+      ? '#b91c1c'
+      : '#1d4ed8';
+
+  return (
+    <span aria-hidden="true" className={badgeClass}>
+      <svg width="26" height="26" viewBox="0 0 12 12" shapeRendering="crispEdges">
+        {/* Voxel body */}
+        <rect x="2" y="2" width="8" height="8" fill={bodyFill} />
+        <rect x="2" y="9" width="8" height="1" fill={bodyShade} />
+        <rect x="9" y="2" width="1" height="8" fill={bodyShade} />
+        {/* Ear tufts / crown */}
+        <rect x="2" y="1" width="2" height="1" fill={bodyFill} />
+        <rect x="8" y="1" width="2" height="1" fill={bodyFill} />
+        {mood === 'fire' && (
+          <>
+            <rect x="5" y="0" width="2" height="2" fill="#ef4444" />
+            <rect x="5" y="1" width="2" height="1" fill="#fde047" />
+          </>
+        )}
+        {/* Eyes */}
+        {mood === 'oops' ? (
+          <>
+            <rect x="3" y="4" width="2" height="1" fill="#ffffff" />
+            <rect x="7" y="4" width="2" height="1" fill="#ffffff" />
+            <rect x="4" y="5" width="1" height="1" fill="#0f172a" />
+            <rect x="7" y="5" width="1" height="1" fill="#0f172a" />
+          </>
+        ) : mood === 'happy' || mood === 'fire' ? (
+          <>
+            <rect x="3" y="4" width="2" height="2" fill="#ffffff" />
+            <rect x="7" y="4" width="2" height="2" fill="#ffffff" />
+            <rect x="4" y="4" width="1" height="1" fill="#0f172a" />
+            <rect x="8" y="4" width="1" height="1" fill="#0f172a" />
+          </>
+        ) : (
+          <>
+            <rect x="3" y="4" width="2" height="2" fill="#ffffff" />
+            <rect x="7" y="4" width="2" height="2" fill="#ffffff" />
+            <rect x="4" y="5" width="1" height="1" fill="#0f172a" />
+            <rect x="8" y="5" width="1" height="1" fill="#0f172a" />
+          </>
+        )}
+        {/* Beak / mouth */}
+        <rect x="5" y="6" width="2" height="1" fill="#fbbf24" />
+        {mood === 'happy' || mood === 'fire' ? (
+          <rect x="4" y="7" width="4" height="1" fill="#fef08a" />
+        ) : mood === 'oops' ? (
+          <rect x="5" y="7" width="2" height="1" fill="#0f172a" />
+        ) : null}
+      </svg>
+    </span>
+  );
+};
 
 export const QuizArena: React.FC<QuizArenaProps> = ({
   words,
@@ -86,9 +169,19 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
   const [hintsUsed, setHintsUsed] = useState(0);
 
   // Quản lý thời gian câu hiện tại
-  const [timeLeft, setTimeLeft] = useState<number | null>(null);
+  const [timeLeft, setTimeLeft] = useState<number | null>(() =>
+    questions[0] ? questionSeconds(questions[0].type) : null
+  );
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [streakFlashed, setStreakFlashed] = useState(false);
+
+  // Hiệu ứng nổ voxel & rung khung câu hỏi
+  const [burst, setBurst] = useState<{ trigger: number; label: string; color: string }>({
+    trigger: 0,
+    label: '',
+    color: '#58cc02',
+  });
+  const { shakeClass, triggerShake } = useHitShake(280);
 
   // Đảo thông báo
   const [notice, setNotice] = useState<QuizNotice | null>(null);
@@ -133,6 +226,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
     onStatsUpdateRef.current(StorageService.recordWordError(q.word.id));
     soundService.playErrorSound();
     haptic([60, 40, 60]);
+    triggerShake();
 
     const newRecord: AnswerRecord = { ok: false, seconds: limit, points: 0 };
     setAnswers((prev) => [...prev, newRecord]);
@@ -142,7 +236,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
       title: tRef.current('Hết giờ!'),
       detail: q.word.word,
     });
-  }, [q, limit, tracker]);
+  }, [q, limit, tracker, triggerShake]);
 
   // Cập nhật ref chứa bản mới nhất sau mỗi lần render
   useEffect(() => {
@@ -175,7 +269,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
     };
   }, [tracker]);
 
-  // Khi sang câu mới: reset đồng hồ và trạng thái trợ giúp câu đó
+  // Khi sang câu mới: đồng bộ ref và phát âm nếu là câu nghe
   useEffect(() => {
     if (!q) return;
     const qLimit = questionSeconds(q.type);
@@ -183,13 +277,6 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
     live.current.timeLeftMs = qLimit * 1000;
     live.current.secondsUsed = 0;
     live.current.index = index;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- đồng bộ hoá câu mới
-    setTimeLeft(qLimit);
-    setPicked(null);
-    setTyped('');
-    setResult(null);
-    setEliminated([]);
-    setHintsUsed(0);
     if (autoAdvanceTimerRef.current) {
       clearTimeout(autoAdvanceTimerRef.current);
       autoAdvanceTimerRef.current = null;
@@ -275,6 +362,12 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
 
         // Kiểm tra mốc streak
         const isStreakMilestone = (STREAK_MILESTONES as readonly number[]).includes(nextCombo);
+        setBurst((prev) => ({
+          trigger: prev.trigger + 1,
+          label: nextCombo >= 3 ? `COMBO ×${nextCombo}! +${pts}` : `+${pts} XP`,
+          color: isStreakMilestone ? '#f59e0b' : '#58cc02',
+        }));
+
         if (isStreakMilestone) {
           notifyRef.current({
             kind: 'streak',
@@ -321,6 +414,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
         onStatsUpdateRef.current(StorageService.recordWordError(q.word.id));
         soundService.playErrorSound();
         haptic(45);
+        triggerShake();
 
         const newRecord: AnswerRecord = { ok: false, seconds: secondsUsed, points: 0 };
         setAnswers((prev) => [...prev, newRecord]);
@@ -332,7 +426,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
         });
       }
     },
-    [q, limit, hintsUsed, tracker]
+    [q, limit, hintsUsed, tracker, triggerShake]
   );
 
   // Qua câu tiếp hoặc kết thúc ván
@@ -342,7 +436,15 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
       autoAdvanceTimerRef.current = null;
     }
     if (index + 1 < questions.length) {
-      setIndex((i) => i + 1);
+      const nextIdx = index + 1;
+      const nextQ = questions[nextIdx];
+      setIndex(nextIdx);
+      setTimeLeft(nextQ ? questionSeconds(nextQ.type) : null);
+      setPicked(null);
+      setTyped('');
+      setResult(null);
+      setEliminated([]);
+      setHintsUsed(0);
       return;
     }
     finishedRef.current = true;
@@ -352,7 +454,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
       detail: tRef.current('Hoàn thành {n}/{total} câu', { n: questions.length, total: questions.length }),
     });
     onFinishRoundRef.current(tracker.result(performance.now()));
-  }, [index, questions.length, tracker]);
+  }, [index, questions, tracker]);
 
   useEffect(() => {
     nextRef.current = next;
@@ -470,13 +572,22 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
       ? '#FF9F0A'
       : '#FFD60A';
 
+  const mascotMood: MascotMood =
+    result === 'wrong'
+      ? 'oops'
+      : combo >= 3
+      ? 'fire'
+      : result === 'right'
+      ? 'happy'
+      : 'idle';
+
   return (
-    <main className="animate-fade-in mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-4 sm:px-6 lg:h-screen lg:overflow-hidden lg:py-3">
+    <main className="qz-arena animate-fade-in mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-4 sm:px-6 lg:h-screen lg:overflow-hidden lg:py-3">
       {/* Hàng đầu: Nút Thoát, Dynamic Island, Số câu */}
       <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <button
           onClick={onExit}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-sm font-semibold text-muted transition hover:text-ink active:scale-95"
+          className="qz-voxel-exit inline-flex h-9 items-center gap-1.5 px-3.5 text-sm font-extrabold"
         >
           <X className="h-4 w-4" />
           {t('Thoát')}
@@ -494,19 +605,19 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
           />
         </div>
 
-        <span className="text-sm font-semibold tabular-nums text-ink">
+        <span className="qz-counter-pill inline-flex h-9 items-center px-3.5 text-sm font-extrabold tabular-nums">
           {t('Câu {i}/{n}', { i: index + 1, n: questions.length })}
         </span>
       </div>
 
-      {/* Dải tiến độ phân đoạn */}
+      {/* Dải tiến độ phân đoạn kiểu khối voxel */}
       <div
         role="progressbar"
         aria-label={t('Tiến độ câu hỏi')}
         aria-valuenow={index + 1}
         aria-valuemin={1}
         aria-valuemax={questions.length}
-        className="mt-3 flex h-2 w-full gap-1 overflow-hidden rounded-full"
+        className="qz-progress-track mt-3 flex h-4 w-full gap-1 overflow-hidden"
       >
         {questions.map((_, i) => {
           const ans = answers[i];
@@ -522,7 +633,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
           return (
             <div
               key={i}
-              className={`h-full flex-1 rounded-full transition-all duration-300 ${bg}`}
+              className={`qz-progress-seg h-full flex-1 transition-all duration-300 ${bg}`}
             />
           );
         })}
@@ -530,32 +641,48 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
 
       {/* Thân trang 2 cột trên desktop */}
       <div className="mt-3 flex flex-1 flex-col gap-4 overflow-y-auto lg:min-h-0 lg:flex-row lg:gap-6 lg:overflow-hidden">
-        {/* Cột trái (rộng ~ 2/3): Thẻ câu hỏi và Quyền trợ giúp */}
+        {/* Cột trái (rộng ~ 2/3): Bảng câu hỏi Voxel và Quyền trợ giúp */}
         <div className="flex flex-1 flex-col justify-between lg:min-h-0 lg:w-2/3">
           <div
             key={index}
-            className="qz-enter flex flex-1 flex-col justify-center overflow-y-auto rounded-[36px] bg-surface p-6 shadow-card sm:p-8"
+            className={`qz-slate qz-enter flex flex-1 flex-col justify-center overflow-y-auto p-6 sm:p-8 ${shakeClass}`}
           >
+            {/* 4 đinh tán góc voxel */}
+            <span aria-hidden="true" className="qz-corner-stud left-3 top-3" />
+            <span aria-hidden="true" className="qz-corner-stud right-3 top-3" />
+            <span aria-hidden="true" className="qz-corner-stud bottom-3 left-3" />
+            <span aria-hidden="true" className="qz-corner-stud bottom-3 right-3" />
+
+            {/* Hiệu ứng nổ hạt pixel & nhãn +XP / COMBO */}
+            <PixelBurst trigger={burst.trigger} color={burst.color} label={burst.label} />
+
             <div className="my-auto flex w-full flex-col gap-5">
-              {/* Tiêu đề loại câu hỏi & đề bài */}
+              {/* Tiêu đề loại câu hỏi, linh vật pixel & đề bài */}
               <div>
-                <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
-                  <Icon className="h-4 w-4 text-accent" />
-                  {prompt}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="qz-prompt-chip inline-flex items-center gap-2 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-muted">
+                    <Icon className="h-4 w-4 text-accent" />
+                    {prompt}
+                  </div>
+                  <QuizMascotBadge mood={mascotMood} />
                 </div>
 
                 {/* Nội dung câu hỏi */}
-                <div className="mt-4 text-center">
+                <div className="mt-5 text-center">
                   {q.type === 'meaning' && (
                     <>
-                      <h2 className="text-3xl font-extrabold tracking-tight text-brand sm:text-4xl lg:text-[40px] lg:leading-tight">
+                      <h2 className="text-3xl font-black tracking-tight text-brand sm:text-4xl lg:text-[42px] lg:leading-tight">
                         {q.word.word}
                       </h2>
-                      <p className="mt-1 font-mono text-sm text-accent">{q.word.ipa}</p>
+                      {q.word.ipa && (
+                        <p className="qz-ipa-chip mt-2 font-mono text-sm font-bold text-accent">
+                          {q.word.ipa}
+                        </p>
+                      )}
                     </>
                   )}
                   {q.type === 'word' && (
-                    <h2 className="text-2xl font-extrabold text-brand sm:text-3xl lg:text-[40px] lg:leading-tight">
+                    <h2 className="text-2xl font-black text-brand sm:text-3xl lg:text-[40px] lg:leading-tight">
                       {meaning(q.word)}
                     </h2>
                   )}
@@ -563,13 +690,13 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                     <div>
                       <button
                         onClick={speakAgain}
-                        className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent transition hover:scale-105 active:scale-95"
+                        className="qz-speaker-block mx-auto flex h-16 w-16 items-center justify-center"
                         aria-label={t('Nghe lại')}
                       >
                         <Volume2 className="h-8 w-8" />
                       </button>
-                      <p className="mt-3 text-sm text-muted">{meaning(q.word)}</p>
-                      <p className="mt-2 font-mono text-xl tracking-[0.3em] text-muted sm:text-2xl lg:text-[28px]">
+                      <p className="mt-3 text-sm font-semibold text-muted">{meaning(q.word)}</p>
+                      <p className="mt-2 font-mono text-xl font-bold tracking-[0.3em] text-muted sm:text-2xl lg:text-[28px]">
                         {maskWord(q.word.word, hintsUsed)}
                       </p>
                     </div>
@@ -577,10 +704,10 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                 </div>
               </div>
 
-              {/* Khối tương tác: Ô gõ hoặc Danh sách đáp án */}
+              {/* Khối tương tác: Ô gõ hoặc 4 phím đáp án voxel */}
               <div>
                 {q.type === 'listen' ? (
-                  <div className="flex gap-2">
+                  <div className="flex gap-2.5">
                     <input
                       ref={inputRef}
                       value={typed}
@@ -591,7 +718,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                       spellCheck={false}
                       placeholder={t('Gõ từ bạn nghe được…')}
                       aria-label={t('Gõ từ bạn nghe được…')}
-                      className={`h-12 flex-1 rounded-full border border-line bg-bg px-5 text-lg text-ink outline-none transition focus:border-accent ${
+                      className={`qz-voxel-input h-12 flex-1 px-4 text-lg font-bold text-ink outline-none transition ${
                         result === 'right'
                           ? 'qz-input-right'
                           : result === 'wrong'
@@ -605,31 +732,31 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                         answer(typed.trim().toLowerCase() === q.word.word.toLowerCase(), 'typed')
                       }
                       disabled={!!result || !typed.trim()}
-                      className="h-12 rounded-full bg-brand px-6 text-sm font-bold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-40"
+                      className="qz-btn-primary h-12 px-6 text-sm font-black"
                     >
                       {t('Kiểm tra')}
                     </button>
                   </div>
                 ) : (
-                  <div className="grid gap-2.5 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     {q.options.map((opt, i) => {
                       const isAnswer = opt.id === q.word.id;
                       const isPicked = picked === opt.id;
                       const isEliminated = eliminated.includes(opt.id);
 
-                      let tone = 'border-line bg-soft hover:border-accent hover:bg-surface active:scale-[0.97]';
+                      let tone = '';
                       if (isEliminated) {
-                        tone = 'opacity-30 line-through cursor-not-allowed border-line bg-surface';
+                        tone = 'qz-keycap--elim border-line';
                       } else if (result) {
                         if (isAnswer) {
                           tone =
                             picked === opt.id
-                              ? 'qz-correct-pop border-ok bg-ok/10 text-ok'
-                              : 'qz-breathe-ok border-ok bg-ok/10 text-ok';
+                              ? 'qz-correct-pop qz-keycap--ok border-ok text-ok'
+                              : 'qz-breathe-ok qz-keycap--ok border-ok text-ok';
                         } else if (isPicked) {
-                          tone = 'fc-shake fc-miss-face border-bad bg-bad/10 text-bad';
+                          tone = 'fc-shake fc-miss-face qz-keycap--bad border-bad text-bad';
                         } else {
-                          tone = 'border-line bg-surface opacity-40';
+                          tone = 'qz-keycap--dim border-line';
                         }
                       }
 
@@ -638,9 +765,9 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                           key={opt.id}
                           disabled={!!result || isEliminated}
                           onClick={() => answer(isAnswer, opt.id)}
-                          className={`group relative flex items-center gap-3 rounded-[22px] border-2 px-4 py-3 text-left text-sm font-semibold text-ink transition ${tone}`}
+                          className={`qz-keycap group relative flex items-center gap-3 px-4 py-3.5 text-left text-sm font-bold text-ink ${tone}`}
                         >
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-surface text-xs font-bold text-muted group-hover:text-ink">
+                          <span className="qz-key-badge flex h-7 w-7 shrink-0 items-center justify-center text-xs font-black group-hover:text-ink">
                             {result && isAnswer ? (
                               <Check className="h-4 w-4 text-ok" />
                             ) : (
@@ -649,7 +776,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                           </span>
                           <span className="flex-1">{optionText(opt)}</span>
 
-                          {/* Tia sáng khi chọn đúng */}
+                          {/* Tia sáng pixel khi chọn đúng */}
                           {result === 'right' &&
                             isAnswer &&
                             picked === opt.id &&
@@ -671,13 +798,13 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               {/* Hộp phản hồi & Nút câu tiếp */}
               {result && (
                 <div
-                  className={`qz-enter flex flex-wrap items-center justify-between gap-3 rounded-[22px] p-4 text-sm ${
-                    result === 'right' ? 'bg-ok/10 text-ok' : 'bg-bad/10 text-bad'
+                  className={`qz-feedback qz-enter flex flex-wrap items-center justify-between gap-3 p-4 text-sm ${
+                    result === 'right' ? 'qz-feedback--ok text-ok' : 'qz-feedback--bad text-bad'
                   }`}
                   role="status"
                 >
                   <div>
-                    <p className="font-extrabold">
+                    <p className="font-black">
                       {picked === '__timeout__'
                         ? t('Hết giờ!')
                         : result === 'right'
@@ -699,7 +826,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                         }
                         next();
                       }}
-                      className="ml-auto inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-sm font-bold text-white transition hover:brightness-110 active:scale-95"
+                      className="qz-btn-primary ml-auto inline-flex h-11 items-center gap-2 px-6 text-sm font-black"
                     >
                       {index + 1 < questions.length
                         ? t('Câu tiếp (Enter)')
@@ -714,17 +841,17 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
             </div>
           </div>
 
-          {/* Hàng quyền trợ giúp pill dưới thẻ câu hỏi */}
-          <div className="mt-3 flex shrink-0 flex-wrap items-center gap-2">
+          {/* Hàng quyền trợ giúp dạng ô vật phẩm voxel dưới bảng câu hỏi */}
+          <div className="mt-3 flex shrink-0 flex-wrap items-center gap-2.5 pb-1">
             {q.type !== 'listen' && (
               <button
                 type="button"
                 onClick={applyFifty}
                 disabled={!!result || fiftyRemaining <= 0 || eliminated.length > 0}
                 aria-label={t('Trợ giúp 50:50 (phím H)')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-4 text-xs font-bold text-ink shadow-sm transition hover:bg-soft active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                className="qz-lifeline-tile qz-lifeline-tile--fifty inline-flex h-10 items-center gap-1.5 px-4 text-xs font-extrabold"
               >
-                <HelpCircle className="h-3.5 w-3.5 text-accent" />
+                <HelpCircle className="h-4 w-4 text-sky-600 dark:text-sky-300" />
                 {t('50:50 ({n})', { n: fiftyRemaining })}
               </button>
             )}
@@ -735,9 +862,9 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
                 onClick={applyHint}
                 disabled={!!result || hintRemaining <= 0}
                 aria-label={t('Gợi ý chữ (phím H)')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-4 text-xs font-bold text-ink shadow-sm transition hover:bg-soft active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                className="qz-lifeline-tile qz-lifeline-tile--hint inline-flex h-10 items-center gap-1.5 px-4 text-xs font-extrabold"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#FFD60A]" />
+                <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-300" />
                 {t('Gợi ý ({n})', { n: hintRemaining })}
               </button>
             )}
@@ -746,20 +873,20 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               type="button"
               onClick={speakAgain}
               aria-label={t('Nghe lại (phím L)')}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-4 text-xs font-bold text-ink shadow-sm transition hover:bg-soft active:scale-95"
+              className="qz-lifeline-tile qz-lifeline-tile--audio inline-flex h-10 items-center gap-1.5 px-4 text-xs font-extrabold"
             >
-              <Volume2 className="h-3.5 w-3.5 text-accent" />
+              <Volume2 className="h-4 w-4 text-violet-600 dark:text-violet-300" />
               {t('Nghe lại')}
             </button>
           </div>
         </div>
 
-        {/* Cột phải (rộng ~ 1/3): Lưới widget iOS (2 cột) */}
-        <div className="grid grid-cols-2 gap-3 lg:w-1/3 lg:auto-rows-min">
-          {/* 1. Widget Chính xác */}
+        {/* Cột phải (rộng ~ 1/3): Lưới khối chỉ số Voxel (2 cột) */}
+        <div className="grid grid-cols-2 gap-3 pb-1 lg:w-1/3 lg:auto-rows-min">
+          {/* 1. Khối Chính xác */}
           <section
             data-testid="qz-stat-accuracy"
-            className="widget flex flex-col items-center justify-center rounded-[26px] p-4 text-center"
+            className="qz-stat-cube flex flex-col items-center justify-center p-4 text-center"
           >
             <WidgetLabel>{t('Chính xác')}</WidgetLabel>
             <div className="mt-2">
@@ -774,11 +901,11 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
             </div>
           </section>
 
-          {/* 2. Widget Chuỗi */}
+          {/* 2. Khối Chuỗi */}
           <section
             data-testid="qz-stat-streak"
-            className={`widget flex flex-col justify-between rounded-[26px] p-4 transition-colors ${
-              combo >= 3 ? 'widget--yellow' : ''
+            className={`qz-stat-cube flex flex-col justify-between p-4 transition-colors ${
+              combo >= 3 ? 'qz-stat-cube--hot widget--yellow' : ''
             } ${streakFlashed ? 'qz-streak-flash' : ''}`}
           >
             <div className="flex items-center justify-between">
@@ -791,59 +918,59 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               />
             </div>
             <div className="my-1">
-              <span className="widget-num text-3xl font-extrabold">{combo}</span>
+              <span className="widget-num text-3xl font-black">{combo}</span>
             </div>
-            <p className="text-[11px] font-semibold opacity-75">
+            <p className="text-[11px] font-bold opacity-80">
               {t('Tốt nhất ×{n}', { n: summary.bestStreak })}
             </p>
           </section>
 
-          {/* 3. Widget Tốc độ */}
+          {/* 3. Khối Tốc độ */}
           <section
             data-testid="qz-stat-speed"
-            className="widget flex flex-col justify-between rounded-[26px] p-4"
+            className="qz-stat-cube flex flex-col justify-between p-4"
           >
             <WidgetLabel>{t('Tốc độ')}</WidgetLabel>
             <div className="my-1">
-              <span className="widget-num text-2xl font-extrabold text-ink">
+              <span className="widget-num text-2xl font-black text-ink">
                 {t('{n}s', { n: summary.avgSeconds })}
               </span>
             </div>
-            <p className="text-[11px] font-semibold text-muted">
+            <p className="text-[11px] font-bold text-muted">
               {summary.fastest !== null ? t('Nhanh nhất {n}s', { n: summary.fastest }) : '—'}
             </p>
           </section>
 
-          {/* 4. Widget XP */}
+          {/* 4. Khối XP */}
           <section
             data-testid="qz-stat-xp"
-            className="widget flex flex-col justify-between rounded-[26px] p-4"
+            className="qz-stat-cube flex flex-col justify-between p-4"
           >
             <WidgetLabel>{t('XP')}</WidgetLabel>
             <div className="my-1">
-              <span className="widget-num text-2xl font-extrabold text-brand">
+              <span className="widget-num text-2xl font-black text-brand">
                 +<CountUp value={tracker.xp} format={(n) => formatInt(n, locale)} />
               </span>
             </div>
-            <p className="text-[11px] font-semibold text-muted">
+            <p className="text-[11px] font-bold text-muted">
               {t('Điểm')}: {formatInt(tracker.score, locale)}
             </p>
           </section>
 
-          {/* 5. Widget Đúng / Sai */}
+          {/* 5. Khối Đúng / Sai */}
           <section
             data-testid="qz-stat-correct"
-            className="widget flex flex-col justify-between rounded-[26px] p-4"
+            className="qz-stat-cube flex flex-col justify-between p-4"
           >
             <WidgetLabel>{t('Đúng / Sai')}</WidgetLabel>
             <div className="my-1">
-              <span className="widget-num text-2xl font-extrabold tabular-nums text-ink">
+              <span className="widget-num text-2xl font-black tabular-nums text-ink">
                 <span className="text-ok">{summary.correct}</span>
                 <span className="text-muted"> / </span>
                 <span className="text-bad">{summary.wrong}</span>
               </span>
             </div>
-            <p className="text-[11px] font-semibold text-muted">
+            <p className="text-[11px] font-bold text-muted">
               {t('Hoàn thành {n}/{total} câu', {
                 n: answers.length,
                 total: questions.length,
@@ -851,14 +978,14 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
             </p>
           </section>
 
-          {/* 6. Widget Còn lại */}
+          {/* 6. Khối Còn lại */}
           <section
             data-testid="qz-stat-left"
-            className="widget flex flex-col justify-between rounded-[26px] p-4"
+            className="qz-stat-cube flex flex-col justify-between p-4"
           >
             <WidgetLabel>{t('Còn lại')}</WidgetLabel>
             <div className="my-1">
-              <span className="widget-num text-2xl font-extrabold text-ink">
+              <span className="widget-num text-2xl font-black text-ink">
                 {Math.max(0, questions.length - answers.length)}
               </span>
             </div>

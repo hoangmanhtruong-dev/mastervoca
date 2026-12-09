@@ -139,6 +139,7 @@ interface Game {
   time: number;
   shake: number;
   aim: number;
+  recoil: number;
   stars: Star[];
 }
 
@@ -153,43 +154,89 @@ const shuffle = <T,>(arr: T[]): T[] => {
 
 const lineY = (h: number) => h - 84;
 
-/** Linh vật Bốp - robot nhỏ, đổi nét mặt theo tình huống */
+/** Linh vật Bốp 3D-Pixel Voxel Robot - đổi nét mặt theo tình huống */
 const Mascot: React.FC<{ mood: 'idle' | 'happy' | 'sad' }> = ({ mood }) => (
-  <svg viewBox="0 0 80 90" className="h-24 w-20 drop-shadow-lg" aria-hidden="true">
-    <line x1="40" y1="8" x2="40" y2="20" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="40" cy="7" r="5" fill={mood === 'sad' ? '#fb7185' : '#fbbf24'} />
-    <rect x="12" y="20" width="56" height="44" rx="18" fill="#3c94d4" />
-    <rect x="12" y="20" width="56" height="44" rx="18" fill="url(#bopSheen)" />
-    <rect x="20" y="28" width="40" height="28" rx="12" fill="#0b1030" />
+  <svg viewBox="0 0 80 92" className="h-24 w-20 drop-shadow-[0_4px_0_rgba(15,23,42,0.55)]" aria-hidden="true" shapeRendering="crispEdges">
+    {/* Ăng-ten pixel */}
+    <rect x="37" y="10" width="6" height="10" fill="#0f172a" />
+    <rect x="38" y="11" width="4" height="9" fill="#fbbf24" />
+    {/* Đèn đỉnh ăng-ten khối vuông */}
+    <rect x="33" y="2" width="14" height="10" fill="#0f172a" />
+    <rect x="35" y="4" width="10" height="6" fill={mood === 'sad' ? '#fb7185' : '#fbbf24'} />
+    <rect x="36" y="5" width="4" height="2" fill="#ffffff" opacity="0.7" />
+
+    {/* Tai voxel hai bên */}
+    <rect x="6" y="34" width="8" height="16" fill="#0f172a" />
+    <rect x="8" y="36" width="4" height="12" fill="#fbbf24" />
+    <rect x="66" y="34" width="8" height="16" fill="#0f172a" />
+    <rect x="68" y="36" width="4" height="12" fill="#fbbf24" />
+
+    {/* Đầu robot khối vuông 3D-pixel */}
+    <rect x="12" y="20" width="56" height="44" fill="#0f172a" />
+    <rect x="15" y="23" width="50" height="38" fill="#38bdf8" />
+    {/* Viền sáng trên & bóng dưới */}
+    <rect x="15" y="23" width="50" height="4" fill="#7dd3fc" />
+    <rect x="15" y="57" width="50" height="4" fill="#0284c7" />
+
+    {/* Màn hình mặt kính tối */}
+    <rect x="20" y="29" width="40" height="26" fill="#0b1030" />
+    <rect x="22" y="31" width="36" height="2" fill="#1e293b" />
+
     {mood === 'happy' ? (
       <>
-        <path d="M27 44 q5 -8 10 0" stroke="#7dd3fc" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-        <path d="M43 44 q5 -8 10 0" stroke="#7dd3fc" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        {/* Mắt cười pixel ^ ^ */}
+        <rect x="26" y="40" width="3" height="3" fill="#4ade80" />
+        <rect x="29" y="37" width="4" height="3" fill="#4ade80" />
+        <rect x="33" y="40" width="3" height="3" fill="#4ade80" />
+        <rect x="44" y="40" width="3" height="3" fill="#4ade80" />
+        <rect x="47" y="37" width="4" height="3" fill="#4ade80" />
+        <rect x="51" y="40" width="3" height="3" fill="#4ade80" />
       </>
     ) : mood === 'sad' ? (
       <>
-        <path d="M27 40 l10 4" stroke="#7dd3fc" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M53 40 l-10 4" stroke="#7dd3fc" strokeWidth="3.5" strokeLinecap="round" />
+        {/* Mắt buồn pixel */}
+        <rect x="27" y="37" width="4" height="3" fill="#fb7185" />
+        <rect x="31" y="40" width="4" height="3" fill="#fb7185" />
+        <rect x="49" y="37" width="4" height="3" fill="#fb7185" />
+        <rect x="45" y="40" width="4" height="3" fill="#fb7185" />
       </>
     ) : (
       <>
-        <circle cx="32" cy="42" r="4.5" fill="#7dd3fc" />
-        <circle cx="48" cy="42" r="4.5" fill="#7dd3fc" />
+        {/* Mắt vuông cyan phát sáng */}
+        <rect x="27" y="36" width="8" height="8" fill="#38bdf8" />
+        <rect x="28" y="37" width="3" height="3" fill="#e0f2fe" />
+        <rect x="45" y="36" width="8" height="8" fill="#38bdf8" />
+        <rect x="46" y="37" width="3" height="3" fill="#e0f2fe" />
       </>
     )}
+
+    {/* Miệng LED pixel */}
     {mood === 'sad' ? (
-      <path d="M34 54 q6 -5 12 0" stroke="#7dd3fc" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <>
+        <rect x="33" y="50" width="3" height="2" fill="#fb7185" />
+        <rect x="36" y="48" width="8" height="2" fill="#fb7185" />
+        <rect x="44" y="50" width="3" height="2" fill="#fb7185" />
+      </>
     ) : (
-      <path d="M34 51 q6 5 12 0" stroke="#7dd3fc" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <>
+        <rect x="33" y="47" width="3" height="2" fill={mood === 'happy' ? '#4ade80' : '#7dd3fc'} />
+        <rect x="36" y="49" width="8" height="2" fill={mood === 'happy' ? '#4ade80' : '#7dd3fc'} />
+        <rect x="44" y="47" width="3" height="2" fill={mood === 'happy' ? '#4ade80' : '#7dd3fc'} />
+      </>
     )}
-    <rect x="22" y="66" width="36" height="18" rx="9" fill="#262c57" />
-    <circle cx="40" cy="75" r="4" fill="#fbbf24" />
-    <defs>
-      <linearGradient id="bopSheen" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#ffffff" stopOpacity="0.25" />
-        <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-      </linearGradient>
-    </defs>
+
+    {/* Thân robot voxel */}
+    <rect x="20" y="64" width="40" height="22" fill="#0f172a" />
+    <rect x="23" y="67" width="34" height="16" fill="#334155" />
+    <rect x="23" y="67" width="34" height="3" fill="#475569" />
+    {/* Lõi năng lượng vàng giữa ngực */}
+    <rect x="35" y="71" width="10" height="8" fill="#0f172a" />
+    <rect x="37" y="73" width="6" height="4" fill="#fbbf24" />
+    {/* Khe tản nhiệt hai bên */}
+    <rect x="26" y="73" width="5" height="2" fill="#94a3b8" />
+    <rect x="26" y="77" width="5" height="2" fill="#94a3b8" />
+    <rect x="49" y="73" width="5" height="2" fill="#94a3b8" />
+    <rect x="49" y="77" width="5" height="2" fill="#94a3b8" />
   </svg>
 );
 
@@ -465,7 +512,8 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
       g.killed += 1;
       g.resolved += 1;
       g.score += 10 * f.text.length + 5 * Math.min(g.combo, 10);
-      g.xp += StorageService.getWordXp(g.combo);
+      const xpEarned = StorageService.getWordXp(g.combo);
+      g.xp += xpEarned;
       onStatsRef.current(StorageService.recordWordSuccess(f.word.id, g.combo));
 
       const delta = killDelta(prevScore, g.score);
@@ -480,8 +528,17 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
         max: 1.7,
         size: 19,
       });
+      g.texts.push({
+        x: Math.min(w - 60, Math.max(60, f.x + 28)),
+        y: f.y - 22,
+        text: `+${xpEarned} XP`,
+        color: '#4ade80',
+        life: 1.15,
+        max: 1.15,
+        size: 14,
+      });
       if (g.combo >= 3) {
-        g.texts.push({ x: f.x, y: f.y - 30, text: `COMBO x${g.combo}`, color: '#7dd3fc', life: 1, max: 1, size: 15 });
+        g.texts.push({ x: f.x, y: f.y - 42, text: `COMBO x${g.combo}`, color: '#7dd3fc', life: 1.1, max: 1.1, size: 15 });
       }
       soundService.playVictorySound();
       if (!listen) {
@@ -547,7 +604,9 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
 
   // Khởi tạo ván chơi
   useEffect(() => {
-    reducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reducedRef.current =
+      document.documentElement.dataset.reduceMotion === 'true' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const priority = new Set([...stats.mistypedWordIds, ...StorageService.getDueWordIds(stats)]);
     const hard = shuffle(words.filter((w) => priority.has(w.id)));
     const rest = shuffle(words.filter((w) => !priority.has(w.id)));
@@ -576,6 +635,7 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
       time: 0,
       shake: 0,
       aim: 0,
+      recoil: 0,
       stars: Array.from({ length: 90 }, () => ({
         x: Math.random(),
         y: Math.random(),
@@ -633,6 +693,7 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
       if (target.text[target.typed] === ch) {
         target.typed += 1;
         g.correct += 1;
+        g.recoil = 1;
         const { h, w } = sizeRef.current;
         g.bolts.push({ x0: w / 2, y0: h - 60, x1: target.x, y1: target.y, t: 0, color: target.color });
         soundService.playShootSound();
@@ -777,6 +838,7 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
       if (run) {
         g.time += dt;
         g.shake = Math.max(0, g.shake - dt);
+        g.recoil = Math.max(0, g.recoil - dt * 7);
 
         if (!g.over) {
           const moc = Math.min(totalMoc - 1, 14, Math.floor(g.resolved / MOC_SIZE));
@@ -829,15 +891,14 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // sao chỉ vẽ trong chế độ radar-night (listen)
+      // sao pixel chỉ vẽ trong chế độ radar-night (listen)
       if (listen) {
         for (const s of g.stars) {
           const a = reducedRef.current ? 0.7 : 0.45 + 0.45 * Math.sin(g.time * 1.6 + s.p);
           ctx.globalAlpha = a;
           ctx.fillStyle = '#e0e7ff';
-          ctx.beginPath();
-          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          const sz = Math.max(2, Math.round(s.r * 1.8));
+          ctx.fillRect(Math.round(s.x * w), Math.round(s.y * h), sz, sz);
         }
         ctx.globalAlpha = 1;
       }
@@ -847,24 +908,26 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
         ctx.translate((Math.random() - 0.5) * g.shake * 14, (Math.random() - 0.5) * g.shake * 14);
       }
 
-      // vạch nguy hiểm
+      // vạch nguy hiểm 3D-pixel hazard laser
       const ly = lineY(h);
-      const pulse = 0.6 + 0.4 * Math.sin(g.time * 3);
+      const pulse = reducedRef.current ? 0.8 : 0.6 + 0.4 * Math.sin(g.time * 3);
       ctx.save();
+      ctx.fillStyle = `rgba(15, 23, 42, 0.55)`;
+      ctx.fillRect(0, ly - 3, w, 6);
       if (gp.shadows) {
         ctx.shadowColor = '#ef4444';
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 10;
       }
-      ctx.strokeStyle = `rgba(239,68,68,${0.65 + pulse * 0.3})`;
+      ctx.strokeStyle = `rgba(239,68,68,${0.7 + pulse * 0.3})`;
       ctx.lineWidth = 4;
-      ctx.setLineDash([14, 8]);
+      ctx.setLineDash([12, 8]);
       ctx.beginPath();
       ctx.moveTo(0, ly);
       ctx.lineTo(w, ly);
       ctx.stroke();
       ctx.restore();
 
-      // từ rơi (thiên thạch cartoon / radar nghe)
+      // từ rơi (Voxel Meteor Crate / Cyan Pixel Radar-Pod)
       ctx.font = FONT;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
@@ -873,66 +936,118 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
         const locked = f.uid === g.lockUid;
         const isAudioTarget = listen && audioTarget?.uid === f.uid;
         const ox = f.shake > 0 ? Math.sin(g.time * 90) * 5 * (f.shake / 0.3) : 0;
-        const x = f.x - f.w / 2 + ox;
+        const cx = f.x + ox;
+        const x = cx - f.w / 2;
         const y = f.y - f.h / 2;
         ctx.save();
 
         if (!listen) {
-          // Đuôi lửa + thiên thạch cartoon trên đầu thẻ từ
+          // Đuôi lửa pixel bậc thang trên đầu thiên thạch voxel
           if (gp.particleScale > 0) {
-            const trail = ctx.createLinearGradient(f.x + ox, y - 52, f.x + ox, y - 6);
-            trail.addColorStop(0, 'rgba(255, 150, 0, 0)');
-            trail.addColorStop(1, 'rgba(255, 150, 0, 0.85)');
-            ctx.fillStyle = trail;
-            ctx.fillRect(f.x + ox - 9, y - 52, 18, 46);
+            const flicker = reducedRef.current ? 0 : Math.round(Math.sin(g.time * 18 + f.uid) * 3);
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.42)';
+            ctx.fillRect(cx - 5, y - 54 - flicker, 10, 12);
+            ctx.fillStyle = 'rgba(249, 115, 22, 0.72)';
+            ctx.fillRect(cx - 9, y - 44 - flicker, 18, 14);
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.9)';
+            ctx.fillRect(cx - 12, y - 32, 24, 14);
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(cx - 6, y - 26, 12, 8);
           }
-          ctx.fillStyle = locked ? '#ff9600' : '#ff7a3d';
-          ctx.strokeStyle = '#1e3a8a';
-          ctx.lineWidth = 3;
+
+          // Khối thiên thạch pixel 3D gắn trên nắp thùng từ
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(cx - 16, y - 24, 32, 24);
+          ctx.fillStyle = locked ? '#f97316' : '#ea580c';
+          ctx.fillRect(cx - 14, y - 22, 28, 20);
+          // Mặt sáng góc trên trái & hố thiên thạch pixel
+          ctx.fillStyle = '#fed7aa';
+          ctx.fillRect(cx - 12, y - 20, 8, 6);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(cx - 4, y - 16, 8, 8);
+          ctx.fillStyle = '#9a3412';
+          ctx.fillRect(cx + 6, y - 12, 6, 6);
+          ctx.fillRect(cx - 12, y - 8, 6, 4);
+
+          // Đế 3D-pixel bevel phía dưới thùng từ
+          ctx.fillStyle = locked ? '#15803d' : '#0f172a';
           ctx.beginPath();
-          ctx.arc(f.x + ox, y - 10, 18, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#ffd49a';
-          ctx.beginPath();
-          ctx.arc(f.x + ox - 5, y - 14, 4.5, 0, Math.PI * 2);
+          ctx.roundRect(x, y + 5, f.w, f.h, 8);
           ctx.fill();
 
-          // Thẻ từ cartoon trắng viền xanh đậm
+          // Thân thùng từ 3D-pixel trắng viền đậm (emerald neon khi khóa mục tiêu)
           if (gp.shadows) {
-            ctx.shadowColor = locked ? '#58cc02' : 'rgba(30,58,138,0.28)';
-            ctx.shadowBlur = locked ? 16 : 8;
+            ctx.shadowColor = locked ? '#22c55e' : 'rgba(15, 23, 42, 0.35)';
+            ctx.shadowBlur = locked ? 16 : 6;
           }
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
-          ctx.roundRect(x, y, f.w, f.h, 14);
+          ctx.roundRect(x, y, f.w, f.h, 8);
           ctx.fill();
+          // Dải sáng trên đỉnh thùng
+          ctx.fillStyle = locked ? '#dcfce7' : '#e2e8f0';
+          ctx.fillRect(x + 4, y + 3, f.w - 8, 4);
           ctx.lineWidth = locked ? 3.5 : 3;
-          ctx.strokeStyle = locked ? '#58cc02' : '#1e3a8a';
+          ctx.strokeStyle = locked ? '#22c55e' : '#0f172a';
           ctx.stroke();
+
+          // Tâm ngắm chữ thập pixel xanh ngọc 4 góc khi đang khóa mục tiêu
+          if (locked) {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#22c55e';
+            const pad = 6;
+            const len = 10;
+            const th = 3;
+            // Góc trên trái
+            ctx.fillRect(x - pad, y - pad, len, th);
+            ctx.fillRect(x - pad, y - pad, th, len);
+            // Góc trên phải
+            ctx.fillRect(x + f.w + pad - len, y - pad, len, th);
+            ctx.fillRect(x + f.w + pad - th, y - pad, th, len);
+            // Góc dưới trái
+            ctx.fillRect(x - pad, y + f.h + pad - th + 3, len, th);
+            ctx.fillRect(x - pad, y + f.h + pad - len + 3, th, len);
+            // Góc dưới phải
+            ctx.fillRect(x + f.w + pad - len, y + f.h + pad - th + 3, len, th);
+            ctx.fillRect(x + f.w + pad - th, y + f.h + pad - len + 3, th, len);
+          }
         } else {
+          // Chế độ nghe: Khoang radar pixel cyan 3D-bevel
+          ctx.fillStyle = '#020617';
+          ctx.beginPath();
+          ctx.roundRect(x, y + 5, f.w, f.h, 8);
+          ctx.fill();
+
           if (gp.shadows) {
             ctx.shadowColor = isAudioTarget ? '#38bdf8' : f.color;
-            ctx.shadowBlur = locked ? 24 : isAudioTarget ? 18 : 8;
+            ctx.shadowBlur = locked ? 20 : isAudioTarget ? 16 : 8;
           }
-          ctx.fillStyle = 'rgba(11,16,48,0.88)';
+          ctx.fillStyle = 'rgba(11, 16, 48, 0.94)';
           ctx.beginPath();
-          ctx.roundRect(x, y, f.w, f.h, f.h / 2);
+          ctx.roundRect(x, y, f.w, f.h, 8);
           ctx.fill();
-          ctx.lineWidth = locked ? 3 : isAudioTarget ? 2.5 : 2;
-          ctx.strokeStyle = isAudioTarget ? '#38bdf8' : f.color;
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
+          ctx.fillRect(x + 4, y + 3, f.w - 8, 3);
+          ctx.lineWidth = locked ? 3.5 : isAudioTarget ? 3 : 2.5;
+          ctx.strokeStyle = locked ? '#22c55e' : isAudioTarget ? '#38bdf8' : f.color;
           ctx.stroke();
         }
 
-        // Vòng sáng nhấp nháy cho mục tiêu âm thanh
+        // Khung ngắm pixel nhấp nháy cho mục tiêu âm thanh
         if (isAudioTarget) {
-          const p = 0.5 + 0.5 * Math.sin(g.time * 6);
-          if (gp.shadows) ctx.shadowBlur = 14 + p * 10;
-          ctx.strokeStyle = `rgba(56, 189, 248, ${0.4 + p * 0.5})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.roundRect(x - 4, y - 4, f.w + 8, f.h + 8, (f.h + 8) / 2);
-          ctx.stroke();
+          const p = reducedRef.current ? 0.7 : 0.5 + 0.5 * Math.sin(g.time * 6);
+          ctx.fillStyle = `rgba(56, 189, 248, ${0.5 + p * 0.5})`;
+          const pad = 5;
+          const len = 10;
+          const th = 3;
+          ctx.fillRect(x - pad, y - pad, len, th);
+          ctx.fillRect(x - pad, y - pad, th, len);
+          ctx.fillRect(x + f.w + pad - len, y - pad, len, th);
+          ctx.fillRect(x + f.w + pad - th, y - pad, th, len);
+          ctx.fillRect(x - pad, y + f.h + pad - th + 3, len, th);
+          ctx.fillRect(x - pad, y + f.h + pad - len + 3, th, len);
+          ctx.fillRect(x + f.w + pad - len, y + f.h + pad - th + 3, len, th);
+          ctx.fillRect(x + f.w + pad - th, y + f.h + pad - len + 3, th, len);
         }
         ctx.restore();
 
@@ -941,25 +1056,24 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
         const rest = listen ? f.text.slice(f.typed).replace(/[a-z]/g, '•') : f.text.slice(f.typed);
         const full = ctx.measureText(typedStr + rest).width;
         const tx = f.x - full / 2 + ox;
-        ctx.fillStyle = listen ? f.color : '#58cc02';
+        ctx.fillStyle = listen ? '#38bdf8' : '#16a34a';
         ctx.fillText(typedStr, tx, f.y + 1);
         const off = ctx.measureText(typedStr).width;
-        ctx.fillStyle = listen ? '#eef2ff' : '#1e3a8a';
+        ctx.fillStyle = listen ? '#eef2ff' : '#0f172a';
         ctx.fillText(rest, tx + off, f.y + 1);
         if (locked && f.typed < f.text.length) {
-          ctx.fillStyle = listen ? f.color : '#58cc02';
-          ctx.fillRect(tx + off, f.y + 14, ctx.measureText(rest[0]).width, 2.5);
+          ctx.fillStyle = listen ? '#38bdf8' : '#22c55e';
+          ctx.fillRect(tx + off, f.y + 13, ctx.measureText(rest[0]).width, 3);
         }
 
         // Biểu tượng loa nhấp nháy trên mục tiêu âm thanh
         if (isAudioTarget) {
-          const iconAlpha = 0.5 + 0.5 * Math.abs(Math.sin(g.time * 4));
+          const iconAlpha = reducedRef.current ? 0.85 : 0.5 + 0.5 * Math.abs(Math.sin(g.time * 4));
           ctx.save();
           ctx.globalAlpha = iconAlpha;
           ctx.fillStyle = '#38bdf8';
           ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 1.8;
-          ctx.lineCap = 'round';
+          ctx.lineWidth = 2;
           const ix = x + 16;
           const iy = f.y;
           ctx.fillRect(ix - 7, iy - 4, 3, 8);
@@ -980,43 +1094,66 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
         }
       }
 
-      // tia đạn
+      // tia laser pixel bậc thang
       for (const b of g.bolts) {
         const t = Math.min(1, b.t);
         const hx = b.x0 + (b.x1 - b.x0) * t;
         const hy = b.y0 + (b.y1 - b.y0) * t;
-        const tt = Math.max(0, t - 0.35);
+        const tt = Math.max(0, t - 0.42);
+        const sx = b.x0 + (b.x1 - b.x0) * tt;
+        const sy = b.y0 + (b.y1 - b.y0) * tt;
         ctx.save();
+        if (gp.shadows) {
+          ctx.shadowColor = b.color;
+          ctx.shadowBlur = 12;
+        }
         ctx.strokeStyle = b.color;
-        ctx.lineWidth = 4;
-        ctx.lineCap = 'round';
-        ctx.shadowColor = b.color;
-        ctx.shadowBlur = 14;
+        ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(b.x0 + (b.x1 - b.x0) * tt, b.y0 + (b.y1 - b.y0) * tt);
+        ctx.moveTo(sx, sy);
         ctx.lineTo(hx, hy);
         ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(hx, hy);
+        ctx.stroke();
+
+        // Các đốt pixel dọc theo tia laser
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(Math.round(hx - 4), Math.round(hy - 4), 8, 8);
+        ctx.fillStyle = b.color;
+        const mx = (sx + hx) / 2;
+        const my = (sy + hy) / 2;
+        ctx.fillRect(Math.round(mx - 3), Math.round(my - 3), 6, 6);
         ctx.restore();
       }
 
-      // hạt
+      // hạt nổ khối vuông pixel (square pixel-cube explosions)
       for (const p of g.particles) {
         ctx.globalAlpha = Math.max(0, p.life / p.max);
+        const sz = Math.max(4, Math.round(p.size * 2.1));
+        const px = Math.round(p.x - sz / 2);
+        const py = Math.round(p.y - sz / 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(px - 1, py - 1, sz + 2, sz + 2);
         ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(px, py, sz, sz);
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillRect(px, py, Math.max(2, Math.floor(sz / 2)), 2);
       }
       ctx.globalAlpha = 1;
 
-      // chữ nghĩa / điểm nổi
+      // chữ nghĩa / +XP / COMBO nổi viền pixel đậm
       ctx.textAlign = 'center';
       for (const t of g.texts) {
         ctx.save();
         ctx.globalAlpha = Math.min(1, t.life / (t.max * 0.5));
-        ctx.font = `800 ${t.size}px Inter, system-ui, sans-serif`;
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = 'rgba(11,16,48,0.85)';
+        ctx.font = `900 ${t.size}px Inter, system-ui, sans-serif`;
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#0f172a';
         ctx.strokeText(t.text, t.x, t.y, Math.min(w - 40, 460));
         ctx.fillStyle = t.color;
         ctx.fillText(t.text, t.x, t.y, Math.min(w - 40, 460));
@@ -1024,34 +1161,69 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
       }
       ctx.textAlign = 'left';
 
-      // pháo thủ (tháp pháo nhỏ)
+      // pháo thủ Voxel 2 nòng có độ giật (dual-barrel laser turret with recoil)
+      const recoilOffset = reducedRef.current ? 0 : g.recoil * 7;
       ctx.save();
       ctx.translate(shipX, shipY);
-      ctx.fillStyle = '#262c57';
-      ctx.beginPath();
-      ctx.ellipse(0, 14, 40, 12, 0, 0, Math.PI * 2);
-      ctx.fill();
+
+      // Bệ pháo bọc thép voxel
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-42, 6, 84, 20);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-38, 8, 76, 14);
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(-38, 8, 76, 3);
+      // Vạch cảnh báo vàng trên bệ
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(-32, 13, 10, 4);
+      ctx.fillRect(22, 13, 10, 4);
+
+      // Nòng pháo laser đôi xoay theo mục tiêu + giật lùi khi bắn
       ctx.save();
       ctx.rotate(Math.max(-1.1, Math.min(1.1, g.aim)));
-      ctx.shadowColor = lock ? lock.color : '#38bdf8';
-      ctx.shadowBlur = lock ? 16 : 6;
-      ctx.fillStyle = '#7dd3fc';
-      ctx.beginPath();
-      ctx.roundRect(-6, -36, 12, 34, 4);
-      ctx.fill();
+      if (gp.shadows) {
+        ctx.shadowColor = lock ? '#22c55e' : '#38bdf8';
+        ctx.shadowBlur = lock ? 14 : 6;
+      }
+      // Nòng trái
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-15, -38 + recoilOffset, 12, 34);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(-13, -36 + recoilOffset, 8, 30);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(-13, -36 + recoilOffset, 3, 28);
+      // Miệng nòng trái phát sáng
+      ctx.fillStyle = g.recoil > 0.2 ? '#fef08a' : lock ? '#4ade80' : '#7dd3fc';
+      ctx.fillRect(-13, -40 + recoilOffset, 8, 4);
+
+      // Nòng phải
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(3, -38 + recoilOffset, 12, 34);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(5, -36 + recoilOffset, 8, 30);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(5, -36 + recoilOffset, 3, 28);
+      // Miệng nòng phải phát sáng
+      ctx.fillStyle = g.recoil > 0.2 ? '#fef08a' : lock ? '#4ade80' : '#7dd3fc';
+      ctx.fillRect(5, -40 + recoilOffset, 8, 4);
       ctx.restore();
-      const dome = ctx.createLinearGradient(0, -18, 0, 12);
-      dome.addColorStop(0, '#60a5fa');
-      dome.addColorStop(1, '#1e64a5');
-      ctx.fillStyle = dome;
-      ctx.beginPath();
-      ctx.arc(0, 8, 24, Math.PI, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(0, 2, 5, 0, Math.PI * 2);
-      ctx.fill();
+
+      // Thân tháp pháo voxel bậc thang
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-26, -12, 52, 24);
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(-23, -9, 46, 18);
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillRect(-23, -9, 46, 4);
+      // Đỉnh tháp pháo & lõi năng lượng
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-14, -18, 28, 8);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(-12, -16, 24, 6);
+      ctx.fillStyle = lock ? '#4ade80' : '#fbbf24';
+      ctx.fillRect(-6, -4, 12, 8);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-4, -2, 4, 3);
       ctx.restore();
 
       ctx.restore();
@@ -1134,16 +1306,16 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
   };
 
   const sideBtn = listen
-    ? 'flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 active:scale-95'
-    : 'flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#1e3a8a]/25 bg-white/85 text-[#1e3a8a] shadow-sm backdrop-blur transition hover:bg-white active:scale-95';
+    ? 'fw-voxel-btn-radar flex h-11 w-11 items-center justify-center'
+    : 'fw-voxel-btn flex h-11 w-11 items-center justify-center';
 
   const statChip = listen
-    ? 'rounded-2xl border border-white/15 bg-white/10 px-3.5 py-1.5 text-left text-white backdrop-blur'
-    : 'rounded-2xl border-2 border-[#1e3a8a]/25 bg-white/85 px-3.5 py-1.5 text-left text-[#1e3a8a] shadow-sm backdrop-blur';
+    ? 'fw-voxel-chip-radar px-3.5 py-1.5 text-left'
+    : 'fw-voxel-chip px-3.5 py-1.5 text-left';
 
   const statLabel = listen
-    ? 'text-[10px] font-semibold uppercase tracking-wider text-white/60'
-    : 'text-[10px] font-bold uppercase tracking-wider text-[#1e3a8a]/65';
+    ? 'text-[10px] font-bold uppercase tracking-wider text-sky-300/80'
+    : 'text-[10px] font-extrabold uppercase tracking-wider opacity-70';
 
   const cartoonTheme = listen ? 'radar-night' : endless ? 'sunset-city' : 'sky-city';
   const gameTitle = listen ? t('Nghe rồi bắn') : endless ? t('Sinh tồn vô tận') : t('Chữ rơi');
@@ -1341,16 +1513,16 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
         )}
       </div>
 
-      {/* Bàn phím ảo (đặt dưới khung chơi để không che vạch) */}
+      {/* Bàn phím ảo 3D-Pixel (đặt dưới khung chơi để không che vạch) */}
       {showKeyboard && (
-        <div className="border-t border-white/10 bg-[#0b1030] px-2 py-2">
+        <div className="border-t-2 border-slate-700 bg-[#0b1030] px-2 py-2.5">
           {KEY_ROWS.map((row, i) => (
-            <div key={i} className="mb-1 flex justify-center gap-1 last:mb-0">
+            <div key={i} className="mb-1.5 flex justify-center gap-1 last:mb-0">
               {row.map((k) => (
                 <button
                   key={k}
                   onClick={() => handleChar(k)}
-                  className="h-10 min-w-7 flex-1 rounded-lg bg-white/10 text-sm font-bold uppercase text-white active:bg-white/30 sm:max-w-12"
+                  className="fw-keycap h-10 min-w-7 flex-1 text-sm font-black uppercase sm:max-w-12"
                 >
                   {k}
                 </button>
@@ -1359,18 +1531,18 @@ export const FallingWordsArena: React.FC<FallingWordsArenaProps> = ({
                 <button
                   onClick={handleBackspace}
                   aria-label={t('Bỏ khóa mục tiêu')}
-                  className="flex h-10 min-w-10 items-center justify-center rounded-lg bg-white/10 text-white active:bg-white/30"
+                  className="fw-keycap flex h-10 min-w-10 items-center justify-center"
                 >
                   <Delete className="h-4 w-4" />
                 </button>
               )}
             </div>
           ))}
-          <div className="flex justify-center gap-1">
-            <button onClick={() => handleChar('-')} className="h-10 w-12 rounded-lg bg-white/10 font-bold text-white active:bg-white/30">
+          <div className="mt-1.5 flex justify-center gap-1.5">
+            <button onClick={() => handleChar('-')} className="fw-keycap h-10 w-12 font-black">
               -
             </button>
-            <button onClick={() => handleChar(' ')} className="h-10 w-48 rounded-lg bg-white/10 text-xs font-semibold text-white active:bg-white/30">
+            <button onClick={() => handleChar(' ')} className="fw-keycap h-10 w-48 text-xs font-extrabold">
               {t('dấu cách')}
             </button>
           </div>
