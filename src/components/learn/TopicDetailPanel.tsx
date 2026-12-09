@@ -25,6 +25,7 @@ import {
   Gamepad2,
   Lock,
   Network,
+  Printer,
   Puzzle,
   Star,
   Volume2,
@@ -41,6 +42,15 @@ const SentenceBuilder = dynamic(
 );
 const ReverseRecallArena = dynamic(
   () => import('@/components/study/ReverseRecallArena').then((m) => ({ default: m.ReverseRecallArena })),
+  { ssr: false }
+);
+
+const PhonicsStudio = dynamic(
+  () => import('@/components/study/PhonicsStudio').then((m) => ({ default: m.PhonicsStudio })),
+  { ssr: false }
+);
+const PrintableDeckModal = dynamic(
+  () => import('@/components/study/PrintableDeckModal').then((m) => ({ default: m.PrintableDeckModal })),
   { ssr: false }
 );
 
@@ -96,6 +106,8 @@ export const TopicDetailPanel: React.FC<TopicDetailPanelProps> = ({
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [audioErrorId, setAudioErrorId] = useState<string | null>(null);
   const [webWord, setWebWord] = useState<VocabWord | null>(null);
+  const [showPhonics, setShowPhonics] = useState(false);
+  const [showPrint, setShowPrint] = useState(false);
   const [quickMode, setQuickMode] = useState<'sentence' | 'recall' | null>(null);
   const [localStats, setLocalStats] = useState<UserStats>(() => StorageService.getStats());
 
@@ -114,6 +126,7 @@ export const TopicDetailPanel: React.FC<TopicDetailPanelProps> = ({
   const hasResume = progress.status === 'learning' || Boolean(savedSession && savedSession.seenCount > 0);
 
   const handleEscapeOrClose = () => {
+    if (showPhonics || showPrint) return;
     if (webWord) {
       setWebWord(null);
       return;
@@ -213,6 +226,27 @@ export const TopicDetailPanel: React.FC<TopicDetailPanelProps> = ({
       <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
         4 bước chinh phục chủ đề
       </p>
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-testid="topic-open-phonics"
+          onClick={act(() => setShowPhonics(true))}
+          className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-soft px-3 py-1.5 text-[12px] font-bold text-ink transition hover:brightness-105"
+        >
+          <Volume2 aria-hidden className="h-3.5 w-3.5" />
+          Ghép vần Phonics
+        </button>
+        <button
+          type="button"
+          data-testid="topic-open-print"
+          onClick={act(() => setShowPrint(true))}
+          className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-soft px-3 py-1.5 text-[12px] font-bold text-ink transition hover:brightness-105"
+        >
+          <Printer aria-hidden className="h-3.5 w-3.5" />
+          In thẻ PDF
+        </button>
+      </div>
 
       {/* Bước 1: Lý thuyết & Flashcard */}
       <button
@@ -492,6 +526,9 @@ export const TopicDetailPanel: React.FC<TopicDetailPanelProps> = ({
           onClose={() => setWebWord(null)}
         />
       )}
+
+      {showPhonics && <PhonicsStudio onClose={() => setShowPhonics(false)} />}
+      {showPrint && <PrintableDeckModal topic={topic} onClose={() => setShowPrint(false)} />}
 
       {quickMode && (
         <div

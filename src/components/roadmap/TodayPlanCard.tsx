@@ -38,7 +38,7 @@ export const TodayPlanCard: React.FC<TodayPlanCardProps> = ({ goal, plan, items,
               <Target aria-hidden className="mr-1.5 inline h-4 w-4 align-[-2px]" />
               {t('Lộ trình theo mục tiêu')}
             </WidgetLabel>
-            <h2 className="mt-2 text-[24px] font-extrabold leading-tight tracking-[-0.03em]">{t('Học có đích đến: IELTS, giao tiếp hay nền tảng?')}</h2>
+            <h2 className="mt-2 text-[24px] font-extrabold leading-tight tracking-[-0.03em]">{t('Đặt mục tiêu học')}</h2>
             <p className="mt-1 text-[14px] font-medium text-muted">{t('Trả lời 3 câu hỏi, app lên kế hoạch từng ngày cho bạn.')}</p>
           </div>
           <button type="button" data-testid="set-goal" onClick={onSetGoal} disabled={!onSetGoal} className={`${pill} h-12 bg-[var(--pill-on-bg)] px-6 text-[15px] font-bold text-[var(--pill-on-fg)]`}>

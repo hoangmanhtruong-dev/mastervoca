@@ -33,6 +33,7 @@ import {
   type WordTestResult,
 } from '@/lib/learning/studySession';
 import { DynamicIsland } from '@/components/island/DynamicIsland';
+import { SpeakingCoach } from '@/components/study/SpeakingCoach';
 import { AudioPopover } from '@/components/study/AudioPopover';
 import { WordListPanel } from '@/components/study/WordListPanel';
 import { StudySummary } from '@/components/study/StudySummary';
@@ -1222,6 +1223,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                       <span aria-hidden>🐢</span>
                       <span>Nghe chậm</span>
                     </button>
+                    <SpeakingCoach key={word.id} word={word.word} onSlowSpeak={() => playSpeech('word-slow', word.word, 0.7)} />
                   </div>
 
                   {audioErrorId === 'word' && (
@@ -1274,6 +1276,10 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                             <Volume2 aria-hidden className="h-5 w-5" />
                           )}
                         </button>
+                      </div>
+
+                      <div className="mt-2.5">
+                        <SpeakingCoach key={word.id} compact word={word.word} onSlowSpeak={() => playSpeech('word-slow', word.word, 0.7)} />
                       </div>
 
                       <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[15px] font-medium text-white/95">

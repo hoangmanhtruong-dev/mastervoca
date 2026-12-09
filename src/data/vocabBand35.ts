@@ -13,6 +13,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Du lịch & Phương tiện di chuyển',
     description: 'Chuyến đi, điểm đến, vé tàu xe, hành trình khám phá và trải nghiệm văn hóa vùng miền.',
     icon: 'Compass',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-001',
@@ -181,6 +182,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Giáo dục đại học & Định hướng nghề',
     description: 'Chương trình đại học, bài tập lớn, bằng cấp học thuật và sự chuẩn bị nghề nghiệp.',
     icon: 'GraduationCap',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-012',
@@ -349,6 +351,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Sức khỏe, Thể chất & Tinh thần',
     description: 'Chăm sóc sức khỏe tinh thần, thể thao, phòng ngừa bệnh tật và liệu pháp phục hồi.',
     icon: 'HeartPulse',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-023',
@@ -517,6 +520,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Thiên nhiên & Động vật hoang dã',
     description: 'Hệ sinh thái tự nhiên, bảo tồn muông thú, khí hậu và các biện pháp bảo vệ môi trường.',
     icon: 'Trees',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-034',
@@ -853,6 +857,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Nghệ thuật & Giải trí',
     description: 'Âm nhạc, nhạc cụ, hội họa, biểu diễn sân khấu và hoạt động sáng tạo nghệ thuật.',
     icon: 'Palette',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-056',
@@ -1021,6 +1026,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Mua sắm & Tài chính cá nhân',
     description: 'Thói quen tiêu dùng, quản lý chi tiêu gia đình, mua sắm trực tuyến và tài chính cá nhân.',
     icon: 'ShoppingBag',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-067',
@@ -1189,6 +1195,7 @@ export const BAND_35_CHAPTER_1_TOPICS: Topic[] = [
     titleVi: 'Văn hóa & Đời sống xã hội',
     description: 'Phong tục tập quán, lễ kỷ niệm, di sản truyền thống và các hoạt động vì cộng đồng.',
     icon: 'Users',
+    curriculum: ['sgk-3'],
     words: [
       {
         id: 'b35-078',

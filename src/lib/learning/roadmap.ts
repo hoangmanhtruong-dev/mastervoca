@@ -2,7 +2,7 @@ import type { LevelBand, Topic, VocabWord } from '@/types/vocab';
 import { addDays, dayNumber } from '@/lib/core/dates';
 import { seededRng, shuffle } from '@/lib/core/rng';
 
-/** Bộ luyện thi hoặc bộ chuyên ngành mà mục tiêu nhắm tới (trùng ExamId ở src/data/exam) */
+/** Bộ từ chuyên đề (SGK Lớp 1–5 / Cambridge Starters, Movers, Flyers) mà mục tiêu nhắm tới (tên cũ giữ để tương thích dữ liệu) */
 export type GoalPack = 'toeic' | 'ielts' | 'vstep' | 'it' | 'email' | 'finance';
 export const GOAL_PACKS: readonly GoalPack[] = ['toeic', 'ielts', 'vstep', 'it', 'email', 'finance'];
 
@@ -20,18 +20,18 @@ export interface LearningGoal {
   target: LevelBand;
   /** Thời gian học mỗi ngày (phút) */
   minutes: GoalMinutes;
-  /** Ngày thi / hạn chót (YYYY-MM-DD), tuỳ chọn */
+  /** Ngày kiểm tra / hạn chót của bé (YYYY-MM-DD), tuỳ chọn */
   examDate?: string;
   /** Ngày đặt mục tiêu */
   setAt: string;
   /**
-   * Học theo một bộ thi/chuyên ngành thay cho các chủ đề theo cấp độ. Trường tuỳ chọn để bản app cũ
+   * Học theo một bộ chuyên đề thay cho các chủ đề theo cấp độ. Trường tuỳ chọn để bản app cũ
    * vẫn đọc được mục tiêu (bản cũ bỏ qua trường này và học theo cấp độ)
    */
   pack?: GoalPack;
-  /** Điểm TOEIC mục tiêu (10–990) */
+  /** Điểm mục tiêu (10–990), trường cũ giữ để tương thích */
   targetScore?: number;
-  /** Bậc VSTEP mục tiêu */
+  /** Bậc mục tiêu (trường cũ giữ để tương thích) */
   targetLevel?: 3 | 4 | 5;
 }
 
@@ -73,7 +73,7 @@ export function sanitizeGoal(v: unknown): LearningGoal | undefined {
 
 /**
  * Các chủ đề hệ thống trên đường đi, giữ thứ tự dữ liệu: mục tiêu có `pack` thì là các chủ đề của bộ đó,
- * còn lại là các chủ đề theo cấp độ từ cấp hiện tại tới cấp đích (không gồm chủ đề của bộ luyện thi)
+ * còn lại là các chủ đề theo cấp độ từ cấp hiện tại tới cấp đích (không gồm chủ đề của bộ chuyên đề)
  */
 export function pathTopics(topics: readonly Topic[], goal: Pick<LearningGoal, 'start' | 'target' | 'pack'>): Topic[] {
   if (goal.pack) return topics.filter((t) => t.exam === goal.pack && t.words.length > 0);

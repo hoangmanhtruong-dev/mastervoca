@@ -55,6 +55,36 @@ const PALETTE_TOKENS: Record<string, PaletteTokens> = {
 };
 
 const TOPIC_TO_SCENE: Record<string, VocabSvgScene> = {
+  // SGK Lớp 1–2 & Cambridge Starters
+  'sgk1-classroom-commands': 'school',
+  'sgk1-toys-games': 'sports',
+  'sgk1-zoo-farm': 'animals',
+  'sgk2-playground-park': 'sports',
+  'sgk2-birthday-party': 'family',
+  'sgk2-days-calendar': 'school',
+  'starters-body-actions': 'health',
+  'starters-home-furniture': 'home',
+  'starters-food-snacks': 'food',
+  'starters-phonics-cvc': 'school',
+  // SGK Lớp 3–5 & Cambridge Movers/Flyers
+  'sgk3-school-subjects': 'school',
+  'sgk3-daily-routines': 'actions',
+  'sgk4-seasons-festivals': 'weather',
+  'sgk4-hobbies-outdoor': 'sports',
+  'sgk4-hometown-countryside': 'nature',
+  'sgk5-health-safety': 'health',
+  'sgk5-future-jobs': 'school',
+  'sgk5-folktales-stories': 'feelings',
+  'sgk5-travel-directions': 'travel',
+  'sgk5-environment-earth': 'nature',
+  'movers-weather-nature': 'weather',
+  'movers-sports-equipment': 'sports',
+  'movers-town-places': 'travel',
+  'flyers-space-planets': 'tech',
+  'flyers-materials-shapes': 'tech',
+  'flyers-camping-adventure': 'nature',
+  'flyers-cooking-kitchen': 'food',
+  'flyers-art-music-stage': 'sports',
   // Thiên nhiên
   'band-35-nature': 'nature',
   'band-35-geography': 'nature',

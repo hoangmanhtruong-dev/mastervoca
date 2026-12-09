@@ -1092,7 +1092,7 @@ export const BAND_35_CHAPTER_3_TOPICS: Topic[] = [
       },
       {
         id: 'b35-292',
-        word: 'firstaid',
+        word: 'first aid',
         ipa: '/ˌfɜːst ˈeɪd/',
         vietnamese: 'sơ cứu ban đầu tại chỗ',
         partOfSpeech: 'noun',
