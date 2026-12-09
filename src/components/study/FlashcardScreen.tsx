@@ -37,6 +37,8 @@ import { AudioPopover } from '@/components/study/AudioPopover';
 import { WordListPanel } from '@/components/study/WordListPanel';
 import { StudySummary } from '@/components/study/StudySummary';
 import { VocabSvgArt } from '@/components/study/VocabSvgArt';
+import { getActiveProfile } from '@/lib/core/profiles';
+import { KIDS_IMAGES } from '@/data/kidsImages';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -69,6 +71,12 @@ const WordWebModal = dynamic(
   () => import('@/components/study/WordWebModal').then((m) => ({ default: m.WordWebModal })),
   { ssr: false }
 );
+const RootTreeExplorer = dynamic(
+  () => import('@/components/study/RootTreeExplorer').then((m) => ({ default: m.RootTreeExplorer })),
+  { ssr: false }
+);
+
+export type StudyAgeMode = '0-6' | '7-10';
 
 export interface FlashcardScreenProps {
   topic: Topic;
@@ -80,6 +88,8 @@ export interface FlashcardScreenProps {
   onClose: () => void;
   onOpenNotebook?: () => void;
   onPractice?: (words: VocabWord[]) => void;
+  /** Chế độ thích ứng độ tuổi mặc định ('0-6' hoặc '7-10'); mặc định suy từ hồ sơ hoạt động hoặc '7-10' */
+  defaultAgeMode?: StudyAgeMode;
 }
 
 interface AttemptFeedback {
@@ -127,10 +137,14 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
   onClose,
   onOpenNotebook,
   onPractice,
+  defaultAgeMode,
 }) => {
   const { t, locale, meaning, exampleMeaning } = useLocale();
   const [activeWords, setActiveWords] = useState<VocabWord[]>(() => topic.words);
   const [isReviewSubset, setIsReviewSubset] = useState(false);
+  const [ageMode, setAgeMode] = useState<StudyAgeMode>(
+    () => defaultAgeMode ?? (getActiveProfile()?.world === 'kid' ? '0-6' : '7-10')
+  );
 
   const initial = useMemo(
     () => createInitialSession(topic.id, topic.words, stats.completedWordIds),
@@ -151,6 +165,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
   const [showHelpDialog, setShowHelpDialog] = useState(false);
   const [showLeaveDialog, setShowLeaveDialog] = useState(false);
   const [showWordWeb, setShowWordWeb] = useState(false);
+  const [showRootTree, setShowRootTree] = useState(false);
 
   // Dữ liệu làm giàu theo band (Dual Coding, Keyword Method, Etymology)
   const [bandEnrichments, setBandEnrichments] = useState<Partial<Record<LevelBand, BandEnrichmentMap>>>({});
@@ -649,6 +664,11 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           setShowWordWeb(false);
           return;
         }
+        if (showRootTree) {
+          e.preventDefault();
+          setShowRootTree(false);
+          return;
+        }
         if (showHelpDialog) {
           e.preventDefault();
           setShowHelpDialog(false);
@@ -685,7 +705,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
       }
 
       // Chặn toàn bộ phím tắt đơn chữ & điều hướng khi đang nhập liệu hoặc đang mở dialog
-      if (isTyping(e.target) || showHelpDialog || showLeaveDialog || showWordList || showAudioPopover || showWordWeb) {
+      if (isTyping(e.target) || showHelpDialog || showLeaveDialog || showWordList || showAudioPopover || showWordWeb || showRootTree) {
         return;
       }
 
@@ -731,6 +751,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
     showWordList,
     showAudioPopover,
     showWordWeb,
+    showRootTree,
     showSummary,
     previewRelated,
     requestClose,
@@ -853,7 +874,40 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
             </div>
           </div>
 
-          <div className="relative flex shrink-0 items-center gap-1.5">
+          <div className="relative flex shrink-0 flex-wrap items-center gap-1.5">
+            {/* Inline 1-tap Smart Age-Adaptive segmented toggle */}
+            <div
+              data-testid="study-age-toggle"
+              role="group"
+              aria-label="0–6t / 7–10t"
+              className="fc-seg inline-grid grid-cols-2 gap-0.5 rounded-full p-0.5 ring-1 ring-line/70"
+            >
+              <button
+                type="button"
+                aria-pressed={ageMode === '0-6'}
+                onClick={() => setAgeMode('0-6')}
+                className={`h-8 rounded-full px-2.5 text-[11px] font-extrabold transition ${
+                  ageMode === '0-6'
+                    ? 'bg-amber-400 text-amber-950 shadow-xs'
+                    : 'text-muted hover:text-ink'
+                }`}
+              >
+                🧸 0–6t
+              </button>
+              <button
+                type="button"
+                aria-pressed={ageMode === '7-10'}
+                onClick={() => setAgeMode('7-10')}
+                className={`h-8 rounded-full px-2.5 text-[11px] font-extrabold transition ${
+                  ageMode === '7-10'
+                    ? 'bg-[#2B5CFF] text-white shadow-xs'
+                    : 'text-muted hover:text-ink'
+                }`}
+              >
+                🚀 7–10t
+              </button>
+            </div>
+
             <span
               data-testid="study-counter"
               className="rounded-full bg-soft px-3 py-1.5 text-[12px] font-bold tabular-nums text-ink"
@@ -1098,414 +1152,515 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
               onRestart={handleRestartFromScratch}
             />
           ) : session.mode === 'explore' ? (
-            /* ==================== CHẾ ĐỘ KHÁM PHÁ TỪ ==================== */
-            <article
-              key={`explore-${word.id}`}
-              data-testid="study-explore-card"
-              className="fc-glass fc-mode-enter overflow-hidden rounded-[28px]"
-            >
-              {/* Vùng tiêu điểm trên cùng */}
-              <div className="fc-hero-strip px-6 py-6 sm:px-8">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h2
-                        data-testid="fc-word"
-                        className="min-w-0 break-words text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]"
-                      >
-                        {word.word}
-                      </h2>
-                      <button
-                        type="button"
-                        data-testid="study-word-speak"
-                        onClick={() => playSpeech('word', word.word)}
-                        aria-label={playingId === 'word' ? t('Dừng phát âm') : t('Nghe phát âm của từ')}
-                        title={t('Nghe phát âm của từ')}
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-md transition active:scale-95 ${
-                          playingId === 'word'
-                            ? 'bg-white text-[#2B5CFF] ring-4 ring-white/30'
-                            : 'bg-white text-[#1B3FD1] hover:scale-105'
-                        }`}
-                      >
-                        {playingId === 'word' ? (
-                          <Square aria-hidden className="h-4 w-4 fill-current" />
-                        ) : (
-                          <Volume2 aria-hidden className="h-5 w-5" />
-                        )}
-                      </button>
-                    </div>
+            ageMode === '0-6' ? (
+              /* ==================== CHẾ ĐỘ KHÁM PHÁ TỪ (0–6t PLAYFUL BENTO 3D) ==================== */
+              <article
+                key={`explore-kid-${word.id}`}
+                data-testid="study-explore-card"
+                className="fc-bento-card fc-hero-kid fc-mode-enter overflow-hidden rounded-[32px] p-6 sm:p-8"
+              >
+                <div className="flex flex-col items-center text-center">
+                  {/* Giant Illustration / SVG Art */}
+                  <VocabSvgArt
+                    testId="fc-visual-cue"
+                    emoji={currentEnrichment?.visualCue?.emoji ?? '✨'}
+                    imageUrl={KIDS_IMAGES[word.word.toLowerCase()] ?? currentEnrichment?.visualCue?.imageUrl}
+                    alt={word.word}
+                    palette={currentEnrichment?.visualCue?.palette ?? 'amber'}
+                    topicId={word.topicId}
+                    topicName={word.topicName}
+                    size="xl"
+                    className="border-4 border-white/80 shadow-xl dark:border-white/15"
+                  />
 
-                    <div className="mt-2 flex flex-wrap items-center gap-2 text-[15px] font-medium text-white/90">
-                      <span>{word.ipa}</span>
-                      <span aria-hidden className="opacity-60">·</span>
-                      <span className="rounded-full bg-white/18 px-2.5 py-0.5 text-[12px] font-semibold">
-                        {word.partOfSpeech}
-                      </span>
-                      {currentEnrichment?.etymology && (
-                        <span
-                          data-testid="fc-etymology-badge"
-                          className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-bold text-white"
-                        >
-                          <Sprout aria-hidden className="h-3 w-3" />
-                          {t('Gốc: {root} ({meaning})', {
-                            root: currentEnrichment.etymology.root,
-                            meaning: currentEnrichment.etymology.rootMeaning,
-                          })}
-                        </span>
-                      )}
-                    </div>
+                  {/* Huge Word & Meaning */}
+                  <h2
+                    data-testid="fc-word"
+                    className="mt-5 break-words text-[44px] font-black leading-[1.05] tracking-[-0.03em] text-ink sm:text-[56px]"
+                  >
+                    {word.word}
+                  </h2>
+                  <p
+                    data-testid="fc-meaning"
+                    className="mt-2 break-words text-[24px] font-extrabold leading-snug text-[#2B5CFF] dark:text-[#60A5FA] sm:text-[30px]"
+                  >
+                    {mean}
+                  </p>
 
-                    {audioErrorId === 'word' && (
-                      <p role="alert" data-testid="audio-error-word" className="mt-2 text-[12px] font-semibold text-amber-200">
-                        {t('Chưa phát được âm thanh · Thử lại')}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Dual Coding visualCue + Nút Lưu & Mạng lưới từ */}
-                  <div className="flex shrink-0 flex-col items-end gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        data-testid="fc-word-web-btn"
-                        onClick={() => setShowWordWeb(true)}
-                        aria-label={t('Mạng lưới từ')}
-                        title={t('Mạng lưới từ')}
-                        className="fc-hero-btn inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-bold transition active:scale-95"
-                      >
-                        <Network aria-hidden className="h-4 w-4" />
-                        <span className="hidden sm:inline">{t('Mạng lưới từ')}</span>
-                      </button>
-                      <button
-                        type="button"
-                        data-testid="fc-save"
-                        onClick={toggleBookmark}
-                        aria-pressed={isSaved}
-                        aria-label={isSaved ? t('Đã lưu vào Sổ tay') : t('Lưu vào Sổ tay')}
-                        className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-bold transition active:scale-95 ${
-                          isSaved ? 'bg-white text-[#1B3FD1] shadow-sm' : 'fc-hero-btn'
-                        }`}
-                      >
-                        <Bookmark aria-hidden className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
-                        <span>{isSaved ? t('Đã lưu') : t('Lưu')}</span>
-                      </button>
-                    </div>
-
-                    {currentEnrichment?.visualCue && (
-                      <VocabSvgArt
-                        testId="fc-visual-cue"
-                        emoji={currentEnrichment.visualCue.emoji}
-                        imageUrl={currentEnrichment.visualCue.imageUrl}
-                        alt={word.word}
-                        palette={currentEnrichment.visualCue.palette}
-                        topicId={word.topicId}
-                        topicName={word.topicName}
-                        size="sm"
-                        className="ring-white/25"
-                      />
-                    )}
-                  </div>
-                </div>
-
-                {/* Nghĩa tiếng Việt ngay trong cùng vùng nhìn */}
-                <p
-                  data-testid="fc-meaning"
-                  className="mt-4 break-words text-[22px] font-bold leading-snug text-white sm:text-[26px]"
-                >
-                  {mean}
-                </p>
-              </div>
-
-              {/* Vùng đọc tương phản cao bên dưới */}
-              <div className="space-y-4 px-6 py-6 sm:px-8">
-                {/* Ví dụ ngữ cảnh */}
-                <section aria-label={t('Ví dụ ngữ cảnh')} className="fc-inset rounded-[20px] p-4 sm:p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                        {t('Ví dụ')}
-                      </p>
-                      <p data-testid="fc-example" className="mt-1.5 text-[17px] font-semibold leading-relaxed sm:text-[19px]">
-                        &ldquo;
-                        {safeCloze
-                          ? safeCloze.parts.map((part, i) =>
-                              part.type === 'blank' ? (
-                                <mark
-                                  key={i}
-                                  className="rounded-md bg-[#2B5CFF]/15 px-1.5 py-0.5 font-bold text-[#2B5CFF] dark:bg-[#5AA2FF]/20 dark:text-[#5AA2FF]"
-                                >
-                                  {part.value}
-                                </mark>
-                              ) : (
-                                <React.Fragment key={i}>{part.value}</React.Fragment>
-                              )
-                            )
-                          : word.example}
-                        &rdquo;
-                      </p>
-                    </div>
+                  {/* Oversized 3D Audio Bar */}
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <button
                       type="button"
-                      data-testid="study-example-speak"
-                      onClick={() => playSpeech('example', word.example)}
-                      aria-label={playingId === 'example' ? t('Dừng câu ví dụ') : t('Nghe câu ví dụ')}
-                      title={t('Nghe câu ví dụ')}
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
-                        playingId === 'example'
-                          ? 'bg-[#2B5CFF] text-white'
-                          : 'fc-btn text-ink'
+                      data-testid="study-word-speak"
+                      onClick={() => playSpeech('word', word.word)}
+                      aria-label={playingId === 'word' ? t('Dừng phát âm') : t('Nghe phát âm của từ')}
+                      title={t('Nghe phát âm của từ')}
+                      className={`fc-bento-3d-btn inline-flex h-16 items-center justify-center gap-3 rounded-[24px] border-2 px-7 text-[18px] font-black shadow-lg ${
+                        playingId === 'word'
+                          ? 'border-amber-500 border-b-amber-700 bg-amber-400 text-amber-950 ring-4 ring-amber-400/30'
+                          : 'border-[#1d4ed8] border-b-[#1e3a8a] bg-[#2B5CFF] text-white hover:brightness-110'
                       }`}
                     >
-                      {playingId === 'example' ? (
-                        <Square aria-hidden className="h-3.5 w-3.5 fill-current" />
+                      {playingId === 'word' ? (
+                        <Square aria-hidden className="h-5 w-5 fill-current" />
                       ) : (
-                        <Volume2 aria-hidden className="h-4 w-4" />
+                        <Volume2 aria-hidden className="h-6 w-6" />
                       )}
+                      <span>{playingId === 'word' ? t('Dừng') : t('Nghe từ')}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => playSpeech('word-slow', word.word, 0.7)}
+                      aria-label="Nghe chậm 0.7x"
+                      className={`fc-bento-3d-btn inline-flex h-16 items-center justify-center gap-2 rounded-[24px] border-2 px-6 text-[16px] font-extrabold ${
+                        playingId === 'word-slow'
+                          ? 'border-emerald-500 border-b-emerald-700 bg-emerald-400 text-emerald-950'
+                          : 'border-amber-300 border-b-amber-500 bg-amber-100 text-amber-950 hover:brightness-105 dark:border-amber-400/40 dark:border-b-amber-600/60 dark:bg-amber-500/20 dark:text-amber-200'
+                      }`}
+                    >
+                      <span aria-hidden>🐢</span>
+                      <span>Nghe chậm</span>
                     </button>
                   </div>
 
-                  {audioErrorId === 'example' && (
-                    <p role="alert" data-testid="audio-error-example" className="mt-2 text-[12px] font-medium text-bad">
+                  {audioErrorId === 'word' && (
+                    <p role="alert" data-testid="audio-error-word" className="mt-3 text-[13px] font-bold text-bad">
                       {t('Chưa phát được âm thanh · Thử lại')}
                     </p>
                   )}
 
-                  {exTrans && (
-                    <div className="mt-3">
-                      <button
-                        type="button"
-                        data-testid="study-toggle-trans"
-                        aria-expanded={showExampleTrans}
-                        onClick={() => setShowExampleTrans((v) => !v)}
-                        className="text-[12px] font-bold text-[#2B5CFF] hover:underline dark:text-[#5AA2FF]"
-                      >
-                        {showExampleTrans ? t('Ẩn bản dịch') : t('Xem bản dịch')}
-                      </button>
-                      {showExampleTrans && (
-                        <p data-testid="study-example-trans" className="mt-1.5 text-[14px] font-medium text-muted">
-                          {exTrans}
-                        </p>
-                      )}
+                  {/* Visual Story Cue (gentle, kid-friendly) */}
+                  {currentEnrichment?.mnemonic?.visualStory && (
+                    <div className="fc-bento-tile mt-6 w-full max-w-lg rounded-[24px] px-5 py-4 text-[16px] font-bold leading-relaxed text-ink">
+                      {currentEnrichment.mnemonic.visualStory}
                     </div>
                   )}
-                </section>
-
-                {/* Ngăn Keyword Method: Mẹo nhớ nhanh + Tự viết mẹo của mình */}
-                <section
-                  aria-label={t('Mẹo nhớ nhanh')}
-                  data-testid="fc-keyword-mnemonic"
-                  className="rounded-[20px] border border-line bg-soft/50 p-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wider text-ink">
-                      <Sparkles aria-hidden className="h-3.5 w-3.5 text-[#2B5CFF]" />
-                      {t('Mẹo nhớ nhanh')}
-                    </span>
-                    {!editingMnemonic && (
-                      <button
-                        type="button"
-                        data-testid="fc-custom-mnemonic-btn"
-                        onClick={handleOpenMnemonicEditor}
-                        className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-[12px] font-bold text-[#2B5CFF] ring-1 ring-line transition hover:brightness-105"
-                      >
-                        <Pencil aria-hidden className="h-3 w-3" />
-                        {savedCustomNote ? t('Sửa mẹo của mình') : t('Tự viết mẹo của mình')}
-                      </button>
-                    )}
-                  </div>
-
-                  {currentEnrichment?.mnemonic && (
-                    <div className="mt-2.5 space-y-1.5 text-[13px]">
-                      {currentEnrichment.mnemonic.soundBridge && (
-                        <p className="font-semibold text-ink">
-                          <span className="text-muted">{t('Cầu âm thanh:')} </span>
-                          {currentEnrichment.mnemonic.soundBridge}
-                        </p>
-                      )}
-                      {currentEnrichment.mnemonic.visualStory && (
-                        <p className="font-medium text-muted">
-                          {currentEnrichment.mnemonic.visualStory}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {savedCustomNote && !editingMnemonic && (
-                    <p
-                      data-testid="fc-custom-mnemonic-text"
-                      className="mt-2 rounded-[14px] bg-surface px-3 py-2 text-[13px] font-semibold text-ink ring-1 ring-line/70"
-                    >
-                      <span className="text-muted">{t('Mẹo của bạn:')} </span>
-                      {savedCustomNote}
-                    </p>
-                  )}
-
-                  {editingMnemonic && (
-                    <div className="mt-2.5 space-y-2">
-                      <textarea
-                        rows={2}
-                        data-testid="fc-custom-mnemonic-input"
-                        value={mnemonicDraft}
-                        onChange={(e) => setMnemonicDraft(e.target.value)}
-                        placeholder={t('Viết câu chuyện hoặc âm thanh gợi nhớ của riêng bạn…')}
-                        className="w-full rounded-[14px] bg-surface px-3 py-2 text-[13px] font-medium text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-[#2B5CFF]"
-                      />
-                      <div className="flex items-center justify-end gap-2">
+                </div>
+              </article>
+            ) : (
+              /* ==================== CHẾ ĐỘ KHÁM PHÁ TỪ (7–10t PLAYFUL BENTO 3D) ==================== */
+              <article
+                key={`explore-${word.id}`}
+                data-testid="study-explore-card"
+                className="fc-bento-card fc-mode-enter overflow-hidden rounded-[30px]"
+              >
+                {/* Vùng tiêu điểm trên cùng (Playful Bento 3D Hero) */}
+                <div className="fc-hero-strip px-6 py-6 sm:px-8">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h2
+                          data-testid="fc-word"
+                          className="min-w-0 break-words text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]"
+                        >
+                          {word.word}
+                        </h2>
                         <button
                           type="button"
-                          onClick={() => setEditingMnemonic(false)}
-                          className="rounded-full bg-soft px-3.5 py-1.5 text-[12px] font-bold text-muted hover:text-ink"
+                          data-testid="study-word-speak"
+                          onClick={() => playSpeech('word', word.word)}
+                          aria-label={playingId === 'word' ? t('Dừng phát âm') : t('Nghe phát âm của từ')}
+                          title={t('Nghe phát âm của từ')}
+                          className={`fc-bento-3d-btn flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-white/80 border-b-blue-900/35 shadow-md ${
+                            playingId === 'word'
+                              ? 'bg-amber-300 text-amber-950 ring-4 ring-white/30'
+                              : 'bg-white text-[#1B3FD1] hover:scale-105'
+                          }`}
                         >
-                          {t('Hủy')}
-                        </button>
-                        <button
-                          type="button"
-                          data-testid="fc-custom-mnemonic-save"
-                          onClick={handleSaveCustomMnemonic}
-                          className="rounded-full bg-[#2B5CFF] px-4 py-1.5 text-[12px] font-bold text-white transition hover:brightness-110"
-                        >
-                          {t('Lưu mẹo')}
+                          {playingId === 'word' ? (
+                            <Square aria-hidden className="h-4 w-4 fill-current" />
+                          ) : (
+                            <Volume2 aria-hidden className="h-5 w-5" />
+                          )}
                         </button>
                       </div>
-                    </div>
-                  )}
-                </section>
 
-                {/* Mục mở rộng "Cách dùng & mẹo nhớ" (mặc định thu gọn, chỉ hiện khi có dữ liệu thật) */}
-                {tips?.hasAny && (
-                  <section className="rounded-[20px] border border-line">
-                    <button
-                      type="button"
-                      data-testid="study-tips-toggle"
-                      aria-expanded={tipsExpanded}
-                      onClick={() => setTipsExpanded((v) => !v)}
-                      className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left text-[14px] font-bold text-ink transition hover:bg-soft/60"
-                    >
-                      <span>{t('Cách dùng & mẹo nhớ')}</span>
-                      {tipsExpanded ? (
-                        <ChevronUp aria-hidden className="h-4 w-4 text-muted" />
-                      ) : (
-                        <ChevronDown aria-hidden className="h-4 w-4 text-muted" />
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[15px] font-medium text-white/95">
+                        <span className="font-mono text-[14px]">{word.ipa}</span>
+                        <span aria-hidden className="opacity-60">·</span>
+                        <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[12px] font-bold">
+                          {word.partOfSpeech}
+                        </span>
+                        {currentEnrichment?.etymology && (
+                          <span
+                            data-testid="fc-etymology-badge"
+                            className="inline-flex items-center gap-1 rounded-full bg-white/22 px-2.5 py-0.5 text-[12px] font-bold text-white ring-1 ring-white/25"
+                          >
+                            <Sprout aria-hidden className="h-3 w-3" />
+                            {t('Gốc: {root} ({meaning})', {
+                              root: currentEnrichment.etymology.root,
+                              meaning: currentEnrichment.etymology.rootMeaning,
+                            })}
+                          </span>
+                        )}
+                      </div>
+
+                      {audioErrorId === 'word' && (
+                        <p role="alert" data-testid="audio-error-word" className="mt-2 text-[12px] font-semibold text-amber-200">
+                          {t('Chưa phát được âm thanh · Thử lại')}
+                        </p>
                       )}
-                    </button>
+                    </div>
 
-                    {tipsExpanded && (
-                      <div data-testid="study-tips-body" className="space-y-4 border-t border-line px-4 py-4">
-                        {/* Cụm từ thường gặp */}
-                        {tips.collocation && (
-                          <div>
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                              {t('Cụm từ thường gặp')}
-                            </p>
-                            <div className="mt-1.5 flex items-center justify-between gap-2">
-                              <span data-testid="fc-collocation" className="text-[16px] font-bold">
-                                {tips.collocation}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => playSpeech('collocation', tips.collocation!)}
-                                aria-label={t('Nghe cụm từ')}
-                                className="fc-btn flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
-                              >
-                                {playingId === 'collocation' ? (
-                                  <Square aria-hidden className="h-3 w-3 fill-current" />
+                    {/* Dual Coding visualCue (size="md") + Tactile 3D Trigger Pills */}
+                    <div className="flex shrink-0 flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-testid="fc-word-web-btn"
+                          onClick={() => setShowWordWeb(true)}
+                          aria-label={t('Mạng lưới từ')}
+                          title={t('Mạng lưới từ')}
+                          className="fc-hero-btn fc-bento-3d-btn inline-flex h-10 items-center gap-1.5 rounded-2xl px-3 text-[12px] font-extrabold"
+                        >
+                          <Network aria-hidden className="h-4 w-4" />
+                          <span className="hidden sm:inline">{t('Mạng lưới từ')}</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="fc-root-tree-btn"
+                          onClick={() => setShowRootTree(true)}
+                          aria-label="Cây gốc từ"
+                          title="Cây gốc từ"
+                          className="fc-hero-btn fc-bento-3d-btn inline-flex h-10 items-center gap-1.5 rounded-2xl px-3 text-[12px] font-extrabold"
+                        >
+                          <Sprout aria-hidden className="h-4 w-4" />
+                          <span className="hidden md:inline">Gốc từ</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="fc-save"
+                          onClick={toggleBookmark}
+                          aria-pressed={isSaved}
+                          aria-label={isSaved ? t('Đã lưu vào Sổ tay') : t('Lưu vào Sổ tay')}
+                          className={`fc-bento-3d-btn inline-flex h-10 shrink-0 items-center gap-1.5 rounded-2xl px-3.5 text-[12px] font-extrabold ${
+                            isSaved
+                              ? 'border-2 border-white border-b-blue-900/35 bg-white text-[#1B3FD1] shadow-sm'
+                              : 'fc-hero-btn'
+                          }`}
+                        >
+                          <Bookmark aria-hidden className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
+                          <span>{isSaved ? t('Đã lưu') : t('Lưu')}</span>
+                        </button>
+                      </div>
+
+                      {currentEnrichment?.visualCue && (
+                        <VocabSvgArt
+                          testId="fc-visual-cue"
+                          emoji={currentEnrichment.visualCue.emoji}
+                          imageUrl={KIDS_IMAGES[word.word.toLowerCase()] ?? currentEnrichment.visualCue.imageUrl}
+                          alt={word.word}
+                          palette={currentEnrichment.visualCue.palette}
+                          topicId={word.topicId}
+                          topicName={word.topicName}
+                          size="md"
+                          className="ring-2 ring-white/35 shadow-md"
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Nghĩa tiếng Việt ngay trong cùng vùng nhìn */}
+                  <p
+                    data-testid="fc-meaning"
+                    className="mt-4 break-words text-[22px] font-extrabold leading-snug text-white sm:text-[26px]"
+                  >
+                    {mean}
+                  </p>
+                </div>
+
+                {/* Vùng đọc Bento 3D tương phản cao bên dưới */}
+                <div className="space-y-4 px-6 py-6 sm:px-8">
+                  {/* Bilingual Example Bento Card */}
+                  <section aria-label={t('Ví dụ ngữ cảnh')} className="fc-bento-tile rounded-[22px] p-4 sm:p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted">
+                          {t('Ví dụ')}
+                        </p>
+                        <p data-testid="fc-example" className="mt-1.5 text-[17px] font-semibold leading-relaxed sm:text-[19px]">
+                          &ldquo;
+                          {safeCloze
+                            ? safeCloze.parts.map((part, i) =>
+                                part.type === 'blank' ? (
+                                  <mark
+                                    key={i}
+                                    className="rounded-md bg-[#2B5CFF]/15 px-1.5 py-0.5 font-bold text-[#2B5CFF] dark:bg-[#5AA2FF]/20 dark:text-[#5AA2FF]"
+                                  >
+                                    {part.value}
+                                  </mark>
                                 ) : (
-                                  <Volume2 aria-hidden className="h-4 w-4" />
-                                )}
-                              </button>
-                            </div>
-                          </div>
+                                  <React.Fragment key={i}>{part.value}</React.Fragment>
+                                )
+                              )
+                            : word.example}
+                          &rdquo;
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        data-testid="study-example-speak"
+                        onClick={() => playSpeech('example', word.example)}
+                        aria-label={playingId === 'example' ? t('Dừng câu ví dụ') : t('Nghe câu ví dụ')}
+                        title={t('Nghe câu ví dụ')}
+                        className={`fc-bento-3d-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 ${
+                          playingId === 'example'
+                            ? 'border-[#1d4ed8] border-b-[#1e3a8a] bg-[#2B5CFF] text-white'
+                            : 'border-line bg-soft text-ink hover:border-[#2B5CFF]/40'
+                        }`}
+                      >
+                        {playingId === 'example' ? (
+                          <Square aria-hidden className="h-3.5 w-3.5 fill-current" />
+                        ) : (
+                          <Volume2 aria-hidden className="h-4 w-4" />
                         )}
+                      </button>
+                    </div>
 
-                        {/* Mẹo nhớ (chỉ compound / prefix / suffix) */}
-                        {tips.mnemonic && (
-                          <div data-testid="fc-mnemonic">
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                              {t('Mẹo nhớ')}
-                            </p>
-                            <p className="mt-1 text-[14px] font-medium text-ink">
-                              {renderMnemonicText()}
-                            </p>
-                          </div>
-                        )}
+                    {audioErrorId === 'example' && (
+                      <p role="alert" data-testid="audio-error-example" className="mt-2 text-[12px] font-medium text-bad">
+                        {t('Chưa phát được âm thanh · Thử lại')}
+                      </p>
+                    )}
 
-                        {/* Từ liên quan (bấm mở popover xem nhanh, không rời từ hiện tại) */}
-                        {tips.related.words.length > 0 && (
-                          <div className="relative">
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                              {tips.related.kind === 'root' ? t('Từ cùng gốc') : t('Từ liên quan')}
-                            </p>
-                            <ul className="mt-2 flex flex-wrap gap-1.5">
-                              {tips.related.words.map((rel) => (
-                                <li key={rel.id}>
-                                  <button
-                                    type="button"
-                                    data-testid="study-related-pill"
-                                    aria-expanded={previewRelated?.id === rel.id}
-                                    onClick={() =>
-                                      setPreviewRelated((cur) => (cur?.id === rel.id ? null : rel))
-                                    }
-                                    className={`fc-btn inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12px] font-semibold transition ${
-                                      previewRelated?.id === rel.id ? 'ring-2 ring-[#2B5CFF]' : ''
-                                    }`}
-                                  >
-                                    {rel.word}
-                                    <span className="text-muted">({POS_SHORT[rel.partOfSpeech]})</span>
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-
-                            {previewRelated && (
-                              <div
-                                data-testid="study-related-popover"
-                                role="region"
-                                aria-label={previewRelated.word}
-                                className="mt-2.5 flex items-center justify-between gap-3 rounded-[16px] border border-line bg-surface p-3 shadow-lg"
-                              >
-                                <div className="min-w-0">
-                                  <p className="text-[14px] font-bold text-ink">
-                                    {previewRelated.word}{' '}
-                                    <span className="text-[12px] font-medium text-muted">
-                                      {previewRelated.ipa}
-                                    </span>
-                                  </p>
-                                  <p className="mt-0.5 text-[13px] text-muted">{meaning(previewRelated)}</p>
-                                </div>
-                                <div className="flex shrink-0 items-center gap-1">
-                                  <button
-                                    type="button"
-                                    onClick={() => playSpeech('related', previewRelated.word)}
-                                    aria-label={t('Nghe phát âm')}
-                                    className="fc-btn flex h-8 w-8 items-center justify-center rounded-full"
-                                  >
-                                    <Volume2 aria-hidden className="h-4 w-4" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setPreviewRelated(null)}
-                                    aria-label={t('Đóng')}
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-soft hover:text-ink"
-                                  >
-                                    <X aria-hidden className="h-4 w-4" />
-                                  </button>
-                                </div>
-                              </div>
-                            )}
-                          </div>
+                    {exTrans && (
+                      <div className="mt-3">
+                        <button
+                          type="button"
+                          data-testid="study-toggle-trans"
+                          aria-expanded={showExampleTrans}
+                          onClick={() => setShowExampleTrans((v) => !v)}
+                          className="text-[12px] font-bold text-[#2B5CFF] hover:underline dark:text-[#5AA2FF]"
+                        >
+                          {showExampleTrans ? t('Ẩn bản dịch') : t('Xem bản dịch')}
+                        </button>
+                        {showExampleTrans && (
+                          <p data-testid="study-example-trans" className="mt-1.5 text-[14px] font-medium text-muted">
+                            {exTrans}
+                          </p>
                         )}
                       </div>
                     )}
                   </section>
-                )}
-              </div>
-            </article>
+
+                  {/* Ngăn Keyword Method Bento Card */}
+                  <section
+                    aria-label={t('Mẹo nhớ nhanh')}
+                    data-testid="fc-keyword-mnemonic"
+                    className="fc-bento-tile rounded-[22px] p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-wider text-ink">
+                        <Sparkles aria-hidden className="h-3.5 w-3.5 text-[#2B5CFF]" />
+                        {t('Mẹo nhớ nhanh')}
+                      </span>
+                      {!editingMnemonic && (
+                        <button
+                          type="button"
+                          data-testid="fc-custom-mnemonic-btn"
+                          onClick={handleOpenMnemonicEditor}
+                          className="fc-bento-3d-btn inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-3 py-1 text-[12px] font-bold text-[#2B5CFF] transition hover:brightness-105"
+                        >
+                          <Pencil aria-hidden className="h-3 w-3" />
+                          {savedCustomNote ? t('Sửa mẹo của mình') : t('Tự viết mẹo của mình')}
+                        </button>
+                      )}
+                    </div>
+
+                    {currentEnrichment?.mnemonic && (
+                      <div className="mt-2.5 space-y-1.5 text-[13px]">
+                        {currentEnrichment.mnemonic.soundBridge && (
+                          <p className="font-semibold text-ink">
+                            <span className="text-muted">{t('Cầu âm thanh:')} </span>
+                            {currentEnrichment.mnemonic.soundBridge}
+                          </p>
+                        )}
+                        {currentEnrichment.mnemonic.visualStory && (
+                          <p className="font-medium text-muted">
+                            {currentEnrichment.mnemonic.visualStory}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {savedCustomNote && !editingMnemonic && (
+                      <p
+                        data-testid="fc-custom-mnemonic-text"
+                        className="mt-2 rounded-[14px] bg-surface px-3 py-2 text-[13px] font-semibold text-ink ring-1 ring-line/70"
+                      >
+                        <span className="text-muted">{t('Mẹo của bạn:')} </span>
+                        {savedCustomNote}
+                      </p>
+                    )}
+
+                    {editingMnemonic && (
+                      <div className="mt-2.5 space-y-2">
+                        <textarea
+                          rows={2}
+                          data-testid="fc-custom-mnemonic-input"
+                          value={mnemonicDraft}
+                          onChange={(e) => setMnemonicDraft(e.target.value)}
+                          placeholder={t('Viết câu chuyện hoặc âm thanh gợi nhớ của riêng bạn…')}
+                          className="w-full rounded-[14px] bg-surface px-3 py-2 text-[13px] font-medium text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-[#2B5CFF]"
+                        />
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditingMnemonic(false)}
+                            className="rounded-full bg-soft px-3.5 py-1.5 text-[12px] font-bold text-muted hover:text-ink"
+                          >
+                            {t('Hủy')}
+                          </button>
+                          <button
+                            type="button"
+                            data-testid="fc-custom-mnemonic-save"
+                            onClick={handleSaveCustomMnemonic}
+                            className="rounded-full bg-[#2B5CFF] px-4 py-1.5 text-[12px] font-bold text-white transition hover:brightness-110"
+                          >
+                            {t('Lưu mẹo')}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </section>
+
+                  {/* Mục mở rộng "Cách dùng & mẹo nhớ" (mặc định thu gọn, chỉ hiện khi có dữ liệu thật) */}
+                  {tips?.hasAny && (
+                    <section className="fc-bento-tile overflow-hidden rounded-[22px]">
+                      <button
+                        type="button"
+                        data-testid="study-tips-toggle"
+                        aria-expanded={tipsExpanded}
+                        onClick={() => setTipsExpanded((v) => !v)}
+                        className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left text-[14px] font-extrabold text-ink transition hover:bg-soft/60"
+                      >
+                        <span>{t('Cách dùng & mẹo nhớ')}</span>
+                        {tipsExpanded ? (
+                          <ChevronUp aria-hidden className="h-4 w-4 text-muted" />
+                        ) : (
+                          <ChevronDown aria-hidden className="h-4 w-4 text-muted" />
+                        )}
+                      </button>
+
+                      {tipsExpanded && (
+                        <div data-testid="study-tips-body" className="space-y-4 border-t border-line px-4 py-4">
+                          {/* Cụm từ thường gặp */}
+                          {tips.collocation && (
+                            <div>
+                              <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                                {t('Cụm từ thường gặp')}
+                              </p>
+                              <div className="mt-1.5 flex items-center justify-between gap-2">
+                                <span data-testid="fc-collocation" className="text-[16px] font-bold">
+                                  {tips.collocation}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => playSpeech('collocation', tips.collocation!)}
+                                  aria-label={t('Nghe cụm từ')}
+                                  className="fc-btn flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+                                >
+                                  {playingId === 'collocation' ? (
+                                    <Square aria-hidden className="h-3 w-3 fill-current" />
+                                  ) : (
+                                    <Volume2 aria-hidden className="h-4 w-4" />
+                                  )}
+                                </button>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Mẹo nhớ (chỉ compound / prefix / suffix) */}
+                          {tips.mnemonic && (
+                            <div data-testid="fc-mnemonic">
+                              <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                                {t('Mẹo nhớ')}
+                              </p>
+                              <p className="mt-1 text-[14px] font-medium text-ink">
+                                {renderMnemonicText()}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Từ liên quan (bấm mở popover xem nhanh, không rời từ hiện tại) */}
+                          {tips.related.words.length > 0 && (
+                            <div className="relative">
+                              <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                                {tips.related.kind === 'root' ? t('Từ cùng gốc') : t('Từ liên quan')}
+                              </p>
+                              <ul className="mt-2 flex flex-wrap gap-1.5">
+                                {tips.related.words.map((rel) => (
+                                  <li key={rel.id}>
+                                    <button
+                                      type="button"
+                                      data-testid="study-related-pill"
+                                      aria-expanded={previewRelated?.id === rel.id}
+                                      onClick={() =>
+                                        setPreviewRelated((cur) => (cur?.id === rel.id ? null : rel))
+                                      }
+                                      className={`fc-btn inline-flex h-8 items-center gap-1 rounded-full px-3 text-[12px] font-semibold transition ${
+                                        previewRelated?.id === rel.id ? 'ring-2 ring-[#2B5CFF]' : ''
+                                      }`}
+                                    >
+                                      {rel.word}
+                                      <span className="text-muted">({POS_SHORT[rel.partOfSpeech]})</span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+
+                              {previewRelated && (
+                                <div
+                                  data-testid="study-related-popover"
+                                  role="region"
+                                  aria-label={previewRelated.word}
+                                  className="mt-2.5 flex items-center justify-between gap-3 rounded-[16px] border border-line bg-surface p-3 shadow-lg"
+                                >
+                                  <div className="min-w-0">
+                                    <p className="text-[14px] font-bold text-ink">
+                                      {previewRelated.word}{' '}
+                                      <span className="text-[12px] font-medium text-muted">
+                                        {previewRelated.ipa}
+                                      </span>
+                                    </p>
+                                    <p className="mt-0.5 text-[13px] text-muted">{meaning(previewRelated)}</p>
+                                  </div>
+                                  <div className="flex shrink-0 items-center gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={() => playSpeech('related', previewRelated.word)}
+                                      aria-label={t('Nghe phát âm')}
+                                      className="fc-btn flex h-8 w-8 items-center justify-center rounded-full"
+                                    >
+                                      <Volume2 aria-hidden className="h-4 w-4" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setPreviewRelated(null)}
+                                      aria-label={t('Đóng')}
+                                      className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-soft hover:text-ink"
+                                    >
+                                      <X aria-hidden className="h-4 w-4" />
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </section>
+                  )}
+                </div>
+              </article>
+            )
           ) : (
-            /* ==================== CHẾ ĐỘ TỰ KIỂM TRA (ZERO ANSWER LEAKAGE) ==================== */
+            /* ==================== CHẾ ĐỘ TỰ KIỂM TRA (ZERO ANSWER LEAKAGE · PLAYFUL BENTO 3D) ==================== */
             <article
               key={`test-${word.id}-${effectiveFormat}`}
               data-testid="study-test-card"
-              className="fc-glass fc-mode-enter overflow-hidden rounded-[28px] p-6 sm:p-8"
+              className="fc-bento-card fc-mode-enter overflow-hidden rounded-[30px] p-6 sm:p-8"
             >
               {/* Thanh chọn nhanh 4 dạng bài */}
               <div
@@ -1627,51 +1782,60 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                 )}
 
                 {effectiveFormat === 'recall' && (
-                  <div>
-                    <p className="text-[12px] font-semibold uppercase tracking-wider text-muted">
-                      {t('Tự nhớ lại từ tiếng Anh rồi lật kiểm tra')}
-                    </p>
-                    <p className="mt-2 text-[24px] font-extrabold leading-snug text-ink sm:text-[28px]">
-                      {mean}
-                    </p>
-                    <span className="mt-2 inline-block rounded-full bg-soft px-2.5 py-0.5 text-[12px] font-semibold text-muted">
-                      {word.partOfSpeech}
-                    </span>
+                  <div className="fc-flip-scene">
+                    <div className={`fc-flip-card ${recallFlipped ? 'is-flipped' : ''}`}>
+                      {/* Mặt trước: Nghĩa & nút lật (tuyệt đối không lộ đáp án) */}
+                      {!recallFlipped ? (
+                        <div className="fc-flip-face fc-bento-tile rounded-[24px] p-6">
+                          <p className="text-[12px] font-bold uppercase tracking-wider text-muted">
+                            {t('Tự nhớ lại từ tiếng Anh rồi lật kiểm tra')}
+                          </p>
+                          <p className="mt-2 text-[26px] font-extrabold leading-snug text-ink sm:text-[30px]">
+                            {mean}
+                          </p>
+                          <span className="mt-2.5 inline-block rounded-full bg-soft px-3 py-1 text-[12px] font-bold text-muted">
+                            {word.partOfSpeech}
+                          </span>
 
-                    {!recallFlipped ? (
-                      <div className="mt-5">
-                        <button
-                          type="button"
-                          data-testid="test-recall-flip"
-                          onClick={() => setRecallFlipped(true)}
-                          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#2B5CFF] px-6 text-[14px] font-bold text-white shadow-md transition hover:brightness-110 active:scale-95"
-                        >
-                          <Eye aria-hidden className="h-4 w-4" />
-                          {t('Lật xem đáp án')}
-                        </button>
-                      </div>
-                    ) : (
-                      <div
-                        data-testid="test-recall-back"
-                        className="fc-inset mt-5 rounded-[20px] p-5"
-                      >
-                        <div className="flex items-center justify-between gap-3">
-                          <div>
-                            <p className="text-[26px] font-extrabold text-ink">{word.word}</p>
-                            <p className="mt-0.5 text-[14px] text-muted">{word.ipa}</p>
+                          <div className="mt-6">
+                            <button
+                              type="button"
+                              data-testid="test-recall-flip"
+                              onClick={() => setRecallFlipped(true)}
+                              className="fc-bento-3d-btn inline-flex h-12 items-center gap-2 rounded-2xl border-2 border-[#1d4ed8] border-b-[#1e3a8a] bg-[#2B5CFF] px-6 text-[14px] font-extrabold text-white shadow-md hover:brightness-110"
+                            >
+                              <Eye aria-hidden className="h-4 w-4" />
+                              {t('Lật xem đáp án')}
+                            </button>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => playSpeech('word', word.word)}
-                            aria-label={t('Nghe phát âm của từ')}
-                            className="fc-btn flex h-10 w-10 items-center justify-center rounded-full"
-                          >
-                            <Volume2 aria-hidden className="h-5 w-5" />
-                          </button>
                         </div>
-                        <p className="mt-3 text-[15px] font-medium text-muted">&ldquo;{word.example}&rdquo;</p>
-                      </div>
-                    )}
+                      ) : (
+                        /* Mặt sau: Chỉ mount sau khi lật để đảm bảo 0% rò rỉ đáp án */
+                        <div
+                          data-testid="test-recall-back"
+                          className="fc-flip-face fc-flip-back fc-bento-tile rounded-[24px] p-6"
+                        >
+                          <p className="text-[12px] font-bold uppercase tracking-wider text-muted">
+                            {mean} · {word.partOfSpeech}
+                          </p>
+                          <div className="mt-3 flex items-center justify-between gap-3">
+                            <div>
+                              <p className="text-[28px] font-black text-ink sm:text-[32px]">{word.word}</p>
+                              <p className="mt-0.5 font-mono text-[14px] text-muted">{word.ipa}</p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => playSpeech('word', word.word)}
+                              aria-label={t('Nghe phát âm của từ')}
+                              className="fc-bento-3d-btn flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-line bg-soft text-ink hover:border-[#2B5CFF]/50"
+                            >
+                              <Volume2 aria-hidden className="h-5 w-5" />
+                            </button>
+                          </div>
+                          <p className="mt-3 text-[15px] font-medium text-muted">&ldquo;{word.example}&rdquo;</p>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
@@ -1878,28 +2042,28 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                 </div>
               )}
 
-              {/* Thanh tự đánh giá: CHỈ hiện sau khi đã kiểm tra hoặc lật xem đáp án */}
+              {/* Thanh tự đánh giá: CHỈ hiện sau khi đã kiểm tra hoặc lật xem đáp án (Chunky 3D SRS Buttons) */}
               {((effectiveFormat !== 'recall' && attempt !== null) ||
                 (effectiveFormat === 'recall' && recallFlipped)) && (
                 <div
                   data-testid="study-rating-bar"
                   className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"
                 >
-                  <span className="text-[12px] font-semibold text-muted">
+                  <span className="text-[12px] font-bold text-muted">
                     {t('Mức độ ghi nhớ từ này:')}
                   </span>
                   <div
                     role="radiogroup"
                     aria-label={t('Tự đánh giá độ thuộc')}
-                    className="fc-seg inline-grid grid-cols-3 gap-1 rounded-full p-1"
+                    className="inline-grid grid-cols-3 gap-2"
                   >
                     {(
                       [
-                        ['hard', t('Khó'), '#FF453A', '#fff'],
-                        ['review', t('Cần ôn'), '#FFD60A', '#1C1400'],
-                        ['known', t('Đã nhớ'), '#30D158', '#04210F'],
+                        ['hard', t('Khó'), 'border-rose-500 border-b-rose-700 bg-rose-500 text-white', 'border-line border-b-line bg-surface text-ink hover:border-rose-400'],
+                        ['review', t('Cần ôn'), 'border-amber-400 border-b-amber-600 bg-amber-400 text-amber-950', 'border-line border-b-line bg-surface text-ink hover:border-amber-400'],
+                        ['known', t('Đã nhớ'), 'border-emerald-500 border-b-emerald-700 bg-emerald-500 text-white', 'border-line border-b-line bg-surface text-ink hover:border-emerald-400'],
                       ] as const
-                    ).map(([id, text, bg, fg]) => (
+                    ).map(([id, text, activeCls, idleCls]) => (
                       <button
                         key={id}
                         type="button"
@@ -1907,10 +2071,9 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                         aria-checked={currentRating === id}
                         data-testid={`study-rate-${id}`}
                         onClick={() => handleRateWord(id)}
-                        className={`h-8 rounded-full px-3.5 text-[12px] font-bold transition active:scale-95 ${
-                          currentRating === id ? 'shadow-sm' : 'text-ink hover:bg-soft'
+                        className={`fc-bento-3d-btn h-10 rounded-2xl border-2 border-b-4 px-4 text-[13px] font-extrabold transition ${
+                          currentRating === id ? `${activeCls} shadow-sm` : idleCls
                         }`}
-                        style={currentRating === id ? { background: bg, color: fg } : undefined}
                       >
                         {text}
                       </button>
@@ -1974,6 +2137,37 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           allWords={familyPool ?? topic.words}
           onClose={() => setShowWordWeb(false)}
         />
+      )}
+
+      {/* Modal Cây gốc từ (Root Tree Explorer) */}
+      {showRootTree && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            aria-hidden
+            onClick={() => setShowRootTree(false)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Cây gốc từ"
+            data-testid="study-root-tree-dialog"
+            className="relative z-10 max-h-[88vh] w-full max-w-4xl overflow-y-auto rounded-[30px]"
+          >
+            <button
+              type="button"
+              onClick={() => setShowRootTree(false)}
+              aria-label={t('Đóng')}
+              className="fc-bento-3d-btn absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border-2 border-line bg-surface text-muted hover:text-ink"
+            >
+              <X aria-hidden className="h-4 w-4" />
+            </button>
+            <RootTreeExplorer
+              allWords={familyPool ?? topic.words}
+              stats={stats}
+            />
+          </div>
+        </div>
       )}
 
       {/* Panel trượt Danh sách từ */}

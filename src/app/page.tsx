@@ -872,6 +872,7 @@ export default function Home() {
           stats={stats}
           onStatsUpdate={setStats}
           familyPool={allWords}
+          defaultAgeMode={activeProfile?.world === 'kid' ? '0-6' : '7-10'}
           onStartShooting={handleStartShootingFromPreStudy}
           onClose={() => setShowPreStudy(false)}
           onOpenNotebook={() => {
@@ -978,6 +979,8 @@ export default function Home() {
               onClearPreferred={() => setPreferredGame(null)}
               savedState={learnState}
               onStateChange={setLearnState}
+              stats={stats}
+              onStatsUpdate={setStats}
             />
           )}
         </AppShell>

@@ -12,6 +12,26 @@ import {
 
 export type TopicStatus = 'new' | 'learning' | 'done';
 export type StatusFilter = 'all' | TopicStatus;
+export type CurriculumFilter = 'all' | 'sgk' | 'yle';
+
+const YLE_TAGS = new Set(['starters', 'movers', 'flyers']);
+
+/** Kiểm tra chủ đề có thuộc nhóm chương trình học (SGK Lớp 1–5 hay Cambridge YLE) không */
+export function matchesCurriculum(topic: Topic, filter: CurriculumFilter): boolean {
+  if (filter === 'all') return true;
+  const tags = topic.curriculum;
+  if (!tags || tags.length === 0) return false;
+  if (filter === 'sgk') return tags.some((c) => c.startsWith('sgk-'));
+  return tags.some((c) => YLE_TAGS.has(c));
+}
+
+/** Quy đổi phần trăm thuộc từ của chủ đề sang 0–3 sao (0→0, 1–49→1, 50–99→2, 100→3) */
+export function topicStars(pct: number): 0 | 1 | 2 | 3 {
+  if (pct <= 0) return 0;
+  if (pct < 50) return 1;
+  if (pct < 100) return 2;
+  return 3;
+}
 
 export interface TopicProgress {
   done: number;
@@ -46,6 +66,7 @@ export interface LibrarySearchOptions {
   status: StatusFilter;
   query: string;
   done: ReadonlySet<string>;
+  curriculum?: CurriculumFilter;
 }
 
 export interface LibrarySearchResult {
@@ -177,9 +198,10 @@ export function groupTopicsByChapter(
   band: LevelBand,
   done: ReadonlySet<string>,
   lockedTopicIds: ReadonlySet<string> = new Set(),
-  savedSessions: Readonly<Record<string, SavedStudySessionInfo>> = {}
+  savedSessions: Readonly<Record<string, SavedStudySessionInfo>> = {},
+  curriculum: CurriculumFilter = 'all'
 ): ChapterGroup[] {
-  const bandTopics = topics.filter((t) => t.band === band);
+  const bandTopics = topics.filter((t) => t.band === band && matchesCurriculum(t, curriculum));
   if (bandTopics.length === 0) return [];
 
   const byId = new Map<string, Topic>();
@@ -295,11 +317,12 @@ export function searchTopicLibrary(
   topics: readonly Topic[],
   options: LibrarySearchOptions
 ): LibrarySearchResult[] {
-  const { band, status, query, done } = options;
+  const { band, status, query, done, curriculum = 'all' } = options;
   const q = fold(query);
 
   const candidates = topics.filter((tp) => {
     if (band !== 'all' && tp.band !== band) return false;
+    if (!matchesCurriculum(tp, curriculum)) return false;
     if (status !== 'all' && topicProgress(tp, done).status !== status) return false;
     return true;
   });
@@ -391,9 +414,10 @@ export function pickFeaturedTopic(
   band: LevelBand,
   done: ReadonlySet<string>,
   lockedTopicIds: ReadonlySet<string> = new Set(),
-  savedSessions: Readonly<Record<string, SavedStudySessionInfo>> = {}
+  savedSessions: Readonly<Record<string, SavedStudySessionInfo>> = {},
+  curriculum: CurriculumFilter = 'all'
 ): FeaturedTopicResult | null {
-  const groups = groupTopicsByChapter(topics, band, done, lockedTopicIds, savedSessions);
+  const groups = groupTopicsByChapter(topics, band, done, lockedTopicIds, savedSessions, curriculum);
   const orderedTopics = groups.flatMap((g) => g.topics.map((tp) => ({ tp, g })));
   if (orderedTopics.length === 0) return null;
 

@@ -325,18 +325,19 @@ export interface VocabSvgArtProps {
   topicId?: string;
   /** Tên chủ đề dự phòng khi không có topicId chuẩn */
   topicName?: string;
-  /** Kích thước thẻ: sm (56px), md (68px), lg (84px) */
-  size?: 'sm' | 'md' | 'lg';
+  /** Kích thước thẻ: sm (56px), md (68px), lg (84px), xl (144px–176px) */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   /** className bổ sung */
   className?: string;
   /** data-testid tùy chọn */
   testId?: string;
 }
 
-const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', { box: string; emoji: string }> = {
+const SIZE_CLASSES: Record<'sm' | 'md' | 'lg' | 'xl', { box: string; emoji: string }> = {
   sm: { box: 'h-14 w-14 rounded-[16px]', emoji: 'text-[26px]' },
   md: { box: 'h-16 w-16 rounded-[20px]', emoji: 'text-[30px]' },
   lg: { box: 'h-20 w-20 rounded-[22px]', emoji: 'text-[36px]' },
+  xl: { box: 'h-36 w-36 sm:h-44 sm:w-44 rounded-[28px]', emoji: 'text-[64px] sm:text-[76px]' },
 };
 
 export const VocabSvgArt: React.FC<VocabSvgArtProps> = ({
@@ -371,6 +372,7 @@ export const VocabSvgArt: React.FC<VocabSvgArtProps> = ({
           onError={() => setFailedUrl(imageUrl)}
           className="h-full w-full object-contain p-1"
         />
+        {emoji && <span className="sr-only">{emoji}</span>}
       </div>
     );
   }

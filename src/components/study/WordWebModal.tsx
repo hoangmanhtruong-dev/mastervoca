@@ -32,32 +32,37 @@ interface SatelliteNode {
 
 const BRANCH_META: Record<
   WordWebBranch,
-  { label: string; color: string; pillClass: string }
+  { label: string; emoji: string; color: string; pillClass: string }
 > = {
   synonym: {
     label: 'Đồng nghĩa',
+    emoji: '🤝',
     color: '#10B981',
-    pillClass: 'bg-ok/15 text-ok',
+    pillClass: 'border-ok/40 border-b-ok/70 bg-ok/15 text-ok',
   },
   antonym: {
     label: 'Trái nghĩa',
+    emoji: '⚡',
     color: '#EF4444',
-    pillClass: 'bg-bad/15 text-bad',
+    pillClass: 'border-bad/40 border-b-bad/70 bg-bad/15 text-bad',
   },
   wordFamily: {
     label: 'Gia đình từ',
+    emoji: '👨‍👩‍👧',
     color: '#8B5CF6',
-    pillClass: 'bg-[#8B5CF6]/15 text-[#8B5CF6]',
+    pillClass: 'border-[#8B5CF6]/40 border-b-[#7C3AED]/75 bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#C4B5FD]',
   },
   collocation: {
     label: 'Collocation',
+    emoji: '🧩',
     color: '#F59E0B',
-    pillClass: 'bg-sun/20 text-sun-ink',
+    pillClass: 'border-[#F59E0B]/45 border-b-[#D97706]/80 bg-sun/20 text-sun-ink',
   },
   related: {
     label: 'Cùng chủ đề',
+    emoji: '🌟',
     color: 'var(--accent)',
-    pillClass: 'bg-[var(--accent)]/15 text-[var(--accent)]',
+    pillClass: 'border-[var(--accent)]/40 border-b-[var(--accent)]/75 bg-[var(--accent)]/15 text-[var(--accent)]',
   },
 };
 
@@ -266,16 +271,16 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-[32px] bg-surface text-ink shadow-2xl ring-1 ring-line">
+      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-[32px] border-2 border-line border-b-4 bg-surface text-ink shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center justify-between gap-3 border-b-2 border-line px-5 py-4">
+          <div className="flex min-w-0 items-center gap-3">
             {history.length > 0 && (
               <button
                 type="button"
                 onClick={handleGoBack}
                 aria-label="Quay lại từ trước"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-soft/80 active:scale-95"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-line border-b-4 bg-soft text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -283,14 +288,14 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <Network aria-hidden className="h-4 w-4 text-[var(--accent)]" />
-                <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted">
+                <span className="text-[11px] font-extrabold tracking-[0.12em] uppercase text-muted">
                   Mạng lưới từ · Word Web
                 </span>
               </div>
-              <h2 className="truncate text-[20px] font-extrabold tracking-tight text-ink">
-                {enrichment?.visualCue?.emoji ? `${enrichment.visualCue.emoji} ` : ''}
+              <h2 className="truncate text-[21px] font-extrabold tracking-tight text-ink">
+                {enrichment?.visualCue?.emoji ? `${enrichment.visualCue.emoji} ` : '🕸️ '}
                 {centerWord.word}{' '}
-                <span className="text-[14px] font-semibold text-muted">
+                <span className="text-[14px] font-bold text-muted">
                   — {centerWord.vietnamese}
                 </span>
               </h2>
@@ -302,7 +307,7 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
               type="button"
               onClick={() => soundService.speakWord(centerWord.word)}
               aria-label={`Phát âm ${centerWord.word}`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-soft/80 active:scale-95"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-line border-b-4 bg-soft text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
             >
               <Volume2 className="h-4 w-4" />
             </button>
@@ -310,7 +315,7 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Đóng mạng lưới từ"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-soft/80 active:scale-95"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-line border-b-4 bg-soft text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
             >
               <X className="h-4 w-4" />
             </button>
@@ -319,20 +324,16 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-          {/* Legend */}
-          <div className="mb-3 flex flex-wrap items-center gap-2">
+          {/* Vivid Color-Coded Legend Pills */}
+          <div className="mb-3.5 flex flex-wrap items-center gap-2">
             {(Object.keys(BRANCH_META) as WordWebBranch[]).map((branchKey) => {
               const meta = BRANCH_META[branchKey];
               return (
                 <span
                   key={branchKey}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${meta.pillClass}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border-2 border-b-[3px] px-3 py-1 text-[12px] font-extrabold ${meta.pillClass}`}
                 >
-                  <span
-                    aria-hidden
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: meta.color }}
-                  />
+                  <span aria-hidden>{meta.emoji}</span>
                   {meta.label}
                 </span>
               );
@@ -340,33 +341,47 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
           </div>
 
           {/* Interactive SVG Mindmap */}
-          <div className="relative overflow-hidden rounded-[24px] bg-bg p-2 ring-1 ring-line/70">
+          <div className="relative overflow-hidden rounded-[26px] border-2 border-line border-b-4 bg-bg p-2.5">
             <svg
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
               className="h-auto w-full select-none"
               role="img"
               aria-label={`Sơ đồ liên kết từ ${centerWord.word} gồm ${satellites.length} nhánh`}
             >
-              {/* Connecting lines */}
+              {/* Kid-friendly thick connecting lines */}
               {satellites.map((node) => {
                 const meta = BRANCH_META[node.branch];
                 const isSelected = selectedNode?.id === node.id;
                 return (
-                  <line
-                    key={`line-${node.id}`}
-                    x1={CX}
-                    y1={CY}
-                    x2={node.x}
-                    y2={node.y}
-                    stroke={meta.color}
-                    strokeWidth={isSelected ? 3.5 : 2}
-                    strokeOpacity={isSelected ? 0.95 : 0.45}
-                    strokeDasharray={node.branch === 'collocation' ? '5 4' : undefined}
-                  />
+                  <g key={`line-${node.id}`}>
+                    {isSelected && (
+                      <line
+                        x1={CX}
+                        y1={CY}
+                        x2={node.x}
+                        y2={node.y}
+                        stroke={meta.color}
+                        strokeWidth={9}
+                        strokeOpacity={0.2}
+                        strokeLinecap="round"
+                      />
+                    )}
+                    <line
+                      x1={CX}
+                      y1={CY}
+                      x2={node.x}
+                      y2={node.y}
+                      stroke={meta.color}
+                      strokeWidth={isSelected ? 4.5 : 3}
+                      strokeOpacity={isSelected ? 0.98 : 0.55}
+                      strokeLinecap="round"
+                      strokeDasharray={node.branch === 'collocation' ? '7 6' : undefined}
+                    />
+                  </g>
                 );
               })}
 
-              {/* Center node */}
+              {/* Glossy 3D Center Orb (tap-to-speak) */}
               <g
                 role="button"
                 tabIndex={0}
@@ -383,45 +398,65 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
                 <circle
                   cx={CX}
                   cy={CY}
-                  r={56}
+                  r={62}
                   fill="var(--accent)"
                   fillOpacity={0.14}
                 />
+                {/* 3D bottom lip shadow */}
+                <circle
+                  cx={CX}
+                  cy={CY + 4}
+                  r={48}
+                  fill="var(--accent-strong)"
+                />
+                {/* Main orb */}
                 <circle
                   cx={CX}
                   cy={CY}
-                  r={46}
+                  r={48}
                   fill="var(--accent)"
+                  stroke="#ffffff"
+                  strokeOpacity={0.45}
+                  strokeWidth={2.5}
+                />
+                {/* Glossy top sheen */}
+                <ellipse
+                  cx={CX}
+                  cy={CY - 22}
+                  rx={28}
+                  ry={13}
+                  fill="#ffffff"
+                  fillOpacity={0.22}
                 />
                 <text
                   x={CX}
-                  y={CY - 4}
+                  y={CY - 3}
                   textAnchor="middle"
                   fill="#ffffff"
-                  fontSize="15"
+                  fontSize="16"
                   fontWeight="800"
                 >
                   {truncateLabel(centerWord.word, 12)}
                 </text>
                 <text
                   x={CX}
-                  y={CY + 14}
+                  y={CY + 15}
                   textAnchor="middle"
                   fill="#ffffff"
-                  fillOpacity={0.85}
-                  fontSize="11"
-                  fontWeight="600"
+                  fillOpacity={0.9}
+                  fontSize="11.5"
+                  fontWeight="700"
                 >
                   {truncateLabel(centerWord.vietnamese, 14)}
                 </text>
               </g>
 
-              {/* Satellite nodes */}
+              {/* Chunky 3D Satellite Pills */}
               {satellites.map((node) => {
                 const meta = BRANCH_META[node.branch];
                 const isSelected = selectedNode?.id === node.id;
-                const pillW = Math.min(138, Math.max(88, node.label.length * 7.8 + 26));
-                const pillH = 38;
+                const pillW = Math.min(146, Math.max(94, node.label.length * 8 + 30));
+                const pillH = 42;
 
                 return (
                   <g
@@ -439,29 +474,40 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
                       }
                     }}
                   >
+                    {/* 3D pill bottom lip */}
+                    <rect
+                      x={node.x - pillW / 2}
+                      y={node.y - pillH / 2 + 3.5}
+                      width={pillW}
+                      height={pillH}
+                      rx={21}
+                      fill={meta.color}
+                      fillOpacity={isSelected ? 0.9 : 0.45}
+                    />
+                    {/* Main pill */}
                     <rect
                       x={node.x - pillW / 2}
                       y={node.y - pillH / 2}
                       width={pillW}
                       height={pillH}
-                      rx={19}
+                      rx={21}
                       fill="var(--surface)"
                       stroke={meta.color}
-                      strokeWidth={isSelected ? 3 : 1.75}
+                      strokeWidth={isSelected ? 3.5 : 2.25}
                     />
                     <circle
-                      cx={node.x - pillW / 2 + 12}
+                      cx={node.x - pillW / 2 + 14}
                       cy={node.y}
-                      r={4}
+                      r={5}
                       fill={meta.color}
                     />
                     <text
-                      x={node.x + 5}
-                      y={node.y + 4}
+                      x={node.x + 6}
+                      y={node.y + 4.5}
                       textAnchor="middle"
                       fill="var(--ink)"
-                      fontSize="12"
-                      fontWeight="700"
+                      fontSize="12.5"
+                      fontWeight="800"
                     >
                       {truncateLabel(node.label, 14)}
                     </text>
@@ -471,65 +517,66 @@ export const WordWebModal: React.FC<WordWebModalProps> = ({
             </svg>
           </div>
 
-          {/* Quick Meaning Card for Selected Satellite */}
+          {/* Bento Quick Meaning Detail Card */}
           {selectedNode ? (
             <div
               data-testid="word-web-detail-card"
-              className="mt-4 flex flex-col gap-3 rounded-[22px] bg-soft p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="mt-4 flex flex-col gap-3 rounded-[24px] border-2 border-line border-b-4 bg-soft p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${BRANCH_META[selectedNode.branch].pillClass}`}
+                    className={`inline-flex items-center gap-1 rounded-full border-2 border-b-[3px] px-2.5 py-0.5 text-[11px] font-extrabold ${BRANCH_META[selectedNode.branch].pillClass}`}
                   >
+                    <span aria-hidden>{BRANCH_META[selectedNode.branch].emoji}</span>
                     {BRANCH_META[selectedNode.branch].label}
                   </span>
                   {selectedNode.sublabel && (
-                    <span className="text-[11px] font-semibold text-muted">
+                    <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-bold text-muted">
                       {selectedNode.sublabel}
                     </span>
                   )}
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="text-[18px] font-extrabold text-ink">
+                  <span className="text-[20px] font-extrabold text-ink">
                     {selectedNode.label}
                   </span>
                   {selectedNode.matchedWord?.ipa && (
-                    <span className="text-[13px] font-medium text-muted">
+                    <span className="text-[13px] font-semibold text-muted">
                       {selectedNode.matchedWord.ipa}
                     </span>
                   )}
                 </div>
-                <p className="text-[13px] font-medium text-muted">
+                <p className="text-[13px] font-semibold text-muted">
                   {selectedNode.meaningVi ??
                     'Cụm từ / liên kết ngữ cảnh đi kèm với từ trung tâm.'}
                 </p>
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => soundService.speakWord(selectedNode.label)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-[13px] font-bold text-ink ring-1 ring-line transition hover:bg-bg active:scale-95"
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-line border-b-4 bg-surface px-4 py-2 text-[13px] font-extrabold text-ink transition hover:bg-bg active:translate-y-0.5 active:border-b-2"
                 >
-                  <Volume2 className="h-4 w-4" />
-                  Nghe
+                  <Volume2 aria-hidden className="h-4 w-4" />
+                  🔊 Nghe
                 </button>
                 {selectedNode.matchedWord && (
                   <button
                     type="button"
                     data-testid="word-web-make-center"
                     onClick={() => handleMakeCenter(selectedNode.matchedWord!)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[13px] font-bold text-white transition hover:opacity-95 active:scale-95"
+                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1F45C8] border-b-4 bg-[var(--accent)] px-4 py-2 text-[13px] font-extrabold text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-2"
                   >
-                    <Compass className="h-4 w-4" />
-                    Đặt làm tâm
+                    <Compass aria-hidden className="h-4 w-4" />
+                    🧭 Đặt làm tâm
                   </button>
                 )}
               </div>
             </div>
           ) : (
-            <div className="mt-4 flex items-center gap-2.5 rounded-[20px] bg-soft/70 px-4 py-3 text-[13px] font-medium text-muted">
+            <div className="mt-4 flex items-center gap-2.5 rounded-[22px] border-2 border-line border-b-4 bg-soft/75 px-4 py-3.5 text-[13px] font-bold text-muted">
               <Sparkles aria-hidden className="h-4 w-4 shrink-0 text-[var(--accent)]" />
               <span>
                 Bấm vào bất kỳ nhánh vệ tinh nào để nghe phát âm, xem nghĩa nhanh hoặc đặt làm tâm để khám phá chuỗi từ liên hoàn.

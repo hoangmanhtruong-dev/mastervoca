@@ -3,15 +3,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { LevelBand, Topic, UserStats, VocabWord } from '@/types/vocab';
+import type { ChapterTheme } from '@/config/chapters';
 import { LEVEL_BANDS } from '@/data/vocabData';
 import { StorageService } from '@/services/storageService';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { fold } from '@/lib/core/search';
 import {
   groupTopicsByChapter,
   pickFeaturedTopic,
   readSavedStudySessions,
   searchTopicLibrary,
   topicProgress,
+  topicStars,
+  type CurriculumFilter,
   type StatusFilter,
 } from '@/lib/learning/learn';
 import { BAND_COLOR, BAND_LABEL } from '@/config/bandColors';
@@ -22,6 +26,7 @@ import { TopicDetailPanel } from '@/components/learn/TopicDetailPanel';
 import {
   ArrowRight,
   BookOpen,
+  Brain,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -30,10 +35,12 @@ import {
   Library,
   Lock,
   Map as MapIcon,
+  Puzzle,
   Search,
   SlidersHorizontal,
   Sparkles,
   Sprout,
+  Star,
   X,
   Zap,
 } from 'lucide-react';
@@ -102,7 +109,30 @@ const BAND_SHORT_NAME: Record<LevelBand, string> = {
   '3.5-5.0': 'Tiểu học Lớp 3–5',
 };
 
-/** Trang Học: 2 chế độ ngang hàng Lộ trình (theo chương) & Thư viện chủ đề (tìm kiếm + lọc) + Panel Chi tiết chủ đề */
+const CURRICULUM_PILLS: { id: CurriculumFilter; label: string }[] = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'sgk', label: 'SGK Lớp 1–5' },
+  { id: 'yle', label: 'Cambridge YLE' },
+];
+
+const CHAPTER_ACCENT: Record<ChapterTheme, string> = {
+  greetings: '#2B5CFF',
+  family: '#EC4899',
+  food: '#F97316',
+  home: '#14B8A6',
+  travel: '#0EA5E9',
+  nature: '#22C55E',
+  verbs: '#A855F7',
+  work: '#3B82F6',
+  society: '#6366F1',
+  tech: '#06B6D4',
+  academic: '#F59E0B',
+  science: '#8B5CF6',
+  policy: '#64748B',
+  custom: '#F43F5E',
+};
+
+/** Trang Học (Playful Bento 3D): Lộ trình theo chương + Thư viện chủ đề + Cây gốc từ + Cột chi tiết 4 bước */
 export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   band,
   onSelectBand,
@@ -132,10 +162,11 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   const [openChapterId, setOpenChapterId] = useState<string | null>(initial.openChapterId);
   const [libraryScope, setLibraryScope] = useState<'band' | 'all'>(initial.libraryScope);
   const [status, setStatus] = useState<StatusFilter>(initial.status);
+  const [curriculum, setCurriculum] = useState<CurriculumFilter>('all');
+  const [roadmapQuery, setRoadmapQuery] = useState<string>('');
   const [query, setQuery] = useState<string>(initial.query);
   const [page, setPage] = useState<number>(Math.max(1, initial.page));
   const [pickedId, setPickedId] = useState<string | null>(null);
-  const [bandMenuOpen, setBandMenuOpen] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [localStats, setLocalStats] = useState<UserStats>(() => StorageService.getStats());
   const [rootPractice, setRootPractice] = useState<{
@@ -167,7 +198,6 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   const restoredScrollRef = useRef(false);
   const savedScrollTopRef = useRef(initial.scrollTop);
 
-  // Khôi phục vị trí cuộn khi quay lại từ màn học
   useEffect(() => {
     if (restoredScrollRef.current) return;
     restoredScrollRef.current = true;
@@ -177,7 +207,6 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
     }
   }, []);
 
-  // Đồng bộ trạng thái ra ngoài để khôi phục khi quay lại
   useEffect(() => {
     onStateChange?.({
       mode,
@@ -227,11 +256,31 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   const activeBandStat = bandStats.find((s) => s.b.id === band) ?? bandStats[0];
 
   const chapters = useMemo(
-    () => groupTopicsByChapter(allTopics, band, done, effectiveLockedTopicIds, savedSessions),
-    [allTopics, band, done, effectiveLockedTopicIds, savedSessions]
+    () => groupTopicsByChapter(allTopics, band, done, effectiveLockedTopicIds, savedSessions, curriculum),
+    [allTopics, band, done, effectiveLockedTopicIds, savedSessions, curriculum]
   );
 
-  // Chương mở mặc định: ưu tiên chương người dùng đã chọn nếu thuộc cấp hiện tại, không thì chương hiện tại
+  const normalizedRoadmapQuery = useMemo(() => fold(roadmapQuery), [roadmapQuery]);
+
+  const visibleChapters = useMemo(() => {
+    if (!normalizedRoadmapQuery) return chapters;
+    return chapters
+      .map((ch) => {
+        const matched = ch.topics.filter(
+          (tp) =>
+            fold(tp.title).includes(normalizedRoadmapQuery) ||
+            fold(tp.titleVi).includes(normalizedRoadmapQuery) ||
+            tp.words.some(
+              (w) =>
+                fold(w.word).includes(normalizedRoadmapQuery) ||
+                fold(w.vietnamese).includes(normalizedRoadmapQuery)
+            )
+        );
+        return { ...ch, topics: matched };
+      })
+      .filter((ch) => ch.topics.length > 0);
+  }, [chapters, normalizedRoadmapQuery]);
+
   const effectiveOpenChapterId = useMemo(() => {
     if (openChapterId === '__none__') return null;
     if (openChapterId && chapters.some((c) => c.id === openChapterId)) return openChapterId;
@@ -239,8 +288,8 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   }, [openChapterId, chapters]);
 
   const featured = useMemo(
-    () => pickFeaturedTopic(allTopics, band, done, effectiveLockedTopicIds, savedSessions),
-    [allTopics, band, done, effectiveLockedTopicIds, savedSessions]
+    () => pickFeaturedTopic(allTopics, band, done, effectiveLockedTopicIds, savedSessions, curriculum),
+    [allTopics, band, done, effectiveLockedTopicIds, savedSessions, curriculum]
   );
 
   const libraryResults = useMemo(
@@ -250,8 +299,9 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
         status,
         query,
         done,
+        curriculum,
       }),
-    [allTopics, libraryScope, band, status, query, done]
+    [allTopics, libraryScope, band, status, query, done, curriculum]
   );
 
   const visibleLibrary = useMemo(
@@ -263,10 +313,12 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   const picked = useMemo(() => allTopics.find((tp) => tp.id === pickedId) ?? null, [allTopics, pickedId]);
 
   const activeFilterCount =
-    (libraryScope === 'all' ? 1 : 0) + (status !== 'all' ? 1 : 0) + (query.trim() ? 1 : 0);
+    (libraryScope === 'all' ? 1 : 0) +
+    (status !== 'all' ? 1 : 0) +
+    (curriculum !== 'all' ? 1 : 0) +
+    (query.trim() ? 1 : 0);
 
   const handleSelectBand = (next: LevelBand) => {
-    setBandMenuOpen(false);
     setOpenChapterId(null);
     setPage(1);
     onSelectBand(next);
@@ -292,7 +344,12 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
 
   const toggleChapter = (chapterId: string) => {
     setOpenChapterId((curr) => {
-      const currentlyOpen = curr === '__none__' ? null : curr && chapters.some((c) => c.id === curr) ? curr : effectiveOpenChapterId;
+      const currentlyOpen =
+        curr === '__none__'
+          ? null
+          : curr && chapters.some((c) => c.id === curr)
+            ? curr
+            : effectiveOpenChapterId;
       return currentlyOpen === chapterId ? '__none__' : chapterId;
     });
   };
@@ -300,6 +357,7 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   const clearFilters = () => {
     setQuery('');
     setStatus('all');
+    setCurriculum('all');
     setLibraryScope('band');
     setPage(1);
   };
@@ -314,30 +372,48 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
   const bandColor = BAND_COLOR[band];
 
   return (
-    <section id="levels" className="pb-4">
-      {/* Đầu trang gọn: tiêu đề + chuyển chế độ ngang hàng sticky */}
-      <div className="mb-4 mt-1 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[34px]">
-          {t('Lộ trình từ vựng')}
-        </h1>
+    <section id="levels" className="pb-6">
+      {/* Đầu trang thân thiện */}
+      <div className="mb-3 mt-1 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[34px]">
+            {t('Lộ trình từ vựng')}
+          </h1>
+          <p className="mt-1 text-[13px] font-semibold text-muted">
+            <span className="font-extrabold" style={{ color: bandColor }}>
+              {t(activeBandStat.shortName)} ({BAND_LABEL[band]})
+            </span>
+            <span aria-hidden className="mx-1.5">·</span>
+            <span className="tabular-nums text-ink">
+              {t('{got}/{total} từ · {n} chủ đề ({pct}%)', {
+                got: activeBandStat.got,
+                total: activeBandStat.total,
+                n: activeBandStat.topics,
+                pct: activeBandStat.pct,
+              })}
+            </span>
+            <span className="hidden xl:inline"> · {t(bandInfo.subtitle)}</span>
+          </p>
+        </div>
       </div>
 
-      {/* Thanh sticky gọn trong vùng nội dung, né Dynamic Island (cao 60px ở đỉnh) */}
-      <div className="sticky top-[62px] z-20 -mx-2 mb-4 rounded-[20px] bg-bg/92 px-2 py-2 backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Thanh điều khiển Playful Bento 3D sticky */}
+      <div className="sticky top-[62px] z-20 mb-5 rounded-[24px] border-2 border-b-4 border-line bg-surface/95 p-3 shadow-sm backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          {/* Chuyển 3 chế độ */}
           <div
             role="group"
             aria-label={t('Chế độ xem Học')}
-            className="inline-flex rounded-full bg-surface p-1 ring-1 ring-line"
+            className="inline-flex flex-wrap items-center gap-1 rounded-[18px] bg-soft p-1"
           >
             <button
               type="button"
               data-testid="mode-roadmap"
               aria-pressed={mode === 'roadmap'}
               onClick={() => setMode('roadmap')}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-[14px] px-3.5 text-[13px] font-extrabold transition ${
                 mode === 'roadmap'
-                  ? 'bg-[#2B5CFF] text-white shadow-sm'
+                  ? 'border-b-[3px] border-[#1C41C7] bg-[#2B5CFF] text-white shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
@@ -349,9 +425,9 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
               data-testid="mode-library"
               aria-pressed={mode === 'library'}
               onClick={() => setMode('library')}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-[14px] px-3.5 text-[13px] font-extrabold transition ${
                 mode === 'library'
-                  ? 'bg-[#2B5CFF] text-white shadow-sm'
+                  ? 'border-b-[3px] border-[#1C41C7] bg-[#2B5CFF] text-white shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
@@ -363,9 +439,9 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
               data-testid="mode-roots"
               aria-pressed={mode === 'roots'}
               onClick={() => setMode('roots')}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-[14px] px-3.5 text-[13px] font-extrabold transition ${
                 mode === 'roots'
-                  ? 'bg-[#2B5CFF] text-white shadow-sm'
+                  ? 'border-b-[3px] border-[#1C41C7] bg-[#2B5CFF] text-white shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
@@ -374,140 +450,127 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
             </button>
           </div>
 
-          {/* Bộ chọn 4 cấp độ gọn: 4 pill 1 hàng trên desktop, dropdown trên cửa sổ hẹp */}
-          <div className="relative">
-            {/* Desktop 1 hàng */}
+          {/* Bộ chọn ĐÚNG 2 cấp độ (role="tablist" với 2 role="tab") */}
+          <div
+            role="tablist"
+            aria-label={t('Cấp độ')}
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {bandStats.map(({ b, shortName, pct }) => {
+              const active = b.id === band;
+              const c = BAND_COLOR[b.id];
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleSelectBand(b.id)}
+                  style={
+                    active
+                      ? {
+                          background: `color-mix(in srgb, ${c} 18%, var(--surface))`,
+                          borderColor: c,
+                        }
+                      : undefined
+                  }
+                  className={`inline-flex h-9 items-center gap-2 rounded-full border-2 border-b-[3px] px-3.5 text-[12px] font-extrabold transition active:translate-y-[1px] sm:text-[13px] ${
+                    active
+                      ? 'text-ink'
+                      : 'border-line bg-soft text-muted hover:text-ink'
+                  }`}
+                >
+                  <span
+                    aria-hidden
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ background: c }}
+                  />
+                  <span>{t(shortName)}</span>
+                  <span className="rounded-full bg-surface/80 px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums">
+                    {pct}%
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Hàng 2: Bộ lọc chương trình (SGK / Cambridge YLE) + ô tìm nhanh Lộ trình */}
+        {mode !== 'roots' && (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-line/70 pt-2.5">
             <div
-              role="tablist"
-              aria-label={t('Cấp độ')}
-              className="hidden items-center gap-1.5 md:flex"
+              role="group"
+              aria-label="Chương trình học"
+              className="flex flex-wrap items-center gap-1.5"
             >
-              {bandStats.map(({ b, shortName, pct }) => {
-                const active = b.id === band;
-                const c = BAND_COLOR[b.id];
+              {CURRICULUM_PILLS.map((pill) => {
+                const active = curriculum === pill.id;
                 return (
                   <button
-                    key={b.id}
+                    key={pill.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleSelectBand(b.id)}
-                    style={
+                    aria-pressed={active}
+                    onClick={() => {
+                      setCurriculum(pill.id);
+                      setOpenChapterId(null);
+                      setPage(1);
+                    }}
+                    className={`inline-flex h-8 items-center rounded-full border-2 border-b-[3px] px-3 text-[12px] font-extrabold transition active:translate-y-[1px] ${
                       active
-                        ? {
-                            background: `color-mix(in srgb, ${c} 18%, var(--surface))`,
-                            borderColor: c,
-                          }
-                        : undefined
-                    }
-                    className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-bold transition ${
-                      active
-                        ? 'text-ink'
-                        : 'border-transparent bg-surface text-muted hover:text-ink'
+                        ? 'border-amber-500 bg-amber-400/20 text-ink'
+                        : 'border-line bg-soft text-muted hover:text-ink'
                     }`}
                   >
-                    <span
-                      aria-hidden
-                      className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ background: c }}
-                    />
-                    <span>{t(shortName)}</span>
-                    <span className="text-[11px] font-semibold opacity-75 tabular-nums">{pct}%</span>
+                    {pill.label}
                   </button>
                 );
               })}
             </div>
 
-            {/* Màn hình hẹp: dropdown gọn */}
-            <div className="md:hidden">
-              <button
-                type="button"
-                aria-expanded={bandMenuOpen}
-                aria-haspopup="listbox"
-                data-testid="band-dropdown-trigger"
-                onClick={() => setBandMenuOpen((o) => !o)}
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-[13px] font-bold text-ink"
-              >
-                <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: bandColor }} />
-                <span>{t(activeBandStat.shortName)}</span>
-                <ChevronDown aria-hidden className="h-3.5 w-3.5 text-muted" />
-              </button>
-              {bandMenuOpen && (
-                <div
-                  role="listbox"
-                  aria-label={t('Chọn cấp độ')}
-                  className="absolute right-0 top-11 z-30 w-56 rounded-[20px] border border-line bg-surface p-1.5 shadow-xl"
+            {/* Ô tìm nhanh trực tiếp trên thanh điều khiển */}
+            <label className="relative min-w-[200px] flex-1 sm:max-w-[280px]">
+              <span className="sr-only">Tìm nhanh chủ đề hoặc từ vựng</span>
+              <Search
+                aria-hidden
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
+              />
+              <input
+                type="text"
+                inputMode="search"
+                data-testid="roadmap-search"
+                value={roadmapQuery}
+                onChange={(e) => setRoadmapQuery(e.target.value)}
+                placeholder="Tìm nhanh chủ đề, từ vựng…"
+                className="h-9 w-full rounded-full border-2 border-line bg-soft pl-8 pr-8 text-[13px] font-semibold text-ink outline-none placeholder:text-muted focus:border-[var(--accent)]"
+              />
+              {roadmapQuery && (
+                <button
+                  type="button"
+                  aria-label="Xóa tìm nhanh"
+                  onClick={() => setRoadmapQuery('')}
+                  className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-ink"
                 >
-                  {bandStats.map(({ b, shortName, pct, topics: n }) => {
-                    const active = b.id === band;
-                    const c = BAND_COLOR[b.id];
-                    return (
-                      <button
-                        key={b.id}
-                        type="button"
-                        role="option"
-                        aria-selected={active}
-                        onClick={() => handleSelectBand(b.id)}
-                        className={`flex w-full items-center justify-between gap-2 rounded-[14px] px-3 py-2 text-left text-[13px] font-semibold transition ${
-                          active ? 'bg-soft text-ink' : 'text-muted hover:bg-soft/60 hover:text-ink'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: c }} />
-                          <span>{t(shortName)}</span>
-                        </span>
-                        <span className="text-[11px] tabular-nums opacity-75">
-                          {n} · {pct}%
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                  <X aria-hidden className="h-3.5 w-3.5" />
+                </button>
               )}
-            </div>
+            </label>
           </div>
-        </div>
-      </div>
-
-      {/* Dòng thông tin gọn của cấp đang xem */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[18px] bg-surface px-4 py-2.5 text-[13px]">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
-          <span
-            className="inline-flex items-center gap-1.5 font-bold"
-            style={{ color: bandColor }}
-          >
-            <span>{t(activeBandStat.shortName)}</span>
-            <span className="text-[11px] font-semibold opacity-80">({BAND_LABEL[band]})</span>
-          </span>
-          <span aria-hidden className="text-muted">·</span>
-          <span className="font-semibold tabular-nums text-ink">
-            {t('{got}/{total} từ · {n} chủ đề ({pct}%)', {
-              got: activeBandStat.got,
-              total: activeBandStat.total,
-              n: activeBandStat.topics,
-              pct: activeBandStat.pct,
-            })}
-          </span>
-          <span className="hidden text-muted xl:inline">· {t(bandInfo.subtitle)}</span>
-        </div>
-        <span className="text-[11px] font-medium text-muted">
-          {t('Phân loại bộ từ tham khảo')}
-        </span>
+        )}
       </div>
 
       {preferredGameName && (
         <div
           role="status"
-          className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[20px] bg-soft px-4 py-2.5 text-[13px]"
+          className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[20px] border-2 border-b-4 border-line bg-soft px-4 py-2.5 text-[13px]"
         >
-          <span className="font-medium">
+          <span className="font-semibold">
             {t('Bạn đã chọn game {name}. Bấm Luyện tập ở một chủ đề để chơi.', { name: preferredGameName })}
           </span>
           {onClearPreferred && (
             <button
               type="button"
               onClick={onClearPreferred}
-              className="rounded-full px-2 py-0.5 font-semibold text-accent hover:underline"
+              className="rounded-full px-2.5 py-0.5 font-extrabold text-accent hover:underline"
             >
               {t('Bỏ chọn')}
             </button>
@@ -524,706 +587,826 @@ export const LearnWorkspace: React.FC<LearnWorkspaceProps> = ({
             setRootPractice({ words, title, mode: 'recall' })
           }
         />
-      ) : mode === 'roadmap' ? (
-        <div className="space-y-5">
-          {/* Thẻ Bài học nổi bật (~190-210px trên desktop để thấy tiêu đề chương đầu ngay ở 1366x768) */}
-          {featured === null ? (
-            <p role="status" className="rounded-[24px] bg-surface p-8 text-center text-[15px] font-medium text-muted">
-              {t('Chưa có chủ đề nào trong cấp độ này.')}
-            </p>
-          ) : featured.kind === 'completed-band' ? (
-            <div
-              data-testid="featured-lesson"
-              className="flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-line bg-surface p-5 sm:p-6"
-            >
-              <div className="min-w-0 max-w-xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--ok)_18%,transparent)] px-3 py-1 text-[12px] font-bold text-ok">
-                  <CheckCircle2 aria-hidden className="h-3.5 w-3.5" />
-                  {t('Đã hoàn thành cấp độ')}
-                </span>
-                <h2 className="mt-2.5 text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
-                  {t('Bạn đã hoàn thành toàn bộ cấp độ này')}
-                </h2>
-                <p className="mt-1 text-[14px] font-medium text-muted">
-                  {t('Đã thuộc {n} chủ đề ({words} từ). Bạn có thể ôn lại hoặc chuyển sang cấp độ tiếp theo.', {
-                    n: featured.totalTopics,
-                    words: featured.totalWords,
-                  })}
-                </p>
-                {featured.nextBand && (
-                  <button
-                    type="button"
-                    onClick={() => handleSelectBand(featured.nextBand!)}
-                    className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-[#2B5CFF] px-5 text-[14px] font-bold text-white transition hover:brightness-110 active:scale-95"
-                  >
-                    <span>{t('Chuyển sang {name}', { name: t(BAND_SHORT_NAME[featured.nextBand]) })}</span>
-                    <ArrowRight aria-hidden className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-              <ChapterArt
-                theme="academic"
-                accent="var(--ok)"
-                className="hidden h-[136px] w-[200px] shrink-0 sm:block"
-              />
-            </div>
-          ) : (
-            <div
-              data-testid="featured-lesson"
-              className="relative flex min-h-[184px] items-center justify-between gap-5 overflow-hidden rounded-[26px] border border-line bg-surface p-5 sm:px-6 sm:py-5 lg:min-h-[196px]"
-              style={{
-                background: `linear-gradient(135deg, color-mix(in srgb, #2B5CFF 12%, var(--surface)) 0%, var(--surface) 60%, color-mix(in srgb, ${bandColor} 10%, var(--surface)) 100%)`,
-              }}
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold">
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5"
-                    style={{
-                      color: bandColor,
-                      background: `color-mix(in srgb, ${bandColor} 16%, transparent)`,
-                    }}
-                  >
-                    <Sparkles aria-hidden className="h-3 w-3" />
-                    {featured.kind === 'continue' ? t('Đang học dở') : t('Bài học tiếp theo')}
-                  </span>
-                  <span className="truncate text-muted">{t(featured.chapterTitle)}</span>
-                </div>
-
-                <h2 className="mt-2 break-words text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
-                  {featured.topic.title}
-                </h2>
-                {locale === 'vi' && (
-                  <p className="mt-0.5 truncate text-[14px] font-medium text-muted">
-                    {featured.topic.titleVi}
-                  </p>
-                )}
-
-                <p className="mt-2 text-[13px] font-semibold tabular-nums text-muted">
-                  {featured.kind === 'continue'
-                    ? featured.done > 0
-                      ? t('Đã thuộc {done}/{total} từ trong bài', {
-                          done: featured.done,
-                          total: featured.total,
-                        })
-                      : t('Đã xem {n}/{m} thẻ', {
-                          n: featured.seenCount ?? 0,
-                          m: featured.total,
-                        })
-                    : t('{total} từ trong bài', { total: featured.total })}
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    data-testid="featured-cta"
-                    onClick={() => handleStartStudyWithState(featured.topic)}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#2B5CFF] px-5 text-[14px] font-bold text-white transition hover:brightness-110 active:scale-95"
-                  >
-                    <Zap aria-hidden className="h-4 w-4 shrink-0" />
-                    <span>
-                      {featured.kind === 'continue' ? t('Tiếp tục bài học') : t('Bắt đầu bài học')}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setPickedId(featured.topic.id)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-soft px-4 text-[13px] font-semibold text-ink transition hover:brightness-110 active:scale-95"
-                  >
-                    <BookOpen aria-hidden className="h-3.5 w-3.5 text-muted" />
-                    <span>{t('Xem nội dung bài')}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handlePracticeWithState(featured.topic)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-soft px-4 text-[13px] font-semibold text-ink transition hover:brightness-110 active:scale-95"
-                  >
-                    <Crosshair aria-hidden className="h-3.5 w-3.5 text-muted" />
-                    <span>{t('Luyện tập')}</span>
-                  </button>
-                </div>
-              </div>
-
-              <ChapterArt
-                theme={featured.theme}
-                accent={bandColor}
-                className="hidden h-[142px] w-[204px] shrink-0 sm:block lg:h-[150px] lg:w-[220px]"
-              />
-            </div>
-          )}
-
-          {/* Mục lục dọc 1 cột theo chương (Accordion) */}
-          {chapters.length > 0 && (
-            <div className="space-y-3" aria-label={t('Danh sách chương học')}>
-              {chapters.map((ch, idx) => {
-                const isOpen = effectiveOpenChapterId === ch.id;
-                const chapterDone = ch.doneTopics === ch.totalTopics && ch.totalTopics > 0;
-                return (
-                  <div
-                    key={ch.id}
-                    data-testid="chapter-accordion"
-                    data-chapter-id={ch.id}
-                    className="overflow-hidden rounded-[22px] border border-line bg-surface"
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => toggleChapter(ch.id)}
-                      className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition hover:bg-soft/60 sm:px-5"
-                    >
-                      <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px]"
-                        style={{
-                          background: chapterDone
-                            ? 'color-mix(in srgb, var(--ok) 18%, transparent)'
-                            : `color-mix(in srgb, ${bandColor} 16%, transparent)`,
-                          color: chapterDone ? 'var(--ok)' : bandColor,
-                        }}
-                      >
-                        <TopicGlyph topicId={ch.id} iconName={ch.icon} className="h-5 w-5" />
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                            {t('Chương {n}', { n: idx + 1 })}
-                          </span>
-                          {ch.isCurrent && (
-                            <span className="rounded-full bg-[color-mix(in_srgb,#2B5CFF_18%,transparent)] px-2 py-0.5 text-[10px] font-bold text-[#6B92FF]">
-                              {t('Hiện tại')}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="mt-0.5 break-words text-[16px] font-extrabold leading-snug text-ink sm:text-[17px]">
-                          {t(ch.title)}
-                        </h3>
-                      </div>
-
-                      <div className="hidden shrink-0 items-center gap-3 sm:flex">
-                        <div className="text-right">
-                          <p className="text-[12px] font-bold tabular-nums text-ink">
-                            {t('{done}/{total} chủ đề', { done: ch.doneTopics, total: ch.totalTopics })}
-                          </p>
-                          <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-soft">
-                            <div
-                              className="h-full rounded-full transition-[width] duration-200"
-                              style={{
-                                width: `${ch.pct}%`,
-                                background: chapterDone ? 'var(--ok)' : bandColor,
-                              }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      <ChevronDown
-                        aria-hidden
-                        className={`h-5 w-5 shrink-0 text-muted transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    {isOpen && (
-                      <ul className="divide-y divide-line/60 border-t border-line/70 px-2 py-1.5 sm:px-3">
-                        {ch.topics.map((topic) => {
-                          const p = topicProgress(topic, done);
-                          const locked = effectiveLockedTopicIds.has(topic.id);
-                          const sess = savedSessions[topic.id];
-                          const isLearning =
-                            !locked && (p.status === 'learning' || (p.status === 'new' && Boolean(sess && sess.seenCount > 0)));
-                          const isDone = !locked && p.status === 'done';
-
-                          return (
-                            <li
-                              key={topic.id}
-                              data-testid="topic-row"
-                              data-status={p.status}
-                              className="py-1"
-                            >
-                              <div
-                                className={`group relative flex items-center gap-3 rounded-[16px] px-3 py-2.5 transition ${
-                                  isLearning
-                                    ? 'bg-[color-mix(in_srgb,#2B5CFF_10%,var(--soft))] hover:bg-[color-mix(in_srgb,#2B5CFF_15%,var(--soft))]'
-                                    : 'bg-transparent hover:bg-soft/80'
-                                }`}
-                              >
-                                {isLearning && (
-                                  <span
-                                    aria-hidden
-                                    className="absolute bottom-2.5 left-0 top-2.5 w-1 rounded-r-full bg-[#2B5CFF]"
-                                  />
-                                )}
-
-                                {/* Nút chính của hàng: mở Panel Chi tiết chủ đề */}
-                                <button
-                                  type="button"
-                                  onClick={() => setPickedId(topic.id)}
-                                  aria-haspopup="dialog"
-                                  className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[12px]"
-                                >
-                                  {/* Chỉ báo trạng thái bên trái */}
-                                  <span className="flex w-14 shrink-0 items-center justify-center">
-                                    {locked ? (
-                                      <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2 py-0.5 text-[11px] font-bold text-muted">
-                                        <Lock aria-hidden className="h-3 w-3" />
-                                        PRO
-                                      </span>
-                                    ) : isDone ? (
-                                      <span
-                                        aria-label={t('Hoàn thành')}
-                                        className="flex h-7 w-7 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--ok)_20%,transparent)] text-ok"
-                                      >
-                                        <Check aria-hidden className="h-4 w-4" />
-                                      </span>
-                                    ) : isLearning ? (
-                                      <span className="inline-flex items-center gap-1 rounded-full bg-[#2B5CFF]/20 px-2 py-0.5 text-[11px] font-bold text-[#7AA2FF]">
-                                        {t('Đang học')}
-                                      </span>
-                                    ) : (
-                                      <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold tabular-nums text-muted">
-                                        {t('{n} từ', { n: p.total })}
-                                      </span>
-                                    )}
-                                  </span>
-
-                                  {/* Tên Anh + Việt */}
-                                  <span className="min-w-0 flex-1">
-                                    <span className="block break-words text-[15px] font-bold leading-snug text-ink">
-                                      {topic.title}
-                                    </span>
-                                    {locale === 'vi' && (
-                                      <span className="mt-0.5 block break-words text-[13px] font-medium text-muted">
-                                        {topic.titleVi}
-                                      </span>
-                                    )}
-                                  </span>
-
-                                  {/* Tiến độ phải */}
-                                  {!locked && (
-                                    <span
-                                      data-testid="status-badge"
-                                      className={`shrink-0 text-[12px] font-bold tabular-nums ${
-                                        isDone ? 'text-ok' : isLearning ? 'text-ink' : 'text-muted'
-                                      }`}
-                                    >
-                                      {p.done}/{p.total}
-                                    </span>
-                                  )}
-                                  <ChevronRight
-                                    aria-hidden
-                                    className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
-                                  />
-                                </button>
-
-                                {/* Lối tắt "Tiếp tục" chỉ hiện trên hàng đang học dở */}
-                                {isLearning && (
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleStartStudyWithState(topic);
-                                    }}
-                                    className="shrink-0 rounded-full bg-[#2B5CFF] px-3.5 py-1.5 text-[12px] font-bold text-white transition hover:brightness-110 active:scale-95"
-                                  >
-                                    {t('Tiếp tục')}
-                                  </button>
-                                )}
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
       ) : (
-        /* ===================== CHẾ ĐỘ 2: THƯ VIỆN CHỦ ĐỀ ===================== */
-        <div className="space-y-4">
-          {/* Thanh tìm kiếm + bộ lọc */}
-          <div className="rounded-[22px] border border-line bg-surface p-3.5 sm:p-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <label className="relative min-w-[220px] flex-1">
-                <span className="sr-only">
-                  {t('Tìm chủ đề hoặc từ vựng, ví dụ: gia đình, family…')}
-                </span>
-                <Search
-                  aria-hidden
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-                />
-                <input
-                  type="text"
-                  inputMode="search"
-                  data-testid="library-search"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder={t('Tìm chủ đề hoặc từ vựng, ví dụ: gia đình, family…')}
-                  className="h-11 w-full rounded-full bg-soft pl-10 pr-9 text-[14px] font-medium text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-[var(--accent)]"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    aria-label={t('Xóa từ khóa')}
-                    onClick={() => {
-                      setQuery('');
-                      setPage(1);
-                    }}
-                    className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-ink"
+        /* ===================== BỐ CỤC 2 CỘT PLAYFUL BENTO 3D ===================== */
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_460px]">
+          {/* CỘT TRÁI: Lộ trình hoặc Thư viện */}
+          <div className="min-w-0">
+            {mode === 'roadmap' ? (
+              <div className="space-y-5">
+                {/* Thẻ Bài học nổi bật Playful Bento 3D */}
+                {featured === null ? (
+                  <div
+                    role="status"
+                    className="rounded-[26px] border-2 border-b-4 border-line bg-surface p-8 text-center"
                   >
-                    <X aria-hidden className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </label>
-
-              {/* Nút Bộ lọc trên màn hình hẹp */}
-              <button
-                type="button"
-                aria-expanded={mobileFiltersOpen}
-                onClick={() => setMobileFiltersOpen((o) => !o)}
-                className="inline-flex h-11 items-center gap-1.5 rounded-full bg-soft px-4 text-[13px] font-bold text-ink sm:hidden"
-              >
-                <SlidersHorizontal aria-hidden className="h-4 w-4" />
-                <span>
-                  {activeFilterCount > 0
-                    ? t('Bộ lọc ({n})', { n: activeFilterCount })
-                    : t('Bộ lọc')}
-                </span>
-              </button>
-            </div>
-
-            {/* Nhóm bộ lọc: luôn hiện trên sm+, bật/tắt trên màn hình hẹp */}
-            <div
-              className={`${
-                mobileFiltersOpen ? 'mt-3 flex' : 'hidden sm:mt-3 sm:flex'
-              } flex-wrap items-center justify-between gap-2.5`}
-            >
-              {/* Phạm vi cấp độ */}
-              <div role="group" aria-label={t('Phạm vi cấp độ')} className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  aria-pressed={libraryScope === 'band'}
-                  onClick={() => {
-                    setLibraryScope('band');
-                    setPage(1);
-                  }}
-                  className={`h-8 rounded-full px-3 text-[12px] font-bold transition ${
-                    libraryScope === 'band'
-                      ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]'
-                      : 'bg-soft text-muted hover:text-ink'
-                  }`}
-                >
-                  {t('Trong {name}', { name: t(activeBandStat.shortName) })}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={libraryScope === 'all'}
-                  onClick={() => {
-                    setLibraryScope('all');
-                    setPage(1);
-                  }}
-                  className={`h-8 rounded-full px-3 text-[12px] font-bold transition ${
-                    libraryScope === 'all'
-                      ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]'
-                      : 'bg-soft text-muted hover:text-ink'
-                  }`}
-                >
-                  {t('Tất cả cấp độ')}
-                </button>
-              </div>
-
-              {/* Trạng thái */}
-              <div role="group" aria-label={t('Lọc theo trạng thái')} className="flex flex-wrap gap-1.5">
-                {STATUS_OPTIONS.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    aria-pressed={status === f.id}
-                    onClick={() => {
-                      setStatus(f.id);
-                      setPage(1);
-                    }}
-                    className={`h-8 rounded-full px-3 text-[12px] font-bold transition ${
-                      status === f.id
-                        ? 'bg-[#2B5CFF] text-white'
-                        : 'bg-soft text-muted hover:text-ink'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Chip bộ lọc đang áp dụng + nút Xóa bộ lọc */}
-            {activeFilterCount > 0 && (
-              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line/60 pt-2.5 text-[12px]">
-                <span className="font-semibold text-muted">{t('Đang lọc:')}</span>
-                {libraryScope === 'all' && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink">
-                    {t('Tất cả cấp độ')}
-                    <button
-                      type="button"
-                      aria-label={t('Bỏ lọc Tất cả cấp độ')}
-                      onClick={() => {
-                        setLibraryScope('band');
-                        setPage(1);
-                      }}
-                      className="text-muted hover:text-ink"
-                    >
-                      <X aria-hidden className="h-3 w-3" />
-                    </button>
-                  </span>
-                )}
-                {status !== 'all' && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink">
-                    {STATUS_OPTIONS.find((s) => s.id === status)?.label}
-                    <button
-                      type="button"
-                      aria-label={t('Bỏ lọc trạng thái')}
-                      onClick={() => {
-                        setStatus('all');
-                        setPage(1);
-                      }}
-                      className="text-muted hover:text-ink"
-                    >
-                      <X aria-hidden className="h-3 w-3" />
-                    </button>
-                  </span>
-                )}
-                {query.trim() && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink">
-                    “{query.trim()}”
-                    <button
-                      type="button"
-                      aria-label={t('Xóa từ khóa')}
-                      onClick={() => {
-                        setQuery('');
-                        setPage(1);
-                      }}
-                      className="text-muted hover:text-ink"
-                    >
-                      <X aria-hidden className="h-3 w-3" />
-                    </button>
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="ml-auto font-bold text-accent hover:underline"
-                >
-                  {t('Xóa bộ lọc')}
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Số lượng kết quả */}
-          <div className="flex items-center justify-between px-1 text-[13px] font-semibold text-muted">
-            <span data-testid="library-count">
-              {t('{n} chủ đề', { n: libraryResults.length })}
-            </span>
-          </div>
-
-          {/* Trạng thái rỗng phân biệt rõ 2 tình huống */}
-          {libraryResults.length === 0 ? (
-            <div
-              role="status"
-              data-testid="library-empty"
-              className="rounded-[24px] border border-line bg-surface p-8 text-center"
-            >
-              {status === 'learning' && !query.trim() ? (
-                <>
-                  <p className="text-[16px] font-bold text-ink">
-                    {t('Bạn chưa bắt đầu chủ đề nào ở cấp này')}
-                  </p>
-                  <p className="mt-1 text-[13px] font-medium text-muted">
-                    {t('Hãy chọn một chủ đề để bắt đầu học và theo dõi tiến độ tại đây.')}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStatus('all');
-                      setPage(1);
-                    }}
-                    className="mt-4 inline-flex h-10 items-center rounded-full bg-[#2B5CFF] px-5 text-[13px] font-bold text-white transition hover:brightness-110"
-                  >
-                    {t('Xem các chủ đề')}
-                  </button>
-                </>
-              ) : query.trim() ? (
-                <>
-                  <p className="text-[16px] font-bold text-ink">
-                    {t("Chưa tìm thấy chủ đề khớp với '{q}'", { q: query.trim() })}
-                  </p>
-                  <p className="mt-1 text-[13px] font-medium text-muted">
-                    {t('Thử tìm với từ khóa ngắn hơn hoặc mở rộng phạm vi tìm kiếm.')}
-                  </p>
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {libraryScope === 'band' && (
+                    <p className="text-[15px] font-bold text-muted">
+                      {curriculum !== 'all'
+                        ? 'Chưa có chủ đề nào thuộc chương trình này ở cấp độ hiện tại.'
+                        : t('Chưa có chủ đề nào trong cấp độ này.')}
+                    </p>
+                    {curriculum !== 'all' && (
                       <button
                         type="button"
+                        onClick={() => setCurriculum('all')}
+                        className="mt-3 inline-flex h-9 items-center rounded-full border-2 border-b-[3px] border-[#1C41C7] bg-[#2B5CFF] px-4 text-[13px] font-extrabold text-white"
+                      >
+                        Xem tất cả chương trình
+                      </button>
+                    )}
+                  </div>
+                ) : featured.kind === 'completed-band' ? (
+                  <div
+                    data-testid="featured-lesson"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] border-2 border-b-4 border-emerald-500/40 bg-surface p-5 sm:p-6"
+                  >
+                    <div className="min-w-0 max-w-xl">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--ok)_18%,transparent)] px-3 py-1 text-[12px] font-extrabold text-ok">
+                        <CheckCircle2 aria-hidden className="h-3.5 w-3.5" />
+                        {t('Đã hoàn thành cấp độ')}
+                      </span>
+                      <h2 className="mt-2.5 text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
+                        {t('Bạn đã hoàn thành toàn bộ cấp độ này')}
+                      </h2>
+                      <p className="mt-1 text-[14px] font-medium text-muted">
+                        {t('Đã thuộc {n} chủ đề ({words} từ). Bạn có thể ôn lại hoặc chuyển sang cấp độ tiếp theo.', {
+                          n: featured.totalTopics,
+                          words: featured.totalWords,
+                        })}
+                      </p>
+                      {featured.nextBand && (
+                        <button
+                          type="button"
+                          onClick={() => handleSelectBand(featured.nextBand!)}
+                          className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border-2 border-b-4 border-[#1C41C7] bg-[#2B5CFF] px-5 text-[14px] font-extrabold text-white transition hover:brightness-110 active:translate-y-[2px] active:border-b-2"
+                        >
+                          <span>{t('Chuyển sang {name}', { name: t(BAND_SHORT_NAME[featured.nextBand]) })}</span>
+                          <ArrowRight aria-hidden className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                    <ChapterArt
+                      theme="academic"
+                      accent="var(--ok)"
+                      className="hidden h-[132px] w-[192px] shrink-0 sm:block"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    data-testid="featured-lesson"
+                    className="relative flex min-h-[184px] items-center justify-between gap-4 overflow-hidden rounded-[28px] border-2 border-b-4 border-[#2B5CFF]/35 bg-surface p-5 sm:px-6 sm:py-5"
+                    style={{
+                      background: `linear-gradient(135deg, color-mix(in srgb, #2B5CFF 13%, var(--surface)) 0%, var(--surface) 58%, color-mix(in srgb, ${bandColor} 12%, var(--surface)) 100%)`,
+                    }}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px] font-extrabold">
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5"
+                          style={{
+                            color: bandColor,
+                            background: `color-mix(in srgb, ${bandColor} 18%, transparent)`,
+                          }}
+                        >
+                          <Sparkles aria-hidden className="h-3 w-3" />
+                          {featured.kind === 'continue' ? t('Đang học dở') : t('Bài học tiếp theo')}
+                        </span>
+                        <span className="truncate text-muted">{t(featured.chapterTitle)}</span>
+                      </div>
+
+                      <h2 className="mt-2 break-words text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
+                        {featured.topic.title}
+                      </h2>
+                      {locale === 'vi' && (
+                        <p className="mt-0.5 truncate text-[14px] font-semibold text-muted">
+                          {featured.topic.titleVi}
+                        </p>
+                      )}
+
+                      <p className="mt-2 text-[13px] font-bold tabular-nums text-muted">
+                        {featured.kind === 'continue'
+                          ? featured.done > 0
+                            ? t('Đã thuộc {done}/{total} từ trong bài', {
+                                done: featured.done,
+                                total: featured.total,
+                              })
+                            : t('Đã xem {n}/{m} thẻ', {
+                                n: featured.seenCount ?? 0,
+                                m: featured.total,
+                              })
+                          : t('{total} từ trong bài', { total: featured.total })}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          data-testid="featured-cta"
+                          onClick={() => handleStartStudyWithState(featured.topic)}
+                          className="inline-flex h-11 items-center gap-2 rounded-full border-2 border-b-4 border-[#1C41C7] bg-[#2B5CFF] px-5 text-[14px] font-extrabold text-white transition hover:brightness-110 active:translate-y-[2px] active:border-b-2"
+                        >
+                          <Zap aria-hidden className="h-4 w-4 shrink-0" />
+                          <span>
+                            {featured.kind === 'continue' ? t('Tiếp tục bài học') : t('Bắt đầu bài học')}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setPickedId(featured.topic.id)}
+                          className="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-b-[3px] border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:bg-soft active:translate-y-[1px]"
+                        >
+                          <BookOpen aria-hidden className="h-3.5 w-3.5 text-muted" />
+                          <span>{t('Xem nội dung bài')}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handlePracticeWithState(featured.topic)}
+                          className="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-b-[3px] border-line bg-surface px-4 text-[13px] font-extrabold text-ink transition hover:bg-soft active:translate-y-[1px]"
+                        >
+                          <Crosshair aria-hidden className="h-3.5 w-3.5 text-muted" />
+                          <span>{t('Luyện tập')}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <ChapterArt
+                      theme={featured.theme}
+                      accent={bandColor}
+                      className="hidden h-[136px] w-[196px] shrink-0 sm:block"
+                    />
+                  </div>
+                )}
+
+                {/* Kết quả tìm nhanh rỗng trên Lộ trình */}
+                {normalizedRoadmapQuery && visibleChapters.length === 0 && (
+                  <div
+                    role="status"
+                    className="rounded-[24px] border-2 border-b-4 border-line bg-surface p-6 text-center"
+                  >
+                    <p className="text-[15px] font-extrabold text-ink">
+                      Không tìm thấy chủ đề khớp với “{roadmapQuery.trim()}”
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setRoadmapQuery('')}
+                      className="mt-3 inline-flex h-9 items-center rounded-full border-2 border-b-[3px] border-line bg-soft px-4 text-[13px] font-extrabold text-ink"
+                    >
+                      Xóa từ khóa
+                    </button>
+                  </div>
+                )}
+
+                {/* Danh sách Chương Accordion Playful Bento 3D */}
+                {visibleChapters.length > 0 && (
+                  <div className="space-y-3.5" aria-label={t('Danh sách chương học')}>
+                    {visibleChapters.map((ch, idx) => {
+                      const isOpen = Boolean(normalizedRoadmapQuery) || effectiveOpenChapterId === ch.id;
+                      const chapterDone = ch.doneTopics === ch.totalTopics && ch.totalTopics > 0;
+                      const chColor = chapterDone ? 'var(--ok)' : CHAPTER_ACCENT[ch.theme] ?? bandColor;
+                      return (
+                        <div
+                          key={ch.id}
+                          data-testid="chapter-accordion"
+                          data-chapter-id={ch.id}
+                          className="overflow-hidden rounded-[24px] border-2 border-b-4 border-line bg-surface transition"
+                          style={
+                            isOpen
+                              ? {
+                                  borderColor: `color-mix(in srgb, ${chColor} 38%, var(--line))`,
+                                }
+                              : undefined
+                          }
+                        >
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() => toggleChapter(ch.id)}
+                            className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition hover:bg-soft/50 sm:px-5"
+                          >
+                            <span
+                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] border-2 border-b-[3px]"
+                              style={{
+                                background: `color-mix(in srgb, ${chColor} 16%, var(--surface))`,
+                                borderColor: `color-mix(in srgb, ${chColor} 42%, var(--line))`,
+                                color: chColor,
+                              }}
+                            >
+                              <TopicGlyph topicId={ch.id} iconName={ch.icon} className="h-5 w-5" />
+                            </span>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span
+                                  className="text-[11px] font-extrabold uppercase tracking-wider"
+                                  style={{ color: chColor }}
+                                >
+                                  {t('Chương {n}', { n: idx + 1 })}
+                                </span>
+                                {ch.isCurrent && (
+                                  <span className="rounded-full bg-[#2B5CFF]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#2B5CFF] dark:text-[#7AA2FF]">
+                                    {t('Hiện tại')}
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="mt-0.5 break-words text-[16px] font-extrabold leading-snug text-ink sm:text-[17px]">
+                                {t(ch.title)}
+                              </h3>
+                            </div>
+
+                            <div className="hidden shrink-0 items-center gap-3 sm:flex">
+                              <div className="text-right">
+                                <p className="text-[12px] font-extrabold tabular-nums text-ink">
+                                  {t('{done}/{total} chủ đề', { done: ch.doneTopics, total: ch.totalTopics })}
+                                </p>
+                                <div className="mt-1 h-2 w-24 overflow-hidden rounded-full bg-soft p-[1px]">
+                                  <div
+                                    className="h-full rounded-full transition-[width] duration-300"
+                                    style={{
+                                      width: `${ch.pct}%`,
+                                      background: chColor,
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            <ChevronDown
+                              aria-hidden
+                              className={`h-5 w-5 shrink-0 text-muted transition-transform duration-200 ${
+                                isOpen ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+
+                          {isOpen && (
+                            <ul className="grid grid-cols-1 gap-3 border-t-2 border-line/60 bg-soft/35 p-3 sm:grid-cols-2 sm:p-4">
+                              {ch.topics.map((topic) => {
+                                const p = topicProgress(topic, done);
+                                const stars = topicStars(p.pct);
+                                const locked = effectiveLockedTopicIds.has(topic.id);
+                                const sess = savedSessions[topic.id];
+                                const isLearning =
+                                  !locked &&
+                                  (p.status === 'learning' ||
+                                    (p.status === 'new' && Boolean(sess && sess.seenCount > 0)));
+                                const isDone = !locked && p.status === 'done';
+                                const isSelected = pickedId === topic.id;
+
+                                return (
+                                  <li
+                                    key={topic.id}
+                                    data-testid="topic-row"
+                                    data-status={p.status}
+                                    className={`group relative flex flex-col justify-between rounded-[20px] border-2 border-b-4 bg-surface p-3.5 transition ${
+                                      isSelected
+                                        ? 'border-[#2B5CFF] ring-2 ring-[#2B5CFF]/25'
+                                        : isLearning
+                                          ? 'border-[#2B5CFF]/55 bg-[color-mix(in_srgb,#2B5CFF_6%,var(--surface))] hover:border-[#2B5CFF]'
+                                          : isDone
+                                            ? 'border-[color-mix(in_srgb,var(--ok)_45%,var(--line))] bg-[color-mix(in_srgb,var(--ok)_6%,var(--surface))]'
+                                            : 'border-line hover:border-muted/50'
+                                    }`}
+                                  >
+                                    {/* Nút chính mở Chi tiết chủ đề */}
+                                    <button
+                                      type="button"
+                                      onClick={() => setPickedId(topic.id)}
+                                      aria-haspopup="dialog"
+                                      className="flex w-full flex-col gap-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[14px]"
+                                    >
+                                      <div className="flex items-start justify-between gap-2">
+                                        <span
+                                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-line/80"
+                                          style={{
+                                            background: isDone
+                                              ? 'color-mix(in srgb, var(--ok) 16%, var(--surface))'
+                                              : `color-mix(in srgb, ${chColor} 14%, var(--surface))`,
+                                            color: isDone ? 'var(--ok)' : chColor,
+                                          }}
+                                        >
+                                          <TopicGlyph topicId={topic.id} iconName={topic.icon} className="h-5 w-5" />
+                                        </span>
+
+                                        <div className="flex items-center gap-1.5">
+                                          {locked ? (
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-600 dark:text-amber-400">
+                                              <Lock aria-hidden className="h-3 w-3" />
+                                              PRO
+                                            </span>
+                                          ) : (
+                                            <>
+                                              {isDone && (
+                                                <span
+                                                  aria-label={t('Hoàn thành')}
+                                                  className="flex h-6 w-6 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--ok)_20%,transparent)] text-ok"
+                                                >
+                                                  <Check aria-hidden className="h-3.5 w-3.5" />
+                                                </span>
+                                              )}
+                                              <span
+                                                data-testid="status-badge"
+                                                className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold tabular-nums ${
+                                                  isDone
+                                                    ? 'bg-[color-mix(in_srgb,var(--ok)_16%,transparent)] text-ok'
+                                                    : isLearning
+                                                      ? 'bg-[#2B5CFF]/15 text-[#2B5CFF] dark:text-[#7AA2FF]'
+                                                      : 'bg-soft text-muted'
+                                                }`}
+                                              >
+                                                {p.done}/{p.total}
+                                              </span>
+                                            </>
+                                          )}
+                                        </div>
+                                      </div>
+
+                                      <div className="min-w-0">
+                                        <span className="block break-words text-[15px] font-extrabold leading-snug text-ink">
+                                          {topic.title}
+                                        </span>
+                                        {locale === 'vi' && (
+                                          <span className="mt-0.5 block truncate text-[12px] font-semibold text-muted">
+                                            {topic.titleVi}
+                                          </span>
+                                        )}
+                                      </div>
+
+                                      {/* Hàng 3 sao theo topicStars */}
+                                      <div className="flex items-center justify-between pt-0.5">
+                                        <span className="inline-flex items-center gap-0.5" aria-label={`${stars}/3 sao`}>
+                                          {[1, 2, 3].map((n) => (
+                                            <Star
+                                              key={n}
+                                              aria-hidden
+                                              className={`h-3.5 w-3.5 ${
+                                                n <= stars
+                                                  ? 'fill-[#FFB800] text-[#E09F00]'
+                                                  : 'fill-transparent text-muted/35'
+                                              }`}
+                                            />
+                                          ))}
+                                        </span>
+                                        <ChevronRight
+                                          aria-hidden
+                                          className="h-4 w-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
+                                        />
+                                      </div>
+                                    </button>
+
+                                    {/* Lối tắt "Tiếp tục" CHỈ hiện khi đang học dở */}
+                                    {isLearning && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleStartStudyWithState(topic);
+                                        }}
+                                        className="mt-3 inline-flex h-8 w-full items-center justify-center rounded-full border-2 border-b-[3px] border-[#1C41C7] bg-[#2B5CFF] px-3 text-[12px] font-extrabold text-white transition hover:brightness-110 active:translate-y-[1px] active:border-b-2"
+                                      >
+                                        {t('Tiếp tục')}
+                                      </button>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              /* ===================== CHẾ ĐỘ 2: THƯ VIỆN CHỦ ĐỀ ===================== */
+              <div className="space-y-4">
+                <div className="rounded-[24px] border-2 border-b-4 border-line bg-surface p-3.5 sm:p-4">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <label className="relative min-w-[220px] flex-1">
+                      <span className="sr-only">
+                        {t('Tìm chủ đề hoặc từ vựng, ví dụ: gia đình, family…')}
+                      </span>
+                      <Search
+                        aria-hidden
+                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                      />
+                      <input
+                        type="text"
+                        inputMode="search"
+                        data-testid="library-search"
+                        value={query}
+                        onChange={(e) => {
+                          setQuery(e.target.value);
+                          setPage(1);
+                        }}
+                        placeholder={t('Tìm chủ đề hoặc từ vựng, ví dụ: gia đình, family…')}
+                        className="h-11 w-full rounded-full border-2 border-line bg-soft pl-10 pr-9 text-[14px] font-semibold text-ink outline-none placeholder:text-muted focus:border-[var(--accent)]"
+                      />
+                      {query && (
+                        <button
+                          type="button"
+                          aria-label={t('Xóa từ khóa')}
+                          onClick={() => {
+                            setQuery('');
+                            setPage(1);
+                          }}
+                          className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-ink"
+                        >
+                          <X aria-hidden className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </label>
+
+                    <button
+                      type="button"
+                      aria-expanded={mobileFiltersOpen}
+                      onClick={() => setMobileFiltersOpen((o) => !o)}
+                      className="inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-b-[3px] border-line bg-soft px-4 text-[13px] font-extrabold text-ink sm:hidden"
+                    >
+                      <SlidersHorizontal aria-hidden className="h-4 w-4" />
+                      <span>
+                        {activeFilterCount > 0
+                          ? t('Bộ lọc ({n})', { n: activeFilterCount })
+                          : t('Bộ lọc')}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div
+                    className={`${
+                      mobileFiltersOpen ? 'mt-3 flex' : 'hidden sm:mt-3 sm:flex'
+                    } flex-wrap items-center justify-between gap-2.5`}
+                  >
+                    <div role="group" aria-label={t('Phạm vi cấp độ')} className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        aria-pressed={libraryScope === 'band'}
+                        onClick={() => {
+                          setLibraryScope('band');
+                          setPage(1);
+                        }}
+                        className={`h-8 rounded-full px-3 text-[12px] font-extrabold transition ${
+                          libraryScope === 'band'
+                            ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]'
+                            : 'bg-soft text-muted hover:text-ink'
+                        }`}
+                      >
+                        {t('Trong {name}', { name: t(activeBandStat.shortName) })}
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={libraryScope === 'all'}
                         onClick={() => {
                           setLibraryScope('all');
                           setPage(1);
                         }}
-                        className="inline-flex h-10 items-center rounded-full bg-[#2B5CFF] px-5 text-[13px] font-bold text-white transition hover:brightness-110"
+                        className={`h-8 rounded-full px-3 text-[12px] font-extrabold transition ${
+                          libraryScope === 'all'
+                            ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]'
+                            : 'bg-soft text-muted hover:text-ink'
+                        }`}
                       >
-                        {t('Tìm ở mọi cấp độ')}
+                        {t('Tất cả cấp độ')}
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={clearFilters}
-                      className="inline-flex h-10 items-center rounded-full bg-soft px-5 text-[13px] font-bold text-ink transition hover:brightness-110"
-                    >
-                      {t('Xóa bộ lọc')}
-                    </button>
+                    </div>
+
+                    <div role="group" aria-label={t('Lọc theo trạng thái')} className="flex flex-wrap gap-1.5">
+                      {STATUS_OPTIONS.map((f) => (
+                        <button
+                          key={f.id}
+                          type="button"
+                          aria-pressed={status === f.id}
+                          onClick={() => {
+                            setStatus(f.id);
+                            setPage(1);
+                          }}
+                          className={`h-8 rounded-full px-3 text-[12px] font-extrabold transition ${
+                            status === f.id
+                              ? 'bg-[#2B5CFF] text-white'
+                              : 'bg-soft text-muted hover:text-ink'
+                          }`}
+                        >
+                          {f.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </>
-              ) : (
-                <>
-                  <p className="text-[16px] font-bold text-ink">
-                    {t('Chưa có chủ đề nào khớp bộ lọc hiện tại.')}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={clearFilters}
-                    className="mt-4 inline-flex h-10 items-center rounded-full bg-soft px-5 text-[13px] font-bold text-ink transition hover:brightness-110"
-                  >
-                    {t('Xóa bộ lọc')}
-                  </button>
-                </>
-              )}
-            </div>
-          ) : (
-            <>
-              <ul className="space-y-2" aria-label={t('Kết quả thư viện chủ đề')}>
-                {visibleLibrary.map(({ topic, progress: p, chapterTitle, matchReason }) => {
-                  const locked = effectiveLockedTopicIds.has(topic.id);
-                  const c = BAND_COLOR[topic.band];
-                  return (
-                    <li key={topic.id} data-testid="library-row" data-status={p.status}>
+
+                  {activeFilterCount > 0 && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line/60 pt-2.5 text-[12px]">
+                      <span className="font-semibold text-muted">{t('Đang lọc:')}</span>
+                      {libraryScope === 'all' && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink">
+                          {t('Tất cả cấp độ')}
+                          <button
+                            type="button"
+                            aria-label={t('Bỏ lọc Tất cả cấp độ')}
+                            onClick={() => {
+                              setLibraryScope('band');
+                              setPage(1);
+                            }}
+                            className="text-muted hover:text-ink"
+                          >
+                            <X aria-hidden className="h-3 w-3" />
+                          </button>
+                        </span>
+                      )}
+                      {status !== 'all' && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink">
+                          {STATUS_OPTIONS.find((s) => s.id === status)?.label}
+                          <button
+                            type="button"
+                            aria-label={t('Bỏ lọc trạng thái')}
+                            onClick={() => {
+                              setStatus('all');
+                              setPage(1);
+                            }}
+                            className="text-muted hover:text-ink"
+                          >
+                            <X aria-hidden className="h-3 w-3" />
+                          </button>
+                        </span>
+                      )}
+                      {query.trim() && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink">
+                          “{query.trim()}”
+                          <button
+                            type="button"
+                            aria-label={t('Xóa từ khóa')}
+                            onClick={() => {
+                              setQuery('');
+                              setPage(1);
+                            }}
+                            className="text-muted hover:text-ink"
+                          >
+                            <X aria-hidden className="h-3 w-3" />
+                          </button>
+                        </span>
+                      )}
                       <button
                         type="button"
-                        onClick={() => setPickedId(topic.id)}
-                        aria-haspopup="dialog"
-                        className="group flex w-full items-start gap-3.5 rounded-[20px] border border-line bg-surface p-3.5 text-left transition hover:bg-soft/70 sm:items-center sm:px-4"
+                        onClick={clearFilters}
+                        className="ml-auto font-extrabold text-accent hover:underline"
                       >
-                        <span
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-soft text-ink"
-                        >
-                          <TopicGlyph topicId={topic.id} iconName={topic.icon} className="h-5 w-5" />
-                        </span>
-
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                            <span className="line-clamp-2 text-[15px] font-bold leading-snug text-ink">
-                              {topic.title}
-                            </span>
-                            {locale === 'vi' && (
-                              <span className="line-clamp-1 text-[13px] font-medium text-muted">
-                                · {topic.titleVi}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-muted">
-                            <span className="inline-flex items-center gap-1 font-semibold">
-                              <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
-                              {t(BAND_SHORT_NAME[topic.band])}
-                            </span>
-                            <span aria-hidden>·</span>
-                            <span className="truncate">{t(chapterTitle)}</span>
-                            <span aria-hidden>·</span>
-                            <span className="tabular-nums">{t('{n} từ', { n: p.total })}</span>
-                          </div>
-
-                          {matchReason && (
-                            <p
-                              data-testid="match-reason"
-                              className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,#2B5CFF_16%,transparent)] px-2.5 py-0.5 text-[12px] font-semibold text-[#7AA2FF]"
-                            >
-                              <span className="truncate">
-                                {t("Có từ '{word}' trong bài", { word: matchReason.word })}
-                              </span>
-                              <span className="truncate text-muted">({matchReason.meaning})</span>
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex shrink-0 items-center gap-2">
-                          {locked ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-1 text-[11px] font-bold text-muted">
-                              <Lock aria-hidden className="h-3 w-3" />
-                              PRO
-                            </span>
-                          ) : p.status === 'done' ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--ok)_20%,transparent)] px-2.5 py-1 text-[11px] font-bold text-ok">
-                              <Check aria-hidden className="h-3 w-3" />
-                              {t('Hoàn thành')}
-                            </span>
-                          ) : p.status === 'learning' ? (
-                            <span className="rounded-full bg-[#2B5CFF]/20 px-2.5 py-1 text-[11px] font-bold tabular-nums text-[#7AA2FF]">
-                              {p.done}/{p.total}
-                            </span>
-                          ) : (
-                            <span className="rounded-full bg-soft px-2.5 py-1 text-[11px] font-semibold text-muted">
-                              {t('Chưa học')}
-                            </span>
-                          )}
-                          <ChevronRight
-                            aria-hidden
-                            className="h-4 w-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
-                          />
-                        </div>
+                        {t('Xóa bộ lọc')}
                       </button>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              {remainingLibrary > 0 && (
-                <div className="flex justify-center pt-2">
-                  <button
-                    type="button"
-                    data-testid="library-load-more"
-                    onClick={() => setPage((p) => p + 1)}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-5 text-[13px] font-bold text-ink ring-1 ring-line transition hover:bg-soft active:scale-95"
-                  >
-                    {t('Xem thêm ({n})', { n: remainingLibrary })}
-                  </button>
+                    </div>
+                  )}
                 </div>
-              )}
-            </>
-          )}
-        </div>
-      )}
 
-      {/* Panel Chi tiết chủ đề dùng chung */}
-      {picked && (
-        <TopicDetailPanel
-          topic={picked}
-          done={done}
-          savedWordIds={savedWordIds}
-          locked={effectiveLockedTopicIds.has(picked.id)}
-          savedSession={savedSessions[picked.id]}
-          allWords={allWords}
-          stats={effectiveStats}
-          onStatsUpdate={handleStatsUpdate}
-          onClose={() => setPickedId(null)}
-          onStartStudy={handleStartStudyWithState}
-          onPractice={handlePracticeWithState}
-          onLockedClick={onLockedClick}
-        />
+                <div className="flex items-center justify-between px-1 text-[13px] font-bold text-muted">
+                  <span data-testid="library-count">
+                    {t('{n} chủ đề', { n: libraryResults.length })}
+                  </span>
+                </div>
+
+                {libraryResults.length === 0 ? (
+                  <div
+                    role="status"
+                    data-testid="library-empty"
+                    className="rounded-[24px] border-2 border-b-4 border-line bg-surface p-8 text-center"
+                  >
+                    {status === 'learning' && !query.trim() ? (
+                      <>
+                        <p className="text-[16px] font-extrabold text-ink">
+                          {t('Bạn chưa bắt đầu chủ đề nào ở cấp này')}
+                        </p>
+                        <p className="mt-1 text-[13px] font-medium text-muted">
+                          {t('Hãy chọn một chủ đề để bắt đầu học và theo dõi tiến độ tại đây.')}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setStatus('all');
+                            setPage(1);
+                          }}
+                          className="mt-4 inline-flex h-10 items-center rounded-full border-2 border-b-4 border-[#1C41C7] bg-[#2B5CFF] px-5 text-[13px] font-extrabold text-white transition hover:brightness-110"
+                        >
+                          {t('Xem các chủ đề')}
+                        </button>
+                      </>
+                    ) : query.trim() ? (
+                      <>
+                        <p className="text-[16px] font-extrabold text-ink">
+                          {t("Chưa tìm thấy chủ đề khớp với '{q}'", { q: query.trim() })}
+                        </p>
+                        <p className="mt-1 text-[13px] font-medium text-muted">
+                          {t('Thử tìm với từ khóa ngắn hơn hoặc mở rộng phạm vi tìm kiếm.')}
+                        </p>
+                        <div className="mt-4 flex flex-wrap justify-center gap-2">
+                          {libraryScope === 'band' && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setLibraryScope('all');
+                                setPage(1);
+                              }}
+                              className="inline-flex h-10 items-center rounded-full border-2 border-b-4 border-[#1C41C7] bg-[#2B5CFF] px-5 text-[13px] font-extrabold text-white transition hover:brightness-110"
+                            >
+                              {t('Tìm ở mọi cấp độ')}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={clearFilters}
+                            className="inline-flex h-10 items-center rounded-full border-2 border-b-[3px] border-line bg-soft px-5 text-[13px] font-extrabold text-ink transition hover:brightness-105"
+                          >
+                            {t('Xóa bộ lọc')}
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-[16px] font-extrabold text-ink">
+                          {t('Chưa có chủ đề nào khớp bộ lọc hiện tại.')}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={clearFilters}
+                          className="mt-4 inline-flex h-10 items-center rounded-full border-2 border-b-[3px] border-line bg-soft px-5 text-[13px] font-extrabold text-ink transition hover:brightness-105"
+                        >
+                          {t('Xóa bộ lọc')}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    <ul className="space-y-2.5" aria-label={t('Kết quả thư viện chủ đề')}>
+                      {visibleLibrary.map(({ topic, progress: p, chapterTitle, matchReason }) => {
+                        const locked = effectiveLockedTopicIds.has(topic.id);
+                        const c = BAND_COLOR[topic.band];
+                        const isSelected = pickedId === topic.id;
+                        return (
+                          <li key={topic.id} data-testid="library-row" data-status={p.status}>
+                            <button
+                              type="button"
+                              onClick={() => setPickedId(topic.id)}
+                              aria-haspopup="dialog"
+                              className={`group flex w-full items-start gap-3.5 rounded-[20px] border-2 border-b-4 bg-surface p-3.5 text-left transition hover:bg-soft/60 sm:items-center sm:px-4 ${
+                                isSelected ? 'border-[#2B5CFF]' : 'border-line'
+                              }`}
+                            >
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-soft text-ink">
+                                <TopicGlyph topicId={topic.id} iconName={topic.icon} className="h-5 w-5" />
+                              </span>
+
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                  <span className="line-clamp-2 text-[15px] font-extrabold leading-snug text-ink">
+                                    {topic.title}
+                                  </span>
+                                  {locale === 'vi' && (
+                                    <span className="line-clamp-1 text-[13px] font-semibold text-muted">
+                                      · {topic.titleVi}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-muted">
+                                  <span className="inline-flex items-center gap-1 font-bold">
+                                    <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
+                                    {t(BAND_SHORT_NAME[topic.band])}
+                                  </span>
+                                  <span aria-hidden>·</span>
+                                  <span className="truncate">{t(chapterTitle)}</span>
+                                  <span aria-hidden>·</span>
+                                  <span className="tabular-nums">{t('{n} từ', { n: p.total })}</span>
+                                </div>
+
+                                {matchReason && (
+                                  <p
+                                    data-testid="match-reason"
+                                    className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,#2B5CFF_16%,transparent)] px-2.5 py-0.5 text-[12px] font-bold text-[#2B5CFF] dark:text-[#7AA2FF]"
+                                  >
+                                    <span className="truncate">
+                                      {t("Có từ '{word}' trong bài", { word: matchReason.word })}
+                                    </span>
+                                    <span className="truncate text-muted">({matchReason.meaning})</span>
+                                  </p>
+                                )}
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-2">
+                                {locked ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-1 text-[11px] font-extrabold text-amber-600 dark:text-amber-400">
+                                    <Lock aria-hidden className="h-3 w-3" />
+                                    PRO
+                                  </span>
+                                ) : p.status === 'done' ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--ok)_20%,transparent)] px-2.5 py-1 text-[11px] font-extrabold text-ok">
+                                    <Check aria-hidden className="h-3 w-3" />
+                                    {t('Hoàn thành')}
+                                  </span>
+                                ) : p.status === 'learning' ? (
+                                  <span className="rounded-full bg-[#2B5CFF]/15 px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-[#2B5CFF] dark:text-[#7AA2FF]">
+                                    {p.done}/{p.total}
+                                  </span>
+                                ) : (
+                                  <span className="rounded-full bg-soft px-2.5 py-1 text-[11px] font-bold text-muted">
+                                    {t('Chưa học')}
+                                  </span>
+                                )}
+                                <ChevronRight
+                                  aria-hidden
+                                  className="h-4 w-4 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
+                                />
+                              </div>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    {remainingLibrary > 0 && (
+                      <div className="flex justify-center pt-2">
+                        <button
+                          type="button"
+                          data-testid="library-load-more"
+                          onClick={() => setPage((p) => p + 1)}
+                          className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-b-[3px] border-line bg-surface px-5 text-[13px] font-extrabold text-ink transition hover:bg-soft active:translate-y-[1px]"
+                        >
+                          {t('Xem thêm ({n})', { n: remainingLibrary })}
+                        </button>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* CỘT PHẢI: Guide Card thân thiện khi chưa chọn bài | TopicDetailPanel responsive khi đã chọn */}
+          <div>
+            {picked ? (
+              <TopicDetailPanel
+                variant="responsive"
+                topic={picked}
+                done={done}
+                savedWordIds={savedWordIds}
+                locked={effectiveLockedTopicIds.has(picked.id)}
+                savedSession={savedSessions[picked.id]}
+                allWords={allWords}
+                stats={effectiveStats}
+                onStatsUpdate={handleStatsUpdate}
+                onClose={() => setPickedId(null)}
+                onStartStudy={handleStartStudyWithState}
+                onPractice={handlePracticeWithState}
+                onLockedClick={onLockedClick}
+              />
+            ) : (
+              <aside
+                aria-label="Hướng dẫn chọn chủ đề"
+                className="sticky top-[132px] hidden flex-col gap-4 rounded-[28px] border-2 border-b-4 border-line bg-surface p-6 lg:flex"
+              >
+                <div className="flex items-center justify-center rounded-[22px] bg-soft/70 p-4">
+                  <ChapterArt theme="greetings" accent={bandColor} className="h-[124px] w-[184px]" />
+                </div>
+
+                <div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-600 dark:text-amber-400">
+                    <Sparkles aria-hidden className="h-3 w-3" />
+                    Bắt đầu hành trình 4 bước
+                  </span>
+                  <h2 className="mt-2 text-[20px] font-extrabold leading-snug text-ink">
+                    Chọn một chủ đề bên trái để xem chi tiết
+                  </h2>
+                  <p className="mt-1 text-[13px] font-medium leading-relaxed text-muted">
+                    Mỗi chủ đề đều có đầy đủ 4 bước luyện siêu vui, nghe phát âm chuẩn và tích lũy 3 sao vàng!
+                  </p>
+                </div>
+
+                <ol className="space-y-2 text-[13px] font-bold text-ink">
+                  <li className="flex items-center gap-2.5 rounded-[16px] border-2 border-line/70 bg-soft/60 px-3 py-2">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-[#2B5CFF] text-white">
+                      <BookOpen aria-hidden className="h-3.5 w-3.5" />
+                    </span>
+                    <span>① Lý thuyết &amp; Flashcard</span>
+                  </li>
+                  <li className="flex items-center gap-2.5 rounded-[16px] border-2 border-line/70 bg-soft/60 px-3 py-2">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-[#FF9F0A] text-white">
+                      <Puzzle aria-hidden className="h-3.5 w-3.5" />
+                    </span>
+                    <span>② Ghép Câu thông minh</span>
+                  </li>
+                  <li className="flex items-center gap-2.5 rounded-[16px] border-2 border-line/70 bg-soft/60 px-3 py-2">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-[#8E4FD8] text-white">
+                      <Brain aria-hidden className="h-3.5 w-3.5" />
+                    </span>
+                    <span>③ Hồi Tưởng Ngược</span>
+                  </li>
+                  <li className="flex items-center gap-2.5 rounded-[16px] border-2 border-line/70 bg-soft/60 px-3 py-2">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-[var(--ok)] text-white">
+                      <Crosshair aria-hidden className="h-3.5 w-3.5" />
+                    </span>
+                    <span>④ Chơi Game Chủ Đề</span>
+                  </li>
+                </ol>
+              </aside>
+            )}
+          </div>
+        </div>
       )}
 
       {/* Modal luyện nhanh nhánh gốc từ (Truy hồi ngược / Ghép câu) */}

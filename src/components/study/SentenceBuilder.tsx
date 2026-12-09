@@ -4,8 +4,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  Flame,
   RotateCcw,
-  Sparkles,
+  Star,
+  Trophy,
   Volume2,
   X,
   XCircle,
@@ -88,6 +90,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
   const [placedIds, setPlacedIds] = useState<string[]>([]);
   const [checked, setChecked] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const [correctCount, setCorrectCount] = useState(0);
+  const [streak, setStreak] = useState(0);
   const [finished, setFinished] = useState(false);
   const [reportedIds, setReportedIds] = useState<Record<string, boolean>>({});
   const [bandMaps, setBandMaps] = useState<Partial<Record<LevelBand, BandEnrichmentMap>>>({});
@@ -198,6 +201,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
 
     if (isExact) {
       setChecked('correct');
+      setStreak((prev) => prev + 1);
       soundService.speakWord(currentItem.sentence);
       if (reportedIds[currentWord.id] === undefined) {
         setCorrectCount((prev) => prev + 1);
@@ -206,6 +210,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
       }
     } else {
       setChecked('wrong');
+      setStreak(0);
       soundService.playErrorSound();
       if (reportedIds[currentWord.id] === undefined) {
         setReportedIds((prev) => ({ ...prev, [currentWord.id]: false }));
@@ -246,13 +251,18 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
     return (
       <section
         data-testid="sentence-builder"
-        className="rounded-[28px] bg-surface p-6 text-center text-ink ring-1 ring-line"
+        className="mx-auto w-full max-w-xl rounded-[32px] border-2 border-line border-b-4 bg-surface p-7 text-center text-ink shadow-[var(--shadow)]"
       >
-        <p className="text-[15px] font-bold text-muted">Chưa có từ vựng để luyện ghép câu.</p>
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-line border-b-4 bg-soft text-2xl">
+          🧩
+        </div>
+        <p className="mt-3 text-[15px] font-extrabold text-muted">
+          Chưa có từ vựng để luyện ghép câu.
+        </p>
         <button
           type="button"
           onClick={onClose}
-          className="mt-4 rounded-full bg-soft px-5 py-2.5 text-[14px] font-bold text-ink"
+          className="mt-5 rounded-full border-2 border-line border-b-4 bg-soft px-6 py-2.5 text-[14px] font-extrabold text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
         >
           Quay lại
         </button>
@@ -262,20 +272,61 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
 
   if (finished) {
     const percent = Math.round((correctCount / words.length) * 100);
+    const earnedStars = percent >= 85 ? 3 : percent >= 50 ? 2 : correctCount > 0 ? 1 : 0;
+
     return (
       <section
         data-testid="sentence-builder-summary"
-        className="mx-auto w-full max-w-xl rounded-[32px] bg-surface p-6 text-center text-ink shadow-[var(--shadow)] ring-1 ring-line"
+        className="mx-auto w-full max-w-xl rounded-[32px] border-2 border-line border-b-4 bg-surface p-6 text-center text-ink shadow-[var(--shadow)] sm:p-7"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ok/15 text-ok">
-          <Sparkles className="h-7 w-7" />
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[26px] border-2 border-[#D4A800]/60 border-b-4 border-b-[#B58900] bg-sun text-[#1C1400] shadow-md">
+          <Trophy className="h-10 w-10" />
         </div>
-        <h2 className="mt-3 text-[22px] font-extrabold tracking-tight">
+
+        <div
+          className="mt-4 flex items-center justify-center gap-2"
+          role="img"
+          aria-label={`${earnedStars} trên 3 sao`}
+        >
+          {[1, 2, 3].map((n) => (
+            <Star
+              key={n}
+              aria-hidden
+              className={`h-9 w-9 transition-transform ${
+                n <= earnedStars
+                  ? 'scale-105 fill-[#FFD60A] text-[#D97706] drop-shadow-xs'
+                  : 'text-line'
+              }`}
+            />
+          ))}
+        </div>
+
+        <h2 className="mt-3 text-[24px] font-extrabold tracking-tight">
           Hoàn thành Ghép câu!
         </h2>
-        <p className="mt-1 text-[14px] font-medium text-muted">
-          Bạn ghép đúng <strong className="text-ink">{correctCount}/{words.length}</strong> câu ({percent}%).
+        <p className="mt-1.5 text-[14px] font-semibold text-muted">
+          Bạn ghép đúng{' '}
+          <strong className="font-extrabold text-ink">
+            {correctCount}/{words.length}
+          </strong>{' '}
+          câu ({percent}%).
         </p>
+
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="rounded-[20px] border-2 border-ok/35 border-b-4 border-b-ok/60 bg-ok/12 p-3">
+            <p className="text-[22px] font-extrabold text-ok">{correctCount}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-ok">
+              Câu chuẩn
+            </p>
+          </div>
+          <div className="rounded-[20px] border-2 border-[#FF9F0A]/40 border-b-4 border-b-[#D97706]/60 bg-sun/20 p-3">
+            <p className="text-[22px] font-extrabold text-sun-ink">{percent}%</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-sun-ink">
+              Độ chính xác
+            </p>
+          </div>
+        </div>
+
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             type="button"
@@ -284,18 +335,19 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
               setPlacedIds([]);
               setChecked('idle');
               setCorrectCount(0);
+              setStreak(0);
               setReportedIds({});
               setFinished(false);
             }}
-            className="inline-flex items-center gap-2 rounded-full bg-soft px-5 py-2.5 text-[14px] font-bold text-ink transition hover:bg-soft/80"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-line border-b-4 bg-soft px-6 py-3 text-[14px] font-extrabold text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw aria-hidden className="h-4 w-4" />
             Luyện lại
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-[14px] font-bold text-white transition hover:opacity-95"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F45C8] border-b-4 bg-[var(--accent)] px-7 py-3 text-[14px] font-extrabold text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-2"
           >
             Hoàn tất
           </button>
@@ -304,21 +356,62 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
     );
   }
 
+  const mascot =
+    checked === 'correct'
+      ? {
+          emoji: '🦉',
+          text:
+            streak >= 2
+              ? `Siêu đỉnh! Chuỗi ${streak} câu chuẩn liên tiếp!`
+              : 'Tuyệt vời! Bé ghép câu chuẩn xác quá!',
+          tone: 'border-ok/40 bg-ok/10 text-ok',
+        }
+      : checked === 'wrong'
+        ? {
+            emoji: '🦊',
+            text: 'Suýt đúng rồi! Đổi lại vị trí các mảnh đỏ nhé!',
+            tone: 'border-bad/40 bg-bad/10 text-bad',
+          }
+        : placedChips.length > 0
+          ? {
+              emoji: '🐥',
+              text: 'Sắp xong rồi! Bấm Kiểm tra để xem kết quả nào!',
+              tone: 'border-[var(--accent)]/35 bg-[var(--accent)]/10 text-[var(--accent)]',
+            }
+          : {
+              emoji: '🦉',
+              text: 'Chạm từng mảnh từ bên dưới để xếp thành câu nhé!',
+              tone: 'border-line bg-surface text-muted',
+            };
+
   return (
     <section
       data-testid="sentence-builder"
       aria-label="Luyện ghép câu"
-      className="mx-auto w-full max-w-2xl rounded-[32px] bg-surface p-5 text-ink shadow-[var(--shadow)] ring-1 ring-line sm:p-6"
+      className="mx-auto w-full max-w-2xl rounded-[32px] border-2 border-line border-b-4 bg-surface p-5 text-ink shadow-[var(--shadow)] sm:p-6"
     >
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted">
-            Sentence Builder · Ghép khối câu
+          <p className="text-[11px] font-extrabold tracking-[0.12em] uppercase text-muted">
+            🧩 Sentence Builder · Ghép khối câu
           </p>
-          <h2 className="mt-0.5 text-[18px] font-extrabold tracking-tight">
-            Câu {index + 1} / {words.length}
-          </h2>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <h2 className="text-[20px] font-extrabold tracking-tight">
+              Câu {index + 1} / {words.length}
+            </h2>
+            <span
+              data-testid="sentence-builder-streak"
+              className={`inline-flex items-center gap-1 rounded-full border-2 border-b-[3px] px-2.5 py-0.5 text-[12px] font-extrabold transition ${
+                streak > 0
+                  ? 'border-[#FF9F0A]/50 border-b-[#D97706] bg-sun/25 text-sun-ink'
+                  : 'border-line bg-soft text-muted'
+              }`}
+            >
+              <Flame aria-hidden className="h-3.5 w-3.5 fill-current" />
+              🔥 Combo x{streak}
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -328,10 +421,10 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
               data-testid="sentence-builder-distractor-toggle"
               aria-pressed={includeDistractors}
               onClick={handleToggleDistractors}
-              className={`rounded-full px-3 py-1.5 text-[12px] font-bold transition ${
+              className={`rounded-full border-2 border-b-4 px-3.5 py-1.5 text-[12px] font-extrabold transition active:translate-y-0.5 active:border-b-2 ${
                 includeDistractors
-                  ? 'bg-sun/25 text-sun-ink ring-1 ring-sun/50'
-                  : 'bg-soft text-muted hover:text-ink'
+                  ? 'border-[#D97706]/60 border-b-[#B45309] bg-sun/25 text-sun-ink'
+                  : 'border-line bg-soft text-muted hover:text-ink'
               }`}
             >
               Mảnh nhiễu: {includeDistractors ? 'Bật' : 'Tắt'}
@@ -341,55 +434,71 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng luyện ghép câu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-soft/80"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-line border-b-4 bg-soft text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-soft">
+      {/* Chunky 3D Progress Bar */}
+      <div className="mt-3.5 h-3.5 w-full overflow-hidden rounded-full border-2 border-line bg-soft p-0.5">
         <div
-          className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-300"
+          className="h-full rounded-full bg-ok transition-[width] duration-300"
           style={{ width: `${Math.round(((index + 1) / words.length) * 100)}%` }}
         />
       </div>
 
-      {/* Prompt (Vietnamese meaning) */}
+      {/* Prompt (Vietnamese meaning) + Mini Mascot Bubble */}
       {currentItem && currentWord && (
-        <div className="mt-5 rounded-[22px] bg-soft p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted">
-              Ghép thành câu tiếng Anh tương ứng
-            </span>
-            <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent)] ring-1 ring-line">
-              Từ trọng tâm: {currentWord.word}
-            </span>
+        <div className="mt-5 space-y-3">
+          <div className="rounded-[24px] border-2 border-line border-b-4 bg-soft/80 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted">
+                Ghép thành câu tiếng Anh tương ứng
+              </span>
+              <span className="rounded-full border-2 border-[var(--accent)]/35 bg-surface px-3 py-0.5 text-[12px] font-extrabold text-[var(--accent)]">
+                Từ trọng tâm: {currentWord.word}
+              </span>
+            </div>
+            <p className="mt-2 text-[19px] font-extrabold leading-snug text-ink">
+              {currentItem.vi}
+            </p>
           </div>
-          <p className="mt-2 text-[17px] font-extrabold leading-snug text-ink">
-            {currentItem.vi}
-          </p>
+
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-line border-b-4 bg-bg text-[20px]"
+            >
+              {mascot.emoji}
+            </span>
+            <p
+              className={`rounded-2xl border-2 px-3.5 py-2 text-[13px] font-bold ${mascot.tone}`}
+            >
+              {mascot.text}
+            </p>
+          </div>
         </div>
       )}
 
-      {/* Answer Tray */}
+      {/* Tactile 3D Answer Tray */}
       <div
         data-testid="sentence-builder-tray"
-        className={`mt-4 min-h-[82px] rounded-[22px] border-2 border-dashed p-3.5 transition ${
+        className={`mt-4 min-h-[88px] rounded-[24px] border-2 border-dashed border-b-4 p-4 transition ${
           checked === 'correct'
-            ? 'border-ok/60 bg-ok/5'
+            ? 'border-ok/70 bg-ok/10'
             : checked === 'wrong'
-              ? 'border-bad/60 bg-bad/5'
-              : 'border-line bg-bg/60'
+              ? 'border-bad/70 bg-bad/10'
+              : 'border-line bg-bg/75'
         }`}
       >
         {placedChips.length === 0 ? (
-          <p className="py-3 text-center text-[13px] font-medium text-muted">
+          <p className="py-3 text-center text-[13px] font-bold text-muted">
             Bấm vào các mảnh từ bên dưới để xếp thành câu hoàn chỉnh…
           </p>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {placedChips.map((chip, pos) => {
               const expectedText = currentItem?.chunks[pos];
               const isPosCorrect =
@@ -398,10 +507,10 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
 
               const stateClass =
                 checked === 'idle'
-                  ? 'bg-surface text-ink ring-1 ring-line hover:ring-[var(--accent)]'
+                  ? 'border-[var(--accent)]/45 border-b-[var(--accent)] bg-surface text-ink hover:border-[var(--accent)]'
                   : isPosCorrect
-                    ? 'bg-ok/15 text-ok ring-1 ring-ok/60'
-                    : 'bg-bad/15 text-bad ring-1 ring-bad/60';
+                    ? 'border-ok/60 border-b-ok bg-ok/15 text-ok'
+                    : 'border-bad/60 border-b-bad bg-bad/15 text-bad';
 
               return (
                 <button
@@ -412,7 +521,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
                     checked === 'idle' ? 'idle' : isPosCorrect ? 'correct' : 'wrong'
                   }
                   onClick={() => handleRemoveChip(chip.id)}
-                  className={`rounded-[14px] px-3.5 py-2 text-[14px] font-bold shadow-xs transition active:scale-95 ${stateClass}`}
+                  className={`rounded-[16px] border-2 border-b-4 px-4 py-2 text-[15px] font-extrabold shadow-xs transition active:translate-y-0.5 active:border-b-2 ${stateClass}`}
                 >
                   {chip.text}
                 </button>
@@ -426,10 +535,10 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
       {checked !== 'idle' && currentItem && (
         <div
           data-testid="sentence-builder-feedback"
-          className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[20px] px-4 py-3 ${
+          className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[22px] border-2 border-b-4 px-4 py-3.5 ${
             checked === 'correct'
-              ? 'bg-ok/12 text-ok'
-              : 'bg-bad/12 text-bad'
+              ? 'border-ok/50 border-b-ok bg-ok/12 text-ok'
+              : 'border-bad/50 border-b-bad bg-bad/12 text-bad'
           }`}
         >
           <div className="flex items-start gap-2.5">
@@ -442,7 +551,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
               <p className="text-[14px] font-extrabold">
                 {checked === 'correct' ? 'Chính xác tuyệt đối!' : 'Chưa đúng vị trí một vài mảnh'}
               </p>
-              <p className="mt-0.5 text-[13px] font-semibold text-ink">
+              <p className="mt-0.5 text-[14px] font-bold text-ink">
                 {currentItem.sentence}
               </p>
             </div>
@@ -452,23 +561,23 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
             type="button"
             onClick={() => soundService.speakWord(currentItem.sentence)}
             aria-label="Nghe lại cả câu"
-            className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold text-ink ring-1 ring-line"
+            className="inline-flex items-center gap-1.5 rounded-full border-2 border-line border-b-4 bg-surface px-3.5 py-1.5 text-[12px] font-extrabold text-ink transition hover:bg-soft active:translate-y-0.5 active:border-b-2"
           >
-            <Volume2 className="h-3.5 w-3.5" />
+            <Volume2 aria-hidden className="h-3.5 w-3.5" />
             Nghe câu
           </button>
         </div>
       )}
 
-      {/* Available Word Chips Bank */}
-      <div data-testid="sentence-builder-bank" className="mt-5 flex flex-wrap gap-2">
+      {/* Available 3D Word Chips Bank — CRITICAL: button text must equal chip.text */}
+      <div data-testid="sentence-builder-bank" className="mt-5 flex flex-wrap gap-2.5">
         {availableChips.map((chip) => (
           <button
             key={chip.id}
             type="button"
             data-testid="bank-chip"
             onClick={() => handlePlaceChip(chip.id)}
-            className="rounded-[14px] bg-soft px-3.5 py-2 text-[14px] font-bold text-ink ring-1 ring-line/70 transition hover:bg-surface hover:ring-[var(--accent)] active:scale-95"
+            className="rounded-[16px] border-2 border-line border-b-4 bg-surface px-4 py-2 text-[15px] font-extrabold text-ink shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:border-b-[var(--accent)] active:translate-y-0.5 active:border-b-2"
           >
             {chip.text}
           </button>
@@ -476,14 +585,14 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
       </div>
 
       {/* Action Footer */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-4">
         <button
           type="button"
           onClick={handleResetTray}
           disabled={placedChips.length === 0 || checked === 'correct'}
-          className="inline-flex items-center gap-1.5 rounded-full bg-soft px-4 py-2 text-[13px] font-bold text-ink transition hover:bg-soft/80 disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-full border-2 border-line border-b-4 bg-soft px-4 py-2 text-[13px] font-extrabold text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2 disabled:opacity-40"
         >
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw aria-hidden className="h-4 w-4" />
           Xếp lại
         </button>
 
@@ -494,7 +603,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
               data-testid="sentence-builder-check"
               disabled={placedChips.length === 0}
               onClick={handleCheck}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-[14px] font-bold text-white transition hover:opacity-95 disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F45C8] border-b-4 bg-[var(--accent)] px-6 py-2.5 text-[14px] font-extrabold text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-2 disabled:opacity-40"
             >
               Kiểm tra
             </button>
@@ -503,10 +612,10 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
               type="button"
               data-testid="sentence-builder-next"
               onClick={handleNext}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-[14px] font-bold text-white transition hover:opacity-95"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F45C8] border-b-4 bg-[var(--accent)] px-6 py-2.5 text-[14px] font-extrabold text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-2"
             >
               {index + 1 >= words.length ? 'Xem kết quả' : 'Câu tiếp'}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight aria-hidden className="h-4 w-4" />
             </button>
           )}
         </div>

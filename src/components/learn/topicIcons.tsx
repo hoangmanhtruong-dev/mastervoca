@@ -1,6 +1,6 @@
 import React from 'react';
 import { TOPIC_ICON } from '@/config/topicIconMap';
-import { Layers, Users, Home, Compass, GraduationCap, Trees, Cpu, Sparkles, TrendingUp, Shirt, HeartPulse, Briefcase, CloudSun, Smile, MapPin, Palette, ShoppingBag, Laptop, Lightbulb, Building, Newspaper, Plane, Trophy, Utensils, Brain, ShieldCheck, Camera, Globe, Heart, Coins, Film, Activity, CloudRain, AlertTriangle, HeartHandshake, Scale, Hash, Clock, Footprints, MessageCircle, Hand, Zap } from 'lucide-react';
+import { Layers, Users, Home, Compass, GraduationCap, Trees, Cpu, Sparkles, TrendingUp, Shirt, HeartPulse, Briefcase, CloudSun, Smile, MapPin, Palette, ShoppingBag, Laptop, Lightbulb, Building, Newspaper, Plane, Trophy, Utensils, Brain, ShieldCheck, Camera, Globe, Heart, Coins, Film, Activity, CloudRain, AlertTriangle, HeartHandshake, Scale, Hash, Clock, Footprints, MessageCircle, Hand, Zap, Sun, BookOpen, Star, Award, FolderHeart } from 'lucide-react';
 
 /** Biểu tượng chủ đề theo tên lưu trong dữ liệu */
 export const renderTopicIcon = (iconName: string, className = 'h-5 w-5') => {
@@ -46,6 +46,11 @@ export const renderTopicIcon = (iconName: string, className = 'h-5 w-5') => {
     case 'MessageCircle': return <MessageCircle className={className} />;
     case 'Hand': return <Hand className={className} />;
     case 'Zap': return <Zap className={className} />;
+    case 'Sun': return <Sun className={className} />;
+    case 'BookOpen': return <BookOpen className={className} />;
+    case 'Star': return <Star className={className} />;
+    case 'Award': return <Award className={className} />;
+    case 'FolderHeart': return <FolderHeart className={className} />;
     default: return <Layers className={className} />;
   }
 };

@@ -24,41 +24,123 @@
     radial-gradient(38% 34% at 85% 12%, rgb(94 92 230 / 0.16), transparent 70%);
 }
 
-/* Bề mặt thẻ đọc tương phản cao */
+/* Bề mặt thẻ đọc tương phản cao (Playful Bento 3D) */
 .fc-glass {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   box-shadow:
-    0 1px 2px rgb(15 23 42 / 0.04),
+    0 4px 0 0 color-mix(in srgb, var(--ink) 8%, transparent),
     0 16px 36px -20px rgb(15 23 42 / 0.18);
 }
 
 .dark .fc-glass {
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  border-color: rgb(255 255 255 / 0.09);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  border-color: rgb(255 255 255 / 0.12);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 4px 0 0 rgb(0 0 0 / 0.45),
     0 18px 42px -20px rgb(0 0 0 / 0.65);
 }
 
-/* Dải tiêu điểm trên cùng của thẻ Khám phá: gradient xanh thương hiệu thu gọn */
+/* Playful Bento 3D Card & Tile */
+.fc-bento-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  box-shadow: 0 12px 28px -18px rgb(15 23 42 / 0.22);
+}
+
+.dark .fc-bento-card {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-color: rgb(255 255 255 / 0.12);
+  border-bottom-color: rgb(0 0 0 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 16px 36px -18px rgb(0 0 0 / 0.65);
+}
+
+.fc-bento-tile {
+  background: color-mix(in srgb, var(--surface) 96%, var(--bg));
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 140ms ease;
+}
+
+.dark .fc-bento-tile {
+  background: rgb(255 255 255 / 0.045);
+  border-color: rgb(255 255 255 / 0.11);
+  border-bottom-color: rgb(0 0 0 / 0.45);
+}
+
+.fc-bento-3d-btn {
+  border-bottom-width: 4px;
+  transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 120ms ease, box-shadow 120ms ease;
+}
+
+.fc-bento-3d-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Dải tiêu điểm trên cùng của thẻ Khám phá (7-10t): gradient xanh Bento 3D sống động */
 .fc-hero-strip {
   color: #fff;
   background:
-    radial-gradient(110% 120% at 100% 0%, rgb(255 255 255 / 0.18), transparent 55%),
-    linear-gradient(135deg, #2b5cff 0%, #3d52e6 60%, #5046d6 100%);
+    radial-gradient(110% 120% at 100% 0%, rgb(255 255 255 / 0.22), transparent 55%),
+    radial-gradient(60% 80% at 0% 100%, rgb(99 102 241 / 0.35), transparent 65%),
+    linear-gradient(135deg, #2563eb 0%, #3b52f6 52%, #6344e8 100%);
+}
+
+/* Dải tiêu điểm thân thiện cho bé 0-6t */
+.fc-hero-kid {
+  background:
+    radial-gradient(90% 100% at 15% 0%, rgb(251 191 36 / 0.24), transparent 60%),
+    radial-gradient(80% 100% at 90% 10%, rgb(56 189 248 / 0.22), transparent 60%),
+    var(--surface);
+}
+
+.dark .fc-hero-kid {
+  background:
+    radial-gradient(90% 100% at 15% 0%, rgb(251 191 36 / 0.14), transparent 60%),
+    radial-gradient(80% 100% at 90% 10%, rgb(56 189 248 / 0.14), transparent 60%),
+    var(--surface);
 }
 
 .fc-hero-btn {
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.18);
   color: #fff;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  border: 1.5px solid rgb(255 255 255 / 0.28);
+  border-bottom-width: 3px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 
 .fc-hero-btn:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.26);
+  background: rgb(255 255 255 / 0.28);
+}
+
+/* 3D Perspective Flip Card (Recall Test Mode) */
+.fc-flip-scene {
+  perspective: 1200px;
+}
+
+.fc-flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.fc-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fc-flip-back {
+  transform: rotateY(180deg);
 }
 
 /* Ô lõm bên trong thẻ (ví dụ, mẹo nhớ, thống kê, ô nhập) */
@@ -134,6 +216,10 @@
   animation: none !important;
 }
 
+.fc-reduce-motion .fc-flip-card {
+  transition: none !important;
+}
+
 .fc-reduce-motion * {
   transition-duration: 0.01ms !important;
 }
@@ -142,6 +228,10 @@
   .fc-swap,
   .fc-mode-enter {
     animation: none !important;
+  }
+
+  .fc-flip-card {
+    transition: none !important;
   }
 }
 

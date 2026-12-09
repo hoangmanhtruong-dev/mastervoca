@@ -34,18 +34,18 @@ export interface RootTreeExplorerProps {
 
 type OriginFilter = 'all' | 'Latin' | 'Greek' | 'Old English';
 
-const ORIGIN_FILTERS: { id: OriginFilter; label: string }[] = [
-  { id: 'all', label: 'Tất cả' },
-  { id: 'Latin', label: 'Latin' },
-  { id: 'Greek', label: 'Greek' },
-  { id: 'Old English', label: 'Old English' },
+const ORIGIN_FILTERS: { id: OriginFilter; label: string; emoji: string }[] = [
+  { id: 'all', label: 'Tất cả', emoji: '🌱' },
+  { id: 'Latin', label: 'Latin', emoji: '🏛️' },
+  { id: 'Greek', label: 'Greek', emoji: '🏺' },
+  { id: 'Old English', label: 'Old English', emoji: '🛡️' },
 ];
 
 const ORIGIN_BADGE: Record<EtymologyOrigin, string> = {
-  Latin: 'bg-[#2B5CFF]/15 text-[#2B5CFF] dark:bg-[#5AA2FF]/20 dark:text-[#5AA2FF]',
-  Greek: 'bg-[#8B5CF6]/15 text-[#8B5CF6]',
-  'Old English': 'bg-ok/15 text-ok',
-  French: 'bg-sun/20 text-sun-ink',
+  Latin: 'border-[#2B5CFF]/35 bg-[#2B5CFF]/15 text-[#2B5CFF] dark:border-[#5AA2FF]/40 dark:bg-[#5AA2FF]/20 dark:text-[#5AA2FF]',
+  Greek: 'border-[#8B5CF6]/35 bg-[#8B5CF6]/15 text-[#7C3AED] dark:text-[#C4B5FD]',
+  'Old English': 'border-ok/35 bg-ok/15 text-ok',
+  French: 'border-[#FF9F0A]/40 bg-sun/20 text-sun-ink',
 };
 
 export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
@@ -173,18 +173,18 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
     <section
       data-testid="root-tree-explorer"
       aria-label="Khám phá cây gốc từ"
-      className={`rounded-[28px] bg-surface p-5 text-ink shadow-[var(--shadow)] ring-1 ring-line/70 ${className}`}
+      className={`rounded-[32px] border-2 border-line border-b-4 bg-surface p-5 text-ink shadow-[var(--shadow)] sm:p-6 ${className}`}
     >
-      {/* Header + Search + Origin Filter */}
+      {/* Header + Search */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
             <Sprout aria-hidden className="h-4 w-4 text-ok" />
-            <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted">
-              Etymology · Cây gốc từ
+            <span className="text-[11px] font-extrabold tracking-[0.12em] uppercase text-muted">
+              🌳 Etymology · Cây gốc từ
             </span>
           </div>
-          <h2 className="mt-0.5 text-[20px] font-extrabold tracking-tight text-ink">
+          <h2 className="mt-0.5 text-[21px] font-extrabold tracking-tight text-ink">
             Học 1 gốc từ, mở khóa cả nhánh từ vựng
           </h2>
         </div>
@@ -201,12 +201,12 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
             placeholder="Tìm gốc từ hoặc nghĩa…"
             aria-label="Tìm gốc từ"
             data-testid="root-search-input"
-            className="w-full rounded-full bg-soft py-2 pr-4 pl-9 text-[13px] font-semibold text-ink placeholder:text-muted focus:ring-2 focus:ring-[var(--accent)] focus:outline-none"
+            className="w-full rounded-full border-2 border-line border-b-4 bg-soft py-2 pr-4 pl-9 text-[13px] font-bold text-ink placeholder:text-muted focus:border-[var(--accent)] focus:bg-surface focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Origin Filter Pills */}
+      {/* 3D Origin Filter Pills */}
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Lọc theo nguồn gốc">
         {ORIGIN_FILTERS.map((f) => {
           const active = originFilter === f.id;
@@ -217,12 +217,13 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
               data-testid={`root-origin-${f.id}`}
               aria-pressed={active}
               onClick={() => setOriginFilter(f.id)}
-              className={`rounded-full px-3.5 py-1.5 text-[12px] font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full border-2 border-b-4 px-4 py-1.5 text-[12px] font-extrabold transition active:translate-y-0.5 active:border-b-2 ${
                 active
-                  ? 'bg-[var(--accent)] text-white'
-                  : 'bg-soft text-muted hover:text-ink'
+                  ? 'border-[#1F45C8] bg-[var(--accent)] text-white'
+                  : 'border-line bg-soft text-muted hover:text-ink'
               }`}
             >
+              <span aria-hidden>{f.emoji}</span>
               {f.label}
             </button>
           );
@@ -231,30 +232,36 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
 
       {/* Content */}
       {loading ? (
-        <div className="mt-6 rounded-[22px] bg-soft/60 p-8 text-center text-[14px] font-semibold text-muted">
-          Đang tải cây gốc từ…
+        <div className="mt-6 rounded-[24px] border-2 border-line border-b-4 bg-soft/60 p-8 text-center text-[14px] font-bold text-muted">
+          🌱 Đang tải cây gốc từ…
         </div>
       ) : loadError ? (
-        <div className="mt-6 rounded-[22px] bg-bad/10 p-6 text-center text-[14px] font-semibold text-bad">
+        <div className="mt-6 rounded-[24px] border-2 border-bad/40 border-b-4 border-b-bad bg-bad/10 p-6 text-center text-[14px] font-bold text-bad">
           {loadError}
         </div>
       ) : filteredRoots.length === 0 ? (
-        <div className="mt-6 rounded-[22px] bg-soft/60 p-8 text-center text-[14px] font-semibold text-muted">
+        <div className="mt-6 rounded-[24px] border-2 border-line border-b-4 bg-soft/60 p-8 text-center text-[14px] font-bold text-muted">
           Không tìm thấy gốc từ phù hợp với bộ lọc hiện tại.
         </div>
       ) : (
-        <div className="mt-5 grid gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
-          {/* Root List */}
+        <div className="mt-5 grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+          {/* Left Column: Root List with Mastery Progress Bar */}
           <div
             data-testid="root-list"
-            className="flex max-h-[440px] flex-col gap-2 overflow-y-auto pr-1"
+            className="flex max-h-[460px] flex-col gap-2.5 overflow-y-auto pr-1"
           >
             {filteredRoots.map((entry) => {
               const isSelected = selectedRoot?.id === entry.id;
-              const matchedCount = entry.wordIds.reduce(
-                (acc, id) => acc + (wordById.has(id) ? 1 : 0),
-                0
-              );
+              let matchedCount = 0;
+              let learnedCount = 0;
+              for (const id of entry.wordIds) {
+                if (wordById.has(id)) {
+                  matchedCount += 1;
+                  if (learnedSet.has(id)) learnedCount += 1;
+                }
+              }
+              const pct = matchedCount > 0 ? Math.round((learnedCount / matchedCount) * 100) : 0;
+
               return (
                 <button
                   key={entry.id}
@@ -262,64 +269,85 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
                   data-testid={`root-item-${entry.id}`}
                   aria-current={isSelected ? 'true' : undefined}
                   onClick={() => setSelectedRootId(entry.id)}
-                  className={`flex flex-col rounded-[18px] p-3 text-left transition ${
+                  className={`flex flex-col rounded-[20px] border-2 border-b-4 p-3.5 text-left transition active:translate-y-0.5 active:border-b-2 ${
                     isSelected
-                      ? 'bg-[var(--accent)]/12 ring-2 ring-[var(--accent)]'
-                      : 'bg-soft/75 hover:bg-soft'
+                      ? 'border-[var(--accent)] bg-[var(--accent)]/12'
+                      : 'border-line bg-soft/75 hover:bg-soft'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[15px] font-extrabold text-ink">{entry.root}</span>
+                    <span className="text-[16px] font-extrabold text-ink">{entry.root}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${ORIGIN_BADGE[entry.origin]}`}
+                      className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${ORIGIN_BADGE[entry.origin]}`}
                     >
                       {entry.origin}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[12px] font-semibold text-muted">
+                  <p className="mt-0.5 text-[12px] font-bold text-muted">
                     {entry.meaningVi}
                   </p>
-                  <span className="mt-1.5 text-[11px] font-bold text-muted">
-                    {matchedCount} từ trong kho
-                  </span>
+                  <div className="mt-2.5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-extrabold text-muted">
+                      <span>{matchedCount} từ trong kho</span>
+                      <span className={learnedCount > 0 ? 'text-ok' : 'text-muted'}>
+                        {learnedCount}/{matchedCount}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-surface ring-1 ring-line/70">
+                      <div
+                        className="h-full rounded-full bg-ok transition-[width] duration-300"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Visual Root -> Trunk -> Branch Tree */}
+          {/* Right Column: Botanical Visual Root -> Trunk -> Branch Tree */}
           {selectedRoot && (
             <div
               data-testid="root-tree-canvas"
-              className="rounded-[24px] bg-bg p-4 ring-1 ring-line/70 sm:p-5"
+              className="rounded-[26px] border-2 border-line border-b-4 bg-bg p-4 sm:p-5"
             >
               {/* RỄ (Root Node) */}
               <div className="flex flex-col items-center text-center">
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-white shadow-sm">
+                <span className="mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ok">
+                  🌱 Rễ gốc
+                </span>
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border-2 border-[#1F45C8] border-b-4 bg-[var(--accent)] px-5 py-2 text-white shadow-sm">
                   <Sprout aria-hidden className="h-4 w-4" />
-                  <span className="text-[16px] font-extrabold">{selectedRoot.root}</span>
-                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
+                  <span className="text-[17px] font-extrabold">{selectedRoot.root}</span>
+                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-extrabold">
                     {selectedRoot.origin}
                   </span>
                 </div>
-                <p className="mt-2 text-[14px] font-extrabold text-ink">
+                <p className="mt-2.5 text-[15px] font-extrabold text-ink">
                   Nghĩa gốc: “{selectedRoot.meaningVi}”
                 </p>
 
-                {/* THÂN (Trunk connector) */}
-                <div aria-hidden className="my-2 h-6 w-0.5 rounded-full bg-[var(--accent)]/45" />
+                {/* THÂN (Botanical Trunk connector) */}
+                <div
+                  aria-hidden
+                  className="my-2 h-6 w-1.5 rounded-full bg-ok/50"
+                />
 
-                <div className="w-full max-w-xl rounded-[18px] bg-surface px-4 py-3 text-[13px] font-medium text-muted ring-1 ring-line/70">
+                <div className="w-full max-w-xl rounded-[20px] border-2 border-line border-b-4 bg-surface px-4 py-3 text-[13px] font-semibold text-muted">
+                  <span className="mr-1.5 font-extrabold text-ok">🌿 Thân cây:</span>
                   {selectedRoot.description}
                 </div>
 
-                <div aria-hidden className="my-2 h-5 w-0.5 rounded-full bg-[var(--accent)]/45" />
+                <div
+                  aria-hidden
+                  className="my-2 h-5 w-1.5 rounded-full bg-ok/50"
+                />
               </div>
 
               {/* Action bar for branches */}
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[12px] font-bold text-muted">
-                  <GitBranch aria-hidden className="h-4 w-4 text-[var(--accent)]" />
+              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2 rounded-full border-2 border-line bg-surface px-3 py-1 text-[12px] font-extrabold text-muted">
+                  <GitBranch aria-hidden className="h-4 w-4 text-ok" />
                   <span>
                     {branchWords.length} nhánh từ ·{' '}
                     <strong className="text-ok">{learnedInBranch} đã thuộc</strong>
@@ -333,9 +361,9 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
                     onClick={() =>
                       onPracticeWords(branchWords, `Gốc từ: ${selectedRoot.root}`)
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-[12px] font-bold text-white transition hover:opacity-95 active:scale-95"
+                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1F45C8] border-b-4 bg-[var(--accent)] px-4 py-2 text-[12px] font-extrabold text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-2"
                   >
-                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <Play aria-hidden className="h-3.5 w-3.5 fill-current" />
                     Luyện nhanh nhánh gốc từ này
                   </button>
                 )}
@@ -343,11 +371,11 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
 
               {/* CÀNH (Branch Word Cards) */}
               {branchWords.length === 0 ? (
-                <p className="rounded-[16px] bg-surface p-4 text-center text-[13px] font-medium text-muted">
+                <p className="rounded-[18px] border-2 border-line bg-surface p-4 text-center text-[13px] font-bold text-muted">
                   Chưa có từ tương ứng trong phạm vi từ vựng hiện tại.
                 </p>
               ) : (
-                <ul className="relative space-y-2.5 pl-4 before:absolute before:top-2 before:bottom-2 before:left-1.5 before:w-0.5 before:rounded-full before:bg-[var(--accent)]/35">
+                <ul className="relative space-y-3 pl-5 before:absolute before:top-2 before:bottom-2 before:left-1.5 before:w-1 before:rounded-full before:bg-ok/45">
                   {branchWords.map((w) => {
                     const isLearned = learnedSet.has(w.id);
                     const enriched =
@@ -360,22 +388,26 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
                       <li
                         key={w.id}
                         data-testid={`root-branch-word-${w.id}`}
-                        className="relative rounded-[18px] bg-surface p-3.5 ring-1 ring-line/70 before:absolute before:top-6 before:-left-2.5 before:h-0.5 before:w-2.5 before:bg-[var(--accent)]/45"
+                        className={`relative rounded-[20px] border-2 border-b-4 bg-surface p-4 before:absolute before:top-7 before:-left-3.5 before:h-1 before:w-3.5 before:rounded-full before:bg-ok/50 ${
+                          isLearned
+                            ? 'border-ok/45 border-b-ok/75'
+                            : 'border-line'
+                        }`}
                       >
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div className="min-w-0">
+                        <div className="flex flex-wrap items-start justify-between gap-2.5">
+                          <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-[16px] font-extrabold text-ink">
+                              <span className="text-[17px] font-extrabold text-ink">
                                 {w.word}
                               </span>
-                              <span className="text-[12px] font-medium text-muted">
+                              <span className="text-[12px] font-semibold text-muted">
                                 {w.ipa}
                               </span>
                               <span
-                                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${
                                   isLearned
-                                    ? 'bg-ok/15 text-ok'
-                                    : 'bg-soft text-muted'
+                                    ? 'border-ok/40 bg-ok/15 text-ok'
+                                    : 'border-line bg-soft text-muted'
                                 }`}
                               >
                                 {isLearned ? (
@@ -386,11 +418,11 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
                                 {isLearned ? 'Đã thuộc' : 'Chưa học'}
                               </span>
                             </div>
-                            <p className="mt-0.5 text-[13px] font-bold text-ink/90">
+                            <p className="mt-1 text-[14px] font-extrabold text-ink/90">
                               {w.vietnamese}
                             </p>
-                            <p className="mt-1 text-[12px] font-medium text-muted">
-                              {breakdown}
+                            <p className="mt-2 inline-block rounded-xl bg-soft px-3 py-1.5 text-[12px] font-bold text-muted">
+                              🍃 {breakdown}
                             </p>
                           </div>
 
@@ -398,7 +430,7 @@ export const RootTreeExplorer: React.FC<RootTreeExplorerProps> = ({
                             type="button"
                             onClick={() => soundService.speakWord(w.word)}
                             aria-label={`Nghe phát âm ${w.word}`}
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-soft text-ink transition hover:bg-soft/80 active:scale-95"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-line border-b-4 bg-soft text-ink transition hover:bg-soft/80 active:translate-y-0.5 active:border-b-2"
                           >
                             <Volume2 className="h-4 w-4" />
                           </button>

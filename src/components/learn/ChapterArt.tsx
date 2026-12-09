@@ -68,8 +68,8 @@ function renderThemeArt(theme: ChapterTheme, accent: string) {
           <circle cx="78" cy="64" r="14" fill="#2B5CFF" />
           <path d="M126 104 C126 88 158 88 158 104" stroke={accent} strokeWidth="4" strokeLinecap="round" />
           <circle cx="142" cy="64" r="14" fill={accent} />
-          <circle cx="110" cy="52" r="17" fill="var(--surface)" stroke="white" strokeOpacity="0.75" strokeWidth="2.5" />
-          <path d="M84 114 C84 90 136 90 136 114" fill="#2B5CFF" fillOpacity="0.3" stroke="white" strokeOpacity="0.8" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="110" cy="52" r="17" fill="var(--surface)" stroke="var(--ink)" strokeOpacity="0.32" strokeWidth="2.5" />
+          <path d="M84 114 C84 90 136 90 136 114" fill="#2B5CFF" fillOpacity="0.3" stroke="var(--ink)" strokeOpacity="0.35" strokeWidth="2.5" strokeLinecap="round" />
           {/* Đường nối gia đình */}
           <path d="M92 64 H100 M120 64 H128" stroke={accent} strokeWidth="2" strokeDasharray="3 3" />
         </g>
@@ -86,8 +86,8 @@ function renderThemeArt(theme: ChapterTheme, accent: string) {
           <path d="M112 28 C108 20 116 16 112 10" stroke="#2B5CFF" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M126 32 C122 24 130 20 126 14" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
           {/* Dụng cụ ăn */}
-          <path d="M46 46 V114 M40 46 V66 C40 70 52 70 52 66 V46" stroke="white" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M174 46 V114 M174 46 C182 52 182 72 174 78" stroke="white" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M46 46 V114 M40 46 V66 C40 70 52 70 52 66 V46" stroke="var(--ink)" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M174 46 V114 M174 46 C182 52 182 72 174 78" stroke="var(--ink)" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
           <circle cx="102" cy="78" r="6" fill={accent} />
           <circle cx="118" cy="86" r="5" fill="#2B5CFF" />
         </g>
@@ -126,7 +126,7 @@ function renderThemeArt(theme: ChapterTheme, accent: string) {
           <circle cx="148" cy="44" r="16" fill={accent} fillOpacity="0.88" />
           <path d="M36 118 L86 54 L126 118 Z" fill="#2B5CFF" fillOpacity="0.35" stroke="#2B5CFF" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M96 118 L138 66 L184 118 Z" fill="var(--surface)" stroke={accent} strokeWidth="2.5" strokeLinejoin="round" />
-          <path d="M30 118 H190" stroke="white" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
+          <path d="M30 118 H190" stroke="var(--ink)" strokeOpacity="0.22" strokeWidth="2" strokeLinecap="round" />
         </g>
       );
 
@@ -148,7 +148,7 @@ function renderThemeArt(theme: ChapterTheme, accent: string) {
           <rect x="68" y="88" width="16" height="20" rx="5" fill="#2B5CFF" fillOpacity="0.5" />
           <rect x="94" y="74" width="16" height="34" rx="5" fill="#2B5CFF" />
           <rect x="120" y="60" width="16" height="48" rx="5" fill={accent} />
-          <path d="M68 78 L98 62 L128 50 L152 40" stroke="white" strokeOpacity="0.85" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M68 78 L98 62 L128 50 L152 40" stroke="var(--ink)" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="152" cy="40" r="4" fill={accent} />
         </g>
       );
@@ -182,9 +182,9 @@ function renderThemeArt(theme: ChapterTheme, accent: string) {
           {/* Cột kiến trúc học thuật / pháp quyền */}
           <path d="M54 54 L110 30 L166 54 Z" fill="#2B5CFF" fillOpacity="0.35" stroke="#2B5CFF" strokeWidth="2.5" strokeLinejoin="round" />
           <rect x="56" y="108" width="108" height="12" rx="6" fill={accent} />
-          <rect x="68" y="62" width="14" height="42" rx="4" fill="var(--surface)" stroke="white" strokeOpacity="0.65" strokeWidth="2" />
-          <rect x="103" y="62" width="14" height="42" rx="4" fill="var(--surface)" stroke="white" strokeOpacity="0.65" strokeWidth="2" />
-          <rect x="138" y="62" width="14" height="42" rx="4" fill="var(--surface)" stroke="white" strokeOpacity="0.65" strokeWidth="2" />
+          <rect x="68" y="62" width="14" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" strokeOpacity="0.3" strokeWidth="2" />
+          <rect x="103" y="62" width="14" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" strokeOpacity="0.3" strokeWidth="2" />
+          <rect x="138" y="62" width="14" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" strokeOpacity="0.3" strokeWidth="2" />
         </g>
       );
 
@@ -196,7 +196,7 @@ function renderThemeArt(theme: ChapterTheme, accent: string) {
           <ellipse cx="110" cy="75" rx="52" ry="20" transform="rotate(24 110 75)" stroke={accent} strokeWidth="2.5" />
           <circle cx="110" cy="75" r="12" fill="#2B5CFF" />
           <circle cx="154" cy="54" r="5" fill={accent} />
-          <circle cx="68" cy="96" r="5" fill="white" fillOpacity="0.85" />
+          <circle cx="68" cy="96" r="5" fill="var(--ink)" fillOpacity="0.55" />
         </g>
       );
 
