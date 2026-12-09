@@ -317,7 +317,11 @@ export const WeeklyBossBanner: React.FC<{
             }`}
           >
             <div className="pointer-events-none absolute inset-0">
-              <ValleyDragonCanvas mode={arenaStore.mode} bossId={weeklyBoss.id} className="h-full w-full" />
+              <ValleyDragonCanvas
+                mode={arenaStore.mode}
+                bossId={variant === 'home' ? 'ash-dragon' : weeklyBoss.id}
+                className="h-full w-full"
+              />
             </div>
             <div
               aria-hidden

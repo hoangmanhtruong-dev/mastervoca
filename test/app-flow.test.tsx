@@ -170,7 +170,7 @@ describe('luồng vào game từ trang chính', () => {
       expect(badge).toContain('4');
       expect(badge).not.toContain('6');
       expect(screen.getByTestId('w-hard').textContent).toContain('4 từ');
-      fireEvent.click(within(screen.getByTestId('w-week')).getByRole('button', { name: 'Sổ tay' }));
+      fireEvent.click(nav().getByRole('button', { name: /Sổ tay từ khó/ }));
       expect(screen.getByTestId('notebook-count').textContent).toBe('4 từ');
       expect(screen.getAllByTestId('hard-card')).toHaveLength(4);
       expect(screen.getByTestId('drill-cta').textContent).toBe('Ôn 4 từ này');

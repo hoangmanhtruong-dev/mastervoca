@@ -145,25 +145,26 @@ describe('Dashboard (3-Row Bento Home)', () => {
     const onOpenShop = vi.fn();
     wrap(<Dashboard {...props(emptyStats(), { profileName: 'Minh', profileAvatar: '🐯', onShare, onOpenShop })} />);
 
-    // Row 1: Greeting + w-streak + w-today + share-open + shop-open
+    // Row 1: Greeting + w-streak + w-today + share-open (NO duplicate shop-open in Row 1)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Chào Minh');
     expect(screen.getByTestId('w-streak')).toBeTruthy();
     expect(screen.getByTestId('w-today')).toBeTruthy();
+    expect(screen.queryByTestId('shop-open')).toBeNull();
     fireEvent.click(screen.getByTestId('share-open'));
     expect(onShare).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByTestId('shop-open'));
-    expect(onOpenShop).toHaveBeenCalledTimes(1);
 
-    // Row 2: Hero weekly-boss-banner + w-hard (trên) + w-continue (dưới)
+    // Row 2: Hero weekly-boss-banner (Pixel Dragon) + w-hard (trên) + w-continue (dưới)
     expect(screen.getByTestId('weekly-boss-banner')).toBeTruthy();
     const hardEl = screen.getByTestId('w-hard');
     const continueEl = screen.getByTestId('w-continue');
     expect(hardEl.compareDocumentPosition(continueEl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // Row 3: w-memory + w-current-band + w-week + all-modes
-    for (const id of ['w-memory', 'w-current-band', 'w-week', 'all-modes']) {
+    // Row 3: Compact 2x2cm w-memory + horizontal w-week + all-modes (NO w-current-band, NO srs-distribution-chart)
+    for (const id of ['w-memory', 'w-week', 'all-modes', 'open-roadmap']) {
       expect(screen.getByTestId(id)).toBeTruthy();
     }
+    expect(screen.queryByTestId('w-current-band')).toBeNull();
+    expect(screen.queryByTestId('srs-distribution-chart')).toBeNull();
 
     // Lưới 4 thẻ arena cũ KHÔNG còn trên Home
     for (const oldId of [
@@ -192,7 +193,7 @@ describe('Dashboard (3-Row Bento Home)', () => {
     expect(screen.getByTestId('goal-exceeded').textContent).toContain('+5');
   });
 
-  it('widget Trí nhớ & SRS hiển thị số từ sắp quên, nút báo cáo và nút Ôn nhanh trong w-hard', () => {
+  it('ô Trí nhớ 2x2cm hiển thị số từ nhớ, bấm mở báo cáo và nút Ôn nhanh trong w-hard hoạt động', () => {
     const srs = {
       a: { box: 3, due: '2026-03-17', wrong: 0, seen: 3, last: TODAY },
       b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' },
@@ -202,11 +203,12 @@ describe('Dashboard (3-Row Bento Home)', () => {
     const onOpenReport = vi.fn();
     wrap(<Dashboard {...props(emptyStats({ srs }), { onRescue, onOpenReport })} />);
 
-    expect(screen.getByTestId('w-memory')).toBeTruthy();
+    const memTile = screen.getByTestId('w-memory');
+    expect(memTile).toBeTruthy();
     expect(screen.getByTestId('memory-sub').textContent).toBe('Đã học 3 từ · 2 từ sắp quên');
-    expect(screen.getByTestId('srs-distribution-chart')).toBeTruthy();
+    expect(screen.queryByTestId('srs-distribution-chart')).toBeNull();
 
-    fireEvent.click(screen.getByTestId('open-report'));
+    fireEvent.click(memTile);
     expect(onOpenReport).toHaveBeenCalledTimes(1);
 
     const rescueBtn = screen.getByTestId('rescue');
@@ -214,13 +216,12 @@ describe('Dashboard (3-Row Bento Home)', () => {
     expect(onRescue).toHaveBeenCalledTimes(1);
   });
 
-  it('"Từ đã thuộc" tính từ một nguồn: chỉ từ của chủ đề hệ thống, bỏ qua chủ đề tự nạp (không còn thẻ w-learned trùng lặp)', () => {
+  it('không còn thẻ w-learned hay w-current-band trùng lặp trên Home tối giản', () => {
     const doneIds = [...topics[0].words.map((x) => x.id), 'b-0', 'b-1'];
     const custom = makeTopic('custom-1', '0-3.0', [makeWord('custom-1-0', 'zzz', { topicId: 'custom-1' })]);
     wrap(<Dashboard {...props(emptyStats({ completedWordIds: [...doneIds, 'custom-1-0'] }), { topics: [...topics, custom] })} />);
     expect(screen.queryByTestId('w-learned')).toBeNull();
-    expect(w('w-current-band').getByText(/8\/12/)).toBeTruthy();
-    expect(w('w-current-band').getByText(/67%/)).toBeTruthy();
+    expect(screen.queryByTestId('w-current-band')).toBeNull();
   });
 
   it('thẻ Bài học tiếp theo (w-continue) chỉ có 1 nút nổi bật với nhãn đúng thao tác', () => {
@@ -254,7 +255,7 @@ describe('Dashboard (3-Row Bento Home)', () => {
     expect(d.onBrowseLevels).toHaveBeenCalled();
   });
 
-  it('cấp độ hiện tại, lộ trình, Sổ tay, Bé Học và nút tất cả trò chơi gọi đúng hành động', () => {
+  it('lộ trình, Bé Học và nút tất cả trò chơi trong thanh 7 ngày gọi đúng hành động', () => {
     const onOpenRoadmap = vi.fn();
     const onOpenKids = vi.fn();
     const p = props(emptyStats({ mistypedWordIds: ['a-0', 'a-1', 'nope'] }), {
@@ -266,17 +267,10 @@ describe('Dashboard (3-Row Bento Home)', () => {
 
     fireEvent.click(screen.getByTestId('open-roadmap'));
     expect(onOpenRoadmap).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByTestId('open-current-band'));
-    expect(p.onOpenBand).toHaveBeenCalledWith('3.5-5.0');
-    fireEvent.click(screen.getByTestId('browse-levels'));
-    expect(p.onBrowseLevels).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByTestId('all-modes'));
     expect(p.onOpenGames).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('all-modes').textContent).toContain(`${GAMES.length} Trò chơi`);
-
-    fireEvent.click(w('w-week').getByRole('button', { name: 'Sổ tay' }));
-    expect(p.onOpenNotebook).toHaveBeenCalledTimes(1);
 
     fireEvent.click(w('w-week').getByRole('button', { name: /Bé Học/ }));
     expect(onOpenKids).toHaveBeenCalledTimes(1);
@@ -289,10 +283,10 @@ describe('Dashboard (3-Row Bento Home)', () => {
     expect(screen.getByTestId('w-streak').className).toContain('widget--yellow');
   });
 
-  it('biểu đồ SRS hiển thị nhóm đang ôn; mục tiêu ngày dùng 1 cách thể hiện rõ', () => {
+  it('mục tiêu ngày dùng 1 cách thể hiện rõ và không hiện bảng phân tích SRS trên Home', () => {
     const e = (box: number) => ({ box, due: '', wrong: 0, seen: 1 });
     wrap(<Dashboard {...props(emptyStats({ completedWordIds: ['a-0', 'a-1'], srs: { 'a-0': e(2), 'a-1': e(3), 'a-2': e(4), 'a-3': e(5), 'a-4': e(1) } }))} />);
-    expect(within(screen.getByTestId('srs-bucket-learning')).getByText('2')).toBeTruthy();
+    expect(screen.queryByTestId('srs-distribution-chart')).toBeNull();
     expect(w('w-today').getByTestId('daily-goal-text').textContent).toBe('Đã học 0/20 từ');
   });
 

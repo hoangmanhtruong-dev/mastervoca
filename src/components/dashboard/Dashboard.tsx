@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import type { LevelBand, Topic, UserStats, VocabWord } from '@/types/vocab';
 import type { GameDefinition } from '@/games/types';
 import type { HomeRecommendation, Suggestion } from '@/lib/learning/suggest';
@@ -9,7 +9,6 @@ import { StorageService } from '@/services/storageService';
 import { soundService } from '@/services/soundService';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { buildDashboardModel } from '@/lib/dashboard/dashboardModel';
-import { BAND_COLOR, BAND_LABEL } from '@/config/bandColors';
 import { FREE_RESCUE_PER_DAY, SHIELD_COST_XP } from '@/config/pricing';
 import { TIER_NAMES, type LeagueData, zoneOf } from '@/services/leagueService';
 import { TierBadge } from '@/components/modals/LeagueModal';
@@ -17,18 +16,15 @@ import { Mascot } from '@/components/widgets/Mascot';
 import { fadingWordIds, memorySnapshot, rescueMinutes } from '@/lib/learning/memory';
 import { buildRoadmap } from '@/lib/learning/roadmap';
 import { EntitlementService } from '@/services/entitlementService';
-import { isAuthFeatureEnabled, isProFeatureEnabled } from '@/config/features';
+import { isAuthFeatureEnabled } from '@/config/features';
 import { shopItem } from '@/config/shop';
 import { WeeklyBossBanner } from '@/components/three/QuickPracticeShowcase';
-import { classifySrsBucket, type SrsBucket } from '@/components/study/SrsDistributionChart';
-import { Bar, CountUp, Widget, WidgetLabel } from '@/components/widgets/primitives';
+import { CountUp, Widget, WidgetLabel } from '@/components/widgets/primitives';
 import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import { buildStoreUrl } from '@/config/site';
 import { formatInt } from '@/lib/core/format';
 import {
   ArrowRight,
-  BarChart3,
-  BookMarked,
   Brain,
   Check,
   Download,
@@ -39,7 +35,6 @@ import {
   Plus,
   Share2,
   Shield,
-  ShoppingBag,
   Sparkles,
   Trophy,
   Volume2,
@@ -169,11 +164,9 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
     onSignIn,
     onBuyShield,
     onShare,
-    onOpenShop,
   } = props;
 
   const { t, locale, meaning } = useLocale();
-  const proEnabled = isProFeatureEnabled();
   const authEnabled = isAuthFeatureEnabled();
   const m = buildDashboardModel(stats, topics, dueCount);
   const [hardIdx, setHardIdx] = useState(0);
@@ -271,70 +264,8 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
   const maxShields = StorageService.maxShields(isPro);
   const shieldCount = stats.shields ?? 0;
 
-  // Cấp độ hiện tại
+  // Cấp độ hiện tại (dùng cho nút Lộ trình nếu chưa có onOpenRoadmap)
   const currentBandId: LevelBand = nextTopic?.topic.band ?? stats.goal?.start ?? selectedBand ?? '0-3.0';
-  const currentBand = m.bands.find((b) => b.band.id === currentBandId) ?? m.bands[0];
-
-  // Phân bổ SRS gọn cho Col 1
-  const srsSummary = useMemo(() => {
-    const seen = new Set<string>();
-    const counts: Record<SrsBucket, number> = { unseen: 0, new: 0, learning: 0, mastered: 0 };
-    const srs = stats.srs ?? {};
-    for (const tp of topics) {
-      for (const w of tp.words) {
-        if (seen.has(w.id)) continue;
-        seen.add(w.id);
-        counts[classifySrsBucket(srs[w.id]?.box)] += 1;
-      }
-    }
-    const total = seen.size;
-    const pct = (n: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
-    return {
-      total,
-      buckets: [
-        {
-          key: 'mastered' as SrsBucket,
-          label: locale === 'en' ? 'Mastered' : 'Thành thạo',
-          barClass: 'bg-ok',
-          dotClass: 'bg-ok',
-          count: counts.mastered,
-          pct: pct(counts.mastered),
-        },
-        {
-          key: 'learning' as SrsBucket,
-          label: locale === 'en' ? 'Reviewing' : 'Đang ôn',
-          barClass: 'bg-[#F59E0B]',
-          dotClass: 'bg-[#F59E0B]',
-          count: counts.learning,
-          pct: pct(counts.learning),
-        },
-        {
-          key: 'new' as SrsBucket,
-          label: locale === 'en' ? 'New' : 'Mới học',
-          barClass: 'bg-bad',
-          dotClass: 'bg-bad',
-          count: counts.new,
-          pct: pct(counts.new),
-        },
-        {
-          key: 'unseen' as SrsBucket,
-          label: locale === 'en' ? 'Unseen' : 'Chưa học',
-          barClass: 'bg-muted/35',
-          dotClass: 'bg-muted/50',
-          count: counts.unseen,
-          pct: pct(counts.unseen),
-        },
-      ],
-    };
-  }, [topics, stats.srs, locale]);
-
-  const handleSelectSrsBucket = (bucket: SrsBucket) => {
-    if (bucket === 'unseen') {
-      onBrowseLevels();
-    } else {
-      onOpenNotebook();
-    }
-  };
 
   const dayLabel = (ymd: string, idx: number) => {
     const dt = new Date(`${ymd}T12:00:00`);
@@ -480,7 +411,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             {formatInt(spendableXp, locale)} XP
           </span>
 
-          {/* Share Button */}
+          {/* Share Button (Shop lives once in the top AppShell navbar) */}
           {onShare && (
             <button
               type="button"
@@ -491,21 +422,6 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               className="flex h-9 w-9 items-center justify-center rounded-full border border-line/80 bg-soft/80 text-ink transition hover:brightness-110 active:scale-95"
             >
               <Share2 aria-hidden className="h-3.5 w-3.5" />
-            </button>
-          )}
-
-          {/* Shop Button */}
-          {onOpenShop && (
-            <button
-              type="button"
-              data-testid="shop-open"
-              onClick={onOpenShop}
-              aria-label={t('Cửa hàng')}
-              title={t('Cửa hàng')}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line/80 bg-soft/80 px-3 text-[12px] font-bold text-ink transition hover:brightness-110 active:scale-95"
-            >
-              <ShoppingBag aria-hidden className="h-3.5 w-3.5 text-accent" />
-              <span className="hidden xl:inline">{t('Cửa hàng')}</span>
             </button>
           )}
 
@@ -541,10 +457,10 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
         </div>
       </header>
 
-      {/* ROW 2: Hero Split (7 cols Weekly Boss | 5 cols Hard Words + Next Lesson) */}
+      {/* ROW 2: Hero Split (8 cols Weekly Boss Pixel Dragon | 4 cols Hard Words + Next Lesson) */}
       <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-12">
-        {/* Left 7 cols: TRÙM CUỐI TUẦN Hero Centerpiece */}
-        <div className="flex flex-col lg:col-span-7">
+        {/* Left 8 cols: TRÙM CUỐI TUẦN Hero Centerpiece */}
+        <div className="flex flex-col lg:col-span-8">
           <WeeklyBossBanner
             stats={stats}
             isPro={isPro}
@@ -556,8 +472,8 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
           />
         </div>
 
-        {/* Right 5 cols: Stacked Từ khó cần ôn + Bài học tiếp theo */}
-        <div className="flex h-full flex-col gap-3 lg:col-span-5">
+        {/* Right 4 cols: Stacked Từ khó cần ôn + Bài học tiếp theo */}
+        <div className="flex h-full flex-col gap-3 lg:col-span-4">
           {/* Top: Từ khó cần ôn (w-hard) */}
           {hw ? (
             <Widget className="flex flex-1 flex-col justify-between p-3.5!" i={1} label={t('Từ khó cần ôn')} testId="w-hard">
@@ -768,199 +684,97 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
         </div>
       </div>
 
-      {/* ROW 3: Compact 3-Column Bento keeping classic Home features */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {/* Col 1: Trí nhớ & SRS */}
-        <Widget className="flex flex-col justify-between p-3.5!" i={3} label={t('Trí nhớ')} testId="w-memory">
-          <div>
-            <div className="flex items-center justify-between gap-2">
-              <WidgetLabel className="flex items-center gap-1.5">
-                <Brain aria-hidden className="h-3.5 w-3.5 text-accent" />
-                {locale === 'en' ? 'Memory & SRS' : 'Trí nhớ & SRS'}
-              </WidgetLabel>
-              <button
-                type="button"
-                data-testid="open-report"
-                onClick={onOpenReport ?? onOpenStats}
-                className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-1 text-[11px] font-bold text-accent transition hover:brightness-110"
-              >
-                <BarChart3 aria-hidden className="h-3 w-3" />
-                {locale === 'en' ? 'Report' : 'Báo cáo'}
-                {proEnabled && !isPro && onOpenReport ? ' · Pro' : ''}
-              </button>
-            </div>
-
-            <div className="mt-1.5 flex items-baseline gap-1.5">
-              <CountUp value={mem.remembered} className="widget-num text-[26px]" />
-              <span className="text-[12.5px] font-bold text-muted">{t('từ')}</span>
-              <span className="ml-auto truncate text-[11px] font-semibold text-muted" data-testid="memory-sub">
-                {t('Đã học {n} từ · {m} từ sắp quên', { n: mem.total, m: mem.fading + mem.forgotten })}
-              </span>
-            </div>
-
-            {/* Compact SRS Distribution Stacked Bar */}
-            <div data-testid="srs-distribution-chart" className="mt-2.5">
-              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-soft" aria-label="SRS">
-                {srsSummary.buckets.map((b) =>
-                  b.count > 0 ? (
-                    <button
-                      key={b.key}
-                      type="button"
-                      onClick={() => handleSelectSrsBucket(b.key)}
-                      title={`${b.label}: ${b.count} (${b.pct}%)`}
-                      className={`h-full transition-opacity hover:opacity-85 ${b.barClass}`}
-                      style={{ width: `${Math.max(4, b.pct)}%` }}
-                    />
-                  ) : null
-                )}
-              </div>
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
-                {srsSummary.buckets.map((b) => (
-                  <button
-                    key={b.key}
-                    type="button"
-                    data-testid={`srs-bucket-${b.key}`}
-                    onClick={() => handleSelectSrsBucket(b.key)}
-                    className="flex items-center justify-between rounded-xl bg-soft/75 px-2 py-1 text-left text-[11px] transition hover:bg-soft"
-                  >
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${b.dotClass}`} />
-                      <span className="truncate font-semibold text-muted">{b.label}</span>
-                    </span>
-                    <span className="ml-1 font-extrabold tabular-nums text-ink">{b.count}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+      {/* ROW 3: Compact Bottom Strip (2x2cm Square Memory Tile + Horizontal 7-Day Activity Strip) */}
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row">
+        {/* Compact 2x2cm (~92x92px) Memory Square Tile — No SRS analysis table */}
+        <Widget
+          onClick={onOpenReport ?? onOpenStats}
+          className="flex h-[84px] w-full shrink-0 items-center justify-between gap-2 rounded-[22px]! p-3! sm:h-[96px] sm:w-[96px] sm:flex-col sm:justify-center sm:gap-1"
+          i={3}
+          label={t('Trí nhớ')}
+          testId="w-memory"
+        >
+          <div className="flex items-center gap-2 sm:flex-col sm:gap-0.5">
+            <Brain aria-hidden className="h-4 w-4 text-accent" />
+            <CountUp value={mem.remembered} className="widget-num text-[24px] leading-none" />
           </div>
+          <span className="text-[11px] font-bold leading-tight text-muted">
+            {t('Trí nhớ')}
+          </span>
+          <span className="sr-only" data-testid="memory-sub">
+            {t('Đã học {n} từ · {m} từ sắp quên', { n: mem.total, m: mem.fading + mem.forgotten })}
+          </span>
         </Widget>
 
-        {/* Col 2: Cấp độ & Lộ trình */}
-        {currentBand && (
-          <Widget className="flex flex-col justify-between p-3.5!" i={4} label={t('Cấp độ hiện tại')} testId="w-current-band">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <WidgetLabel>{t('Cấp độ hiện tại')}</WidgetLabel>
-                <span
-                  className="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
-                  style={{
-                    color: BAND_COLOR[currentBand.band.id],
-                    background: `color-mix(in srgb, ${BAND_COLOR[currentBand.band.id]} 16%, transparent)`,
-                  }}
-                >
-                  {BAND_LABEL[currentBand.band.id]}
-                </span>
-              </div>
-
-              <p className="mt-1.5 truncate text-[16px] font-extrabold tracking-[-0.02em] text-ink">
-                {t(currentBand.band.badge.replace(/\s*\(.*\)/, ''))}
-              </p>
-              <p className="mt-0.5 text-[11.5px] font-medium text-muted">
-                {t('Đã thuộc {got}/{total} từ · {n} chủ đề ({pct}%)', {
-                  got: currentBand.got,
-                  total: currentBand.total,
-                  n: currentBand.topics,
-                  pct: currentBand.pct,
-                })}
-              </p>
-
-              <Bar
-                pct={currentBand.pct}
-                color={BAND_COLOR[currentBand.band.id]}
-                className="mt-2.5"
-                label={t('Tiến độ cấp độ hiện tại')}
-              />
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                data-testid="open-roadmap"
-                onClick={onOpenRoadmap ?? onSetGoal ?? (() => onOpenBand(currentBand.band.id))}
-                className={`${compactPill} border border-line/80 bg-soft text-ink hover:border-accent/50 hover:brightness-110`}
-              >
-                <Map aria-hidden className="h-3.5 w-3.5 text-accent" />
-                {locale === 'en' ? 'Roadmap' : 'Lộ trình'}
-              </button>
-              <button
-                type="button"
-                data-testid="browse-levels"
-                onClick={onBrowseLevels}
-                className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
-              >
-                {locale === 'en' ? 'Switch Level' : 'Đổi cấp độ'}
-              </button>
-              <button
-                type="button"
-                data-testid="open-current-band"
-                onClick={() => onOpenBand(currentBand.band.id)}
-                className={`${compactPill} border border-line/60 bg-soft/60 text-accent hover:brightness-110`}
-              >
-                {locale === 'en' ? 'Open' : 'Học ngay'} →
-              </button>
-            </div>
-          </Widget>
-        )}
-
-        {/* Col 3: 7 ngày qua & Lối tắt */}
-        <Widget className="flex flex-col justify-between p-3.5!" i={5} label={t('7 ngày qua')} testId="w-week">
-          <div>
-            <div className="flex items-center justify-between gap-2">
+        {/* Horizontal 7-Day Activity Strip + Unified Quick Shortcuts (No Level Card) */}
+        <Widget
+          className="flex flex-1 flex-col justify-between gap-3 rounded-[22px]! px-4! py-3! md:flex-row md:items-center"
+          i={4}
+          label={t('7 ngày qua')}
+          testId="w-week"
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-4">
+            <div className="shrink-0">
               <WidgetLabel>{t('7 ngày qua')}</WidgetLabel>
-              <span className="text-[11px] font-bold tabular-nums text-muted">
-                <strong className="text-ink">{m.weekTotal}</strong> {locale === 'en' ? 'words this week' : 'từ tuần này'}
+              <div className="mt-0.5 text-[13px] font-extrabold tabular-nums text-ink">
+                <strong className="text-ink">{m.weekTotal}</strong>{' '}
+                <span className="text-[11px] font-semibold text-muted">
+                  {locale === 'en' ? 'words this week' : 'từ tuần này'}
+                </span>
                 <span className="sr-only"> · {t('Mục tiêu {n}', { n: m.goal })}</span>
-              </span>
+              </div>
             </div>
 
-            {/* Mini 7-day bar chart */}
-            <div className="relative mt-2 h-14">
-              <div
-                className="absolute inset-x-0 border-t border-dashed border-[var(--accent)]/50"
-                style={{ bottom: `${(m.goal / m.chartMax) * 100}%` }}
-                data-testid="goal-line"
-              />
-              <div className="relative flex h-full items-end gap-1.5">
+            {/* Mini horizontal 7-day bar chart */}
+            <div className="min-w-0 max-w-xs flex-1">
+              <div className="relative h-10">
+                <div
+                  className="absolute inset-x-0 border-t border-dashed border-[var(--accent)]/50"
+                  style={{ bottom: `${(m.goal / m.chartMax) * 100}%` }}
+                  data-testid="goal-line"
+                />
+                <div className="relative flex h-full items-end gap-1.5">
+                  {m.week.map((d, i) => (
+                    <div key={d.date} className="flex h-full flex-1 items-end justify-center">
+                      <div
+                        data-testid="week-bar"
+                        data-words={d.words}
+                        title={`${d.date.slice(8)}/${d.date.slice(5, 7)}: ${d.words}`}
+                        className="bar-y w-full max-w-6 rounded-t-md"
+                        style={
+                          {
+                            height: `${d.words === 0 ? 10 : Math.max(16, (d.words / m.chartMax) * 100)}%`,
+                            background:
+                              d.date === m.today
+                                ? 'var(--accent)'
+                                : d.words === 0
+                                ? 'var(--soft)'
+                                : 'color-mix(in srgb, var(--accent) 45%, transparent)',
+                            '--j': i,
+                          } as React.CSSProperties
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-1 flex gap-1.5">
                 {m.week.map((d, i) => (
-                  <div key={d.date} className="flex h-full flex-1 items-end justify-center">
-                    <div
-                      data-testid="week-bar"
-                      data-words={d.words}
-                      title={`${d.date.slice(8)}/${d.date.slice(5, 7)}: ${d.words}`}
-                      className="bar-y w-full max-w-7 rounded-t-lg"
-                      style={
-                        {
-                          height: `${d.words === 0 ? 8 : Math.max(14, (d.words / m.chartMax) * 100)}%`,
-                          background:
-                            d.date === m.today
-                              ? 'var(--accent)'
-                              : d.words === 0
-                              ? 'var(--soft)'
-                              : 'color-mix(in srgb, var(--accent) 45%, transparent)',
-                          '--j': i,
-                        } as React.CSSProperties
-                      }
-                    />
-                  </div>
+                  <span
+                    key={d.date}
+                    className={`flex-1 text-center text-[10px] font-bold tabular-nums ${
+                      d.date === m.today ? 'text-ink' : 'text-muted'
+                    }`}
+                  >
+                    {dayLabel(d.date, i)}
+                  </span>
                 ))}
               </div>
             </div>
-            <div className="mt-1 flex gap-1.5">
-              {m.week.map((d, i) => (
-                <span
-                  key={d.date}
-                  className={`flex-1 text-center text-[10px] font-bold tabular-nums ${
-                    d.date === m.today ? 'text-ink' : 'text-muted'
-                  }`}
-                >
-                  {dayLabel(d.date, i)}
-                </span>
-              ))}
-            </div>
           </div>
 
-          {/* Quick Shortcuts (unified secondary style so Hero CTA stays dominant) */}
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-line/60 pt-2">
+          {/* Unified Clean Secondary Shortcuts */}
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
             <button
               type="button"
               data-testid="all-modes"
@@ -971,11 +785,12 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             </button>
             <button
               type="button"
-              onClick={onOpenNotebook}
+              data-testid="open-roadmap"
+              onClick={onOpenRoadmap ?? onSetGoal ?? (() => onOpenBand(currentBandId))}
               className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
             >
-              <BookMarked aria-hidden className="h-3.5 w-3.5 text-accent" />
-              <span>{t('Sổ tay')}</span>
+              <Map aria-hidden className="h-3.5 w-3.5 text-accent" />
+              <span>{locale === 'en' ? 'Roadmap' : 'Lộ trình'}</span>
             </button>
             {onOpenKids && (
               <button
