@@ -19,16 +19,20 @@ import { EntitlementService } from '@/services/entitlementService';
 import { isAuthFeatureEnabled } from '@/config/features';
 import { shopItem } from '@/config/shop';
 import { WeeklyBossBanner } from '@/components/three/QuickPracticeShowcase';
+import { GuidedDailyModal } from '@/components/dashboard/GuidedDailyModal';
 import { CountUp, Widget, WidgetLabel } from '@/components/widgets/primitives';
 import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import { buildStoreUrl } from '@/config/site';
 import { formatInt } from '@/lib/core/format';
 import {
   ArrowRight,
+  BarChart3,
   Brain,
   Check,
+  Crown,
   Download,
   Flame,
+  Gamepad2,
   Lock,
   Map,
   Play,
@@ -152,6 +156,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
     onOpenBand,
     onBrowseLevels,
     onOpenGames,
+    onUpgrade,
     onOpenLeaderboard,
     profileName,
     profileAvatar,
@@ -163,6 +168,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
     onOpenLeague,
     onSignIn,
     onBuyShield,
+    onOpenShop,
     onShare,
   } = props;
 
@@ -170,6 +176,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
   const authEnabled = isAuthFeatureEnabled();
   const m = buildDashboardModel(stats, topics, dueCount);
   const [hardIdx, setHardIdx] = useState(0);
+  const [guidedOpen, setGuidedOpen] = useState(false);
   const { isWindowsWeb } = useInstallPrompt();
   const [storeBannerDismissed, setStoreBannerDismissed] = useState<boolean>(() => isWebStoreBannerDismissed());
   const showWindowsStoreBanner = isWindowsWeb && !storeBannerDismissed;
@@ -804,6 +811,154 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
           </div>
         </Widget>
       </div>
+
+      {/* ROW 4: 3-Card Bento Discovery Strip (Fills Desktop 1080p bottom cleanly in v11 style) */}
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        {/* Card 1: Lộ trình 10 phút hôm nay */}
+        <Widget
+          className="flex flex-col justify-between gap-3 rounded-[22px]! border border-emerald-500/25 bg-gradient-to-br from-emerald-500/12 via-surface to-surface p-4!"
+          i={5}
+          label={locale === 'en' ? '10-min Daily Path' : 'Lộ trình 10 phút hôm nay'}
+          testId="w-guided"
+        >
+          <div className="flex items-start justify-between gap-2.5">
+            <div className="min-w-0">
+              <WidgetLabel className="flex items-center gap-1.5 text-emerald-500!">
+                <Sparkles aria-hidden className="h-3.5 w-3.5" />
+                {locale === 'en' ? '10-MIN DAILY PATH' : 'LỘ TRÌNH 10 PHÚT HÔM NAY'}
+              </WidgetLabel>
+              <p className="mt-1 text-[14.5px] font-extrabold leading-snug text-ink">
+                {locale === 'en' ? '5 new words · Quick SRS · 1 fun game' : 'Học 5 từ · Ôn nhanh · 1 ván Game vui'}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold tabular-nums text-emerald-500">
+              {m.todayWords}/{m.goal}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] font-medium text-muted">
+              {locale === 'en' ? '3 quick steps with sticker reward' : '3 bước ngắn gọn · thưởng huy hiệu'}
+            </span>
+            <button
+              type="button"
+              data-testid="guided-daily-btn"
+              onClick={() => setGuidedOpen(true)}
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-emerald-500 px-3.5 text-[12px] font-extrabold text-white shadow-xs transition hover:brightness-110 active:scale-95"
+            >
+              <Play aria-hidden className="h-3 w-3 fill-current" />
+              {locale === 'en' ? 'Start' : 'Bắt đầu'}
+            </button>
+          </div>
+        </Widget>
+
+        {/* Card 2: Chơi nhanh 3 Game hot */}
+        <Widget
+          className="flex flex-col justify-between gap-3 rounded-[22px]! border border-line/70 p-4!"
+          i={6}
+          label={locale === 'en' ? 'Hot Games Today' : 'Chơi nhanh 3 Game hot'}
+          testId="w-hot-games"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <WidgetLabel className="flex items-center gap-1.5">
+              <Gamepad2 aria-hidden className="h-3.5 w-3.5 text-accent" />
+              {locale === 'en' ? 'QUICK PLAY · TOP 3' : 'CHƠI NHANH · 3 GAME HOT'}
+            </WidgetLabel>
+            <button
+              type="button"
+              onClick={onOpenGames}
+              className="text-[11.5px] font-bold text-accent hover:underline"
+            >
+              {locale === 'en' ? 'See all →' : 'Tất cả →'}
+            </button>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {(
+              [
+                { id: 'endless', emoji: '🗼', label: locale === 'en' ? 'Tower' : 'Tháp' },
+                { id: 'lane-runner', emoji: '🏎️', label: locale === 'en' ? 'Race' : 'Đường đua' },
+                { id: 'whack', emoji: '🔨', label: locale === 'en' ? 'Whack' : 'Đập chuột' },
+              ] as const
+            ).map((item) => {
+              const g = GAMES.find((x) => x.id === item.id);
+              if (!g) return null;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenGame(g)}
+                  className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-line/70 bg-soft/80 px-2 py-2.5 text-center transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-soft active:scale-95"
+                >
+                  <span aria-hidden className="text-[20px] leading-none">{item.emoji}</span>
+                  <span className="truncate text-[11.5px] font-extrabold text-ink">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Widget>
+
+        {/* Card 3: Góc Phụ Huynh & Nâng cấp */}
+        <Widget
+          className="flex flex-col justify-between gap-3 rounded-[22px]! border border-line/70 p-4!"
+          i={7}
+          label={locale === 'en' ? 'Parent Corner' : 'Góc Phụ Huynh'}
+          testId="w-parent-corner"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <WidgetLabel className="flex items-center gap-1.5">
+                <BarChart3 aria-hidden className="h-3.5 w-3.5 text-amber-500" />
+                {locale === 'en' ? 'PARENT CORNER' : 'GÓC PHỤ HUYNH'}
+              </WidgetLabel>
+              <p className="mt-1 truncate text-[13.5px] font-bold text-ink">
+                {locale === 'en' ? 'Weekly Zalo report & Pro perks' : 'Báo cáo tuần gửi Zalo & Mở rộng Pro'}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenReport ?? onOpenStats}
+              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full border border-line bg-soft px-3 text-[12px] font-extrabold text-ink transition hover:border-accent/50 hover:brightness-105 active:scale-95"
+            >
+              <BarChart3 aria-hidden className="h-3.5 w-3.5 text-accent" />
+              <span>{locale === 'en' ? 'Weekly Report' : 'Báo cáo tuần'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={isPro ? (onOpenShop ?? onOpenStats) : onUpgrade}
+              className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#2B5CFF] px-3 text-[12px] font-extrabold text-white shadow-xs transition hover:brightness-110 active:scale-95"
+            >
+              <Crown aria-hidden className="h-3.5 w-3.5 text-[#FFD60A]" />
+              <span>{isPro ? (locale === 'en' ? 'Shop' : 'Cửa hàng') : (locale === 'en' ? 'Upgrade Pro' : 'Nâng cấp Pro')}</span>
+            </button>
+          </div>
+        </Widget>
+      </div>
+
+      {guidedOpen && (
+        <GuidedDailyModal
+          topicName={lessonProgress ? title : undefined}
+          topicDone={lessonProgress?.done ?? 0}
+          topicTotal={lessonProgress?.total ?? 0}
+          dueCount={dueCount + hard.length}
+          wordsToday={m.todayWords}
+          dailyGoal={m.goal}
+          onStudy={() => {
+            setGuidedOpen(false);
+            primary.onClick();
+          }}
+          onReview={() => {
+            setGuidedOpen(false);
+            if (onRescue && rescueCount > 0) onRescue();
+            else onOpenNotebook();
+          }}
+          onPlay={() => {
+            setGuidedOpen(false);
+            onOpenGames();
+          }}
+          onClose={() => setGuidedOpen(false)}
+        />
+      )}
 
       {/* Optional Slim Weekly League Strip (only when auth + league active) */}
       {authEnabled && leagueMode !== 'off' && (
