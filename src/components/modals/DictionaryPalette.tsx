@@ -8,7 +8,7 @@ import { searchWords } from '@/lib/core/search';
 import { soundService } from '@/services/soundService';
 import { StorageService } from '@/services/storageService';
 import type { UserStats, VocabWord } from '@/types/vocab';
-import { Bookmark, Search, Volume2 } from 'lucide-react';
+import { Bookmark, Search, Volume2, X } from 'lucide-react';
 
 export interface DictionaryPaletteProps {
   /** Toàn bộ từ để tìm */
@@ -117,6 +117,20 @@ export const DictionaryPalette: React.FC<DictionaryPaletteProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             className="ml-3 w-full bg-transparent text-[16px] font-semibold text-ink placeholder:text-muted/60 outline-none"
           />
+          {query.length > 0 && (
+            <button
+              type="button"
+              data-testid="dict-clear"
+              aria-label={locale === 'en' ? 'Clear search' : 'Xoá từ khoá'}
+              onClick={() => {
+                setQuery('');
+                inputRef.current?.focus();
+              }}
+              className="ml-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-soft text-muted transition hover:text-ink active:scale-95"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          )}
         </div>
 
         {!query.trim() ? (
@@ -124,9 +138,23 @@ export const DictionaryPalette: React.FC<DictionaryPaletteProps> = ({
             {t('Gõ để tìm trong {n} từ.', { n: formatInt(words.length, locale) })}
           </p>
         ) : results.length === 0 ? (
-          <p role="status" className="px-6 py-8 text-center text-[14px] font-semibold text-muted">
-            {t('Không tìm thấy từ nào.')}
-          </p>
+          <div role="status" className="flex flex-col items-center gap-3 px-6 py-8 text-center">
+            <p className="text-[14px] font-semibold text-muted">
+              {t('Không tìm thấy từ nào.')}
+            </p>
+            <button
+              type="button"
+              data-testid="dict-empty-clear"
+              onClick={() => {
+                setQuery('');
+                inputRef.current?.focus();
+              }}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-[13px] font-bold text-ink transition hover:bg-soft active:scale-95"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden />
+              {locale === 'en' ? 'Clear keyword' : 'Xoá từ khoá'}
+            </button>
+          </div>
         ) : (
           <ul
             ref={listRef}

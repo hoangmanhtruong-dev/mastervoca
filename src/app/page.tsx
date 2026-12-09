@@ -53,6 +53,7 @@ import { decodeChallengeFromUrl, type ChallengeGame, type ChallengePayloadV1 } f
 import { ChallengeLandingModal } from '@/components/viral/ChallengeLandingModal';
 import { InstallNudgeBar } from '@/components/viral/InstallNudgeBar';
 import { markReviewPromptShown, shouldShowReviewPrompt } from '@/lib/core/reviewPrompt';
+import { emitAppNotice } from '@/lib/core/appEvents';
 import { ParentReviewModal } from '@/components/modals/ParentReviewModal';
 
 // Tải lười các màn hình & modal nặng ít mở ngay để giảm First Load JS
@@ -380,9 +381,18 @@ export default function Home() {
       setPaywall('daily');
       return false;
     }
+    const truncated = Number.isFinite(remaining) && remaining > 0 && remaining < words.length;
+    const roundWords = truncated ? words.slice(0, remaining) : words;
+    if (truncated) {
+      emitAppNotice({
+        id: 'quota-notice',
+        kind: 'info',
+        message: `Hôm nay còn ${remaining} lượt miễn phí — vòng chơi được rút gọn còn ${roundWords.length}/${words.length} từ.`,
+      });
+    }
     setStats(StorageService.recordGamePlay(game));
     setActiveGame(game);
-    setActiveWords(Number.isFinite(remaining) ? words.slice(0, remaining) : words);
+    setActiveWords(roundWords);
     setStudyMode('typing-game');
     return true;
   };
@@ -440,12 +450,20 @@ export default function Home() {
   const handleStartLearnedGame = (game: GameDefinition) => {
     const all = allTopics.flatMap((tp) => tp.words);
     const learned = all.filter((w) => stats.completedWordIds.includes(w.id));
-    const pool = learned.length >= 10 ? learned : all.filter((w) => w.band === selectedBand);
+    const usingFallback = learned.length < 10;
+    const pool = usingFallback ? all.filter((w) => w.band === selectedBand) : learned;
     if (pool.length === 0) return;
     setCurrentTopic(null);
     if (game.access === 'pro' && !isPro) {
       setPaywall('endless');
       return;
+    }
+    if (usingFallback) {
+      emitAppNotice({
+        id: 'learned-fallback',
+        kind: 'info',
+        message: `Chưa đủ 10 từ đã học — tạm dùng bộ từ cấp độ ${selectedBand} để bạn chơi ngay.`,
+      });
     }
     beginRound(pool, game.id);
   };
@@ -754,6 +772,17 @@ export default function Home() {
     inGameRef.current = inGame || showKids || onboarding;
   });
 
+  // Cảnh báo thoát trang chỉ khi đang chơi dở trong màn game
+  useEffect(() => {
+    if (!inGame) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [inGame]);
+
   // "Học nốt ngay" trong đảo: ôn từ đến hạn, hoặc học tiếp chủ đề đang gợi ý, hoặc mở trang Học
   const handleContinueToday = () => {
     if (suggestion && suggestion.kind === 'review') handleReviewDue();
@@ -930,6 +959,7 @@ export default function Home() {
           onOpenMini={desktop && activeProfile?.world !== 'kid' ? () => setMini(true) : undefined}
           words={allWords}
           onStatsUpdate={setStats}
+          fill={view === 'dashboard' || view === 'learn' || view === 'games' || view === 'notebook' || view === 'shop'}
         >
           {showInstallNudge && (
             <InstallNudgeBar className="mb-4" onDismiss={() => setShowInstallNudge(false)} />

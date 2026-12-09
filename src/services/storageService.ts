@@ -7,6 +7,16 @@ import { sanitizeReminder } from '@/lib/core/reminders';
 import { FREE_MAX_SHIELDS, PRO_MAX_SHIELDS, PRO_MONTHLY_SHIELDS, SHIELD_COST_XP } from '@/config/pricing';
 import { EntitlementService } from '@/services/entitlementService';
 import { BOOST_HOUR_MS, BOOST_MAX_MS, isEquippable, isPermanent, priceOf, shopItem, type EquipCategory } from '@/config/shop';
+import { emitAppNotice } from '@/lib/core/appEvents';
+
+const notifyStorageError = () => {
+  emitAppNotice({
+    id: 'storage-error',
+    kind: 'bad',
+    sticky: true,
+    message: 'Bộ nhớ trình duyệt gặp lỗi hoặc đã đầy — hãy sao lưu dữ liệu trong Cài đặt.',
+  });
+};
 
 // Khoá lưu theo hồ sơ đang dùng (hồ sơ chính giữ khoá cũ): xem src/lib/profiles.ts
 
@@ -115,6 +125,7 @@ export class StorageService {
       return parsed;
     } catch (e) {
       console.error('Failed to load user stats from LocalStorage', e);
+      notifyStorageError();
       return getDefaultStats();
     }
   }
@@ -130,6 +141,7 @@ export class StorageService {
       localStorage.setItem(activeStatsKey(), JSON.stringify(stats));
     } catch (e) {
       console.error('Failed to save stats to LocalStorage', e);
+      notifyStorageError();
     }
   }
 
@@ -592,6 +604,7 @@ export class StorageService {
       return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
       console.warn('Failed to load custom topics', e);
+      notifyStorageError();
       return [];
     }
   }
@@ -602,6 +615,7 @@ export class StorageService {
       localStorage.setItem(activeCustomKey(), JSON.stringify(topics));
     } catch (e) {
       console.warn('Failed to save custom topics', e);
+      notifyStorageError();
     }
   }
 

@@ -1,5 +1,6 @@
 // Web Audio API Synthesizer & Web Speech API Engine with Dynamic Musical Progression
 import { beatSpeech, beginSpeech, endSpeech } from '@/lib/core/speechActivity';
+import { emitAppNotice } from '@/lib/core/appEvents';
 
 export type KeySoundKind = 'off' | 'soft' | 'clicky';
 export type AmbientKind = 'rain' | 'lofi';
@@ -532,6 +533,11 @@ class SoundService {
     this.finishActiveSpeak(true);
 
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      emitAppNotice({
+        id: 'tts-error',
+        kind: 'warn',
+        message: 'Không phát được âm thanh tiếng Anh trên trình duyệt này.',
+      });
       callbacks?.onError?.('unsupported');
       return;
     }
@@ -591,6 +597,11 @@ class SoundService {
         if (reason === 'canceled' || reason === 'interrupted') {
           callbacks?.onEnd?.();
         } else {
+          emitAppNotice({
+            id: 'tts-error',
+            kind: 'warn',
+            message: 'Không phát được âm thanh tiếng Anh trên trình duyệt này.',
+          });
           callbacks?.onError?.(reason);
         }
       };
@@ -601,6 +612,11 @@ class SoundService {
       endSpeech();
       this.activeSpeakToken = null;
       this.activeSpeakCallbacks = null;
+      emitAppNotice({
+        id: 'tts-error',
+        kind: 'warn',
+        message: 'Không phát được âm thanh tiếng Anh trên trình duyệt này.',
+      });
       callbacks?.onError?.(e instanceof Error ? e.message : 'speech-error');
       console.warn('Speech synthesis error', e);
     }

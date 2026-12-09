@@ -6,7 +6,7 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { AGE_GROUPS, MAX_NAME, MAX_PROFILES, OWNER_ID, type AgeGroup, type Profile, type World } from '@/lib/core/profiles';
 import { isAuthFeatureEnabled, isProFeatureEnabled } from '@/config/features';
 import { Mascot } from '@/components/widgets/Mascot';
-import { Check, Plus, Trash2, X } from 'lucide-react';
+import { AlertCircle, Check, Plus, Trash2, X } from 'lucide-react';
 
 interface ProfileModalProps {
   profiles: Profile[];
@@ -31,10 +31,11 @@ const WORLD_TEXT: Record<World, { title: string; desc: string }> = {
 
 /** Quản lý hồ sơ trên một máy: đổi, thêm, xoá; cũng là màn chào mừng lần đầu (chọn tên và nhóm tuổi) */
 export const ProfileModal: React.FC<ProfileModalProps> = ({ profiles, activeId, welcome = false, onSwitch, onCreate, onDelete, onClose, maxProfiles = MAX_PROFILES, onUpgrade }) => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const dialogRef = useDialog(onClose);
   const [adding, setAdding] = useState(welcome || profiles.length === 0);
   const [name, setName] = useState('');
+  const [touched, setTouched] = useState(false);
   const [age, setAge] = useState<AgeGroup['id']>('teen');
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const proEnabled = isProFeatureEnabled();
@@ -45,11 +46,25 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ profiles, activeId, 
   const needUpgrade = proEnabled && canAdd && profiles.length >= maxProfiles && !!onUpgrade;
   const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold transition active:scale-95 disabled:opacity-40';
 
+  const trimmed = name.trim();
+  const isDuplicate = trimmed.length > 0 && profiles.some((p) => p.name.trim().toLowerCase() === trimmed.toLowerCase());
+  const nameError = isDuplicate
+    ? locale === 'en'
+      ? 'This profile name already exists. Please choose another name.'
+      : 'Tên hồ sơ này đã tồn tại. Vui lòng chọn tên khác.'
+    : (touched || name.length > 0) && !trimmed
+      ? locale === 'en'
+        ? 'Please enter a profile name (cannot be empty or spaces only).'
+        : 'Vui lòng nhập tên hồ sơ (không để trống hoặc chỉ gồm khoảng trắng).'
+      : null;
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
-    onCreate({ name: name.trim(), world });
+    setTouched(true);
+    if (!trimmed || isDuplicate) return;
+    onCreate({ name: trimmed, world });
     setName('');
+    setTouched(false);
     setAdding(false);
   };
 
@@ -104,16 +119,30 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ profiles, activeId, 
           {adding ? (
             <form onSubmit={submit} className="space-y-4 rounded-[26px] bg-surface p-5" data-testid="profile-form">
               <label className="block">
-                <span className="text-[13px] font-semibold text-muted">{t('Tên hiển thị')}</span>
+                <span className="flex items-center justify-between text-[13px] font-semibold text-muted">
+                  <span>{t('Tên hiển thị')}</span>
+                  <span className="tabular-nums text-[11px]">{trimmed.length}/{MAX_NAME}</span>
+                </span>
                 <input
                   data-testid="profile-name"
                   value={name}
                   maxLength={MAX_NAME}
-                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={nameError ? 'true' : undefined}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (!touched) setTouched(true);
+                  }}
+                  onBlur={() => setTouched(true)}
                   autoFocus
                   placeholder={t('Ví dụ: Minh')}
-                  className="mt-1.5 h-12 w-full rounded-[16px] bg-soft px-4 text-[16px] font-semibold outline-none placeholder:font-medium placeholder:text-muted focus:ring-2 focus:ring-[var(--accent)]"
+                  className={`mt-1.5 h-12 w-full rounded-[16px] bg-soft px-4 text-[16px] font-semibold outline-none placeholder:font-medium placeholder:text-muted focus:ring-2 ${nameError ? 'ring-2 ring-bad focus:ring-bad' : 'focus:ring-[var(--accent)]'}`}
                 />
+                {nameError && (
+                  <p data-testid="profile-name-error" role="alert" className="mt-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-bad">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    <span>{nameError}</span>
+                  </p>
+                )}
               </label>
               <fieldset>
                 <legend className="text-[13px] font-semibold text-muted">{t('Độ tuổi')}</legend>
@@ -132,22 +161,53 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ profiles, activeId, 
               </div>
               <div className="flex gap-2">
                 {!welcome && profiles.length > 0 && (
-                  <button type="button" onClick={() => setAdding(false)} className={`${btn} bg-soft`}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAdding(false);
+                      setName('');
+                      setTouched(false);
+                    }}
+                    className={`${btn} bg-soft`}
+                  >
                     {t('Huỷ')}
                   </button>
                 )}
-                <button type="submit" data-testid="profile-create" disabled={!name.trim()} className={`${btn} flex-1 bg-[#2B5CFF] text-white shadow-[0_8px_22px_-8px_rgba(43,92,255,0.8)] hover:brightness-110`}>
+                <button type="submit" data-testid="profile-create" disabled={!trimmed || isDuplicate} className={`${btn} flex-1 bg-[#2B5CFF] text-white shadow-[0_8px_22px_-8px_rgba(43,92,255,0.8)] hover:brightness-110`}>
                   {welcome ? t('Bắt đầu học') : t('Tạo hồ sơ')}
                 </button>
               </div>
             </form>
+          ) : canAdd ? (
+            <button
+              type="button"
+              data-testid="profile-add"
+              onClick={() => {
+                if (needUpgrade) {
+                  onUpgrade?.();
+                } else {
+                  setTouched(false);
+                  setAdding(true);
+                }
+              }}
+              className={`${btn} w-full bg-surface`}
+            >
+              <Plus aria-hidden className="h-4 w-4" />
+              {needUpgrade ? t('Thêm hồ sơ (cần Pro hoặc Gia đình)') : t('Thêm hồ sơ')}
+            </button>
           ) : (
-            canAdd && (
-              <button type="button" data-testid="profile-add" onClick={() => (needUpgrade ? onUpgrade?.() : setAdding(true))} className={`${btn} w-full bg-surface`}>
-                <Plus aria-hidden className="h-4 w-4" />
-                {needUpgrade ? t('Thêm hồ sơ (cần Pro hoặc Gia đình)') : t('Thêm hồ sơ')}
-              </button>
-            )
+            <div
+              data-testid="profile-limit-alert"
+              role="status"
+              className="flex items-start gap-2.5 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-[13px] font-semibold text-amber-800 dark:text-amber-200"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <span>
+                {locale === 'en'
+                  ? `You have reached the maximum of ${MAX_PROFILES} profiles on this device. Delete an existing profile to add a new one.`
+                  : `Đã đạt giới hạn tối đa ${MAX_PROFILES} hồ sơ trên thiết bị này. Hãy xoá bớt một hồ sơ nếu muốn thêm mới.`}
+              </span>
+            </div>
           )}
 
           {welcome && (

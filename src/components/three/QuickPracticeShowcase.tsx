@@ -18,7 +18,8 @@ import { CipherTempleCanvas } from '@/components/games/pixelarena/CipherTempleCa
 import { DEFAULT_ARENA_STORE, getCommunityEnergy, loadArenaStore, weekDateRange, weekNumberOf } from '@/lib/games/weeklyBossArena';
 import { bossForWeek } from '@/lib/games/weeklyBossMeta';
 import { createDefaultArenaMeta, loadArenaMeta, type PixelArenaId, type PixelArenaMeta } from '@/lib/games/pixelArenaMeta';
-import { ArrowRight, CheckCircle2, Clock, Flame, Grid3x3, Lock, Play, Sparkles, Swords, Trophy } from 'lucide-react';
+import { isProFeatureEnabled } from '@/config/features';
+import { ArrowRight, CheckCircle2, Clock, Flame, Gamepad2, Grid3x3, Lock, Play, Sparkles, Swords, Trophy } from 'lucide-react';
 
 const GamePreview3D = dynamic(
   () => import('@/components/three/GamePreview3D').then((m) => ({ default: m.GamePreview3D })),
@@ -188,7 +189,8 @@ export const WeeklyBossBanner: React.FC<{
   const resumeIdx = arenaStore.activeRun && !arenaStore.activeRun.done ? arenaStore.activeRun.index + 1 : null;
   const bossGame = useMemo(() => GAMES.find((g) => g.id === 'weekly-boss'), []);
   if (!bossGame) return null;
-  const bossLocked = bossGame.access === 'pro' && !isPro;
+  const proEnabled = isProFeatureEnabled();
+  const bossLocked = proEnabled && bossGame.access === 'pro' && !isPro;
 
   const bossHpPct = bossRecord?.defeated ? 100 : Math.max(8, community.pct);
   const ctaText = bossLocked
@@ -200,26 +202,17 @@ export const WeeklyBossBanner: React.FC<{
     : bossRecord?.defeated
     ? t('Đánh lại phá kỷ lục')
     : locale === 'en'
-    ? '⚔️ Battle Boss Now'
-    : '⚔️ Chiến Trùm Ngay';
+    ? 'Battle Boss Now'
+    : 'Chiến Trùm Ngay';
 
   return (
     <div
       data-testid="weekly-boss-banner"
       data-boss-id={weeklyBoss.id}
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border-2 border-[#f5b349]/55 bg-gradient-to-br from-[#231936] via-[#1b1930] to-[#121121] text-[#fff5eb] shadow-[0_14px_36px_rgba(245,158,11,0.2)] transition hover:border-[#f5b349]/85 ${
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#181B26] via-[#151822] to-[#11131B] text-[#F5F7FA] shadow-sm transition hover:border-white/20 ${
         compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6'
       }`}
     >
-      {/* Ambient gold-amber radial glow */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#f59e0b]/22 blur-3xl transition-opacity group-hover:opacity-100"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-[#f97316]/16 blur-3xl"
-      />
 
       {/* Top status strip */}
       <div className="relative z-10 flex flex-wrap items-center gap-1.5">
@@ -319,7 +312,7 @@ export const WeeklyBossBanner: React.FC<{
         {/* Pixel-Art Stage */}
         <div className={compact ? 'sm:col-span-5' : 'lg:col-span-5'}>
           <div
-            className={`relative w-full overflow-hidden rounded-[20px] border border-[#f5b349]/40 bg-[#17152a] shadow-[inset_0_0_28px_rgba(0,0,0,0.55)] ${
+            className={`relative w-full overflow-hidden rounded-2xl border border-white/12 bg-[#12141E] shadow-inner ${
               compact ? 'h-[145px] sm:h-[172px]' : 'min-h-[170px] sm:min-h-[200px] lg:min-h-[215px]'
             }`}
           >
@@ -354,9 +347,9 @@ export const WeeklyBossBanner: React.FC<{
           data-testid={ctaTestId ?? 'weekly-boss-cta'}
           onClick={() => onOpenGame(bossGame)}
           aria-label={variant === 'launcher' ? `${t('Khiêu chiến ngay')} — ${weeklyBoss.name}` : t(bossGame.nameKey)}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#f59e0b] via-[#fbbf24] to-[#f97316] px-5 text-[13.5px] font-black text-[#1e1204] shadow-[0_0_24px_rgba(251,191,36,0.5)] transition hover:brightness-105 active:scale-95"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#f59e0b] via-[#fbbf24] to-[#f97316] px-5 text-[13.5px] font-black text-[#1e1204] shadow-xs transition hover:brightness-105 active:scale-[0.98]"
         >
-          {bossLocked ? <Lock aria-hidden className="h-4 w-4" /> : null}
+          {bossLocked ? <Lock aria-hidden className="h-4 w-4" /> : <Swords aria-hidden className="h-4 w-4" />}
           <span>{ctaText}</span>
           <ArrowRight aria-hidden className="h-4 w-4" />
         </button>
@@ -364,19 +357,20 @@ export const WeeklyBossBanner: React.FC<{
           <button
             type="button"
             onClick={onOpenLeaderboard}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-[12px] font-bold text-white/95 transition hover:bg-white/20 active:scale-95"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-[12px] font-bold text-white/95 transition hover:bg-white/20 active:scale-[0.98]"
           >
             <Trophy aria-hidden className="h-3.5 w-3.5 text-[#FFD60A]" />
-            <span>{compact ? (locale === 'en' ? '🏆 Ranks' : '🏆 BXH') : t('Bảng xếp hạng')}</span>
+            <span>{compact ? (locale === 'en' ? 'Ranks' : 'BXH') : t('Bảng xếp hạng')}</span>
           </button>
         )}
         {onOpenGames && (
           <button
             type="button"
             onClick={onOpenGames}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-[12px] font-bold text-white/95 transition hover:bg-white/20 active:scale-95"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-[12px] font-bold text-white/95 transition hover:bg-white/20 active:scale-[0.98]"
           >
-            <span>{locale === 'en' ? '🎮 Games' : '🎮 Kho Game'}</span>
+            <Gamepad2 aria-hidden className="h-3.5 w-3.5 text-white/80" />
+            <span>{locale === 'en' ? 'Games' : 'Kho Game'}</span>
           </button>
         )}
       </div>
@@ -472,9 +466,10 @@ export const QuickGameGrid4: React.FC<{
     []
   );
 
+  const proEnabled = isProFeatureEnabled();
   const adventureCfg = DEMO_CARDS[0];
   const adventureGame = useMemo(() => GAMES.find((g) => g.id === 'adventure'), []);
-  const adventureLocked = !!adventureGame && adventureGame.access === 'pro' && !isPro;
+  const adventureLocked = proEnabled && !!adventureGame && adventureGame.access === 'pro' && !isPro;
   const linkBtn = 'rounded-full px-1 text-[13px] font-semibold text-accent transition hover:underline';
 
   return (
@@ -491,7 +486,7 @@ export const QuickGameGrid4: React.FC<{
               onClick={onPlayGameOfDay}
               className="inline-flex h-8 items-center gap-1.5 rounded-full bg-soft px-3.5 text-[12px] font-bold text-ink transition hover:brightness-110 active:scale-95"
             >
-              {gameOfDay.access === 'pro' && !isPro ? <Lock aria-hidden className="h-3.5 w-3.5 text-muted" /> : <Play aria-hidden className="h-3.5 w-3.5 text-accent" />}
+              {proEnabled && gameOfDay.access === 'pro' && !isPro ? <Lock aria-hidden className="h-3.5 w-3.5 text-muted" /> : <Play aria-hidden className="h-3.5 w-3.5 text-accent" />}
               {t('Gợi ý hôm nay: {name}', { name: t(gameOfDay.nameKey) })}
             </button>
           )}
@@ -512,7 +507,7 @@ export const QuickGameGrid4: React.FC<{
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {pixelCards.map(({ spec, game }) => {
-          const locked = game.access === 'pro' && !isPro;
+          const locked = proEnabled && game.access === 'pro' && !isPro;
           const meta = arenaMetas[spec.id];
           const bestScore =
             spec.id === 'endless'
@@ -701,7 +696,8 @@ export const QuickPracticeShowcase: React.FC<QuickPracticeShowcaseProps> = ({
     []
   );
 
-  const bossLocked = !!bossGame && bossGame.access === 'pro' && !isPro;
+  const proEnabled = isProFeatureEnabled();
+  const bossLocked = proEnabled && !!bossGame && bossGame.access === 'pro' && !isPro;
   const linkBtn = 'rounded-full px-1 text-[13px] font-semibold text-accent transition hover:underline';
 
   return (
@@ -718,7 +714,7 @@ export const QuickPracticeShowcase: React.FC<QuickPracticeShowcaseProps> = ({
                 onClick={onPlayGameOfDay}
                 className="inline-flex h-8 items-center gap-1.5 rounded-full bg-soft px-3.5 text-[12px] font-bold text-ink transition hover:brightness-110 active:scale-95"
               >
-                {gameOfDay.access === 'pro' && !isPro ? <Lock aria-hidden className="h-3.5 w-3.5 text-muted" /> : <Play aria-hidden className="h-3.5 w-3.5 text-accent" />}
+                {proEnabled && gameOfDay.access === 'pro' && !isPro ? <Lock aria-hidden className="h-3.5 w-3.5 text-muted" /> : <Play aria-hidden className="h-3.5 w-3.5 text-accent" />}
                 {t('Gợi ý hôm nay: {name}', { name: t(gameOfDay.nameKey) })}
               </button>
             )}
@@ -744,17 +740,8 @@ export const QuickPracticeShowcase: React.FC<QuickPracticeShowcaseProps> = ({
           data-testid="weekly-boss-banner"
           onPointerMove={bossPtr.onPointerMove}
           onPointerLeave={bossPtr.onPointerLeave}
-          className="group relative overflow-hidden rounded-[26px] border border-[#FF453A]/35 bg-gradient-to-br from-[#2B0C14] via-[#1B0E18] to-[#12121A] p-5 text-white shadow-[0_14px_36px_-18px_rgba(255,69,58,0.55)] transition hover:border-[#FF453A]/60"
+          className="group relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#181B26] via-[#151822] to-[#11131B] p-5 text-[#F5F7FA] shadow-sm transition hover:border-white/20"
         >
-          {/* Ambient radial glow */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#FF453A]/20 blur-3xl transition-opacity group-hover:opacity-90"
-          />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-[#FF9F0A]/15 blur-3xl"
-          />
 
           <div className="relative grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_210px]">
             <div className="min-w-0">
@@ -864,7 +851,7 @@ export const QuickPracticeShowcase: React.FC<QuickPracticeShowcaseProps> = ({
       {/* 2. Hàng 3 thẻ demo Three.js 3D: Bản đồ phiêu lưu · Vườn từ vựng · Sinh tồn vô tận */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
         {demoCards.map(({ cfg, game }) => {
-          const locked = game.access === 'pro' && !isPro;
+          const locked = proEnabled && game.access === 'pro' && !isPro;
           const metaText =
             game.id === 'endless' && (stats.bestEndless ?? 0) > 0
               ? t('Kỷ lục {n}', { n: formatInt(stats.bestEndless ?? 0, locale) })

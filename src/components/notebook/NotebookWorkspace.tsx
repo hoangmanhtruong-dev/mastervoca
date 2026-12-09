@@ -19,7 +19,7 @@ import {
   SrsDistributionChart,
   type SrsBucket,
 } from '@/components/study/SrsDistributionChart';
-import { Brain, CheckCircle2, Crosshair, Lock, Network, Puzzle, Search, Volume2 } from 'lucide-react';
+import { Brain, CheckCircle2, Crosshair, Lock, Network, Puzzle, RotateCcw, Search, Sparkles, Volume2 } from 'lucide-react';
 
 const WordWebModal = dynamic(
   () => import('@/components/study/WordWebModal').then((m) => ({ default: m.WordWebModal })),
@@ -46,7 +46,7 @@ interface NotebookWorkspaceProps {
 }
 
 const POS: Record<VocabWord['partOfSpeech'], string> = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', phrase: 'phr.' };
-const selectCls = 'h-11 rounded-full bg-surface px-4 text-[13px] font-semibold text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]';
+const selectCls = 'h-9 rounded-xl border border-line bg-surface px-3 text-[13px] font-semibold text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]';
 const WEEKS_SHOWN = 6;
 const FAMILY_MAX = 6;
 
@@ -127,7 +127,7 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
 
     return (
       <li key={w.id} className={`${isSel ? 'c2 r2' : ''} flex`}>
-        <Widget i={Math.min(i, 12)} dataset={{ selected: isSel }} testId="hard-card" className="flex w-full flex-col">
+        <Widget i={Math.min(i, 12)} dataset={{ selected: isSel }} testId="hard-card" className="flex w-full flex-col !rounded-2xl border border-line">
           <div className="flex items-start justify-between gap-3">
             <button type="button" onClick={() => setPickedId(w.id)} aria-pressed={isSel} className="min-w-0 rounded-lg text-left">
               {isSel ? (
@@ -250,61 +250,51 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
     );
   };
 
+  const resetFilters = () => {
+    setFilter(DEFAULT_FILTER);
+    setQuery('');
+    setSrsBucket(null);
+  };
+  const hasActiveFilter = filter.band !== 'all' || filter.pos !== 'all' || query.length > 0 || srsBucket !== null;
+
   return (
-    <section className="pb-2">
-      <div className="mb-7 mt-2 flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="widget-label">{t('Sổ tay')}</p>
-          <h1 className="mt-2 flex flex-wrap items-center gap-3 text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">
-            {t('Sổ tay từ khó cần ôn')}
-            <span data-testid="notebook-count" className="rounded-full bg-[#FF453A] px-4 py-1 text-[16px] font-bold tabular-nums tracking-normal text-white">
-              {t('{n} từ', { n: everyHard.length })}
+    <section className="flex h-full min-h-0 flex-col overflow-hidden">
+      <header className="shrink-0 border-b border-line pb-3 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="widget-label">{t('Sổ tay')}</p>
+              <span data-testid="notebook-count" className="rounded-full bg-[#FF453A] px-2.5 py-0.5 text-[12px] font-bold tabular-nums tracking-normal text-white">
+                {t('{n} từ', { n: everyHard.length })}
+              </span>
+            </div>
+            <h1 className="mt-0.5 truncate text-[24px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[28px]">
+              {t('Sổ tay từ khó cần ôn')}
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold">
+            <span data-testid="repeated-pill" className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-line bg-surface px-3">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-bad" />
+              {t('Sai nhiều lần: {n} từ', { n: summary.repeated })}
             </span>
-          </h1>
-          <p className="mt-2 text-[15px] font-medium text-muted">{t('Các từ bạn từng gõ sai hoặc bắn trượt trong các bài tập sẽ tự động lưu vào đây')}</p>
-        </div>
-        <div className="flex flex-wrap gap-2 text-[13px] font-semibold">
-          <span data-testid="repeated-pill" className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-bad" />
-            {t('Sai nhiều lần: {n} từ', { n: summary.repeated })}
-          </span>
-          <span data-testid="recent-pill" className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--meaning)]" />
-            {t('Mới thêm gần đây: {n} từ', { n: summary.recent })}
-          </span>
-        </div>
-      </div>
-
-      {everyHard.length === 0 ? (
-        <div className="widget mx-auto max-w-md p-10 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[22px] bg-[color-mix(in_srgb,var(--ok)_16%,transparent)] text-ok">
-            <CheckCircle2 aria-hidden className="h-8 w-8" />
+            <span data-testid="recent-pill" className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-line bg-surface px-3">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--meaning)]" />
+              {t('Mới thêm gần đây: {n} từ', { n: summary.recent })}
+            </span>
           </div>
-          <h2 className="mt-4 text-[20px] font-extrabold">{t('Chưa có từ khó nào!')}</h2>
-          <p className="mt-1.5 text-[14px] font-medium text-muted">{t('Nếu gõ sai hoặc để rơi từ nào, từ đó sẽ tự động được lưu vào đây để bạn ôn luyện lại.')}</p>
         </div>
-      ) : (
-        <>
-          {/* Biểu đồ phân bổ SRS (bấm cột để lọc nhóm từ) */}
-          <div className="mb-5">
-            <SrsDistributionChart
-              words={everyHard}
-              stats={stats}
-              activeBucket={srsBucket}
-              onSelectBucket={(b) => setSrsBucket((cur) => (cur === b ? null : b))}
-            />
-          </div>
 
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        {everyHard.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <label className="relative block">
               <span className="sr-only">{t('Tìm từ hoặc nghĩa trong sổ tay...')}</span>
-              <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('Tìm từ hoặc nghĩa trong sổ tay...')}
-                className="h-11 w-80 max-w-full rounded-full bg-surface pl-10 pr-4 text-[14px] font-medium text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-[var(--accent)]"
+                className="h-9 w-72 max-w-full rounded-xl border border-line bg-surface pl-9 pr-3 text-[13px] font-medium text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-[var(--accent)]"
               />
             </label>
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('Bộ lọc')}>
@@ -329,16 +319,13 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
                 <option value="adverb">adv.</option>
                 <option value="phrase">phr.</option>
               </select>
-              {(filter.band !== 'all' || filter.pos !== 'all' || query || srsBucket !== null) && (
+              {hasActiveFilter && list.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setFilter(DEFAULT_FILTER);
-                    setQuery('');
-                    setSrsBucket(null);
-                  }}
-                  className="rounded-full px-2 text-[13px] font-semibold text-accent hover:underline"
+                  onClick={resetFilters}
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-line bg-surface px-3 text-[12px] font-semibold text-accent transition hover:bg-soft"
                 >
+                  <RotateCcw aria-hidden className="h-3.5 w-3.5" />
                   {t('Xoá bộ lọc')}
                 </button>
               )}
@@ -348,7 +335,7 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
                     type="button"
                     data-testid="notebook-quick-sentence"
                     onClick={() => setQuickMode('sentence')}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-surface px-3.5 text-[13px] font-bold text-ink ring-1 ring-line transition hover:bg-soft active:scale-95"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-[12px] font-bold text-ink transition hover:bg-soft active:scale-95"
                   >
                     <Puzzle aria-hidden className="h-3.5 w-3.5 text-accent" />
                     {t('Ghép câu')}
@@ -357,7 +344,7 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
                     type="button"
                     data-testid="notebook-quick-recall"
                     onClick={() => setQuickMode('recall')}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-surface px-3.5 text-[13px] font-bold text-ink ring-1 ring-line transition hover:bg-soft active:scale-95"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-[12px] font-bold text-ink transition hover:bg-soft active:scale-95"
                   >
                     <Brain aria-hidden className="h-3.5 w-3.5 text-accent" />
                     {t('Truy hồi ngược')}
@@ -366,20 +353,78 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
               )}
             </div>
           </div>
+        )}
+      </header>
 
-          {list.length === 0 ? (
-            <p role="status" className="widget p-8 text-center text-[15px] font-medium text-muted">
-              {t('Không có từ nào khớp bộ lọc.')}
-            </p>
-          ) : (
-            <ul className="bento">{list.map((w, i) => card(w, i))}</ul>
-          )}
+      {everyHard.length === 0 ? (
+        <div className="flex min-h-0 flex-1 items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-8 text-center shadow-sm">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--ok)_16%,transparent)] text-ok">
+              <CheckCircle2 aria-hidden className="h-7 w-7" />
+            </div>
+            <h2 className="mt-4 text-[20px] font-extrabold">{t('Chưa có từ khó nào!')}</h2>
+            <p className="mt-1.5 text-[14px] font-medium text-muted">{t('Nếu gõ sai hoặc để rơi từ nào, từ đó sẽ tự động được lưu vào đây để bạn ôn luyện lại.')}</p>
+            {words.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onStartDrill('flashcard', words.slice(0, 12))}
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-[13px] font-bold text-white transition hover:brightness-110 active:scale-95"
+                >
+                  <Sparkles aria-hidden className="h-4 w-4" />
+                  {t('Flashcard ngắt quãng')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onStartDrill('shoot', words.slice(0, 12))}
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-soft px-4 text-[13px] font-bold text-ink transition hover:brightness-95 active:scale-95"
+                >
+                  <Crosshair aria-hidden className="h-4 w-4 text-accent" />
+                  {t('Bắn tập trung')}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="min-h-0 flex-1 overflow-y-auto py-3 pr-1">
+            {/* Biểu đồ phân bổ SRS (bấm cột để lọc nhóm từ) */}
+            <div className="mb-3">
+              <SrsDistributionChart
+                words={everyHard}
+                stats={stats}
+                activeBucket={srsBucket}
+                onSelectBucket={(b) => setSrsBucket((cur) => (cur === b ? null : b))}
+              />
+            </div>
 
-          {/* Widget hành động duy nhất, dính ở đáy: chọn chế độ rồi ôn các từ đang hiển thị */}
-          <div data-testid="drill-bar" className="sticky bottom-20 z-30 mt-6 md:bottom-4">
-            <div className="widget widget--blue flex flex-wrap items-center justify-between gap-4 !p-4 sm:!px-6">
+            {list.length === 0 ? (
+              <div role="status" className="mx-auto mt-4 flex max-w-md flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-8 text-center">
+                <p className="text-[15px] font-semibold text-muted">
+                  {t('Không có từ nào khớp bộ lọc.')}
+                </p>
+                {hasActiveFilter && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 text-[13px] font-bold text-white transition hover:brightness-110 active:scale-95"
+                  >
+                    <RotateCcw aria-hidden className="h-4 w-4" />
+                    {t('Xoá bộ lọc')}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <ul className="bento">{list.map((w, i) => card(w, i))}</ul>
+            )}
+          </div>
+
+          {/* Thanh hành động ghim ở đáy (docked shrink-0, không đè danh sách) */}
+          <div data-testid="drill-bar" className="sticky bottom-0 z-20 shrink-0 border-t border-line bg-bg/95 pt-3 backdrop-blur-md">
+            <div className="widget widget--blue flex flex-wrap items-center justify-between gap-3 !rounded-2xl !p-3 sm:!px-5">
               <div className="min-w-0">
-                <div role="radiogroup" aria-label={t('Chế độ ôn từ khó')} className="flex flex-wrap gap-2">
+                <div role="radiogroup" aria-label={t('Chế độ ôn từ khó')} className="flex flex-wrap gap-1.5">
                   {MODES.map((m) => (
                     <button
                       key={m.id}
@@ -387,7 +432,7 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
                       role="radio"
                       aria-checked={mode === m.id}
                       onClick={() => setMode(m.id)}
-                      className={`inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold transition active:scale-95 ${mode === m.id ? 'bg-white text-[#1B3FD1]' : 'bg-white/15 text-white hover:bg-white/25'}`}
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-bold transition active:scale-95 ${mode === m.id ? 'bg-white text-[#1B3FD1]' : 'bg-white/15 text-white hover:bg-white/25'}`}
                     >
                       {m.lock && <Lock aria-hidden className="h-3 w-3" />}
                       {m.label}
@@ -395,7 +440,7 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
                   ))}
                 </div>
                 {support && !support.ok && list.length > 0 && (
-                  <p role="status" className="mt-2 text-[12px] font-semibold text-white/90">
+                  <p role="status" className="mt-1.5 text-[12px] font-semibold text-white/90">
                     {t('Cần ít nhất {need} từ để chơi chế độ này, bộ lọc hiện có {have}.', { need: support.need, have: support.have })}
                   </p>
                 )}
@@ -405,7 +450,7 @@ export const NotebookWorkspace: React.FC<NotebookWorkspaceProps> = ({ words, sta
                 data-testid="drill-cta"
                 disabled={!canStart}
                 onClick={() => onStartDrill(mode, list)}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-extrabold text-[#1B3FD1] transition hover:bg-white/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-5 text-[14px] font-extrabold text-[#1B3FD1] transition hover:bg-white/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {proLocked ? <Lock aria-hidden className="h-4 w-4" /> : <Crosshair aria-hidden className="h-4 w-4" />}
                 <span className="truncate">{proLocked ? t('Mở khoá Pro để luyện nghe & gõ') : t('Ôn {n} từ này', { n: list.length })}</span>

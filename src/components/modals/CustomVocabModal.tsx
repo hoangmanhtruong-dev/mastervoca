@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDialog } from '@/hooks/useDialog';
+import { LEVEL_BANDS } from '@/data/vocabData';
 import { LevelBand, Topic, VocabWord } from '@/types/vocab';
 import { PlusCircle, X, FileText, CheckCircle2, AlertCircle, Sparkles, Upload } from 'lucide-react';
 import { useLocale } from '@/i18n/LocaleProvider';
@@ -44,12 +45,38 @@ export const CustomVocabModal: React.FC<CustomVocabModalProps> = ({
   onClose,
 }) => {
   const dialogRef = useDialog(onClose);
-  const { t } = useLocale();
-  const [band, setBand] = useState<LevelBand>('0-3.0');
+  const { t, locale } = useLocale();
+  const [band, setBand] = useState<LevelBand>(LEVEL_BANDS[0]?.id ?? '0-3.0');
   const [topicName, setTopicName] = useState('');
   const [topicNameVi, setTopicNameVi] = useState('');
   const [inputText, setInputText] = useState('');
   const [statusMsg, setStatusMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const parseSummary = useMemo(() => {
+    if (!inputText.trim()) return { validCount: 0, malformedLines: [] as number[], cappedCount: 0 };
+    const rawLines = inputText.split(/\r?\n/);
+    let seenFirstNonEmpty = false;
+    let validCount = 0;
+    let cappedCount = 0;
+    const malformedLines: number[] = [];
+
+    for (let idx = 0; idx < rawLines.length; idx++) {
+      const line = rawLines[idx];
+      if (!line.trim()) continue;
+      const parts = splitLine(line);
+      if (!seenFirstNonEmpty) {
+        seenFirstNonEmpty = true;
+        if (/^(word|từ|tu|english)$/i.test(parts[0])) continue;
+      }
+      if (parts.length >= 2 && parts[0] && parts[1]) {
+        if (validCount < MAX_CUSTOM_WORDS) validCount++;
+        else cappedCount++;
+      } else {
+        malformedLines.push(idx + 1);
+      }
+    }
+    return { validCount, malformedLines, cappedCount };
+  }, [inputText]);
 
   const sampleTemplate = `sustainable, bền vững, /səˈsteɪ.nə.bəl/, Sustainable development is vital., Phát triển bền vững là điều thiết yếu.
 deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision., Đó là một quyết định có chủ đích.`;
@@ -85,17 +112,22 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
     }
 
     // Giới hạn kích thước bộ từ (máy chủ đồng bộ chỉ nhận ~400KB mỗi bộ) và độ dài mỗi ô
-    const lines = inputText.split(/\r?\n/).filter((l) => l.trim().length > 0).slice(0, MAX_CUSTOM_WORDS + 1);
+    const lines = inputText.split(/\r?\n/).filter((l) => l.trim().length > 0);
     const clip = (s: string, max = 200) => s.trim().slice(0, max);
     const parsedWords: VocabWord[] = [];
     const topicId = `custom-${Date.now()}`;
+    let skippedCount = 0;
+    let cappedCount = 0;
 
     for (let i = 0; i < lines.length; i++) {
       const parts = splitLine(lines[i]);
       // bỏ dòng tiêu đề (word, meaning, ...)
       if (i === 0 && /^(word|từ|tu|english)$/i.test(parts[0])) continue;
       if (parts.length >= 2 && parts[0] && parts[1]) {
-        if (parsedWords.length >= MAX_CUSTOM_WORDS) break;
+        if (parsedWords.length >= MAX_CUSTOM_WORDS) {
+          cappedCount++;
+          continue;
+        }
         const word = clip(parts[0], 60).toLowerCase();
         const vietnamese = clip(parts[1]);
         const ipa = clip(parts[2] || `/${word}/`, 80);
@@ -117,6 +149,8 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
           topicName: topicName.trim(),
           hint: vietnamese,
         });
+      } else {
+        skippedCount++;
       }
     }
 
@@ -139,14 +173,26 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
     };
 
     onAddCustomTopic(newTopic);
+    const notes: string[] = [];
+    if (skippedCount > 0) {
+      notes.push(locale === 'en' ? `${skippedCount} malformed line(s) skipped` : `đã bỏ qua ${skippedCount} dòng sai định dạng`);
+    }
+    if (cappedCount > 0) {
+      notes.push(
+        locale === 'en'
+          ? `capped at ${MAX_CUSTOM_WORDS} words (${cappedCount} extra omitted)`
+          : `giới hạn tối đa ${MAX_CUSTOM_WORDS} từ (bỏ ${cappedCount} từ vượt quá)`
+      );
+    }
+    const baseMsg = t('Đã nạp {n} từ vào chủ đề "{name}"!', { n: parsedWords.length, name: topicName });
     setStatusMsg({
       type: 'success',
-      text: t('Đã nạp {n} từ vào chủ đề "{name}"!', { n: parsedWords.length, name: topicName }),
+      text: notes.length > 0 ? `${baseMsg} (${notes.join(' · ')})` : baseMsg,
     });
 
     setTimeout(() => {
       onClose();
-    }, 1200);
+    }, notes.length > 0 ? 1800 : 1200);
   };
 
   return (
@@ -193,19 +239,20 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
             <label className="text-xs font-semibold text-ink block mb-1.5">
               {t('Cấp độ mục tiêu:')}
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {(['0-3.0', '3.5-5.0', '5.5-6.5', '7.0-8.0'] as LevelBand[]).map((b) => (
+            <div className="grid grid-cols-2 gap-2">
+              {LEVEL_BANDS.map((b) => (
                 <button
-                  key={b}
+                  key={b.id}
                   type="button"
-                  onClick={() => setBand(b)}
-                  className={`rounded-xl border py-2 text-xs font-bold transition-all ${
-                    band === b
-                      ? 'border-accent bg-accent/15 text-accent shadow-md shadow-accent/20'
+                  onClick={() => setBand(b.id)}
+                  className={`rounded-xl border px-3 py-2 text-left transition-all ${
+                    band === b.id
+                      ? 'border-accent bg-accent/15 text-accent shadow-sm'
                       : 'border-line bg-surface text-muted hover:border-accent/50'
                   }`}
                 >
-                  Band {b}
+                  <span className="block text-xs font-bold">{b.title}</span>
+                  <span className="block truncate text-[11px] opacity-80">{b.subtitle}</span>
                 </button>
               ))}
             </div>
@@ -266,6 +313,36 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
               placeholder="VD:&#10;resilient, kiên cường, /rɪˈzɪl.jənt/, She is resilient in adversity., Cô ấy kiên cường trước nghịch cảnh.&#10;scrutinize, xem xét kỹ lưỡng, /ˈskruː.tɪ.naɪz/"
               className="w-full rounded-xl border border-line bg-surface p-3 font-mono text-xs text-ink placeholder:text-muted focus:border-accent focus:outline-none leading-relaxed"
             />
+            {(parseSummary.malformedLines.length > 0 || parseSummary.cappedCount > 0) && (
+              <div
+                data-testid="custom-vocab-validation"
+                role="status"
+                className="mt-2 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs font-medium text-amber-800 dark:text-amber-200"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                <div className="space-y-0.5">
+                  <p className="font-bold">
+                    {locale === 'en'
+                      ? `Ready to import ${parseSummary.validCount} valid word(s).`
+                      : `Sẽ nạp ${parseSummary.validCount} từ hợp lệ.`}
+                  </p>
+                  {parseSummary.malformedLines.length > 0 && (
+                    <p>
+                      {locale === 'en'
+                        ? `Skipping ${parseSummary.malformedLines.length} malformed line(s) missing word/meaning (line ${parseSummary.malformedLines.slice(0, 5).join(', ')}${parseSummary.malformedLines.length > 5 ? '…' : ''}).`
+                        : `Bỏ qua ${parseSummary.malformedLines.length} dòng sai định dạng/thiếu nghĩa (dòng ${parseSummary.malformedLines.slice(0, 5).join(', ')}${parseSummary.malformedLines.length > 5 ? '…' : ''}).`}
+                    </p>
+                  )}
+                  {parseSummary.cappedCount > 0 && (
+                    <p>
+                      {locale === 'en'
+                        ? `Limit is ${MAX_CUSTOM_WORDS} words per pack: ${parseSummary.cappedCount} extra line(s) will not be imported.`
+                        : `Giới hạn tối đa ${MAX_CUSTOM_WORDS} từ mỗi bộ: ${parseSummary.cappedCount} dòng vượt quá sẽ không được nạp.`}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -279,7 +356,7 @@ deliberate, có chủ đích, /dɪˈlɪb.ər.ət/, It was a deliberate decision.
           </button>
           <button
             onClick={handleImport}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-accent-strong px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-accent/20 hover:scale-105 active:scale-95 transition-all"
+            className="flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95"
           >
             <Sparkles className="h-4 w-4" />
             <span>{t('Nạp Vào Ngay')}</span>

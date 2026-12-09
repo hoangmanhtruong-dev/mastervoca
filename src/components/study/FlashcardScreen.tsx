@@ -793,10 +793,10 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
 
   if (!word) {
     return (
-      <div className={`fc-stage min-h-screen text-ink ${stats.reduceMotion ? 'fc-reduce-motion' : ''}`}>
+      <div className={`fc-stage flex h-dvh flex-col overflow-hidden text-ink ${stats.reduceMotion ? 'fc-reduce-motion' : ''}`}>
         <main
           aria-label={t('Học trước từ vựng')}
-          className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center"
+          className="mx-auto flex flex-1 max-w-md flex-col items-center justify-center gap-4 px-6 text-center"
         >
           <p className="text-[15px] font-medium text-muted">{t('Chủ đề này chưa có từ nào.')}</p>
           <button
@@ -830,12 +830,12 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
 
   return (
     <div
-      className={`fc-stage min-h-screen text-ink selection:bg-accent selection:text-white ${
+      className={`fc-stage flex h-dvh flex-col overflow-hidden text-ink selection:bg-accent selection:text-white ${
         stats.reduceMotion ? 'fc-reduce-motion' : ''
       }`}
     >
       {/* Đảo động: tuyệt đối không bật revealSpeech khi đang Tự kiểm tra để tránh lộ đáp án */}
-      <div className="island-slot-wrap pointer-events-none sticky top-0 z-50 px-3 pt-3">
+      <div className="island-slot-wrap pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-2.5">
         <DynamicIsland
           stats={stats}
           epoch={0}
@@ -847,10 +847,10 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
 
       <main
         aria-label={t('Học trước từ vựng')}
-        className="mx-auto -mt-12 flex min-h-screen w-full max-w-[820px] flex-col px-4 pb-10 pt-16 sm:px-6"
+        className="mx-auto flex h-full min-h-0 w-full max-w-[840px] flex-1 flex-col overflow-hidden px-4 pb-3 pt-12 sm:px-6"
       >
-        {/* Header phiên học gọn */}
-        <header className="flex flex-wrap items-center justify-between gap-2 pb-3">
+        {/* Header phiên học gọn (shrink-0) */}
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 pb-2">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <button
               type="button"
@@ -1013,28 +1013,28 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           </div>
         </header>
 
-        {/* Thanh tiến độ mỏng duy nhất cho toàn phiên */}
+        {/* Thanh tiến độ mỏng duy nhất cho toàn phiên (shrink-0) */}
         <div
           role="progressbar"
           aria-label={t('Tiến độ phiên học')}
           aria-valuenow={progressPct}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="h-1.5 w-full overflow-hidden rounded-full bg-soft"
+          className="h-1.5 w-full shrink-0 overflow-hidden rounded-full bg-soft"
         >
           <div
-            className="h-full rounded-full bg-[#2B5CFF] transition-all duration-300"
+            className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
 
-        {/* Chuyển 2 chế độ: Khám phá từ | Tự kiểm tra */}
+        {/* Chuyển 2 chế độ: Khám phá từ | Tự kiểm tra (shrink-0) */}
         {!showSummary && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-2.5 flex shrink-0 flex-wrap items-center justify-between gap-2">
             <div
               role="tablist"
               aria-label={t('Chế độ học')}
-              className="fc-seg inline-grid grid-cols-2 gap-1 rounded-full p-1"
+              className="fc-seg inline-grid grid-cols-2 gap-1 rounded-full p-0.5"
             >
               <button
                 type="button"
@@ -1042,9 +1042,9 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                 data-testid="study-mode-explore"
                 aria-selected={session.mode === 'explore'}
                 onClick={() => switchMode('explore')}
-                className={`h-9 rounded-full px-4 text-[13px] font-bold transition ${
+                className={`h-8 rounded-full px-4 text-[12.5px] font-bold transition ${
                   session.mode === 'explore'
-                    ? 'bg-[#2B5CFF] text-white shadow-sm'
+                    ? 'bg-[var(--accent)] text-white shadow-2xs'
                     : 'text-muted hover:text-ink'
                 }`}
               >
@@ -1056,9 +1056,9 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                 data-testid="study-mode-test"
                 aria-selected={session.mode === 'test'}
                 onClick={() => switchMode('test')}
-                className={`h-9 rounded-full px-4 text-[13px] font-bold transition ${
+                className={`h-8 rounded-full px-4 text-[12.5px] font-bold transition ${
                   session.mode === 'test'
-                    ? 'bg-[#2B5CFF] text-white shadow-sm'
+                    ? 'bg-[var(--accent)] text-white shadow-2xs'
                     : 'text-muted hover:text-ink'
                 }`}
               >
@@ -1067,7 +1067,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
             </div>
 
             {isReviewSubset && (
-              <span className="rounded-full bg-[#2B5CFF]/15 px-3 py-1 text-[12px] font-bold text-[#2B5CFF]">
+              <span className="rounded-full bg-[var(--accent)]/15 px-3 py-1 text-[12px] font-bold text-[var(--accent)]">
                 {t('Đang ôn {n} từ cần chú ý', { n: words.length })}
               </span>
             )}
@@ -1079,7 +1079,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           <div
             data-testid="study-restored-notice"
             role="status"
-            className="mt-3 flex items-center justify-between gap-2 rounded-[14px] border border-[#2B5CFF]/25 bg-[#2B5CFF]/10 px-3.5 py-2 text-[12px] font-semibold text-ink"
+            className="mt-2 flex shrink-0 items-center justify-between gap-2 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 px-3.5 py-1.5 text-[12px] font-semibold text-ink"
           >
             <span>{t('Đã tiếp tục từ vị trí bạn dừng')}</span>
             <button
@@ -1098,7 +1098,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           <div
             data-testid="study-save-error"
             role="alert"
-            className="mt-3 flex items-center justify-between gap-3 rounded-[14px] border border-bad/30 bg-bad/10 px-3.5 py-2.5 text-[13px] font-semibold text-bad"
+            className="mt-2 flex shrink-0 items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 px-3.5 py-2 text-[13px] font-semibold text-bad"
           >
             <span className="flex items-center gap-2">
               <AlertTriangle aria-hidden className="h-4 w-4 shrink-0" />
@@ -1119,7 +1119,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           <div
             data-testid="study-bookmark-toast"
             role="status"
-            className="mt-3 flex items-center justify-between gap-3 rounded-[14px] bg-soft px-3.5 py-2 text-[12px] font-semibold text-ink"
+            className="mt-2 flex shrink-0 items-center justify-between gap-3 rounded-xl bg-soft px-3.5 py-1.5 text-[12px] font-semibold text-ink"
           >
             <span>
               {bookmarkToast.added ? t('Đã lưu vào Sổ tay từ khó') : t('Đã bỏ khỏi Sổ tay từ khó')}
@@ -1127,15 +1127,15 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
             <button
               type="button"
               onClick={undoBookmark}
-              className="font-bold text-[#2B5CFF] hover:underline"
+              className="font-bold text-[var(--accent)] hover:underline"
             >
               {t('Hoàn tác')}
             </button>
           </div>
         )}
 
-        {/* Nội dung chính: Tổng kết / Khám phá từ / Tự kiểm tra */}
-        <div className="mt-4 flex-1">
+        {/* Nội dung chính: Tổng kết / Khám phá từ / Tự kiểm tra (cuộn bên trong 100dvh) */}
+        <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
           {showSummary ? (
             <StudySummary
               topicTitle={topic.title}
@@ -2071,8 +2071,8 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                         aria-checked={currentRating === id}
                         data-testid={`study-rate-${id}`}
                         onClick={() => handleRateWord(id)}
-                        className={`fc-bento-3d-btn h-10 rounded-2xl border-2 border-b-4 px-4 text-[13px] font-extrabold transition ${
-                          currentRating === id ? `${activeCls} shadow-sm` : idleCls
+                        className={`h-9 rounded-xl border px-3.5 text-[12.5px] font-extrabold transition active:scale-[0.98] ${
+                          currentRating === id ? `${activeCls} shadow-2xs` : idleCls
                         }`}
                       >
                         {text}
@@ -2085,18 +2085,18 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
           )}
         </div>
 
-        {/* Thanh điều hướng đáy gọn sát nội dung */}
+        {/* Thanh điều hướng đáy ghim cố định trong 100dvh (shrink-0) */}
         {!showSummary && (
           <footer
             data-testid="study-footer"
-            className="mt-4 flex flex-wrap items-center justify-between gap-2.5"
+            className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-t border-line/70 pt-2.5"
           >
             <button
               type="button"
               data-testid="study-prev"
               onClick={() => goToIndex(session.index - 1)}
               disabled={isFirst}
-              className="fc-glass inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-ink transition hover:brightness-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="fc-glass inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-[13px] font-semibold text-ink transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowLeft aria-hidden className="h-4 w-4" />
               {t('Từ trước')}
@@ -2106,7 +2106,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
               type="button"
               data-testid="study-switch-mode"
               onClick={() => switchMode(session.mode === 'explore' ? 'test' : 'explore')}
-              className="fc-btn inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition active:scale-95"
+              className="fc-btn inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-[13px] font-semibold transition active:scale-[0.98]"
             >
               {session.mode === 'explore' ? t('Tự kiểm tra') : t('Về Khám phá')}
             </button>
@@ -2118,7 +2118,7 @@ const FlashcardScreenInner: React.FC<FlashcardScreenProps> = ({
                 if (isLast) setShowSummary(true);
                 else goToIndex(session.index + 1);
               }}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#2B5CFF] px-5 text-[14px] font-bold text-white shadow-[0_8px_22px_-8px_rgba(43,92,255,0.75)] transition hover:brightness-110 active:scale-95"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-[13.5px] font-bold text-white shadow-xs transition hover:brightness-105 active:scale-[0.98]"
             >
               <span>{isLast ? t('Xem tổng kết') : t('Từ tiếp theo')}</span>
               <ArrowRight aria-hidden className="h-4 w-4" />

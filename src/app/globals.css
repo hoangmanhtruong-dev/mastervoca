@@ -7,12 +7,12 @@
 
 /* Bảng màu lưới widget (bento): nền đen #09090B, widget #1C1C1E, ô lồng #2C2C2E; bản sáng đảo lại */
 :root {
-  --bg: #f2f2f7;
-  --surface: #ffffff;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
   --ink: #111113;
   --muted: #6b6b73;
-  --line: #e5e5ea;
-  --soft: #f2f2f7;
+  --line: rgba(0, 0, 0, 0.08);
+  --soft: #ECECF0;
   --brand: #2b5cff;
   --accent: #2b5cff;
   --accent-strong: #1f45c8;
@@ -36,12 +36,12 @@
 }
 
 .dark {
-  --bg: #09090b;
-  --surface: #1c1c1e;
+  --bg: #111114;
+  --surface: #1C1C20;
   --ink: #ffffff;
   --muted: #a1a1aa;
-  --line: #2c2c2e;
-  --soft: #2c2c2e;
+  --line: rgba(255, 255, 255, 0.10);
+  --soft: #28282E;
   --brand: #5aa2ff;
   --accent: #5aa2ff;
   --accent-strong: #2b5cff;
@@ -155,15 +155,15 @@ body {
 .widget {
   position: relative;
   overflow: hidden;
-  border-radius: 36px;
+  border-radius: 20px;
   background: var(--surface);
   color: var(--ink);
-  padding: 24px;
+  padding: 20px;
   box-shadow: var(--shadow);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.widget:hover { transform: translateY(-4px) scale(1.012); }
-.widget:active { transform: scale(0.985); }
+.widget:hover { transform: translateY(-2px); }
+.widget:active { transform: scale(0.99); }
 .widget--blue { background: #2b5cff; color: #fff; box-shadow: none; }
 .widget--yellow { background: #ffd60a; color: #1c1400; box-shadow: none; }
 .widget--nested { background: var(--soft); }
@@ -371,6 +371,7 @@ html[data-titlebar]:not([data-mini]) .island-slot-wrap { padding-top: 0; }
 html[data-titlebar]:not([data-mini]) .fc-main { margin-top: 0; padding-top: 0.75rem; }
 /* Các khung cao đúng một màn hình phải trừ thanh tiêu đề */
 html[data-titlebar]:not([data-mini]) .h-screen { height: calc(100vh - var(--titlebar-h)); }
+html[data-titlebar]:not([data-mini]) .h-dvh { height: calc(100dvh - var(--titlebar-h)); }
 html[data-titlebar]:not([data-mini]) .min-h-screen { min-height: calc(100vh - var(--titlebar-h)); }
 html[data-titlebar]:not([data-mini]) .max-h-screen { max-height: calc(100vh - var(--titlebar-h)); }
 @media (min-width: 1024px) {
@@ -429,17 +430,12 @@ html[data-titlebar]:not([data-mini]) [role='dialog'].fixed.inset-0 { top: var(--
   :is(.fx-lift, #main button[class*='bg-[#2B5CFF]']):not(:disabled):active { translate: 0 0; scale: 0.97; }
 
   /* Thẻ bấm được: nhấc nhẹ */
-  #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]) { transition: translate 0.22s var(--ease), box-shadow 0.22s var(--ease); }
+  #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]) { transition: translate 0.2s var(--ease), box-shadow 0.2s var(--ease); }
   #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]):hover {
-    translate: 0 -3px;
-    box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.55);
+    translate: 0 -2px;
+    box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.38);
   }
-  #main button.widget.cursor-pointer:active { scale: 0.985; }
-
-  /* Vệt sáng theo con trỏ cho thẻ và nút chính (toạ độ do PointerGlow đặt) */
-  :is(.fx-glow, #main .widget.cursor-pointer, #main .widget[data-status], #main .widget[data-game], #main button[class*='bg-[#2B5CFF]']):hover {
-    background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 70%);
-  }
+  #main button.widget.cursor-pointer:active { scale: 0.99; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-nav > button, :is(#main, [role='dialog']) button, .fx-icon, .fx-lift, #main .widget { scale: none !important; translate: none !important; }
