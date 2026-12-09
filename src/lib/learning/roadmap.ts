@@ -10,7 +10,7 @@ export const GOAL_PACKS: readonly GoalPack[] = ['toeic', 'ielts', 'vstep', 'it',
 export const BAND_ORDER: readonly LevelBand[] = ['0-3.0', '3.5-5.0'];
 
 export type GoalKind = 'basic' | 'talk' | 'ielts65' | 'ielts8';
-export type GoalMinutes = 5 | 10 | 20;
+export type GoalMinutes = 5 | 10 | 15 | 20;
 
 export interface LearningGoal {
   kind: GoalKind;
@@ -41,10 +41,10 @@ export const GOAL_OPTIONS: readonly { kind: GoalKind; target: LevelBand }[] = [
   { kind: 'talk', target: '3.5-5.0' },
 ];
 
-export const GOAL_MINUTES: readonly GoalMinutes[] = [5, 10, 20];
+export const GOAL_MINUTES: readonly GoalMinutes[] = [5, 10, 15, 20];
 
 /** Số từ mới tối đa mỗi ngày theo thời gian học (≈ 40 giây một từ gồm cả ôn lại) */
-export const WORDS_PER_DAY: Record<GoalMinutes, number> = { 5: 8, 10: 15, 20: 30 };
+export const WORDS_PER_DAY: Record<GoalMinutes, number> = { 5: 8, 10: 15, 15: 22, 20: 30 };
 
 const bandIdx = (b: LevelBand) => BAND_ORDER.indexOf(b);
 const isYmd = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));

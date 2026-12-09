@@ -1,129 +1,113 @@
 /**
- * Logic onboarding (hàm thuần). Chia người dùng theo 4 trục: độ tuổi (đổi giao diện), mục tiêu (bộ từ),
- * trình độ (điểm bắt đầu), thời gian (lượng mỗi ngày). Xem docs/ONBOARDING-PLAN.md.
+ * Logic onboarding 100% dành cho trẻ 0–10 tuổi (hàm thuần, cố định 5 bước).
+ * Các bước: profile (tên & nhân vật) -> age (độ tuổi) -> track (lộ trình) -> level (trình độ & thời lượng) -> plan (kế hoạch).
  */
 import type { LevelBand } from '@/types/vocab';
 import type { World } from '@/lib/core/profiles';
-import { addDays } from '@/lib/core/dates';
-import { BAND_ORDER, clampTarget, GOAL_MINUTES, GOAL_PACKS, type GoalKind, type GoalMinutes, type GoalPack, type LearningGoal, type PlacementQuestion } from '@/lib/learning/roadmap';
+import { BAND_ORDER, clampTarget, type GoalKind, type LearningGoal, type PlacementQuestion } from '@/lib/learning/roadmap';
 
-export type Who = 'me' | 'child';
-export type AgeId = 'kid' | 'arena' | 'teen' | 'adult';
-export type GoalId = 'basic' | 'talk' | 'exam' | 'work';
-export type StepId = 'who' | 'age' | 'goal' | 'detail' | 'level' | 'time' | 'name' | 'plan';
-export type ExamWithin = 1 | 3 | 6 | 0;
+export type KidsAgeId = 'toddler' | 'preschool' | 'grade12' | 'grade35';
+export type KidsTrackId = 'sgk' | 'cambridge' | 'talk';
+export type KidsMinutes = 10 | 15 | 20;
+export type StepId = 'profile' | 'age' | 'track' | 'level' | 'plan';
+
+export const KIDS_AVATARS = ['🦊', '🐼', '🐯', '🐸', '🦄', '🐙', '🐰', '🦁'] as const;
+export const KIDS_MINUTES = [10, 15, 20] as const;
+export const KIDS_AGES: readonly KidsAgeId[] = ['toddler', 'preschool', 'grade12', 'grade35'];
+export const KIDS_TRACKS: readonly KidsTrackId[] = ['sgk', 'cambridge', 'talk'];
+export const ONBOARDING_STEPS: readonly StepId[] = ['profile', 'age', 'track', 'level', 'plan'];
+
+export const AGE_WORLD: Record<KidsAgeId, World> = {
+  toddler: 'kid',
+  preschool: 'kid',
+  grade12: 'arena',
+  grade35: 'arena',
+};
+
+export const AGE_DEFAULT_BAND: Record<KidsAgeId, LevelBand> = {
+  toddler: '0-3.0',
+  preschool: '0-3.0',
+  grade12: '0-3.0',
+  grade35: '3.5-5.0',
+};
 
 export interface OnboardingAnswers {
-  who?: Who;
-  age?: AgeId;
-  goal?: GoalId;
-  pack?: GoalPack;
-  /** Điểm TOEIC hoặc bậc VSTEP mục tiêu (tuỳ chọn) */
-  target?: number;
-  /** Thi trong khoảng bao nhiêu tháng nữa; 0 = chưa biết */
-  within?: ExamWithin;
-  level?: LevelBand;
-  minutes?: GoalMinutes;
   name?: string;
-  /** Bé học: giới hạn phút mỗi ngày (0 = không giới hạn) */
-  kidsLimit?: 0 | 10 | 20;
+  avatar?: string;
+  age?: KidsAgeId;
+  track?: KidsTrackId;
+  level?: LevelBand;
+  minutes?: 10 | 15 | 20;
 }
 
-export const AGE_WORLD: Record<AgeId, World> = { kid: 'kid', arena: 'arena', teen: 'warrior', adult: 'warrior' };
-export const EXAM_PACKS: readonly GoalPack[] = ['toeic', 'ielts', 'vstep'];
-export const WORK_PACKS: readonly GoalPack[] = ['it', 'email', 'finance'];
-export const EXAM_WITHIN: readonly ExamWithin[] = [1, 3, 6, 0];
-export const KIDS_LIMITS = [10, 20, 0] as const;
-/** Các mức mục tiêu chọn được theo kỳ thi */
-export const TARGETS: Partial<Record<GoalPack, readonly number[]>> = { toeic: [450, 600, 750, 900], vstep: [3, 4, 5] };
+/** Luồng onboarding luôn cố định 5 bước cho trẻ 0–10 tuổi */
+export function onboardingSteps(a?: OnboardingAnswers): StepId[] {
+  void a;
+  return [...ONBOARDING_STEPS];
+}
 
-export const agesFor = (who: Who | undefined): AgeId[] => (who === 'child' ? ['kid', 'arena'] : ['arena', 'teen', 'adult']);
-/** Trẻ 7–14 chỉ chọn nền tảng và giao tiếp; người lớn thêm mục tiêu công việc (thuần từ vựng) */
-export const goalsFor = (age: AgeId | undefined): GoalId[] => (age === 'arena' ? ['basic', 'talk'] : ['basic', 'talk', 'work']);
-export const packsFor = (goal: GoalId | undefined): readonly GoalPack[] => (goal === 'exam' ? EXAM_PACKS : goal === 'work' ? WORK_PACKS : []);
-
-/** Các bước theo câu trả lời hiện tại (đổi câu trả lời trước thì các bước sau đổi theo) */
-export function onboardingSteps(a: OnboardingAnswers): StepId[] {
-  if (a.age === 'kid') return ['who', 'age', 'name', 'plan'];
-  const steps: StepId[] = ['who', 'age', 'goal'];
-  if (a.goal === 'exam' || a.goal === 'work') steps.push('detail');
-  steps.push('level', 'time', 'name', 'plan');
-  return steps;
+/** Bé 0–3 tuổi tự động bỏ qua bài kiểm tra trình độ và bắt đầu từ cấp làm quen 0–3.0 */
+export function isQuizSkipped(age: KidsAgeId | undefined): boolean {
+  return age === 'toddler';
 }
 
 export function canContinue(step: StepId, a: OnboardingAnswers): boolean {
   switch (step) {
-    case 'who':
-      return !!a.who;
+    case 'profile':
+      return true;
     case 'age':
-      return !!a.age && agesFor(a.who).includes(a.age);
-    case 'goal':
-      return !!a.goal && goalsFor(a.age).includes(a.goal);
-    case 'detail':
-      return !!a.pack && packsFor(a.goal).includes(a.pack);
+      return !!a.age && KIDS_AGES.includes(a.age);
+    case 'track':
+      return !!a.track && KIDS_TRACKS.includes(a.track);
     case 'level':
-      return !!a.level;
-    case 'time':
-      return !!a.minutes;
-    default:
+      return !!a.minutes && (isQuizSkipped(a.age) || !!a.level);
+    case 'plan':
       return true;
   }
 }
 
-/** Đổi một câu trả lời thì xoá các câu phụ thuộc vào nó */
-export function answer<K extends keyof OnboardingAnswers>(a: OnboardingAnswers, key: K, value: OnboardingAnswers[K]): OnboardingAnswers {
+/** Cập nhật một câu trả lời; khi chọn 0–3 tuổi sẽ tự gán cấp làm quen 0–3.0 */
+export function answer<K extends keyof OnboardingAnswers>(
+  a: OnboardingAnswers,
+  key: K,
+  value: OnboardingAnswers[K]
+): OnboardingAnswers {
   if (a[key] === value) return a;
   const next: OnboardingAnswers = { ...a, [key]: value };
-  if (key === 'who') {
-    delete next.age;
-    delete next.goal;
-    delete next.pack;
-    delete next.within;
-    delete next.target;
-  }
-  if (key === 'pack') delete next.target;
-  if (key === 'age') {
-    if (next.goal && !goalsFor(next.age).includes(next.goal)) delete next.goal;
-    if (!next.goal) {
-      delete next.pack;
-      delete next.within;
-      delete next.target;
-    }
-  }
-  if (key === 'goal') {
-    delete next.pack;
-    delete next.within;
-    delete next.target;
+  if (key === 'age' && value === 'toddler') {
+    next.level = '0-3.0';
   }
   return next;
 }
 
-/** `kind` đi kèm mục tiêu theo bộ: bản app cũ không biết `pack` thì vẫn hiểu được mục tiêu này */
-export const packKind = (_pack: GoalPack, _start: LevelBand): GoalKind => 'talk';
-
-/** Mục tiêu học tạo từ câu trả lời; Bé học không có mục tiêu */
-export function buildGoal(a: OnboardingAnswers, today: string): LearningGoal | null {
-  if (a.age === 'kid') return null;
-  const start = a.level ?? '0-3.0';
-  const pack = a.goal === 'exam' || a.goal === 'work' ? a.pack : undefined;
-  const kind: GoalKind = a.goal === 'basic' ? 'basic' : pack ? packKind(pack, start) : 'talk';
+/** Luôn trả về một LearningGoal hợp lệ cho mọi độ tuổi 0–10 */
+export function buildGoal(a: OnboardingAnswers, today: string): LearningGoal {
+  const start: LevelBand = isQuizSkipped(a.age)
+    ? '0-3.0'
+    : (a.level ?? (a.age ? AGE_DEFAULT_BAND[a.age] : '0-3.0'));
+  const kind: GoalKind =
+    a.age === 'toddler' || (a.age === 'preschool' && start === '0-3.0' && a.track !== 'cambridge')
+      ? 'basic'
+      : 'talk';
   const target = clampTarget(start, kind === 'basic' ? '0-3.0' : '3.5-5.0');
-  const months = a.goal === 'exam' ? a.within : 0;
   return {
     kind,
     start,
     target,
     minutes: a.minutes ?? 10,
-    ...(months ? { examDate: addDays(today, months * 30) } : {}),
     setAt: today,
-    ...(pack ? { pack } : {}),
-    ...(pack === 'toeic' && a.target && TARGETS.toeic!.includes(a.target) ? { targetScore: a.target } : {}),
-    ...(pack === 'vstep' && a.target && TARGETS.vstep!.includes(a.target) ? { targetLevel: a.target as 3 | 4 | 5 } : {}),
   };
 }
 
-/** Bỏ qua: mặc định nhẹ nhàng, không đoán người dùng thi gì */
-export const SKIP_ANSWERS: OnboardingAnswers = { who: 'me', age: 'adult', goal: 'talk', level: '0-3.0', minutes: 10 };
+/** Bỏ qua: thiết lập mặc định thân thiện cho bé */
+export const SKIP_ANSWERS: OnboardingAnswers = {
+  name: 'Bé',
+  avatar: '🦊',
+  age: 'preschool',
+  track: 'talk',
+  level: '0-3.0',
+  minutes: 10,
+};
 
 /**
  * Kiểm tra trình độ thích ứng: đi từ cấp thấp lên, cấp nào sai quá 1/4 thì dừng và trả về cấp đó.
@@ -143,31 +127,34 @@ export function placementStop(questions: readonly PlacementQuestion[], answers: 
 /* ===== Lưu dở dang: đóng app giữa chừng thì lần sau tiếp tục ===== */
 
 export const DRAFT_KEY = 'mastervoca_onboarding_draft';
-const STEPS: readonly StepId[] = ['who', 'age', 'goal', 'detail', 'level', 'time', 'name', 'plan'];
 
 export function sanitizeDraft(v: unknown): { step: StepId; answers: OnboardingAnswers } | null {
   const d = v as { step?: unknown; answers?: Record<string, unknown> } | null;
-  if (!d || typeof d !== 'object' || !STEPS.includes(d.step as StepId) || !d.answers || typeof d.answers !== 'object') return null;
+  if (!d || typeof d !== 'object' || !ONBOARDING_STEPS.includes(d.step as StepId) || !d.answers || typeof d.answers !== 'object') {
+    return null;
+  }
   const r = d.answers;
   const pick = <T,>(val: unknown, ok: readonly T[]): T | undefined => (ok.includes(val as T) ? (val as T) : undefined);
   const answers: OnboardingAnswers = {
-    who: pick(r.who, ['me', 'child'] as const),
-    age: pick(r.age, ['kid', 'arena', 'teen', 'adult'] as const),
-    goal: pick(r.goal, ['basic', 'talk', 'exam', 'work'] as const),
-    pack: pick(r.pack, GOAL_PACKS),
-    within: pick(r.within, EXAM_WITHIN),
-    target: pick(r.target, TARGETS[pick(r.pack, GOAL_PACKS) ?? 'it'] ?? []),
-    level: pick(r.level, BAND_ORDER),
-    minutes: pick(r.minutes, GOAL_MINUTES),
     name: typeof r.name === 'string' ? r.name.slice(0, 20) : undefined,
-    kidsLimit: pick(r.kidsLimit, KIDS_LIMITS),
+    avatar: pick(r.avatar, KIDS_AVATARS),
+    age: pick(r.age, KIDS_AGES),
+    track: pick(r.track, KIDS_TRACKS),
+    level: pick(r.level, BAND_ORDER),
+    minutes: pick(r.minutes, KIDS_MINUTES),
   };
-  (Object.keys(answers) as (keyof OnboardingAnswers)[]).forEach((k) => answers[k] === undefined && delete answers[k]);
-  // Bước đã lưu phải còn nằm trong luồng và mọi bước trước nó đã trả lời xong
+  (Object.keys(answers) as (keyof OnboardingAnswers)[]).forEach((k) => {
+    if (answers[k] === undefined) delete answers[k];
+  });
+  if (answers.age === 'toddler') {
+    answers.level = '0-3.0';
+  }
   const steps = onboardingSteps(answers);
   let step = d.step as StepId;
   const at = steps.indexOf(step);
   const firstOpen = steps.findIndex((s) => !canContinue(s, answers));
-  if (at < 0 || (firstOpen >= 0 && firstOpen < at)) step = steps[Math.max(0, firstOpen)];
+  if (at < 0 || (firstOpen >= 0 && firstOpen < at)) {
+    step = steps[Math.max(0, firstOpen)];
+  }
   return { step, answers };
 }

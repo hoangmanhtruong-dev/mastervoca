@@ -204,7 +204,7 @@ describe('Dashboard: giải đấu và khiên', () => {
   it('khiên: hiện số khiên và nút mua; đủ khiên hoặc thiếu XP thì tắt nút; báo khi khiên vừa giữ chuỗi', () => {
     const onBuyShield = vi.fn();
     mount({ onBuyShield });
-    expect(screen.getByTestId('shield-row').textContent).toContain('Khiên 0/1');
+    expect(screen.getByTestId('w-streak').textContent).toContain('0/1');
     fireEvent.click(screen.getByTestId('buy-shield'));
     expect(onBuyShield).toHaveBeenCalledTimes(1);
     cleanup();

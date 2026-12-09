@@ -669,31 +669,31 @@ export default function Home() {
     }
   };
   const handleOnboarded = (r: OnboardingResult) => {
-    const p = addProfile({ name: r.name, world: r.world });
+    const p = addProfile({ name: r.name, world: r.world, avatar: r.avatar });
     if (!p) return;
     setActiveProfile(p.id);
     loadPersistedData();
+    setSelectedBand(r.band);
+    let nextStats = StorageService.setGoal(r.goal);
+    if (r.kidsLimit) {
+      nextStats = StorageService.setKidsDailyLimit(r.kidsLimit);
+    }
+    setStats(nextStats);
+    setShowKids(false);
     handleGoHome();
     setView('dashboard');
-    if (r.world === 'kid') {
-      if (r.kidsLimit) setStats(StorageService.setKidsDailyLimit(r.kidsLimit));
-      setShowKids(true);
-      return;
-    }
-    if (!r.goal) return;
-    const saved = StorageService.setGoal(r.goal);
-    setStats(saved);
-    // Vào học ngay bài đầu tiên của lộ trình
-    const first = buildRoadmap(poolTopics, r.goal, saved.completedWordIds, StorageService.getToday(), lockedTopicIds).nextTopic;
-    if (first) handleStartStudy(first);
   };
   const handleSkipOnboarding = () => {
-    const p = addProfile({ name: t('Tôi'), world: 'warrior' });
+    const p = addProfile({ name: 'Bé', world: 'arena', avatar: '🦊' });
     if (!p) return;
     setActiveProfile(p.id);
     loadPersistedData();
     const goal = buildGoal(SKIP_ANSWERS, StorageService.getToday());
-    if (goal) setStats(StorageService.setGoal(goal));
+    setSelectedBand(goal.start);
+    setStats(StorageService.setGoal(goal));
+    setShowKids(false);
+    handleGoHome();
+    setView('dashboard');
   };
   const handleSwitchProfile = (id: string) => {
     if (!setActiveProfile(id)) return;
@@ -836,7 +836,9 @@ export default function Home() {
     onBrowseLevels: () => setView('learn'),
     onOpenGames: () => handleChangeView('games'),
     onUpgrade: () => setPaywall('manual'),
-    profileName: profiles.find((p) => p.id === activeProfileId)?.name,
+    profileName: activeProfile?.name,
+    profileAvatar: activeProfile?.avatar,
+    onOpenKids: () => setShowKids(true),
     showWelcome: profilesLoaded && profiles.length === 0,
     onOpenProfiles: () => setShowProfiles(true),
     onOpenLeaderboard: authEnabled && isBackendConfigured && isOwner ? () => { setLeaderboardGame('endless'); setShowLeaderboard(true); } : undefined,

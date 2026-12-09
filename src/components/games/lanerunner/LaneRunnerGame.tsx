@@ -3,11 +3,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '@/games/types';
 import type { VocabWord } from '@/types/vocab';
-import { KIDS_TOPICS, type KidsWord } from '@/data/kidsData';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { formatInt } from '@/lib/core/format';
-import { buildOptions, prioritizeWords } from '@/lib/learning/questions';
-import { shuffle } from '@/lib/core/rng';
+import { prioritizeWords } from '@/lib/learning/questions';
 import { StorageService } from '@/services/storageService';
 import { soundService } from '@/services/soundService';
 import {
@@ -18,20 +16,41 @@ import {
   type PixelArenaAgeGroup,
   type PixelArenaMeta,
 } from '@/lib/games/pixelArenaMeta';
+import {
+  CHECKPOINT_INTERVAL_M,
+  getLaneBiome,
+  getNextCheckpointM,
+} from '@/lib/games/laneBiomes';
+import {
+  LANE_POWERUP_BY_ID,
+  buildHardWordsLanePool,
+  buildLaneGateV2,
+  canUsePowerup,
+  computeCarUpgradeModifiers,
+  draftCarUpgrades,
+  type CarUpgradeDef,
+  type CarUpgradeId,
+  type LaneGateType,
+  type LaneGateV2,
+  type LanePowerupContext,
+  type LanePowerupId,
+  type LaneRaceMode,
+} from '@/lib/games/laneRunnerV2';
 import { PixelArenaShell, type PixelArenaTab } from '@/components/games/pixelarena/PixelArenaShell';
 import { PixelArenaLeaderboard } from '@/components/games/pixelarena/PixelArenaLeaderboard';
 import { LanePixelCanvas, type LaneCharacterId } from '@/components/games/pixelarena/LanePixelCanvas';
 import { TavernBoard } from '@/components/games/weeklyboss/TavernFrame';
+import { LaneModeSelector } from './LaneModeSelector';
+import { LaneTopHud } from './LaneTopHud';
+import { LanePowerupBar } from './LanePowerupBar';
+import { LaneGateStage } from './LaneGateStage';
+import { LanePitStopModal } from './LanePitStopModal';
 import {
   ArrowLeft,
   Award,
   Check,
   ChevronLeft,
   ChevronRight,
-  Flame,
-  Gauge,
-  Heart,
-  HelpCircle,
   Lock,
   RotateCcw,
   Sparkles,
@@ -39,10 +58,16 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import './lanerunner.css';
 
-const MAX_LIVES = 3;
+const BASE_MAX_LIVES = 3;
 const TICK_MS = 50;
 const RESULT_PAUSE_MS = 650;
+const INITIAL_ENERGY = 50;
+const BASE_ENERGY_GAIN = 20;
+const NITRO_DURATION_MS = 6000;
+const BRAKE_DURATION_MS = 5000;
+const GRAND_PRIX_TARGET_M = 1500;
 
 interface CharacterDef {
   id: LaneCharacterId;
@@ -96,210 +121,121 @@ const LANE_BADGES: readonly BadgeDef[] = [
   },
 ];
 
-interface RaceOption {
-  id: string;
-  word: string;
-  meaning: string;
-  emoji?: string;
-  slug?: string;
-}
-
-interface RaceGate {
-  wordId: string;
-  word: string;
-  meaning: string;
-  emoji?: string;
-  slug?: string;
-  promptMode: 'kids-audio' | 'meaning' | 'listen';
-  options: RaceOption[];
-  correctLane: number;
-}
-
 interface RaceSummary {
   score: number;
   distanceM: number;
   correct: number;
   total: number;
   livesLeft: number;
+  maxLives: number;
   bestCombo: number;
   isVictory: boolean;
   isNewBest: boolean;
   newlyUnlockedBadges: string[];
+  ownedUpgrades: CarUpgradeId[];
   srs: { self: number; assisted: number; wrong: number };
 }
 
-const ALL_KIDS_WORDS: KidsWord[] = KIDS_TOPICS.flatMap((topic) => topic.words);
-const KIDS_BY_WORD = new Map<string, KidsWord>(
-  ALL_KIDS_WORDS.map((kw) => [kw.word.trim().toLowerCase(), kw])
-);
+function countActualHardWords(words: readonly VocabWord[], stats: GameProps['stats']): number {
+  const mistypedSet = new Set(stats.mistypedWordIds ?? []);
+  const srs = stats.srs ?? {};
+  const weeklyMissedIds = new Set<string>();
+  if (stats.weeklyMisses) {
+    for (const weekRecord of Object.values(stats.weeklyMisses)) {
+      for (const [wordId, misses] of Object.entries(weekRecord)) {
+        if (misses > 0) weeklyMissedIds.add(wordId);
+      }
+    }
+  }
 
-function fallbackEmojiForWord(word: VocabWord): string {
-  const matched = KIDS_BY_WORD.get(word.word.trim().toLowerCase());
-  if (matched) return matched.emoji;
-  const topic = (word.topicId || '').toLowerCase();
-  if (topic.includes('animal') || topic.includes('pet')) return '🐾';
-  if (topic.includes('food') || topic.includes('fruit') || topic.includes('drink')) return '🍎';
-  if (topic.includes('school') || topic.includes('study')) return '📚';
-  if (topic.includes('nature') || topic.includes('weather')) return '🌿';
-  if (topic.includes('travel') || topic.includes('transport')) return '🚀';
-  if (topic.includes('family') || topic.includes('home')) return '🏡';
-  return '✨';
+  let count = 0;
+  for (const w of words) {
+    if (mistypedSet.has(w.id) || weeklyMissedIds.has(w.id)) {
+      count += 1;
+      continue;
+    }
+    const entry = srs[w.id];
+    if (entry && (entry.wrong > 0 || entry.box <= 2)) {
+      count += 1;
+    }
+  }
+  return count;
 }
 
-function buildRaceGates(
+function buildInitialGatesV2(
   ageGroup: PixelArenaAgeGroup,
   words: readonly VocabWord[],
   stats: GameProps['stats'],
+  raceMode: LaneRaceMode,
   getMeaning: (w: VocabWord) => string
-): RaceGate[] {
-  // Nhóm 0–3 tuổi: 2 làn rộng từ KIDS_TOPICS (hình + nghe từ)
-  if (ageGroup === 0) {
-    const pool = shuffle([...ALL_KIDS_WORDS]);
-    const picked = pool.slice(0, Math.min(10, pool.length));
-    return picked.map((target) => {
-      const distractors = shuffle(pool.filter((w) => w.id !== target.id)).slice(0, 1);
-      const rawOpts: RaceOption[] = [
-        { id: target.id, word: target.word, meaning: target.vi, emoji: target.emoji, slug: target.slug },
-        ...distractors.map((d) => ({
-          id: d.id,
-          word: d.word,
-          meaning: d.vi,
-          emoji: d.emoji,
-          slug: d.slug,
-        })),
-      ];
-      const shuffled = shuffle(rawOpts);
-      return {
-        wordId: target.id,
-        word: target.word,
-        meaning: target.vi,
-        emoji: target.emoji,
-        slug: target.slug,
-        promptMode: 'kids-audio',
-        options: shuffled,
-        correctLane: shuffled.findIndex((o) => o.id === target.id),
-      };
+): { gates: LaneGateV2[]; pool: VocabWord[]; varietyEnabled: boolean } {
+  const varietyEnabled = words.length > 4;
+  const maxGates = ageGroup === 0 ? 10 : ageGroup === 1 ? 12 : 15;
+
+  const activePool: VocabWord[] =
+    raceMode === 'hard-words'
+      ? buildHardWordsLanePool(words, stats, Math.min(maxGates, Math.max(8, words.length)))
+      : prioritizeWords(words, stats);
+
+  const gateCount =
+    ageGroup === 0
+      ? Math.min(10, Math.max(4, activePool.length || 10))
+      : !varietyEnabled
+      ? Math.max(1, Math.min(words.length, maxGates))
+      : raceMode === 'endless'
+      ? Math.max(maxGates, activePool.length)
+      : Math.min(maxGates, Math.max(1, activePool.length));
+
+  const gates: LaneGateV2[] = [];
+  let lastType: LaneGateType | null = null;
+
+  for (let i = 0; i < gateCount; i++) {
+    const targetWord = activePool.length > 0 ? activePool[i % activePool.length] : undefined;
+    const gate = buildLaneGateV2({
+      words: activePool.length > 0 ? activePool : words,
+      ageGroup,
+      gateIndex: i,
+      targetWord: ageGroup === 0 ? undefined : targetWord,
+      lastType,
+      varietyEnabled,
+      getMeaning,
     });
+    gates.push(gate);
+    lastType = gate.type;
   }
 
-  // Nhóm 4–6 tuổi & 7–10 tuổi: 3 làn
-  const laneCount = 3;
-  const maxGates = ageGroup === 1 ? 12 : 15;
-
-  if (words.length < 3) {
-    // Fallback an toàn bằng KIDS_TOPICS khi danh sách từ quá ít
-    const pool = shuffle([...ALL_KIDS_WORDS]);
-    const picked = pool.slice(0, Math.min(maxGates, pool.length));
-    return picked.map((target, idx) => {
-      const distractors = shuffle(pool.filter((w) => w.id !== target.id)).slice(0, laneCount - 1);
-      const rawOpts: RaceOption[] = [
-        { id: target.id, word: target.word, meaning: target.vi, emoji: target.emoji, slug: target.slug },
-        ...distractors.map((d) => ({
-          id: d.id,
-          word: d.word,
-          meaning: d.vi,
-          emoji: d.emoji,
-          slug: d.slug,
-        })),
-      ];
-      const shuffled = shuffle(rawOpts);
-      return {
-        wordId: target.id,
-        word: target.word,
-        meaning: target.vi,
-        emoji: target.emoji,
-        slug: target.slug,
-        promptMode: ageGroup === 2 && idx % 2 === 1 ? 'listen' : 'meaning',
-        options: shuffled,
-        correctLane: shuffled.findIndex((o) => o.id === target.id),
-      };
-    });
-  }
-
-  const prioritized = prioritizeWords(words, stats).slice(0, maxGates);
-  const gates: RaceGate[] = [];
-
-  prioritized.forEach((word, idx) => {
-    const opts = buildOptions(word, words, laneCount);
-    if (opts.length < 2) return;
-    const shuffled = shuffle(opts);
-    const mappedOpts: RaceOption[] = shuffled.map((o) => {
-      const kw = KIDS_BY_WORD.get(o.word.trim().toLowerCase());
-      return {
-        id: o.id,
-        word: o.word,
-        meaning: getMeaning(o),
-        emoji: kw?.emoji ?? fallbackEmojiForWord(o),
-        slug: kw?.slug,
-      };
-    });
-    const kwTarget = KIDS_BY_WORD.get(word.word.trim().toLowerCase());
-    gates.push({
-      wordId: word.id,
-      word: word.word,
-      meaning: getMeaning(word),
-      emoji: kwTarget?.emoji ?? fallbackEmojiForWord(word),
-      slug: kwTarget?.slug,
-      promptMode: ageGroup === 2 && idx % 2 === 1 ? 'listen' : 'meaning',
-      options: mappedOpts,
-      correctLane: mappedOpts.findIndex((o) => o.id === word.id),
-    });
-  });
-
-  return gates;
+  return { gates, pool: activePool.length > 0 ? activePool : [...words], varietyEnabled };
 }
 
-function computeGateTravelMs(ageGroup: PixelArenaAgeGroup, gateIndex: number, combo: number): number {
-  if (ageGroup === 0) return 9000;
-  if (ageGroup === 1) return Math.max(4800, 7200 - gateIndex * 160);
-  // 7–10 tuổi: tăng tốc theo cả cổng và chuỗi Combo
-  return Math.max(2600, 6200 - gateIndex * 180 - combo * 260);
+function computeGateTravelMs(
+  ageGroup: PixelArenaAgeGroup,
+  gateIndex: number,
+  combo: number,
+  travelTimeMult = 1
+): number {
+  let baseMs: number;
+  if (ageGroup === 0) baseMs = 9000;
+  else if (ageGroup === 1) baseMs = Math.max(4800, 7200 - gateIndex * 160);
+  else baseMs = Math.max(2600, 6200 - gateIndex * 180 - combo * 260);
+  return Math.round(baseMs * Math.max(0.5, travelTimeMult));
 }
 
-function evaluateUnlockedBadges(distanceM: number, livesLeft: number, correct: number, total: number): string[] {
+function evaluateUnlockedBadges(
+  distanceM: number,
+  livesLeft: number,
+  maxLives: number,
+  correct: number,
+  total: number
+): string[] {
   const ids: string[] = [];
   if (distanceM >= 500) ids.push('lane-500m');
   if (distanceM >= 1500) ids.push('lane-1500m');
   if (distanceM >= 3000) ids.push('lane-3000m');
-  if (total > 0 && livesLeft === MAX_LIVES && correct >= total) {
+  if (total > 0 && livesLeft >= Math.min(BASE_MAX_LIVES, maxLives) && correct >= total) {
     ids.push('lane-champion');
   }
   return ids;
 }
-
-const KidsVisualThumb: React.FC<{ slug?: string; emoji?: string; size?: 'md' | 'lg' }> = ({
-  slug,
-  emoji = '✨',
-  size = 'md',
-}) => {
-  const [imgFailed, setImgFailed] = useState(false);
-  const boxClass = size === 'lg' ? 'h-16 w-16 text-4xl' : 'h-11 w-11 text-2xl';
-
-  if (slug && !imgFailed) {
-    return (
-      <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border-2 border-[#1c1008] bg-[#fff7e6] ${boxClass}`}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/kids/${slug}.png`}
-          alt=""
-          className="h-full w-full object-contain p-1"
-          onError={() => setImgFailed(true)}
-        />
-      </span>
-    );
-  }
-
-  return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-lg border-2 border-[#1c1008] bg-[#2a180d] ${boxClass}`}
-    >
-      {emoji}
-    </span>
-  );
-};
 
 const LaneRunnerGame: React.FC<GameProps> = ({
   words,
@@ -312,90 +248,186 @@ const LaneRunnerGame: React.FC<GameProps> = ({
   const [meta, setMeta] = useState<PixelArenaMeta>(() => loadArenaMeta('lane-runner'));
   const [activeTab, setActiveTab] = useState<PixelArenaTab>('lobby');
   const [mode, setMode] = useState<'shell' | 'playing' | 'result'>('shell');
+  const [raceMode, setRaceMode] = useState<LaneRaceMode>('grand-prix-1500');
   const [character, setCharacter] = useState<LaneCharacterId>('fox');
   const [soundOn, setSoundOn] = useState<boolean>(() => soundService.isSoundEnabled());
 
-  // Trạng thái màn đua
-  const [gates, setGates] = useState<RaceGate[]>([]);
+  // Trạng thái màn đua v2
+  const [gates, setGates] = useState<LaneGateV2[]>([]);
+  const [activeWordPool, setActiveWordPool] = useState<VocabWord[]>([]);
+  const [varietyEnabled, setVarietyEnabled] = useState(true);
   const [gateIdx, setGateIdx] = useState(0);
   const [selectedLane, setSelectedLane] = useState(1);
   const [gateProgress, setGateProgress] = useState(0);
-  const [lives, setLives] = useState(MAX_LIVES);
+  const [lives, setLives] = useState(BASE_MAX_LIVES);
   const [score, setScore] = useState(0);
   const [distanceM, setDistanceM] = useState(0);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
+  const [resolvedCount, setResolvedCount] = useState(0);
   const [phase, setPhase] = useState<'approach' | 'feedback'>('approach');
   const [feedback, setFeedback] = useState<'ok' | 'bad' | null>(null);
   const [pickedLane, setPickedLane] = useState<number | null>(null);
   const [usedHint, setUsedHint] = useState(false);
   const [summary, setSummary] = useState<RaceSummary | null>(null);
 
+  // Power-ups & Energy
+  const [energy, setEnergy] = useState(INITIAL_ENERGY);
+  const [nitroRemainingMs, setNitroRemainingMs] = useState(0);
+  const [brakeRemainingMs, setBrakeRemainingMs] = useState(0);
+  const [hasShield, setHasShield] = useState(false);
+  const [magnetActive, setMagnetActive] = useState(false);
+
+  // Checkpoint Sprint & Pit-Stop Upgrades
+  const [nextCheckpointTargetM, setNextCheckpointTargetM] = useState(CHECKPOINT_INTERVAL_M);
+  const [checkpointGate, setCheckpointGate] = useState<LaneGateV2 | null>(null);
+  const [checkpointStep, setCheckpointStep] = useState(0);
+  const [checkpointResults, setCheckpointResults] = useState<('ok' | 'bad' | null)[]>([]);
+  const [pitStopOpen, setPitStopOpen] = useState(false);
+  const [pitStopCheckpointM, setPitStopCheckpointM] = useState(CHECKPOINT_INTERVAL_M);
+  const [pitStopDraft, setPitStopDraft] = useState<CarUpgradeDef[]>([]);
+  const [ownedUpgrades, setOwnedUpgrades] = useState<CarUpgradeId[]>([]);
+
   const ageGroup = meta.ageGroup;
-  const laneCount: 2 | 3 = ageGroup === 0 ? 2 : 3;
+  const modifiers = useMemo(() => computeCarUpgradeModifiers(ownedUpgrades), [ownedUpgrades]);
+  const maxLives = BASE_MAX_LIVES + modifiers.bonusMaxLives;
+  const currentBiome = useMemo(() => getLaneBiome(distanceM), [distanceM]);
+  const nextCheckpointM = useMemo(() => getNextCheckpointM(distanceM), [distanceM]);
+  const hardWordsCount = useMemo(() => countActualHardWords(words, stats), [words, stats]);
+
+  const nitroActive = nitroRemainingMs > 0;
+  const brakeActive = brakeRemainingMs > 0;
+  const isCheckpointActive = Boolean(checkpointGate);
+  const currentGate: LaneGateV2 | null = checkpointGate ?? gates[gateIdx] ?? null;
+
+  const activeCheckpointPrompt =
+    checkpointGate?.checkpointPrompts?.[
+      Math.min(checkpointStep, (checkpointGate.checkpointPrompts.length || 1) - 1)
+    ] ?? null;
+
+  const activeLaneCount: 2 | 3 = activeCheckpointPrompt
+    ? activeCheckpointPrompt.laneCount
+    : currentGate
+    ? currentGate.laneCount
+    : ageGroup === 0
+    ? 2
+    : 3;
 
   // Refs đồng bộ cho timer & phím tắt không bị stale closure
   const onStatsUpdateRef = useRef(onStatsUpdate);
   const pausedRef = useRef(paused);
+  const meaningRef = useRef(meaning);
   const srsCountsRef = useRef({ self: 0, assisted: 0, wrong: 0 });
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resolvingRef = useRef(false);
 
   const raceStateRef = useRef({
     gates,
+    activeWordPool,
+    varietyEnabled,
+    raceMode,
     gateIdx,
     selectedLane,
     gateProgress,
     lives,
+    maxLives,
     score,
     distanceM,
     combo,
     bestCombo,
     correctCount,
+    resolvedCount,
     phase,
     usedHint,
     ageGroup,
-    laneCount,
+    activeLaneCount,
+    energy,
+    nitroActive,
+    brakeActive,
+    hasShield,
+    magnetActive,
+    nextCheckpointTargetM,
+    checkpointGate,
+    checkpointStep,
+    checkpointResults,
+    pitStopOpen,
+    ownedUpgrades,
+    modifiers,
   });
 
   useEffect(() => {
     onStatsUpdateRef.current = onStatsUpdate;
     pausedRef.current = paused;
+    meaningRef.current = meaning;
   });
 
   useEffect(() => {
     raceStateRef.current = {
       gates,
+      activeWordPool,
+      varietyEnabled,
+      raceMode,
       gateIdx,
       selectedLane,
       gateProgress,
       lives,
+      maxLives,
       score,
       distanceM,
       combo,
       bestCombo,
       correctCount,
+      resolvedCount,
       phase,
       usedHint,
       ageGroup,
-      laneCount,
+      activeLaneCount,
+      energy,
+      nitroActive,
+      brakeActive,
+      hasShield,
+      magnetActive,
+      nextCheckpointTargetM,
+      checkpointGate,
+      checkpointStep,
+      checkpointResults,
+      pitStopOpen,
+      ownedUpgrades,
+      modifiers,
     };
   }, [
     gates,
+    activeWordPool,
+    varietyEnabled,
+    raceMode,
     gateIdx,
     selectedLane,
     gateProgress,
     lives,
+    maxLives,
     score,
     distanceM,
     combo,
     bestCombo,
     correctCount,
+    resolvedCount,
     phase,
     usedHint,
     ageGroup,
-    laneCount,
+    activeLaneCount,
+    energy,
+    nitroActive,
+    brakeActive,
+    hasShield,
+    magnetActive,
+    nextCheckpointTargetM,
+    checkpointGate,
+    checkpointStep,
+    checkpointResults,
+    pitStopOpen,
+    ownedUpgrades,
+    modifiers,
   ]);
 
   useEffect(() => {
@@ -416,12 +448,27 @@ const LaneRunnerGame: React.FC<GameProps> = ({
   }, [soundOn]);
 
   const finishRace = useCallback(
-    (finalScore: number, finalDistance: number, finalCorrect: number, finalTotal: number, finalLives: number, finalBestCombo: number) => {
+    (
+      finalScore: number,
+      finalDistance: number,
+      finalCorrect: number,
+      finalTotal: number,
+      finalLives: number,
+      finalMaxLives: number,
+      finalBestCombo: number,
+      finalUpgrades: CarUpgradeId[]
+    ) => {
       if (feedbackTimerRef.current) {
         clearTimeout(feedbackTimerRef.current);
         feedbackTimerRef.current = null;
       }
-      const unlocked = evaluateUnlockedBadges(finalDistance, finalLives, finalCorrect, finalTotal);
+      const unlocked = evaluateUnlockedBadges(
+        finalDistance,
+        finalLives,
+        finalMaxLives,
+        finalCorrect,
+        finalTotal
+      );
       const res = recordArenaRun({
         arenaId: 'lane-runner',
         score: finalScore,
@@ -429,16 +476,20 @@ const LaneRunnerGame: React.FC<GameProps> = ({
         badgeIdsUnlocked: unlocked,
       });
       setMeta(res.meta);
+      setPitStopOpen(false);
+      setCheckpointGate(null);
       setSummary({
         score: finalScore,
         distanceM: finalDistance,
         correct: finalCorrect,
         total: finalTotal,
         livesLeft: finalLives,
+        maxLives: finalMaxLives,
         bestCombo: finalBestCombo,
         isVictory: finalLives > 0,
         isNewBest: res.isNewBest,
         newlyUnlockedBadges: res.newlyUnlockedBadges,
+        ownedUpgrades: [...finalUpgrades],
         srs: { ...srsCountsRef.current },
       });
       setMode('result');
@@ -451,52 +502,122 @@ const LaneRunnerGame: React.FC<GameProps> = ({
       clearTimeout(feedbackTimerRef.current);
       feedbackTimerRef.current = null;
     }
-    const built = buildRaceGates(ageGroup, words, stats, meaning);
-    const startLane = ageGroup === 0 ? 0 : 1;
+    const { gates: built, pool, varietyEnabled: variety } = buildInitialGatesV2(
+      ageGroup,
+      words,
+      stats,
+      raceMode,
+      meaning
+    );
+    const firstLaneCount = built[0]?.laneCount ?? (ageGroup === 0 ? 2 : 3);
+    const startLane = firstLaneCount === 2 ? 0 : 1;
     srsCountsRef.current = { self: 0, assisted: 0, wrong: 0 };
     resolvingRef.current = false;
 
     setGates(built);
+    setActiveWordPool(pool);
+    setVarietyEnabled(variety);
     setGateIdx(0);
     setSelectedLane(startLane);
     setGateProgress(0);
-    setLives(MAX_LIVES);
+    setLives(BASE_MAX_LIVES);
     setScore(0);
     setDistanceM(0);
     setCombo(0);
     setBestCombo(0);
     setCorrectCount(0);
+    setResolvedCount(0);
     setPhase('approach');
     setFeedback(null);
     setPickedLane(null);
     setUsedHint(false);
     setSummary(null);
+
+    // Reset v2 power-ups, checkpoints & upgrades
+    setEnergy(INITIAL_ENERGY);
+    setNitroRemainingMs(0);
+    setBrakeRemainingMs(0);
+    setHasShield(false);
+    setMagnetActive(false);
+    setNextCheckpointTargetM(CHECKPOINT_INTERVAL_M);
+    setCheckpointGate(null);
+    setCheckpointStep(0);
+    setCheckpointResults([]);
+    setPitStopOpen(false);
+    setPitStopCheckpointM(CHECKPOINT_INTERVAL_M);
+    setPitStopDraft([]);
+    setOwnedUpgrades([]);
+
     setMode('playing');
-  }, [ageGroup, words, stats, meaning]);
+  }, [ageGroup, words, stats, raceMode, meaning]);
 
-  const currentGate = gates[gateIdx] ?? null;
-
-  // Tự động đọc phát âm ở nhóm 0–3 tuổi hoặc câu nghe ẩn chữ (7–10 tuổi)
+  // Tự động phát âm khi cổng yêu cầu (0-3 tuổi, listen-picture, hoặc câu nghe ẩn chữ)
   useEffect(() => {
-    if (mode !== 'playing' || paused || phase !== 'approach' || !currentGate) return;
-    if (currentGate.promptMode === 'kids-audio' || currentGate.promptMode === 'listen') {
+    if (mode !== 'playing' || paused || pitStopOpen || phase !== 'approach' || !currentGate) return;
+    if (checkpointGate && activeCheckpointPrompt) {
+      if (ageGroup === 0) {
+        soundService.speakWord(activeCheckpointPrompt.word);
+      }
+      return;
+    }
+    if (currentGate.autoSpeak || currentGate.promptMode === 'kids-audio' || currentGate.promptMode === 'listen') {
       soundService.speakWord(currentGate.word);
     }
-  }, [mode, paused, phase, gateIdx, currentGate]);
+  }, [mode, paused, pitStopOpen, phase, gateIdx, checkpointStep, currentGate, checkpointGate, activeCheckpointPrompt, ageGroup]);
 
-  const resolveCurrentGate = useCallback(
-    (laneIndex: number, isQuickLock: boolean) => {
+  const advanceToNextNormalGate = useCallback((nextIdx: number, st: typeof raceStateRef.current) => {
+    let nextGates = st.gates;
+    if (st.raceMode === 'endless' && nextIdx >= nextGates.length) {
+      const lastGate = nextGates[nextGates.length - 1];
+      const targetWord =
+        st.activeWordPool.length > 0
+          ? st.activeWordPool[nextIdx % st.activeWordPool.length]
+          : undefined;
+      const extraGate = buildLaneGateV2({
+        words: st.activeWordPool,
+        ageGroup: st.ageGroup,
+        gateIndex: nextIdx,
+        targetWord: st.ageGroup === 0 ? undefined : targetWord,
+        lastType: lastGate?.type ?? null,
+        varietyEnabled: st.varietyEnabled,
+        getMeaning: meaningRef.current,
+      });
+      nextGates = [...nextGates, extraGate];
+      setGates(nextGates);
+    }
+
+    const upcoming = nextGates[nextIdx];
+    const nextLaneCount = upcoming?.laneCount ?? (st.ageGroup === 0 ? 2 : 3);
+    setGateIdx(nextIdx);
+    setSelectedLane((prev) => (nextLaneCount === 2 ? Math.min(1, prev) : Math.min(2, prev)));
+    setGateProgress(0);
+    setPhase('approach');
+    setFeedback(null);
+    setPickedLane(null);
+    setUsedHint(false);
+    setMagnetActive(false);
+  }, []);
+
+  const resolveGateOutcome = useCallback(
+    (isCorrect: boolean, laneIndex: number, isQuickLock: boolean) => {
       if (resolvingRef.current || pausedRef.current) return;
       const st = raceStateRef.current;
-      if (st.phase !== 'approach') return;
-      const gate = st.gates[st.gateIdx];
-      if (!gate) return;
+      if (st.phase !== 'approach' || st.pitStopOpen) return;
+
+      const activeGate = st.checkpointGate ?? st.gates[st.gateIdx];
+      if (!activeGate) return;
+
+      const cpPrompt =
+        st.checkpointGate?.checkpointPrompts?.[
+          Math.min(st.checkpointStep, (st.checkpointGate.checkpointPrompts.length || 1) - 1)
+        ] ?? null;
+
+      const activeWordId = cpPrompt ? cpPrompt.wordId : activeGate.wordId;
+      const clampedLane = Math.max(0, Math.min(st.activeLaneCount - 1, laneIndex));
 
       resolvingRef.current = true;
-      const clamped = Math.max(0, Math.min(st.laneCount - 1, laneIndex));
-      const isCorrect = clamped === gate.correctLane;
-      setSelectedLane(clamped);
-      setPickedLane(clamped);
+      setSelectedLane(clampedLane);
+      setPickedLane(clampedLane);
       setPhase('feedback');
       setFeedback(isCorrect ? 'ok' : 'bad');
 
@@ -506,33 +627,59 @@ const LaneRunnerGame: React.FC<GameProps> = ({
       let nextCombo = st.combo;
       let nextBestCombo = st.bestCombo;
       let nextCorrect = st.correctCount;
+      const nextResolved = st.resolvedCount + 1;
+      let nextEnergy = st.energy;
+      let nextHasShield = st.hasShield;
+
+      const nitroMult = st.nitroActive ? 2 : 1;
 
       if (isCorrect) {
         nextCombo = st.combo + 1;
         nextBestCombo = Math.max(st.bestCombo, nextCombo);
         nextCorrect = st.correctCount + 1;
+
         const speedBonus = isQuickLock && st.gateProgress < 0.7 ? 35 : 0;
         const basePoints = 100 + Math.min(nextCombo, 10) * 15 + speedBonus;
-        const earnedPoints = st.usedHint ? Math.max(50, Math.round(basePoints * 0.6)) : basePoints;
-        const gainedMeters = 220 + Math.min(nextCombo, 10) * 35 + (speedBonus > 0 ? 40 : 0);
+        const hintPenalty = st.usedHint && !st.modifiers.freeHintPerGate;
+        const afterHintPoints = hintPenalty ? Math.max(50, Math.round(basePoints * 0.6)) : basePoints;
+        const earnedPoints = Math.round(afterHintPoints * st.modifiers.scoreMult * nitroMult);
+
+        const baseMeters = st.checkpointGate
+          ? 85 + Math.min(nextCombo, 10) * 12
+          : 220 + Math.min(nextCombo, 10) * 35 + (speedBonus > 0 ? 40 : 0);
+        const gainedMeters = Math.round(baseMeters * st.modifiers.distanceMult * nitroMult);
 
         nextScore = st.score + earnedPoints;
         nextDistance = st.distanceM + gainedMeters;
 
-        const grade = st.usedHint ? 'assisted' : 'self';
+        const gainedEnergy = Math.round(
+          (BASE_ENERGY_GAIN + (speedBonus > 0 ? 5 : 0)) * st.modifiers.energyGainMult
+        );
+        nextEnergy = Math.min(100, st.energy + gainedEnergy);
+
+        const grade = st.usedHint && !st.modifiers.freeHintPerGate ? 'assisted' : 'self';
         srsCountsRef.current[grade] += 1;
-        onStatsUpdateRef.current(StorageService.recordBossWordOutcome(gate.wordId, grade));
+        onStatsUpdateRef.current(StorageService.recordBossWordOutcome(activeWordId, grade));
 
         soundService.playBossCorrectSound(nextCombo);
         if (nextCombo === 3 || nextCombo === 5 || nextCombo === 8) {
           soundService.playBossStreakFanfare(nextCombo);
         }
       } else {
-        nextCombo = 0;
-        nextLives = Math.max(0, st.lives - 1);
+        const dodgedByChassis =
+          !st.hasShield && st.modifiers.dodgeChance > 0 && Math.random() < st.modifiers.dodgeChance;
+
+        if (st.hasShield) {
+          nextHasShield = false;
+          setHasShield(false);
+        } else if (!dodgedByChassis) {
+          nextCombo = 0;
+          nextLives = Math.max(0, st.lives - 1);
+        }
+
         nextDistance = st.distanceM + 40;
         srsCountsRef.current.wrong += 1;
-        onStatsUpdateRef.current(StorageService.recordBossWordOutcome(gate.wordId, 'wrong'));
+        onStatsUpdateRef.current(StorageService.recordBossWordOutcome(activeWordId, 'wrong'));
         soundService.playBossWrongSound(true);
       }
 
@@ -542,40 +689,314 @@ const LaneRunnerGame: React.FC<GameProps> = ({
       setCombo(nextCombo);
       setBestCombo(nextBestCombo);
       setCorrectCount(nextCorrect);
+      setResolvedCount(nextResolved);
+      setEnergy(nextEnergy);
+
+      // Cập nhật kết quả từng bước nếu đang ở Checkpoint Sprint
+      const nextCheckpointResults = st.checkpointGate
+        ? st.checkpointResults.map((res, idx) =>
+            idx === st.checkpointStep ? (isCorrect ? 'ok' : 'bad') : res
+          )
+        : st.checkpointResults;
+      if (st.checkpointGate) {
+        setCheckpointResults(nextCheckpointResults);
+      }
 
       feedbackTimerRef.current = setTimeout(() => {
         feedbackTimerRef.current = null;
         resolvingRef.current = false;
-        const reachedEnd = nextLives <= 0 || st.gateIdx + 1 >= st.gates.length;
-        if (reachedEnd) {
-          finishRace(nextScore, nextDistance, nextCorrect, st.gates.length, nextLives, nextBestCombo);
+
+        // Hết tim -> kết thúc ngay
+        if (nextLives <= 0) {
+          const totalGates =
+            st.raceMode === 'endless' ? nextResolved : Math.max(nextResolved, st.gates.length);
+          finishRace(
+            nextScore,
+            nextDistance,
+            nextCorrect,
+            totalGates,
+            nextLives,
+            st.maxLives,
+            nextBestCombo,
+            st.ownedUpgrades
+          );
           return;
         }
-        setGateIdx(st.gateIdx + 1);
-        setGateProgress(0);
-        setPhase('approach');
-        setFeedback(null);
-        setPickedLane(null);
-        setUsedHint(false);
+
+        // Đang trong Checkpoint Sprint 3 câu
+        if (st.checkpointGate) {
+          const totalCpSteps = st.checkpointGate.checkpointPrompts?.length ?? 3;
+          if (st.checkpointStep + 1 < totalCpSteps) {
+            const nextStep = st.checkpointStep + 1;
+            const upcomingPrompt = st.checkpointGate.checkpointPrompts?.[nextStep];
+            const nextLaneCount = upcomingPrompt?.laneCount ?? (st.ageGroup === 0 ? 2 : 3);
+            setCheckpointStep(nextStep);
+            setSelectedLane((prev) => Math.min(nextLaneCount - 1, prev));
+            setGateProgress(0);
+            setPhase('approach');
+            setFeedback(null);
+            setPickedLane(null);
+            setUsedHint(false);
+            setMagnetActive(false);
+            return;
+          }
+
+          // Vượt xong Checkpoint Sprint!
+          const clearedCheckpointM = st.nextCheckpointTargetM;
+          const upcomingCheckpointM = Math.max(
+            clearedCheckpointM + CHECKPOINT_INTERVAL_M,
+            getNextCheckpointM(nextDistance)
+          );
+          setNextCheckpointTargetM(upcomingCheckpointM);
+
+          if (st.modifiers.autoShieldAtCheckpoint && !nextHasShield) {
+            setHasShield(true);
+          }
+
+          const reachedGrandPrixGoal =
+            st.raceMode === 'grand-prix-1500' && clearedCheckpointM >= GRAND_PRIX_TARGET_M;
+          const hasMoreGates =
+            st.raceMode === 'endless' ||
+            (!reachedGrandPrixGoal && st.gateIdx + 1 < st.gates.length);
+
+          if (hasMoreGates) {
+            const drafted = draftCarUpgrades(st.ownedUpgrades, 3);
+            setPitStopCheckpointM(clearedCheckpointM);
+            setPitStopDraft(drafted);
+            setPitStopOpen(true);
+            setCheckpointGate(null);
+            setCheckpointStep(0);
+            setCheckpointResults([]);
+            setGateProgress(0);
+            setPhase('approach');
+            setFeedback(null);
+            setPickedLane(null);
+            setUsedHint(false);
+            setMagnetActive(false);
+            return;
+          }
+
+          finishRace(
+            nextScore,
+            nextDistance,
+            nextCorrect,
+            nextResolved,
+            nextLives,
+            st.maxLives,
+            nextBestCombo,
+            st.ownedUpgrades
+          );
+          return;
+        }
+
+        // Cổng thường: kiểm tra xem có mở Checkpoint Sprint 500m không
+        const hasMoreAfterNormal =
+          st.raceMode === 'endless' || st.gateIdx + 1 < st.gates.length;
+
+        if (
+          st.varietyEnabled &&
+          hasMoreAfterNormal &&
+          nextDistance >= st.nextCheckpointTargetM
+        ) {
+          const cpGate = buildLaneGateV2({
+            words: st.activeWordPool,
+            ageGroup: st.ageGroup,
+            gateIndex: st.gateIdx + 1,
+            type: 'checkpoint-sprint',
+            getMeaning: meaningRef.current,
+          });
+          const firstCpLaneCount = cpGate.checkpointPrompts?.[0]?.laneCount ?? cpGate.laneCount;
+          setCheckpointGate(cpGate);
+          setCheckpointStep(0);
+          setCheckpointResults(
+            Array.from({ length: cpGate.checkpointPrompts?.length ?? 3 }, () => null)
+          );
+          setSelectedLane(firstCpLaneCount === 2 ? 0 : 1);
+          setGateProgress(0);
+          setPhase('approach');
+          setFeedback(null);
+          setPickedLane(null);
+          setUsedHint(false);
+          setMagnetActive(false);
+          return;
+        }
+
+        // Kiểm tra kết thúc màn đua
+        if (!hasMoreAfterNormal) {
+          finishRace(
+            nextScore,
+            nextDistance,
+            nextCorrect,
+            st.gates.length,
+            nextLives,
+            st.maxLives,
+            nextBestCombo,
+            st.ownedUpgrades
+          );
+          return;
+        }
+
+        // Chuyển sang cổng thường tiếp theo
+        advanceToNextNormalGate(st.gateIdx + 1, st);
       }, RESULT_PAUSE_MS);
     },
-    [finishRace]
+    [advanceToNextNormalGate, finishRace]
   );
 
-  // Vòng lặp tiến độ cổng lao tới & tăng quãng đường chạy liên tục
+  const resolveCurrentGate = useCallback(
+    (laneIndex: number, isQuickLock: boolean) => {
+      const st = raceStateRef.current;
+      const activeGate = st.checkpointGate ?? st.gates[st.gateIdx];
+      if (!activeGate) return;
+      const cpPrompt =
+        st.checkpointGate?.checkpointPrompts?.[
+          Math.min(st.checkpointStep, (st.checkpointGate.checkpointPrompts.length || 1) - 1)
+        ] ?? null;
+      const correctLane = cpPrompt ? cpPrompt.correctLane : activeGate.correctLane;
+      const clamped = Math.max(0, Math.min(st.activeLaneCount - 1, laneIndex));
+      const isCorrect = clamped === correctLane;
+      resolveGateOutcome(isCorrect, clamped, isQuickLock);
+    },
+    [resolveGateOutcome]
+  );
+
+  const handleScrambleSubmit = useCallback(
+    (_builtWord: string, isCorrect: boolean) => {
+      const st = raceStateRef.current;
+      const activeGate = st.checkpointGate ?? st.gates[st.gateIdx];
+      if (!activeGate) return;
+      const laneIdx = isCorrect
+        ? activeGate.correctLane
+        : activeGate.correctLane === 0
+        ? 1
+        : 0;
+      resolveGateOutcome(isCorrect, laneIdx, true);
+    },
+    [resolveGateOutcome]
+  );
+
+  const handleActivatePowerup = useCallback((id: LanePowerupId) => {
+    const st = raceStateRef.current;
+    const baseCost = LANE_POWERUP_BY_ID[id].cost;
+    const effectiveCost =
+      id === 'nitro' && st.modifiers.nitroCostMult < 1
+        ? Math.max(1, Math.round(baseCost * st.modifiers.nitroCostMult))
+        : baseCost;
+    const checkEnergy =
+      id === 'nitro' && effectiveCost < baseCost && st.energy >= effectiveCost
+        ? Math.max(st.energy, baseCost)
+        : st.energy;
+
+    const ctx: LanePowerupContext = {
+      hasActiveShield: st.hasShield,
+      nitroActive: st.nitroActive,
+      brakeActive: st.brakeActive,
+      magnetActive: st.magnetActive,
+      laneCount: st.activeLaneCount,
+      isCheckpoint: Boolean(st.checkpointGate),
+      isPaused: pausedRef.current || st.pitStopOpen,
+      phase: st.pitStopOpen ? 'pit-stop' : st.phase,
+    };
+
+    if (!canUsePowerup(id, checkEnergy, ctx)) return;
+
+    setEnergy((prev) => Math.max(0, prev - effectiveCost));
+
+    if (id === 'nitro') {
+      setNitroRemainingMs(NITRO_DURATION_MS);
+    } else if (id === 'shield') {
+      setHasShield(true);
+    } else if (id === 'magnet') {
+      setMagnetActive(true);
+      // Nếu đang đứng trên làn sắp bị Nam Châm loại bỏ (ở 3 làn), dịch sang làn hợp lệ
+      const activeGate = st.checkpointGate ?? st.gates[st.gateIdx];
+      const cpPrompt =
+        st.checkpointGate?.checkpointPrompts?.[
+          Math.min(st.checkpointStep, (st.checkpointGate.checkpointPrompts.length || 1) - 1)
+        ] ?? null;
+      const correctLane = cpPrompt ? cpPrompt.correctLane : activeGate?.correctLane ?? 0;
+      if (st.activeLaneCount >= 3) {
+        let eliminated = -1;
+        for (let i = 0; i < st.activeLaneCount; i++) {
+          if (i !== correctLane) {
+            eliminated = i;
+            break;
+          }
+        }
+        if (eliminated === st.selectedLane) {
+          setSelectedLane(correctLane);
+        }
+      }
+    } else if (id === 'brake') {
+      setBrakeRemainingMs(BRAKE_DURATION_MS);
+    }
+  }, []);
+
+  const handleSelectUpgrade = useCallback(
+    (id: CarUpgradeId) => {
+      const st = raceStateRef.current;
+      const nextOwned = st.ownedUpgrades.includes(id)
+        ? st.ownedUpgrades
+        : [...st.ownedUpgrades, id];
+      setOwnedUpgrades(nextOwned);
+
+      if (id === 'shock-bumper') {
+        const nextMax = BASE_MAX_LIVES + 1;
+        setLives((prev) => Math.min(nextMax, prev + 1));
+        setHasShield(true);
+      }
+
+      setPitStopOpen(false);
+      setPitStopDraft([]);
+      advanceToNextNormalGate(st.gateIdx + 1, { ...st, ownedUpgrades: nextOwned });
+    },
+    [advanceToNextNormalGate]
+  );
+
+  const handleSkipPitStop = useCallback(() => {
+    const st = raceStateRef.current;
+    setPitStopOpen(false);
+    setPitStopDraft([]);
+    advanceToNextNormalGate(st.gateIdx + 1, st);
+  }, [advanceToNextNormalGate]);
+
+  // Vòng lặp tiến độ cổng lao tới, đếm ngược Nitro/Brake & tăng quãng đường chạy liên tục
   useEffect(() => {
-    if (mode !== 'playing' || paused || phase !== 'approach') return;
+    if (mode !== 'playing' || paused || pitStopOpen || phase !== 'approach') return;
     const id = setInterval(() => {
       if (pausedRef.current || resolvingRef.current) return;
       const st = raceStateRef.current;
-      if (st.phase !== 'approach') return;
-      const travelMs = computeGateTravelMs(st.ageGroup, st.gateIdx, st.combo);
-      const nextP = st.gateProgress + TICK_MS / travelMs;
-      const distStep = st.ageGroup === 0 ? 1 : st.ageGroup === 1 ? 2 : 2 + Math.min(3, Math.floor(st.combo / 2));
+      if (st.phase !== 'approach' || st.pitStopOpen) return;
+
+      // Đếm ngược thời gian Nitro & Phanh Thời Gian
+      setNitroRemainingMs((prev) => (prev > 0 ? Math.max(0, prev - TICK_MS) : 0));
+      setBrakeRemainingMs((prev) => (prev > 0 ? Math.max(0, prev - TICK_MS) : 0));
+
+      const baseTravelMs = computeGateTravelMs(
+        st.ageGroup,
+        st.gateIdx,
+        st.combo,
+        st.modifiers.travelTimeMult
+      );
+      const effectiveTravelMs = st.brakeActive ? baseTravelMs * 2 : baseTravelMs;
+      const nextP = st.gateProgress + TICK_MS / effectiveTravelMs;
+
+      const baseDistStep =
+        st.ageGroup === 0 ? 1 : st.ageGroup === 1 ? 2 : 2 + Math.min(3, Math.floor(st.combo / 2));
+      const distStep = Math.max(
+        1,
+        Math.round(baseDistStep * st.modifiers.distanceMult * (st.nitroActive ? 2 : 1))
+      );
 
       if (nextP >= 1) {
         setGateProgress(1);
-        resolveCurrentGate(st.selectedLane, false);
+        const activeGate = st.checkpointGate ?? st.gates[st.gateIdx];
+        if (activeGate?.type === 'turbo-scramble') {
+          const wrongLane = activeGate.correctLane === 0 ? 1 : 0;
+          resolveGateOutcome(false, wrongLane, false);
+        } else {
+          resolveCurrentGate(st.selectedLane, false);
+        }
       } else {
         setGateProgress(nextP);
         setDistanceM((d) => d + distStep);
@@ -583,7 +1004,7 @@ const LaneRunnerGame: React.FC<GameProps> = ({
     }, TICK_MS);
 
     return () => clearInterval(id);
-  }, [mode, paused, phase, resolveCurrentGate]);
+  }, [mode, paused, pitStopOpen, phase, resolveCurrentGate, resolveGateOutcome]);
 
   // Phím tắt: ArrowLeft / ArrowRight chuyển làn, Enter / Space chốt nhanh
   useEffect(() => {
@@ -594,7 +1015,11 @@ const LaneRunnerGame: React.FC<GameProps> = ({
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const st = raceStateRef.current;
-      if (st.phase !== 'approach') return;
+      if (st.phase !== 'approach' || st.pitStopOpen) return;
+
+      const activeGate = st.checkpointGate ?? st.gates[st.gateIdx];
+      if (!activeGate || activeGate.type === 'turbo-scramble') return;
+
       const key = e.key.toLowerCase();
 
       if (e.key === 'ArrowLeft' || key === 'a') {
@@ -602,7 +1027,7 @@ const LaneRunnerGame: React.FC<GameProps> = ({
         setSelectedLane((prev) => Math.max(0, prev - 1));
       } else if (e.key === 'ArrowRight' || key === 'd') {
         e.preventDefault();
-        setSelectedLane((prev) => Math.min(st.laneCount - 1, prev + 1));
+        setSelectedLane((prev) => Math.min(st.activeLaneCount - 1, prev + 1));
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         resolveCurrentGate(st.selectedLane, true);
@@ -619,6 +1044,20 @@ const LaneRunnerGame: React.FC<GameProps> = ({
     return 1.2 + Math.min(combo, 8) * 0.12;
   }, [ageGroup, combo]);
 
+  const powerupContext = useMemo<LanePowerupContext>(
+    () => ({
+      hasActiveShield: hasShield,
+      nitroActive,
+      brakeActive,
+      magnetActive,
+      laneCount: activeLaneCount,
+      isCheckpoint: isCheckpointActive,
+      isPaused: paused || pitStopOpen,
+      phase: pitStopOpen ? 'pit-stop' : phase,
+    }),
+    [hasShield, nitroActive, brakeActive, magnetActive, activeLaneCount, isCheckpointActive, paused, pitStopOpen, phase]
+  );
+
   const headerSoundToggle = (
     <button
       type="button"
@@ -632,150 +1071,69 @@ const LaneRunnerGame: React.FC<GameProps> = ({
 
   // ==================== CHẾ ĐỘ MÀN CHƠI (GAMEPLAY) ====================
   if (mode === 'playing') {
-    const gateLabels = currentGate ? currentGate.options.map((o) => o.word) : [];
+    const activeOptions = activeCheckpointPrompt
+      ? activeCheckpointPrompt.options
+      : currentGate?.options ?? [];
+    const gateLabels =
+      currentGate?.type === 'turbo-scramble'
+        ? ['TURBO', 'SCRAMBLE', '⚡'].slice(0, activeLaneCount)
+        : activeOptions.map((o) => o.label || o.word);
     const remainingPct = Math.max(0, Math.min(100, Math.round((1 - gateProgress) * 100)));
+    const gateBadgeText = isCheckpointActive
+      ? `🏁 Checkpoint ${checkpointStep + 1}/${checkpointGate?.checkpointPrompts?.length ?? 3}`
+      : raceMode === 'endless'
+      ? `Cổng ${gateIdx + 1} · ∞`
+      : `Cổng ${Math.min(gates.length, gateIdx + 1)}/${gates.length}`;
+    const gateKey = checkpointGate
+      ? `cp-${checkpointGate.id}-step-${checkpointStep}`
+      : currentGate
+      ? `${currentGate.id}-${gateIdx}`
+      : `empty-${gateIdx}`;
+    const isScrambleGate = currentGate?.type === 'turbo-scramble';
 
     return (
       <div
         data-testid="lane-playing-view"
         data-age-group={ageGroup}
-        data-lanes={laneCount}
+        data-lanes={activeLaneCount}
+        data-lane-biome={currentBiome.id}
+        data-race-mode={raceMode}
         className="wb-root min-h-[calc(100vh-4rem)] rounded-[24px] px-3 py-4 sm:px-6 sm:py-5 select-none"
       >
-        {/* Thanh HUD Quán Trọ */}
-        <header className="wb-wood-header mx-auto mb-4 flex max-w-[920px] flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              data-testid="lane-abort-btn"
-              onClick={() => {
-                if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
-                resolvingRef.current = false;
-                setMode('shell');
-              }}
-              className="wb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Sảnh Đấu</span>
-            </button>
-            <span className="rounded-md border-2 border-[#1c1008] bg-[#2a180d] px-2.5 py-1 font-mono text-xs font-extrabold text-[#ffd46b]">
-              Cổng {Math.min(gates.length, gateIdx + 1)}/{gates.length}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Thanh 3 Tim */}
-            <div
-              data-testid="lane-lives"
-              aria-label={`Còn ${lives} trên ${MAX_LIVES} tim`}
-              className="flex items-center gap-1 rounded-md border-2 border-[#1c1008] bg-[#2a180d] px-2.5 py-1"
-            >
-              {Array.from({ length: MAX_LIVES }).map((_, i) => (
-                <Heart
-                  key={i}
-                  className={`h-4 w-4 ${
-                    i < lives ? 'fill-[#ef4444] text-[#ef4444]' : 'text-[#5c4033]'
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Quãng đường (m) */}
-            <div
-              data-testid="lane-distance"
-              className="flex items-center gap-1 rounded-md border-2 border-[#1c1008] bg-[#2a180d] px-2.5 py-1 font-mono text-xs font-black text-[#38bdf8] tabular-nums"
-            >
-              <Gauge className="h-3.5 w-3.5" />
-              <span>{formatInt(distanceM, locale)}m</span>
-            </div>
-
-            {/* Chuỗi Combo */}
-            <div
-              data-testid="lane-combo"
-              className="flex items-center gap-1 rounded-md border-2 border-[#1c1008] bg-[#2a180d] px-2.5 py-1 font-mono text-xs font-black text-[#ffd46b] tabular-nums"
-            >
-              <Flame className="h-3.5 w-3.5 text-[#f59e0b]" />
-              <span>×{combo}</span>
-            </div>
-
-            {/* Điểm */}
-            <div
-              data-testid="lane-score"
-              className="rounded-md border-2 border-[#1c1008] bg-[#2a180d] px-2.5 py-1 font-mono text-xs font-black text-[#fff3de] tabular-nums"
-            >
-              {formatInt(score, locale)} điểm
-            </div>
-
-            {headerSoundToggle}
-          </div>
-        </header>
+        {/* Thanh HUD Grand Prix v2 */}
+        <LaneTopHud
+          lives={lives}
+          maxLives={maxLives}
+          hasShield={hasShield}
+          distanceM={distanceM}
+          nextCheckpointM={nextCheckpointM}
+          combo={combo}
+          score={score}
+          biome={currentBiome}
+          ownedUpgrades={ownedUpgrades}
+          gateBadgeText={gateBadgeText}
+          onAbort={() => {
+            if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+            resolvingRef.current = false;
+            setPitStopOpen(false);
+            setCheckpointGate(null);
+            setMode('shell');
+          }}
+          soundOn={soundOn}
+          onToggleSound={toggleSound}
+          locale={locale}
+        />
 
         <TavernBoard wrapperClassName="max-w-[920px]" showTorches={false}>
-          <div className="relative space-y-4">
-            {/* Khung câu hỏi thích ứng 3 nhóm tuổi */}
-            {currentGate && (
-              <div
-                data-testid="lane-prompt-card"
-                data-prompt-mode={currentGate.promptMode}
-                className="wb-row-highlight flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  {(ageGroup === 0 || ageGroup === 1) && (
-                    <KidsVisualThumb
-                      slug={currentGate.slug}
-                      emoji={currentGate.emoji}
-                      size={ageGroup === 0 ? 'lg' : 'md'}
-                    />
-                  )}
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#ffd46b]">
-                      {currentGate.promptMode === 'kids-audio'
-                        ? 'Nghe & chạm đúng hình'
-                        : currentGate.promptMode === 'listen'
-                        ? 'Câu nghe ẩn chữ — chọn đúng làn!'
-                        : 'Chọn làn có từ đúng với nghĩa'}
-                    </p>
-                    {currentGate.promptMode === 'listen' && !usedHint ? (
-                      <p className="mt-0.5 text-lg font-black text-[#fff3de] sm:text-xl">
-                        🎧 Nghe phát âm để chọn từ đúng
-                      </p>
-                    ) : (
-                      <p className="mt-0.5 truncate text-lg font-black text-[#fff3de] sm:text-2xl">
-                        {currentGate.meaning}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    data-testid="lane-speak-btn"
-                    onClick={() => soundService.speakWord(currentGate.word)}
-                    className="wb-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs"
-                  >
-                    <Volume2 className="h-4 w-4 text-[#ffd46b]" />
-                    <span>Nghe lại</span>
-                  </button>
-                  {currentGate.promptMode === 'listen' && !usedHint && phase === 'approach' && (
-                    <button
-                      type="button"
-                      data-testid="lane-hint-btn"
-                      onClick={() => setUsedHint(true)}
-                      className="wb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs"
-                    >
-                      <HelpCircle className="h-3.5 w-3.5 text-[#38bdf8]" />
-                      <span>Gợi ý nghĩa</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Thanh khoảng cách cổng */}
+          <div className="relative space-y-3.5">
+            {/* Thanh khoảng cách cổng & thông tin Biome */}
             <div className="space-y-1">
               <div className="flex items-center justify-between text-[11px] font-bold text-[#d6bfa3]">
-                <span>{AGE_GROUP_LABELS[ageGroup]} · {laneCount} làn</span>
+                <span>
+                  {AGE_GROUP_LABELS[ageGroup]} · {activeLaneCount} làn
+                  {nitroActive ? ' · 🔥 NITRO x2' : ''}
+                  {brakeActive ? ' · ⏱️ PHANH CHẬM' : ''}
+                </span>
                 <span>Thời gian tới cổng: {remainingPct}%</span>
               </div>
               <div
@@ -790,9 +1148,9 @@ const LaneRunnerGame: React.FC<GameProps> = ({
               </div>
             </div>
 
-            {/* Canvas Pseudo-3D Pixel Road */}
+            {/* Canvas Pseudo-3D Pixel Road 5 Biomes */}
             <LanePixelCanvas
-              laneCount={laneCount}
+              laneCount={activeLaneCount}
               selectedLane={selectedLane}
               character={character}
               isPlaying={true}
@@ -802,105 +1160,110 @@ const LaneRunnerGame: React.FC<GameProps> = ({
               combo={combo}
               speedMultiplier={speedMultiplier}
               distanceM={distanceM}
-              paused={paused}
-              className="h-[200px] sm:h-[235px]"
+              paused={paused || pitStopOpen}
+              biomeId={currentBiome.id}
+              nitroActive={nitroActive}
+              shieldActive={hasShield}
+              brakeActive={brakeActive}
+              isCheckpoint={isCheckpointActive}
+              hideOverlayBadges
+              className="h-[195px] sm:h-[230px]"
             />
 
-            {/* Các thẻ chọn làn (chạm/bấm trực tiếp hoặc dùng ArrowLeft/ArrowRight + Enter/Space) */}
+            {/* Sân khấu Cổng v2 (7 dạng thử thách) */}
             {currentGate && (
-              <div
-                className={`grid gap-2.5 sm:gap-3 ${
-                  laneCount === 2 ? 'grid-cols-2' : 'grid-cols-3'
-                }`}
-              >
-                {currentGate.options.map((opt, idx) => {
-                  const isSelected = selectedLane === idx;
-                  const isCorrectOpt = phase === 'feedback' && idx === currentGate.correctLane;
-                  const isWrongPicked =
-                    phase === 'feedback' && idx === pickedLane && idx !== currentGate.correctLane;
+              <LaneGateStage
+                key={gateKey}
+                gate={currentGate}
+                ageGroup={ageGroup}
+                selectedLane={selectedLane}
+                phase={phase}
+                pickedLane={pickedLane}
+                usedHint={usedHint}
+                showHintBtn={modifiers.freeHintPerGate && currentGate.promptMode === 'listen'}
+                magnetActive={magnetActive}
+                disabled={paused || pitStopOpen}
+                checkpointStep={checkpointStep}
+                checkpointResults={checkpointResults}
+                onSelectLane={(idx) => resolveCurrentGate(idx, true)}
+                onScrambleSubmit={handleScrambleSubmit}
+                onSpeak={(word) => soundService.speakWord(word)}
+                onUseHint={() => setUsedHint(true)}
+              />
+            )}
 
-                  const cardStyle = isCorrectOpt
-                    ? 'border-[#22c55e] bg-[#14532d]/85 ring-2 ring-[#4ade80]'
-                    : isWrongPicked
-                    ? 'border-[#ef4444] bg-[#7f1d1d]/85 ring-2 ring-[#f87171]'
-                    : isSelected
-                    ? 'wb-row-highlight ring-2 ring-[#ffd46b]'
-                    : 'wb-row-box hover:brightness-110';
+            {/* Thanh Power-up 4 kỹ năng & Năng lượng */}
+            <LanePowerupBar
+              energy={energy}
+              context={powerupContext}
+              nitroCostMult={modifiers.nitroCostMult}
+              disabled={paused || pitStopOpen || phase !== 'approach'}
+              onActivate={handleActivatePowerup}
+            />
 
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      data-testid={`lane-opt-${idx}`}
-                      data-selected={isSelected ? 'true' : 'false'}
-                      disabled={paused || phase !== 'approach'}
-                      onClick={() => resolveCurrentGate(idx, true)}
-                      className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-3.5 text-center transition active:scale-[0.98] ${cardStyle}`}
-                    >
-                      <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#d6bfa3]">
-                        Làn {idx + 1}
-                      </span>
-                      {ageGroup === 0 && (
-                        <KidsVisualThumb slug={opt.slug} emoji={opt.emoji} size="md" />
-                      )}
-                      <span className="text-base font-black text-[#fff3de] sm:text-lg">
-                        {opt.word}
-                      </span>
-                      {isSelected && phase === 'approach' && (
-                        <span className="rounded-full bg-[#ffd46b] px-2 py-0.5 text-[10px] font-black text-[#1c1008]">
-                          Đang chọn
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+            {/* Thanh điều khiển phụ cho điện thoại & gợi ý phím tắt */}
+            {!isScrambleGate && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Sang trái"
+                    disabled={paused || pitStopOpen || phase !== 'approach' || selectedLane <= 0}
+                    onClick={() => setSelectedLane((p) => Math.max(0, p - 1))}
+                    className="wb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                    <span>Trái</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="lane-lock-btn"
+                    disabled={paused || pitStopOpen || phase !== 'approach'}
+                    onClick={() => resolveCurrentGate(selectedLane, true)}
+                    className="wb-btn wb-btn-cta inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
+                  >
+                    <Check className="h-4 w-4" />
+                    <span>Chốt làn</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Sang phải"
+                    disabled={
+                      paused ||
+                      pitStopOpen ||
+                      phase !== 'approach' ||
+                      selectedLane >= activeLaneCount - 1
+                    }
+                    onClick={() => setSelectedLane((p) => Math.min(activeLaneCount - 1, p + 1))}
+                    className="wb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs disabled:opacity-40"
+                  >
+                    <span>Phải</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+                <p className="text-[11px] font-semibold text-[#d6bfa3]">
+                  Phím ← → chuyển làn · Enter / Space chốt nhanh · Phím 1–4 dùng Power-up
+                </p>
               </div>
             )}
 
-            {/* Thanh điều khiển phụ cho điện thoại & gợi ý phím tắt */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Sang trái"
-                  disabled={paused || phase !== 'approach' || selectedLane <= 0}
-                  onClick={() => setSelectedLane((p) => Math.max(0, p - 1))}
-                  className="wb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs disabled:opacity-40"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                  <span>Trái</span>
-                </button>
-                <button
-                  type="button"
-                  data-testid="lane-lock-btn"
-                  disabled={paused || phase !== 'approach'}
-                  onClick={() => resolveCurrentGate(selectedLane, true)}
-                  className="wb-btn wb-btn-cta inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
-                >
-                  <Check className="h-4 w-4" />
-                  <span>Chốt làn</span>
-                </button>
-                <button
-                  type="button"
-                  aria-label="Sang phải"
-                  disabled={paused || phase !== 'approach' || selectedLane >= laneCount - 1}
-                  onClick={() => setSelectedLane((p) => Math.min(laneCount - 1, p + 1))}
-                  className="wb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs disabled:opacity-40"
-                >
-                  <span>Phải</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-              <p className="text-[11px] font-semibold text-[#d6bfa3]">
-                Phím ← → chuyển làn · Enter / Space chốt nhanh · Hoặc chạm thẳng vào thẻ làn
-              </p>
-            </div>
+            {/* Trạm Pit-Stop nâng cấp xe sau mỗi Checkpoint 500m */}
+            {pitStopOpen && (
+              <LanePitStopModal
+                checkpointM={pitStopCheckpointM}
+                upgrades={pitStopDraft}
+                onSelectUpgrade={handleSelectUpgrade}
+                onSkip={handleSkipPitStop}
+                disabled={paused}
+                locale={locale}
+              />
+            )}
 
             {/* Màn phủ tạm dừng */}
             {paused && (
               <div
                 data-testid="lane-paused-overlay"
-                className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl bg-[#111524]/85 backdrop-blur-xs"
+                className="absolute inset-0 z-40 flex flex-col items-center justify-center rounded-xl bg-[#111524]/85 backdrop-blur-xs"
               >
                 <p className="text-xl font-black text-[#fff3de]">Đường đua đang tạm dừng</p>
                 <p className="mt-1 text-xs font-semibold text-[#d6bfa3]">
@@ -922,7 +1285,7 @@ const LaneRunnerGame: React.FC<GameProps> = ({
       <PixelArenaShell
         arenaId="lane-runner"
         title="Đường Đua Pixel"
-        subtitle="Phản xạ nghĩa & nghe tốc độ"
+        subtitle="Grand Prix phản xạ từ vựng 5 chặng"
         badgeLetter="R"
         accentColor="#38bdf8"
         activeTab={activeTab}
@@ -970,7 +1333,7 @@ const LaneRunnerGame: React.FC<GameProps> = ({
             <div className="wb-row-box p-3">
               <p className="text-[11px] font-bold text-[#d6bfa3]">Tim còn lại</p>
               <p className="mt-1 font-mono text-xl font-black text-[#ef4444]">
-                {summary.livesLeft}/{MAX_LIVES}
+                {summary.livesLeft}/{summary.maxLives}
               </p>
             </div>
           </div>
@@ -1038,12 +1401,13 @@ const LaneRunnerGame: React.FC<GameProps> = ({
 
   // ==================== SẢNH ĐẤU / BXH / HUY HIỆU / TUỲ CHỈNH ====================
   const unlockedSet = new Set(meta.unlockedBadges);
+  const lobbyLaneCount: 2 | 3 = ageGroup === 0 ? 2 : 3;
 
   return (
     <PixelArenaShell
       arenaId="lane-runner"
       title="Đường Đua Pixel"
-      subtitle="Phản xạ nghĩa & nghe tốc độ"
+      subtitle="Grand Prix phản xạ từ vựng 5 chặng"
       badgeLetter="R"
       accentColor="#38bdf8"
       activeTab={activeTab}
@@ -1054,10 +1418,10 @@ const LaneRunnerGame: React.FC<GameProps> = ({
       headerExtra={headerSoundToggle}
       settingsExtra={
         <div className="wb-row-box space-y-1.5 p-3.5 text-xs text-[#d6bfa3]">
-          <p className="font-extrabold text-[#ffd46b]">Chế độ Đường Đua Pixel theo nhóm tuổi:</p>
-          <p>• <strong>0–3 tuổi:</strong> 2 làn rộng, hiện hình minh họa to + nghe phát âm tự động, tốc độ êm.</p>
-          <p>• <strong>4–6 tuổi:</strong> 3 làn tốc độ vừa, hiện nghĩa tiếng Việt kèm hình gợi ý.</p>
-          <p>• <strong>7–10 tuổi:</strong> 3 làn tốc độ tăng dần theo Combo, xen kẽ câu nghĩa Việt & câu nghe ẩn chữ.</p>
+          <p className="font-extrabold text-[#ffd46b]">Chế độ Đường Đua Grand Prix Pixel theo nhóm tuổi:</p>
+          <p>• <strong>0–3 tuổi:</strong> 2 làn rộng, hiện hình minh họa to + nghe phát âm tự động, xen kẽ ghép âm vị cơ bản.</p>
+          <p>• <strong>4–6 tuổi:</strong> 3 làn tốc độ vừa, xen kẽ chọn nghĩa, âm vị, đúng/sai và ngữ cảnh.</p>
+          <p>• <strong>7–10 tuổi:</strong> 3 làn tốc độ cao với 7 dạng cổng, 4 Power-up & Trạm nâng cấp Pit-Stop mỗi 500m.</p>
         </div>
       }
     >
@@ -1065,11 +1429,12 @@ const LaneRunnerGame: React.FC<GameProps> = ({
         <div data-testid="lane-lobby" className="space-y-5">
           {/* Canvas Xem trước Đường Đua Pixel */}
           <LanePixelCanvas
-            laneCount={laneCount}
-            selectedLane={laneCount === 2 ? 0 : 1}
+            laneCount={lobbyLaneCount}
+            selectedLane={lobbyLaneCount === 2 ? 0 : 1}
             character={character}
             isPlaying={false}
             combo={0}
+            biomeId="neon"
             className="h-[195px] sm:h-[225px]"
           />
 
@@ -1094,6 +1459,13 @@ const LaneRunnerGame: React.FC<GameProps> = ({
               </p>
             </div>
           </div>
+
+          {/* Chọn 3 chế độ đường đua */}
+          <LaneModeSelector
+            mode={raceMode}
+            onChange={setRaceMode}
+            hardWordsCount={hardWordsCount}
+          />
 
           {/* Chọn nhân vật pixel */}
           <div className="space-y-2">
@@ -1133,7 +1505,7 @@ const LaneRunnerGame: React.FC<GameProps> = ({
           {/* CTA Bắt đầu đua */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <p className="text-xs font-semibold text-[#d6bfa3]">
-              {laneCount} làn đua · Bấm phím ← → + Enter hoặc chạm trực tiếp vào làn.
+              {lobbyLaneCount} làn đua · Bấm phím ← → + Enter hoặc chạm trực tiếp vào làn.
             </p>
             <button
               type="button"

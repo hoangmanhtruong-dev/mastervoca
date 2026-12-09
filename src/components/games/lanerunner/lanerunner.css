@@ -2,6 +2,42 @@
    Lane Runner Game styles (Chạy đường đua)
    ========================================================================== */
 
+/* 5 Biomes Đường Đua Grand Prix Pixel v2 */
+[data-lane-biome="neon"] {
+  --lane-accent: #22d3ee;
+  --lane-accent-hi: #f472b6;
+  --lane-glow: rgba(34, 211, 238, 0.42);
+  --lane-pill-bg: rgba(15, 23, 58, 0.86);
+}
+
+[data-lane-biome="canyon"] {
+  --lane-accent: #f59e0b;
+  --lane-accent-hi: #fb923c;
+  --lane-glow: rgba(245, 158, 11, 0.42);
+  --lane-pill-bg: rgba(68, 28, 16, 0.86);
+}
+
+[data-lane-biome="glacier"] {
+  --lane-accent: #38bdf8;
+  --lane-accent-hi: #bae6fd;
+  --lane-glow: rgba(56, 189, 248, 0.45);
+  --lane-pill-bg: rgba(12, 34, 64, 0.86);
+}
+
+[data-lane-biome="rainbow"] {
+  --lane-accent: #ec4899;
+  --lane-accent-hi: #facc15;
+  --lane-glow: rgba(236, 72, 153, 0.45);
+  --lane-pill-bg: rgba(46, 16, 101, 0.86);
+}
+
+[data-lane-biome="starlight"] {
+  --lane-accent: #a855f7;
+  --lane-accent-hi: #e9d5ff;
+  --lane-glow: rgba(168, 85, 247, 0.48);
+  --lane-pill-bg: rgba(16, 10, 44, 0.88);
+}
+
 /* Làn đang chọn: viền sáng nhịp thở */
 .lr-lane-active {
   box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.28), inset 0 0 4px rgba(56, 189, 248, 0.55);

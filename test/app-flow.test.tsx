@@ -163,14 +163,14 @@ describe('luồng vào game từ trang chính', () => {
       expect(nav().getByRole('button', { name: /Home/ }).getAttribute('aria-current')).toBeNull();
     });
 
-    it('số đếm khớp ở mọi nơi: huy hiệu thanh trên, nút ở Tổng quan, huy hiệu trang và số thẻ', () => {
+    it('số đếm khớp ở mọi nơi: huy hiệu thanh trên, widget từ khó ở Home, huy hiệu trang và số thẻ', () => {
       seed();
       app();
       const badge = nav().getByRole('button', { name: /Sổ tay từ khó/ }).textContent!;
       expect(badge).toContain('4');
       expect(badge).not.toContain('6');
-      expect(screen.getByRole('button', { name: /Mở Sổ tay \(4\)/ })).toBeTruthy(); // Tổng quan
-      fireEvent.click(screen.getByRole('button', { name: /Mở Sổ tay \(4\)/ })); // bấm từ Tổng quan cũng vào trang
+      expect(screen.getByTestId('w-hard').textContent).toContain('4 từ');
+      fireEvent.click(within(screen.getByTestId('w-week')).getByRole('button', { name: 'Sổ tay' }));
       expect(screen.getByTestId('notebook-count').textContent).toBe('4 từ');
       expect(screen.getAllByTestId('hard-card')).toHaveLength(4);
       expect(screen.getByTestId('drill-cta').textContent).toBe('Ôn 4 từ này');
@@ -212,36 +212,70 @@ describe('luồng vào game từ trang chính', () => {
   });
 });
 
-describe('người dùng mới: onboarding', () => {
+describe('người dùng mới: onboarding Kids 0–10', () => {
   beforeEach(() => localStorage.clear());
 
-  it('máy mới hiện onboarding thay cho trang chính; xong thì vào học ngay bài đầu tiên của lộ trình', async () => {
+  it('máy mới hiện onboarding 5 bước Kids; xong thì vào thẳng Trang Chủ (không qua KidsMode hay Flashcard)', async () => {
     app();
     await waitFor(() => expect(screen.getByTestId('onboarding')).toBeTruthy());
     expect(screen.queryByRole('navigation', { name: 'Điều hướng chính' })).toBeNull();
     const next = () => fireEvent.click(screen.getByTestId('onb-next'));
-    fireEvent.click(screen.getByTestId('onb-who-me'));
+
+    // Bước 1: Tên & nhân vật
+    fireEvent.change(screen.getByTestId('onb-name'), { target: { value: 'Minh' } });
+    fireEvent.click(screen.getByTestId('onb-avatar-1'));
     next();
-    fireEvent.click(screen.getByTestId('onb-age-adult'));
+    // Bước 2: Độ tuổi
+    fireEvent.click(screen.getByTestId('onb-age-grade35'));
     next();
-    fireEvent.click(screen.getByTestId('onb-goal-basic'));
+    // Bước 3: Lộ trình
+    fireEvent.click(screen.getByTestId('onb-track-cambridge'));
     next();
+    // Bước 4: Trình độ & Thời lượng
     fireEvent.click(screen.getByTestId('onb-level-0-3.0'));
+    fireEvent.click(screen.getByTestId('onb-time-15'));
     next();
+    // Bước 5: Vào Trang Chủ ngay
+    fireEvent.click(screen.getByTestId('onb-finish'));
+
+    await waitFor(() => expect(screen.queryByTestId('onboarding')).toBeNull());
+    expect(screen.getByTestId('weekly-boss-banner')).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Điều hướng chính' })).toBeTruthy();
+    expect(screen.queryByTestId('kids-mode')).toBeNull();
+    expect(screen.queryByRole('main', { name: 'Học trước từ vựng' })).toBeNull();
+    expect(StorageService.getStats().goal).toMatchObject({ kind: 'talk', start: '0-3.0', minutes: 15 });
+  });
+
+  it('bé 0–3 tuổi (toddler) bỏ qua bài test và cũng vào thẳng Trang Chủ (không vào KidsMode)', async () => {
+    app();
+    await waitFor(() => expect(screen.getByTestId('onboarding')).toBeTruthy());
+    const next = () => fireEvent.click(screen.getByTestId('onb-next'));
+
+    fireEvent.change(screen.getByTestId('onb-name'), { target: { value: 'Bông' } });
+    next();
+    fireEvent.click(screen.getByTestId('onb-age-toddler'));
+    next();
+    fireEvent.click(screen.getByTestId('onb-track-talk'));
+    next();
+    expect(screen.queryByTestId('onb-quiz-start')).toBeNull();
     fireEvent.click(screen.getByTestId('onb-time-10'));
     next();
-    next();
-    next();
+    fireEvent.click(screen.getByTestId('onb-finish'));
+
     await waitFor(() => expect(screen.queryByTestId('onboarding')).toBeNull());
-    expect(screen.getByRole('main', { name: 'Học trước từ vựng' })).toBeTruthy();
+    expect(screen.getByTestId('weekly-boss-banner')).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Điều hướng chính' })).toBeTruthy();
+    expect(screen.queryByTestId('kids-mode')).toBeNull();
+    expect(screen.queryByRole('main', { name: 'Học trước từ vựng' })).toBeNull();
     expect(StorageService.getStats().goal).toMatchObject({ kind: 'basic', start: '0-3.0', minutes: 10 });
   });
 
-  it('bỏ qua: tạo hồ sơ mặc định với mục tiêu nhẹ và về trang chính', async () => {
+  it('bỏ qua: tạo hồ sơ mặc định thân thiện và vào thẳng Trang Chủ', async () => {
     app();
     await waitFor(() => expect(screen.getByTestId('onboarding')).toBeTruthy());
     fireEvent.click(screen.getByTestId('onb-skip'));
     await waitFor(() => expect(screen.getByRole('navigation', { name: 'Điều hướng chính' })).toBeTruthy());
-    expect(StorageService.getStats().goal).toMatchObject({ kind: 'talk', start: '0-3.0', minutes: 10 });
+    expect(screen.getByTestId('weekly-boss-banner')).toBeTruthy();
+    expect(StorageService.getStats().goal).toMatchObject({ kind: 'basic', start: '0-3.0', minutes: 10 });
   });
 });
