@@ -575,7 +575,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               </div>
             </Widget>
           ) : (
-            <Widget className="flex min-h-0 flex-1 flex-col justify-between rounded-2xl! border border-line bg-surface p-3.5! shadow-xs" i={1} label={t('Sổ tay từ khó')} testId="w-hard">
+            <Widget className="flex shrink-0 flex-col justify-between gap-2.5 rounded-2xl! border border-line bg-surface p-3.5! shadow-xs" i={1} label={t('Sổ tay từ khó')} testId="w-hard">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <WidgetLabel className="flex items-center gap-1.5">
@@ -629,6 +629,31 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             </Widget>
           )}
 
+          {/* Middle: Lộ trình 10 phút hôm nay (nổi bật ngay cột phải) */}
+          <button
+            type="button"
+            data-testid="guided-daily-btn"
+            onClick={() => setGuidedOpen(true)}
+            className="flex shrink-0 items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-gradient-to-r from-emerald-500/18 to-teal-500/14 px-4 py-3 text-left text-ink shadow-xs transition hover:border-emerald-400/60 hover:brightness-105 active:scale-[0.98]"
+          >
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-xs">
+                <Sparkles aria-hidden className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[13.5px] font-extrabold leading-tight">
+                  {locale === 'en' ? '10-min Guided Path' : 'Lộ trình 10 phút hôm nay'}
+                </p>
+                <p className="truncate text-[11.5px] font-medium text-muted">
+                  {locale === 'en' ? '5 new words · SRS · 1 fun game' : 'Học 5 từ · Ôn nhanh · 1 ván Game vui'}
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-white">
+              {locale === 'en' ? 'Start' : 'Bắt đầu'}
+            </span>
+          </button>
+
           {/* Bottom: Bài học tiếp theo (w-continue) */}
           <Widget tone="blue" className="flex min-h-0 flex-1 flex-col justify-between overflow-visible! rounded-2xl! p-3.5! shadow-xs" i={2} label={t('Gợi ý hôm nay')} testId="w-continue">
             <div className="flex items-start justify-between gap-2.5">
@@ -673,7 +698,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               </div>
             )}
 
-            <div className="mt-2.5">
+            <div className="mt-3">
               <button
                 type="button"
                 data-testid="hero-primary-btn"
@@ -792,27 +817,18 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               type="button"
               data-testid="open-roadmap"
               onClick={onOpenRoadmap ?? onSetGoal ?? (() => onOpenBand(currentBandId))}
-              className={`${compactPill} border border-line bg-soft/70 text-muted hover:text-ink`}
+              className={`${compactPill} border border-line bg-soft text-ink hover:border-accent/50 hover:brightness-105`}
             >
               <Map aria-hidden className="h-3.5 w-3.5 text-accent" />
               <span>{locale === 'en' ? 'Roadmap' : 'Lộ trình'}</span>
-            </button>
-            <button
-              type="button"
-              data-testid="guided-daily-btn"
-              onClick={() => setGuidedOpen(true)}
-              className={`${compactPill} bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:brightness-110`}
-            >
-              <Play aria-hidden className="h-3.5 w-3.5" />
-              <span>{locale === 'en' ? '10-min path' : 'Lộ trình 10 phút'}</span>
             </button>
             {onOpenKids && (
               <button
                 type="button"
                 onClick={onOpenKids}
-                className={`${compactPill} border border-line bg-soft/70 text-muted hover:text-ink`}
+                className={`${compactPill} border border-amber-400/35 bg-amber-500/15 text-ink hover:bg-amber-500/25`}
               >
-                <Sparkles aria-hidden className="h-3.5 w-3.5 text-amber-500" />
+                <Sparkles aria-hidden className="h-3.5 w-3.5 text-amber-400" />
                 <span>{locale === 'en' ? 'Kids' : 'Bé Học'}</span>
               </button>
             )}

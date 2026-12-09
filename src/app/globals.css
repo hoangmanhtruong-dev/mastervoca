@@ -36,29 +36,29 @@
 }
 
 .dark {
-  --bg: #111114;
-  --surface: #1C1C20;
-  --ink: #ffffff;
-  --muted: #a1a1aa;
-  --line: rgba(255, 255, 255, 0.10);
-  --soft: #28282E;
-  --brand: #5aa2ff;
-  --accent: #5aa2ff;
-  --accent-strong: #2b5cff;
+  --bg: #0f1322;
+  --surface: #181f36;
+  --ink: #f8fafc;
+  --muted: #9aa7c7;
+  --line: rgba(165, 180, 252, 0.14);
+  --soft: #232c4a;
+  --brand: #60a5fa;
+  --accent: #60a5fa;
+  --accent-strong: #3b82f6;
   --sun: #ffd60a;
   --sun-ink: #ffd60a;
   --ok: #30d158;
-  --bad: #ff453a;
-  --shadow: none;
+  --bad: #ff5a52;
+  --shadow: 0 2px 10px -4px rgb(0 0 0 / 0.35);
 
-  --ink-soft: #d4d4d8;
+  --ink-soft: #dce3f5;
   --pill-on-bg: #ffffff;
-  --pill-on-fg: #09090b;
+  --pill-on-fg: #0f1322;
   --band-1: #30d158;
-  --band-2: #5aa2ff;
+  --band-2: #60a5fa;
   --band-3: #c98bff;
   --band-4: #ff9f0a;
-  --on-band: #09090b;
+  --on-band: #0f1322;
   --meaning: #ffd60a;
 }
 
@@ -369,6 +369,7 @@ html[data-titlebar]:not([data-mini]) .island-dock { z-index: 76; }
 html[data-titlebar]:not([data-mini]) .island-slot { height: 0; }
 html[data-titlebar]:not([data-mini]) .island-slot-wrap { height: 0; padding-top: 0; }
 html[data-titlebar]:not([data-mini]) header.focus-dim { top: 0; }
+html[data-titlebar]:not([data-mini]) .app-shell-brand { display: none; }
 html[data-titlebar]:not([data-mini]) .fc-main { margin-top: 0; padding-top: 0.75rem; }
 /* Các khung cao đúng một màn hình phải trừ thanh tiêu đề */
 html[data-titlebar]:not([data-mini]) .h-screen { height: calc(100vh - var(--titlebar-h)); }

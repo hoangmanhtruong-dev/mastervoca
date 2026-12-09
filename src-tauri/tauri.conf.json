@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "MasterVoca",
   "mainBinaryName": "MasterVoca",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "identifier": "com.wordshooter.app",
   "build": {
     "frontendDist": "../out",
