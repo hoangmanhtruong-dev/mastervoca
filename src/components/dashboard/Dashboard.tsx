@@ -686,13 +686,13 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
 
       {/* ROW 3: Compact Bottom Strip (2x2cm Square Memory Tile + Horizontal 7-Day Activity Strip) */}
       <div className="flex flex-col items-stretch gap-3 sm:flex-row">
-        {/* Compact 2x2cm (~92x92px) Memory Square Tile — No SRS analysis table */}
-        <Widget
+        {/* Compact 2x2cm (~96x96px) Memory Square Tile — avoid button.widget width:100% override */}
+        <button
+          type="button"
           onClick={onOpenReport ?? onOpenStats}
-          className="flex h-[84px] w-full shrink-0 items-center justify-between gap-2 rounded-[22px]! p-3! sm:h-[96px] sm:w-[96px] sm:flex-col sm:justify-center sm:gap-1"
-          i={3}
-          label={t('Trí nhớ')}
-          testId="w-memory"
+          aria-label={t('Trí nhớ')}
+          data-testid="w-memory"
+          className="rise flex h-[84px] w-full shrink-0 flex-row items-center justify-between gap-2 rounded-[22px] border border-line/70 bg-surface p-3 text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent/50 active:scale-[0.98] sm:h-[96px] sm:w-[96px] sm:flex-col sm:justify-center sm:gap-1"
         >
           <div className="flex items-center gap-2 sm:flex-col sm:gap-0.5">
             <Brain aria-hidden className="h-4 w-4 text-accent" />
@@ -704,7 +704,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
           <span className="sr-only" data-testid="memory-sub">
             {t('Đã học {n} từ · {m} từ sắp quên', { n: mem.total, m: mem.fading + mem.forgotten })}
           </span>
-        </Widget>
+        </button>
 
         {/* Horizontal 7-Day Activity Strip + Unified Quick Shortcuts (No Level Card) */}
         <Widget
