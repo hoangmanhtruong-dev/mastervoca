@@ -1,14 +1,23 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Flame, Heart, Lightbulb, RotateCcw, Shield, Sparkles, Volume2, Zap } from 'lucide-react';
+import { Flame, RotateCcw, Shield, Sparkles, Trophy } from 'lucide-react';
 import { PixelArenaLeaderboard } from '@/components/games/pixelarena/PixelArenaLeaderboard';
 import {
   PixelArenaShell,
   type PixelArenaTab,
 } from '@/components/games/pixelarena/PixelArenaShell';
 import { SurvivalTowerCanvas } from '@/components/games/pixelarena/SurvivalTowerCanvas';
-import { KIDS_TOPICS, type KidsWord } from '@/data/kidsData';
+import { TowerBossStage } from '@/components/games/endless/TowerBossStage';
+import { TowerModeSelector } from '@/components/games/endless/TowerModeSelector';
+import { TowerQuestBanner } from '@/components/games/endless/TowerQuestBanner';
+import {
+  TowerQuestionStage,
+  type TowerQuestionAnswerDetail,
+} from '@/components/games/endless/TowerQuestionStage';
+import { TowerRelicModal } from '@/components/games/endless/TowerRelicModal';
+import { TowerSkillBar } from '@/components/games/endless/TowerSkillBar';
+import { TowerTopHud } from '@/components/games/endless/TowerTopHud';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { formatInt } from '@/lib/core/format';
 import {
@@ -19,12 +28,45 @@ import {
   type PixelArenaAgeGroup,
   type PixelArenaMeta,
 } from '@/lib/games/pixelArenaMeta';
+import {
+  buildBossShieldPrompts,
+  buildHardWordsPool,
+  buildTowerQuestion,
+  buildTowerWordPool,
+  getEffectiveDurationMs,
+  isBossFloor,
+  rollFloorQuest,
+  type TowerBossPrompt,
+  type TowerQuest,
+  type TowerQuestion,
+  type TowerQuestionType,
+  type TowerRunMode,
+  type TowerWordItem,
+} from '@/lib/games/survivalTower';
+import {
+  canCastSkill,
+  computeRelicModifiers,
+  draftRelics,
+  getEffectiveSkillCost,
+  type TowerRelicDef,
+  type TowerRelicId,
+  type TowerSkillId,
+} from '@/lib/games/survivalTowerRelics';
+import { getTowerBiomeForWave } from '@/lib/games/towerBiomes';
+import { loadBandEnrichment } from '@/lib/learning/vocabLoader';
 import { soundService } from '@/services/soundService';
 import { StorageService } from '@/services/storageService';
 import type { GameProps } from '@/games/types';
+import type { LevelBand, WordEnrichment } from '@/types/vocab';
 
-const MAX_HEARTS = 3;
+const BASE_MAX_HEARTS = 3;
 const TICK_MS = 100;
+const MAX_ENERGY = 100;
+const STARTING_ENERGY = 50;
+const BASE_ENERGY_GAIN = 15;
+const FREEZE_DURATION_MS = 5_000;
+const HARD_WORDS_TARGET_FLOORS = 10;
+const SPRINT_TARGET_FLOORS = 15;
 
 export interface SurvivalBadgeDef {
   id: string;
@@ -32,6 +74,7 @@ export interface SurvivalBadgeDef {
   title: string;
   desc: string;
   icon: string;
+  requirementLabel?: string;
 }
 
 export const SURVIVAL_BADGES: readonly SurvivalBadgeDef[] = [
@@ -63,6 +106,38 @@ export const SURVIVAL_BADGES: readonly SurvivalBadgeDef[] = [
     desc: 'Huyền thoại thủ thành đạt Tầng 50 trên Tháp Pixel.',
     icon: '👑',
   },
+  {
+    id: 'endless-boss-slayer',
+    wave: 5,
+    title: 'Dũng Sĩ Phá Khiên',
+    desc: 'Đánh bại ít nhất 1 Mini-Boss tầng 5, 10 hoặc 15.',
+    icon: '💥',
+    requirementLabel: 'Hạ 1 Mini-Boss',
+  },
+  {
+    id: 'endless-sprint-15',
+    wave: 15,
+    title: 'Chinh Phục 15 Tầng',
+    desc: 'Hoàn thành chế độ Thử Thách 15 Tầng và hạ Đại Trùm Tầng 15.',
+    icon: '🏆',
+    requirementLabel: 'Thắng Sprint 15',
+  },
+  {
+    id: 'endless-relic-master',
+    wave: 15,
+    title: 'Bậc Thầy Cổ Vật',
+    desc: 'Thu thập từ 3 Cổ Vật trở lên trong cùng một lượt leo tháp.',
+    icon: '💎',
+    requirementLabel: 'Đủ 3 Cổ Vật',
+  },
+  {
+    id: 'endless-hard-cleanser',
+    wave: 10,
+    title: 'Thanh Tẩy Sổ Tay',
+    desc: 'Hoàn thành 10 tầng trong chế độ Thanh Tẩy Sổ Tay từ khó.',
+    icon: '📓',
+    requirementLabel: 'Thắng Sổ Tay 10',
+  },
 ] as const;
 
 const AGE_RULE_COPY: Record<
@@ -75,126 +150,112 @@ const AGE_RULE_COPY: Record<
     summary: 'Tốc độ rơi rất êm, dùng kho hình ảnh thiếu nhi trực quan để bé phản xạ tự nhiên.',
     bullets: [
       'Tự động đọc to từ tiếng Anh kèm nút Nghe lại bất cứ lúc nào.',
-      'Chạm đúng 1/2 hình để bắn tia năng lượng từ tháp canh.',
+      'Chạm đúng 1/2 hình hoặc điền chữ đầu để bắn tia năng lượng từ tháp canh.',
       'Chuỗi 3 câu đúng nhân x2 điểm, chuỗi 6 câu đúng nhân x3 điểm.',
     ],
   },
   1: {
-    badge: '🦊 4–6 tuổi · Chọn 1/3 Từ',
-    headline: 'Nhìn nghĩa tiếng Việt & hình gợi ý rồi chọn đúng 1 trong 3 từ tiếng Anh.',
+    badge: '🦊 4–6 tuổi · Chọn 1/3 Từ & Ghép Vui',
+    headline: 'Nhìn nghĩa tiếng Việt & hình gợi ý rồi chọn từ, ghép chữ hoặc nối cặp nhanh.',
     summary: 'Nhịp độ vừa phải, kết hợp nhìn – nghe – nhận diện mặt chữ cho bé mẫu giáo & lớp 1.',
     bullets: [
-      'Chọn nhanh 1/3 đáp án tiếng Anh trước khi thiên thạch chạm tường.',
-      'Mất 1 tim khi chọn nhầm hoặc hết giờ; hết 3 tim sẽ tổng kết điểm & ghi BXH.',
+      'Xoay vòng nhiều dạng bài trực quan, gặp Mini-Boss mỗi 5 tầng để nhận Cổ Vật.',
+      'Mất 1 tim khi chọn nhầm hoặc hết giờ; dùng Khiên Thành & Đóng Băng để cứu nguy.',
       'Mỗi câu đúng/sai tự động cập nhật lộ trình ôn SRS 3 mức.',
     ],
   },
   2: {
-    badge: '⚔️ 7–10 tuổi · Gõ Chính Tả Tốc Độ',
-    headline: 'Gõ trực tiếp từ tiếng Anh tương ứng với nghĩa Việt — tốc độ tăng dần theo từng Tầng.',
-    summary: 'Thử thách chính tả tốc độ cao chuẩn Tiểu học, hỗ trợ nhấn Enter gửi nhanh & gợi ý chữ đầu.',
+    badge: '⚔️ 7–10 tuổi · Leo Tháp 8 Dạng Bài & Boss',
+    headline: 'Chinh phục 5 vùng sinh thái với 8 dạng bài tốc độ, Mini-Boss phá khiên & Cổ Vật.',
+    summary: 'Thử thách phản xạ & chính tả toàn diện chuẩn Tiểu học, hỗ trợ phím tắt F1–F4 & 1–4.',
     bullets: [
-      'Gõ từ tiếng Anh và nhấn Enter để khai hỏa tia năng lượng hạ thiên thạch.',
-      'Càng lên Tầng cao, thời gian mỗi lượt càng gấp — giữ chuỗi Combo x3/x6 để bứt điểm.',
-      'Dùng Gợi ý chữ đầu khi kẹt từ (SRS ghi nhận mức có gợi ý, không bị phạt vào Sổ tay từ khó).',
+      'Gõ từ, điền câu ngữ cảnh, ghép chữ, nối cặp và phán xét đúng/sai trước khi thiên thạch rơi.',
+      'Mỗi 5 tầng đối đầu Mini-Boss phá khiên để chọn 1 trong 3 Cổ Vật tăng sức mạnh.',
+      'Sạc Năng lượng để tung Đóng Băng, Khiên Thành, Sấm Sét và Gợi ý 50/50.',
     ],
   },
 };
 
-interface TowerWordItem {
-  id: string;
-  word: string;
-  vi: string;
-  emoji: string;
-  slug?: string;
-}
-
-interface ActiveQuestion {
-  target: TowerWordItem;
-  choices: TowerWordItem[];
-  durationMs: number;
-}
-
 interface FeedbackState {
-  kind: 'hit' | 'miss';
+  kind: 'hit' | 'miss' | 'info';
   text: string;
 }
 
 interface RunSummary {
+  outcome: 'gameover' | 'victory';
+  mode: TowerRunMode;
   score: number;
   waveReached: number;
   maxCombo: number;
   correctCount: number;
   wrongCount: number;
+  bossesDefeated: number;
+  ownedRelics: TowerRelicId[];
   newlyUnlockedBadges: string[];
   isNewBest: boolean;
 }
 
-const ALL_KIDS_WORDS: KidsWord[] = KIDS_TOPICS.flatMap((topic) => topic.words);
-const KIDS_BY_WORD = new Map<string, KidsWord>(
-  ALL_KIDS_WORDS.map((k) => [k.word.trim().toLowerCase(), k])
-);
-
-function getComboMultiplier(combo: number): 1 | 2 | 3 {
-  if (combo >= 6) return 3;
-  if (combo >= 3) return 2;
+function getComboMultiplier(
+  combo: number,
+  tier2At = 3,
+  tier3At = 6
+): 1 | 2 | 3 {
+  if (combo >= tier3At) return 3;
+  if (combo >= tier2At) return 2;
   return 1;
 }
 
-function getWaveDurationMs(ageGroup: PixelArenaAgeGroup, wave: number): number {
-  const step = Math.max(0, wave - 1);
-  if (ageGroup === 0) return Math.max(11_000, 18_000 - step * 250);
-  if (ageGroup === 1) return Math.max(7_000, 13_000 - step * 300);
-  return Math.max(5_000, 12_000 - step * 350);
-}
-
-function pickRandomDistinct<T>(items: readonly T[], count: number, exclude?: T): T[] {
-  const pool = exclude === undefined ? [...items] : items.filter((item) => item !== exclude);
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, count);
-}
-
-function shuffleArray<T>(items: readonly T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function buildQuestion(
-  pool: readonly TowerWordItem[],
-  ageGroup: PixelArenaAgeGroup,
-  wave: number,
-  lastWordId: string | null
-): ActiveQuestion {
-  const candidates =
-    pool.length > 1 && lastWordId ? pool.filter((item) => item.id !== lastWordId) : pool;
-  const target = candidates[Math.floor(Math.random() * candidates.length)] ?? pool[0];
-  const choiceCount = ageGroup === 0 ? 2 : ageGroup === 1 ? 3 : 0;
-  const distractors =
-    choiceCount > 1 ? pickRandomDistinct(pool, choiceCount - 1, target) : [];
-  const choices = choiceCount > 1 ? shuffleArray([target, ...distractors]) : [];
-  return {
-    target,
-    choices,
-    durationMs: getWaveDurationMs(ageGroup, wave),
-  };
-}
-
-const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate, onExit }) => {
+const EndlessGame: React.FC<GameProps> = ({
+  words,
+  band,
+  stats,
+  paused = false,
+  onStatsUpdate,
+  onExit,
+}) => {
   const { locale } = useLocale();
 
   const [meta, setMeta] = useState<PixelArenaMeta>(() => loadArenaMeta('endless'));
   const [activeTab, setActiveTab] = useState<PixelArenaTab>('lobby');
-  const [phase, setPhase] = useState<'shell' | 'playing' | 'gameover'>('shell');
+  const [phase, setPhase] = useState<'shell' | 'playing' | 'gameover' | 'victory'>('shell');
 
-  // Gameplay state
-  const [hearts, setHearts] = useState(MAX_HEARTS);
+  // Lobby options
+  const [runMode, setRunMode] = useState<TowerRunMode>('endless');
+  const [varietyEnabled, setVarietyEnabled] = useState<boolean>(() => words.length >= 8);
+
+  // Lazy-loaded enrichment map for context-cloze & reverse-recall mnemonics
+  const [enrichmentMap, setEnrichmentMap] = useState<Record<string, WordEnrichment>>({});
+  const loadedBandsRef = useRef<Set<LevelBand>>(new Set());
+
+  useEffect(() => {
+    const targetBands = new Set<LevelBand>();
+    if (band) targetBands.add(band);
+    for (const w of words) {
+      if (w.band) targetBands.add(w.band);
+    }
+
+    let cancelled = false;
+    for (const b of targetBands) {
+      if (loadedBandsRef.current.has(b)) continue;
+      loadedBandsRef.current.add(b);
+      loadBandEnrichment(b)
+        .then((data) => {
+          if (!cancelled && data) {
+            setEnrichmentMap((prev) => ({ ...prev, ...data }));
+          }
+        })
+        .catch(() => {
+          loadedBandsRef.current.delete(b);
+        });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [words, band]);
+
+  // Gameplay core state
+  const [hearts, setHearts] = useState(BASE_MAX_HEARTS);
   const [wave, setWave] = useState(1);
   const [floorsCleared, setFloorsCleared] = useState(0);
   const [score, setScore] = useState(0);
@@ -202,54 +263,61 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
   const [maxCombo, setMaxCombo] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
-  const [question, setQuestion] = useState<ActiveQuestion | null>(null);
+  const [question, setQuestion] = useState<TowerQuestion | null>(null);
+  const [questionKey, setQuestionKey] = useState(0);
+  const [durationMs, setDurationMs] = useState(12_000);
   const [remainingMs, setRemainingMs] = useState(12_000);
-  const [typed, setTyped] = useState('');
   const [usedHint, setUsedHint] = useState(false);
+  const [freeHintUsedThisFloor, setFreeHintUsedThisFloor] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
   const [hitSeq, setHitSeq] = useState(0);
   const [damageSeq, setDamageSeq] = useState(0);
   const [summary, setSummary] = useState<RunSummary | null>(null);
-  const [failedSlugs, setFailedSlugs] = useState<Record<string, boolean>>({});
 
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  // Expanded Wave 2+ state: Skills, Relics, Boss, Floor Quests
+  const [energy, setEnergy] = useState(STARTING_ENERGY);
+  const [freezeRemainingMs, setFreezeRemainingMs] = useState(0);
+  const [shieldActive, setShieldActive] = useState(false);
+  const [ownedRelics, setOwnedRelics] = useState<TowerRelicId[]>([]);
+  const [relicDraftOptions, setRelicDraftOptions] = useState<TowerRelicDef[]>([]);
+  const [bossPrompts, setBossPrompts] = useState<TowerBossPrompt[]>([]);
+  const [bossPromptIndex, setBossPromptIndex] = useState(0);
+  const [bossShieldsLeft, setBossShieldsLeft] = useState(0);
+  const [bossDamaged, setBossDamaged] = useState(false);
+  const [bossesDefeated, setBossesDefeated] = useState(0);
+  const [floorQuest, setFloorQuest] = useState<TowerQuest | null>(null);
+  const [questStatus, setQuestStatus] = useState<'active' | 'completed' | 'failed'>('active');
+
   const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const questionLockRef = useRef(false);
+  const lastTypeRef = useRef<TowerQuestionType | null>(null);
+  const lastWordIdRef = useRef<string | null>(null);
+  const runPoolRef = useRef<TowerWordItem[]>([]);
 
-  // Build adaptive word pools
-  const kidsPool = useMemo<TowerWordItem[]>(() => {
-    const vocabByLower = new Map(words.map((w) => [w.word.trim().toLowerCase(), w]));
-    return ALL_KIDS_WORDS.map((k) => {
-      const matched = vocabByLower.get(k.word.trim().toLowerCase());
-      return {
-        id: matched?.id ?? k.id,
-        word: k.word,
-        vi: k.vi,
-        emoji: k.emoji,
-        slug: k.slug,
-      };
-    });
-  }, [words]);
+  const relicMods = useMemo(() => computeRelicModifiers(ownedRelics), [ownedRelics]);
+  const maxHearts = BASE_MAX_HEARTS + relicMods.bonusMaxHearts;
 
-  const vocabPool = useMemo<TowerWordItem[]>(() => {
-    if (words.length === 0) return kidsPool;
-    return words.map((w) => {
-      const matchedKid = KIDS_BY_WORD.get(w.word.trim().toLowerCase());
-      return {
-        id: w.id,
-        word: w.word,
-        vi: w.vietnamese,
-        emoji: matchedKid?.emoji ?? '✨',
-        slug: matchedKid?.slug,
-      };
-    });
-  }, [words, kidsPool]);
+  const hardWordsCount = useMemo(() => {
+    const mistypedSet = new Set(stats.mistypedWordIds ?? []);
+    const srs = stats.srs ?? {};
+    let count = 0;
+    const seen = new Set<string>();
+    for (const w of words) {
+      if (seen.has(w.id)) continue;
+      seen.add(w.id);
+      const entry = srs[w.id];
+      if (mistypedSet.has(w.id) || (entry && (entry.box <= 2 || entry.wrong > 0))) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [words, stats]);
 
   const activePool = useMemo<TowerWordItem[]>(() => {
-    if (meta.ageGroup === 0) return kidsPool;
-    if (meta.ageGroup === 1 && vocabPool.length < 3) return kidsPool;
-    return vocabPool;
-  }, [meta.ageGroup, kidsPool, vocabPool]);
+    const sourceWords =
+      runMode === 'hard-words' ? buildHardWordsPool(words, stats, 8) : words;
+    return buildTowerWordPool(sourceWords, meta.ageGroup, enrichmentMap);
+  }, [words, stats, runMode, meta.ageGroup, enrichmentMap]);
 
   const clearPendingTransition = useCallback(() => {
     if (transitionTimerRef.current !== null) {
@@ -260,30 +328,94 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
 
   useEffect(() => clearPendingTransition, [clearPendingTransition]);
 
-  const speakTarget = useCallback(
-    (word: string, age: PixelArenaAgeGroup) => {
-      soundService.speakWord(word, undefined, age === 0 ? 0.84 : 0.95);
-    },
-    []
-  );
+  const speakTarget = useCallback((word: string, age: PixelArenaAgeGroup) => {
+    soundService.speakWord(word, undefined, age === 0 ? 0.84 : 0.95);
+  }, []);
 
-  const loadNextQuestion = useCallback(
-    (nextWave: number, lastWordId: string | null, age: PixelArenaAgeGroup, pool: readonly TowerWordItem[]) => {
-      const q = buildQuestion(pool, age, nextWave, lastWordId);
+  const loadFloor = useCallback(
+    (
+      nextWave: number,
+      age: PixelArenaAgeGroup,
+      pool: readonly TowerWordItem[],
+      mode: TowerRunMode,
+      isVariety: boolean,
+      relics: readonly TowerRelicId[]
+    ) => {
+      const mods = computeRelicModifiers(relics);
       questionLockRef.current = false;
-      setQuestion(q);
-      setRemainingMs(q.durationMs);
-      setTyped('');
       setUsedHint(false);
+      setFreeHintUsedThisFloor(false);
+      setFreezeRemainingMs(0);
       setFeedback(null);
-      if (age === 0) {
+
+      // Auto-shield relic trigger every 5 floors (on floor 6, 11, 16...)
+      if (mods.autoShieldEveryFloors > 0 && nextWave > 1 && (nextWave - 1) % mods.autoShieldEveryFloors === 0) {
+        setShieldActive(true);
+      }
+
+      if (isVariety) {
+        const nextQuest = rollFloorQuest(nextWave, age);
+        setFloorQuest(nextQuest);
+        setQuestStatus('active');
+      } else {
+        setFloorQuest(null);
+        setQuestStatus('active');
+      }
+
+      if (isVariety && isBossFloor(nextWave, mode)) {
+        const prompts = buildBossShieldPrompts({
+          pool,
+          ageGroup: age,
+          wave: nextWave,
+          mode,
+          enrichmentMap,
+        });
+        const strikeDur = getEffectiveDurationMs(
+          age,
+          nextWave,
+          'pick-word',
+          mods.durationMult * 1.15
+        );
+        setQuestion(null);
+        setBossPrompts(prompts);
+        setBossPromptIndex(0);
+        setBossShieldsLeft(prompts.length);
+        setBossDamaged(false);
+        setDurationMs(strikeDur);
+        setRemainingMs(strikeDur);
+        if (age === 0 && prompts[0]) {
+          speakTarget(prompts[0].target.word, age);
+        }
+        return;
+      }
+
+      const q = buildTowerQuestion({
+        pool,
+        ageGroup: age,
+        wave: nextWave,
+        lastWordId: lastWordIdRef.current,
+        lastType: lastTypeRef.current,
+        varietyEnabled: isVariety,
+        durationMult: mods.durationMult,
+        enrichmentMap,
+      });
+      lastWordIdRef.current = q.target.id;
+      lastTypeRef.current = q.type;
+
+      setBossPrompts([]);
+      setBossPromptIndex(0);
+      setBossShieldsLeft(0);
+      setBossDamaged(false);
+      setQuestion(q);
+      setQuestionKey((k) => k + 1);
+      setDurationMs(q.durationMs);
+      setRemainingMs(q.durationMs);
+
+      if (age === 0 || q.type === 'listen-picture') {
         speakTarget(q.target.word, age);
       }
-      if (age === 2) {
-        setTimeout(() => inputRef.current?.focus(), 20);
-      }
     },
-    [speakTarget]
+    [enrichmentMap, speakTarget]
   );
 
   const handleAgeChange = useCallback((nextAge: PixelArenaAgeGroup) => {
@@ -294,8 +426,12 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
   const startGame = useCallback(() => {
     clearPendingTransition();
     const age = meta.ageGroup;
-    const pool = age === 0 ? kidsPool : age === 1 && vocabPool.length < 3 ? kidsPool : vocabPool;
-    setHearts(MAX_HEARTS);
+    const pool = activePool;
+    runPoolRef.current = pool;
+    lastTypeRef.current = null;
+    lastWordIdRef.current = null;
+
+    setHearts(BASE_MAX_HEARTS);
     setWave(1);
     setFloorsCleared(0);
     setScore(0);
@@ -303,23 +439,62 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
     setMaxCombo(0);
     setCorrectCount(0);
     setWrongCount(0);
+    setEnergy(STARTING_ENERGY);
+    setFreezeRemainingMs(0);
+    setShieldActive(false);
+    setOwnedRelics([]);
+    setRelicDraftOptions([]);
+    setBossPrompts([]);
+    setBossPromptIndex(0);
+    setBossShieldsLeft(0);
+    setBossDamaged(false);
+    setBossesDefeated(0);
     setSummary(null);
     setHitSeq(0);
     setDamageSeq(0);
     setPhase('playing');
-    loadNextQuestion(1, null, age, pool);
-  }, [clearPendingTransition, meta.ageGroup, kidsPool, vocabPool, loadNextQuestion]);
+
+    loadFloor(1, age, pool, runMode, varietyEnabled, []);
+  }, [clearPendingTransition, meta.ageGroup, activePool, runMode, varietyEnabled, loadFloor]);
 
   const finishRun = useCallback(
-    (
-      finalScore: number,
-      finalFloors: number,
-      finalMaxCombo: number,
-      finalCorrect: number,
-      finalWrong: number
-    ) => {
+    (params: {
+      outcome: 'gameover' | 'victory';
+      finalScore: number;
+      finalFloors: number;
+      finalMaxCombo: number;
+      finalCorrect: number;
+      finalWrong: number;
+      finalBosses: number;
+      finalRelics: TowerRelicId[];
+    }) => {
       clearPendingTransition();
-      const badgeIdsUnlocked = SURVIVAL_BADGES.filter((b) => finalFloors >= b.wave).map((b) => b.id);
+      const {
+        outcome,
+        finalScore,
+        finalFloors,
+        finalMaxCombo,
+        finalCorrect,
+        finalWrong,
+        finalBosses,
+        finalRelics,
+      } = params;
+
+      const badgeIdsUnlocked: string[] = [];
+      for (const b of SURVIVAL_BADGES) {
+        if (b.id === 'endless-boss-slayer') {
+          if (finalBosses >= 1) badgeIdsUnlocked.push(b.id);
+        } else if (b.id === 'endless-sprint-15') {
+          if (outcome === 'victory' && runMode === 'sprint-15') badgeIdsUnlocked.push(b.id);
+        } else if (b.id === 'endless-relic-master') {
+          if (finalRelics.length >= 3) badgeIdsUnlocked.push(b.id);
+        } else if (b.id === 'endless-hard-cleanser') {
+          if (outcome === 'victory' && runMode === 'hard-words') badgeIdsUnlocked.push(b.id);
+        } else if (finalFloors >= b.wave) {
+          badgeIdsUnlocked.push(b.id);
+        }
+      }
+
       const runResult = recordArenaRun({
         arenaId: 'endless',
         score: finalScore,
@@ -330,39 +505,80 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
       onStatsUpdate(StorageService.getStats());
       setMeta(runResult.meta);
       setSummary({
+        outcome,
+        mode: runMode,
         score: finalScore,
         waveReached: finalFloors,
         maxCombo: finalMaxCombo,
         correctCount: finalCorrect,
         wrongCount: finalWrong,
+        bossesDefeated: finalBosses,
+        ownedRelics: finalRelics,
         newlyUnlockedBadges: runResult.newlyUnlockedBadges,
         isNewBest: runResult.isNewBest,
       });
-      setPhase('gameover');
+      setPhase(outcome);
     },
-    [clearPendingTransition, onStatsUpdate]
+    [clearPendingTransition, onStatsUpdate, runMode]
   );
 
-  const handleCorrect = useCallback(
-    (item: TowerWordItem) => {
+  const isBossMode = bossPrompts.length > 0;
+  const isActiveBoss = isBossMode && bossShieldsLeft > 0;
+  const activeBossPrompt = isActiveBoss ? bossPrompts[bossPromptIndex] : undefined;
+
+  const evaluateNormalQuest = useCallback(
+    (assisted: boolean): { bonusScore: number; bonusEnergy: number } => {
+      if (!floorQuest || questStatus !== 'active') {
+        return { bonusScore: 0, bonusEnergy: 0 };
+      }
+      let completed = false;
+      if (floorQuest.kind === 'fast-answer') {
+        completed = durationMs > 0 && remainingMs / durationMs > 0.5;
+      } else if (floorQuest.kind === 'no-hint') {
+        completed = !assisted && !usedHint;
+      } else if (floorQuest.kind === 'keep-combo') {
+        completed = true;
+      }
+
+      if (completed) {
+        setQuestStatus('completed');
+        return {
+          bonusScore: floorQuest.bonusScore,
+          bonusEnergy: floorQuest.bonusEnergy,
+        };
+      }
+      setQuestStatus('failed');
+      return { bonusScore: 0, bonusEnergy: 0 };
+    },
+    [floorQuest, questStatus, durationMs, remainingMs, usedHint]
+  );
+
+  const handleCorrectNormal = useCallback(
+    (item: TowerWordItem, assisted: boolean) => {
       if (questionLockRef.current || phase !== 'playing' || !question) return;
       questionLockRef.current = true;
 
       const nextCombo = combo + 1;
       const nextMaxCombo = Math.max(maxCombo, nextCombo);
-      const mult = getComboMultiplier(nextCombo);
-      const speedBonus = Math.round((Math.max(0, remainingMs) / question.durationMs) * 25);
-      const gained = 100 * mult + speedBonus;
+      const mult = getComboMultiplier(nextCombo, relicMods.comboTier2At, relicMods.comboTier3At);
+      const speedBonus = Math.round((Math.max(0, remainingMs) / Math.max(1, durationMs)) * 25);
+      const questBonus = evaluateNormalQuest(assisted);
+      const gained =
+        Math.round((100 * mult + speedBonus) * relicMods.scoreMult) + questBonus.bonusScore;
       const nextScore = score + gained;
       const nextFloors = floorsCleared + 1;
       const nextWave = wave + 1;
+      const nextCorrect = correctCount + 1;
+      const energyGain =
+        Math.round(BASE_ENERGY_GAIN * relicMods.energyGainMult) + questBonus.bonusEnergy;
 
       setCombo(nextCombo);
       setMaxCombo(nextMaxCombo);
       setScore(nextScore);
       setFloorsCleared(nextFloors);
       setWave(nextWave);
-      setCorrectCount((c) => c + 1);
+      setCorrectCount(nextCorrect);
+      setEnergy((e) => Math.min(MAX_ENERGY, e + energyGain));
       setHitSeq((n) => n + 1);
       setFeedback({
         kind: 'hit',
@@ -376,13 +592,34 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
 
       const updatedStats = StorageService.recordBossWordOutcome(
         item.id,
-        usedHint ? 'assisted' : 'self'
+        assisted || usedHint ? 'assisted' : 'self'
       );
       onStatsUpdate(updatedStats);
 
+      const isVictoryNow =
+        (runMode === 'sprint-15' && nextFloors >= SPRINT_TARGET_FLOORS) ||
+        (runMode === 'hard-words' && nextFloors >= HARD_WORDS_TARGET_FLOORS);
+
       clearPendingTransition();
+      if (isVictoryNow) {
+        transitionTimerRef.current = setTimeout(() => {
+          finishRun({
+            outcome: 'victory',
+            finalScore: nextScore,
+            finalFloors: nextFloors,
+            finalMaxCombo: nextMaxCombo,
+            finalCorrect: nextCorrect,
+            finalWrong: wrongCount,
+            finalBosses: bossesDefeated,
+            finalRelics: ownedRelics,
+          });
+        }, 420);
+        return;
+      }
+
       transitionTimerRef.current = setTimeout(() => {
-        loadNextQuestion(nextWave, item.id, meta.ageGroup, activePool);
+        const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+        loadFloor(nextWave, meta.ageGroup, pool, runMode, varietyEnabled, ownedRelics);
       }, 420);
     },
     [
@@ -390,24 +627,99 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
       question,
       combo,
       maxCombo,
+      relicMods,
       remainingMs,
+      durationMs,
+      evaluateNormalQuest,
       score,
       floorsCleared,
       wave,
+      correctCount,
       usedHint,
       onStatsUpdate,
+      runMode,
       clearPendingTransition,
-      loadNextQuestion,
-      meta.ageGroup,
+      finishRun,
+      wrongCount,
+      bossesDefeated,
+      ownedRelics,
       activePool,
+      loadFloor,
+      meta.ageGroup,
+      varietyEnabled,
     ]
   );
 
   const handleMiss = useCallback(
-    (item: TowerWordItem, reason: 'wrong' | 'timeout') => {
+    (item: TowerWordItem, reason: 'wrong' | 'timeout', isBoss: boolean) => {
       if (questionLockRef.current || phase !== 'playing') return;
       questionLockRef.current = true;
 
+      const updatedStats = StorageService.recordBossWordOutcome(item.id, 'wrong');
+      onStatsUpdate(updatedStats);
+
+      // 1. Aegis Shield blocks damage without losing heart or combo
+      if (shieldActive) {
+        setShieldActive(false);
+        setDamageSeq((n) => n + 1);
+        setFeedback({
+          kind: 'info',
+          text: `🛡️ Khiên Thành đã đỡ đòn! Đáp án: "${item.word}"`,
+        });
+        soundService.playBossWrongSound(false);
+
+        clearPendingTransition();
+        transitionTimerRef.current = setTimeout(() => {
+          if (isBoss) {
+            const strikeDur = getEffectiveDurationMs(
+              meta.ageGroup,
+              wave,
+              'pick-word',
+              relicMods.durationMult * 1.15
+            );
+            questionLockRef.current = false;
+            setFeedback(null);
+            setDurationMs(strikeDur);
+            setRemainingMs(strikeDur);
+          } else {
+            const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+            loadFloor(wave, meta.ageGroup, pool, runMode, varietyEnabled, ownedRelics);
+          }
+        }, 650);
+        return;
+      }
+
+      // 2. Lucky Clover 25% dodge chance
+      if (relicMods.dodgeChance > 0 && Math.random() < relicMods.dodgeChance) {
+        setDamageSeq((n) => n + 1);
+        setFeedback({
+          kind: 'info',
+          text: `🍀 Cỏ Bốn Lá đã giúp bạn né mất Tim! Đáp án: "${item.word}"`,
+        });
+        soundService.playBossWrongSound(false);
+
+        clearPendingTransition();
+        transitionTimerRef.current = setTimeout(() => {
+          if (isBoss) {
+            const strikeDur = getEffectiveDurationMs(
+              meta.ageGroup,
+              wave,
+              'pick-word',
+              relicMods.durationMult * 1.15
+            );
+            questionLockRef.current = false;
+            setFeedback(null);
+            setDurationMs(strikeDur);
+            setRemainingMs(strikeDur);
+          } else {
+            const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+            loadFloor(wave, meta.ageGroup, pool, runMode, varietyEnabled, ownedRelics);
+          }
+        }, 650);
+        return;
+      }
+
+      // 3. Take 1 heart of damage
       const nextHearts = Math.max(0, hearts - 1);
       const nextWrong = wrongCount + 1;
 
@@ -415,6 +727,12 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
       setCombo(0);
       setWrongCount(nextWrong);
       setDamageSeq((n) => n + 1);
+      if (isBoss) {
+        setBossDamaged(true);
+      }
+      if (floorQuest && questStatus === 'active') {
+        setQuestStatus('failed');
+      }
       setFeedback({
         kind: 'miss',
         text:
@@ -424,190 +742,473 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
       });
 
       soundService.playBossWrongSound(true);
-      const updatedStats = StorageService.recordBossWordOutcome(item.id, 'wrong');
-      onStatsUpdate(updatedStats);
 
       clearPendingTransition();
       if (nextHearts <= 0) {
         transitionTimerRef.current = setTimeout(() => {
-          finishRun(score, floorsCleared, maxCombo, correctCount, nextWrong);
+          finishRun({
+            outcome: 'gameover',
+            finalScore: score,
+            finalFloors: floorsCleared,
+            finalMaxCombo: maxCombo,
+            finalCorrect: correctCount,
+            finalWrong: nextWrong,
+            finalBosses: bossesDefeated,
+            finalRelics: ownedRelics,
+          });
         }, 500);
       } else {
         transitionTimerRef.current = setTimeout(() => {
-          loadNextQuestion(wave, item.id, meta.ageGroup, activePool);
+          if (isBoss) {
+            const strikeDur = getEffectiveDurationMs(
+              meta.ageGroup,
+              wave,
+              'pick-word',
+              relicMods.durationMult * 1.15
+            );
+            questionLockRef.current = false;
+            setFeedback(null);
+            setDurationMs(strikeDur);
+            setRemainingMs(strikeDur);
+          } else {
+            const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+            loadFloor(wave, meta.ageGroup, pool, runMode, varietyEnabled, ownedRelics);
+          }
         }, 700);
       }
     },
     [
       phase,
+      onStatsUpdate,
+      shieldActive,
+      clearPendingTransition,
+      meta.ageGroup,
+      wave,
+      relicMods.durationMult,
+      relicMods.dodgeChance,
+      activePool,
+      loadFloor,
+      runMode,
+      varietyEnabled,
+      ownedRelics,
       hearts,
       wrongCount,
-      onStatsUpdate,
-      clearPendingTransition,
+      floorQuest,
+      questStatus,
       finishRun,
       score,
       floorsCleared,
       maxCombo,
       correctCount,
-      loadNextQuestion,
-      wave,
-      meta.ageGroup,
-      activePool,
+      bossesDefeated,
     ]
   );
 
-  // Countdown timer while playing
+  const handleBossStrike = useCallback(
+    (correct: boolean, assistedOverride = false) => {
+      if (questionLockRef.current || phase !== 'playing' || !activeBossPrompt) return;
+
+      if (!correct) {
+        handleMiss(activeBossPrompt.target, 'wrong', true);
+        return;
+      }
+
+      questionLockRef.current = true;
+      const nextCombo = combo + 1;
+      const nextMaxCombo = Math.max(maxCombo, nextCombo);
+      const mult = getComboMultiplier(nextCombo, relicMods.comboTier2At, relicMods.comboTier3At);
+      const speedBonus = Math.round((Math.max(0, remainingMs) / Math.max(1, durationMs)) * 25);
+      const strikeScore = Math.round((100 * mult + speedBonus) * relicMods.scoreMult);
+      const nextShields = Math.max(0, bossShieldsLeft - 1);
+      const nextCorrect = correctCount + 1;
+      const isAssisted = assistedOverride || usedHint;
+
+      const updatedStats = StorageService.recordBossWordOutcome(
+        activeBossPrompt.target.id,
+        isAssisted ? 'assisted' : 'self'
+      );
+      onStatsUpdate(updatedStats);
+
+      soundService.playBossCorrectSound(nextCombo);
+      setCombo(nextCombo);
+      setMaxCombo(nextMaxCombo);
+      setCorrectCount(nextCorrect);
+      setBossShieldsLeft(nextShields);
+      setHitSeq((n) => n + 1);
+
+      if (nextShields > 0) {
+        const energyGain = Math.round(BASE_ENERGY_GAIN * relicMods.energyGainMult);
+        setScore((s) => s + strikeScore);
+        setEnergy((e) => Math.min(MAX_ENERGY, e + energyGain));
+        setFeedback({
+          kind: 'hit',
+          text: `💥 Vỡ 1 khiên Boss! Còn ${nextShields} khiên (+${strikeScore} điểm)`,
+        });
+
+        clearPendingTransition();
+        transitionTimerRef.current = setTimeout(() => {
+          const nextIdx = (bossPromptIndex + 1) % bossPrompts.length;
+          const strikeDur = getEffectiveDurationMs(
+            meta.ageGroup,
+            wave,
+            'pick-word',
+            relicMods.durationMult * 1.15
+          );
+          questionLockRef.current = false;
+          setBossPromptIndex(nextIdx);
+          setUsedHint(false);
+          setFeedback(null);
+          setDurationMs(strikeDur);
+          setRemainingMs(strikeDur);
+          if (meta.ageGroup === 0 && bossPrompts[nextIdx]) {
+            speakTarget(bossPrompts[nextIdx].target.word, 0);
+          }
+        }, 380);
+        return;
+      }
+
+      // Boss defeated!
+      let bossCleanScore = 0;
+      let bossCleanEnergy = 0;
+      if (floorQuest && floorQuest.kind === 'boss-clean' && questStatus === 'active') {
+        if (!bossDamaged) {
+          setQuestStatus('completed');
+          bossCleanScore = floorQuest.bonusScore;
+          bossCleanEnergy = floorQuest.bonusEnergy;
+        } else {
+          setQuestStatus('failed');
+        }
+      }
+
+      const totalBossBonus = 250 + bossCleanScore;
+      const nextScore = score + strikeScore + totalBossBonus;
+      const nextFloors = floorsCleared + 1;
+      const nextBosses = bossesDefeated + 1;
+      const energyGain =
+        Math.round((BASE_ENERGY_GAIN + 20) * relicMods.energyGainMult) + bossCleanEnergy;
+
+      setScore(nextScore);
+      setFloorsCleared(nextFloors);
+      setBossesDefeated(nextBosses);
+      setEnergy((e) => Math.min(MAX_ENERGY, e + energyGain));
+      setFeedback({
+        kind: 'hit',
+        text: `👑 Hạ gục Mini-Boss Tầng ${wave}! +${strikeScore + totalBossBonus} điểm`,
+      });
+      soundService.playBossStreakFanfare(6);
+
+      const isVictoryNow =
+        (runMode === 'sprint-15' && wave >= SPRINT_TARGET_FLOORS) ||
+        (runMode === 'hard-words' && wave >= HARD_WORDS_TARGET_FLOORS);
+
+      clearPendingTransition();
+      if (isVictoryNow) {
+        transitionTimerRef.current = setTimeout(() => {
+          finishRun({
+            outcome: 'victory',
+            finalScore: nextScore,
+            finalFloors: nextFloors,
+            finalMaxCombo: nextMaxCombo,
+            finalCorrect: nextCorrect,
+            finalWrong: wrongCount,
+            finalBosses: nextBosses,
+            finalRelics: ownedRelics,
+          });
+        }, 500);
+        return;
+      }
+
+      const drafted = draftRelics(ownedRelics, 3);
+      transitionTimerRef.current = setTimeout(() => {
+        if (drafted.length > 0) {
+          setRelicDraftOptions(drafted);
+          setFeedback(null);
+        } else {
+          const nextWave = wave + 1;
+          setWave(nextWave);
+          const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+          loadFloor(nextWave, meta.ageGroup, pool, runMode, varietyEnabled, ownedRelics);
+        }
+      }, 450);
+    },
+    [
+      phase,
+      activeBossPrompt,
+      handleMiss,
+      combo,
+      maxCombo,
+      relicMods,
+      remainingMs,
+      durationMs,
+      bossShieldsLeft,
+      correctCount,
+      usedHint,
+      onStatsUpdate,
+      clearPendingTransition,
+      bossPromptIndex,
+      bossPrompts,
+      meta.ageGroup,
+      wave,
+      speakTarget,
+      floorQuest,
+      questStatus,
+      bossDamaged,
+      score,
+      floorsCleared,
+      bossesDefeated,
+      runMode,
+      finishRun,
+      wrongCount,
+      ownedRelics,
+      activePool,
+      loadFloor,
+      varietyEnabled,
+    ]
+  );
+
+  const handleSelectRelic = useCallback(
+    (relic: TowerRelicDef) => {
+      const nextRelics = ownedRelics.includes(relic.id)
+        ? ownedRelics
+        : [...ownedRelics, relic.id];
+      setOwnedRelics(nextRelics);
+      setRelicDraftOptions([]);
+
+      if (relic.id === 'crystal-heart') {
+        const nextMax = BASE_MAX_HEARTS + computeRelicModifiers(nextRelics).bonusMaxHearts;
+        setHearts((h) => Math.min(nextMax, h + 1));
+      } else if (relic.id === 'aegis-regen') {
+        setShieldActive(true);
+      }
+
+      const nextWave = wave + 1;
+      setWave(nextWave);
+      const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+      loadFloor(nextWave, meta.ageGroup, pool, runMode, varietyEnabled, nextRelics);
+    },
+    [ownedRelics, wave, activePool, loadFloor, meta.ageGroup, runMode, varietyEnabled]
+  );
+
+  const handleSkipRelic = useCallback(() => {
+    setRelicDraftOptions([]);
+    const nextWave = wave + 1;
+    setWave(nextWave);
+    const pool = runPoolRef.current.length > 0 ? runPoolRef.current : activePool;
+    loadFloor(nextWave, meta.ageGroup, pool, runMode, varietyEnabled, ownedRelics);
+  }, [wave, activePool, loadFloor, meta.ageGroup, runMode, varietyEnabled, ownedRelics]);
+
+  const handleQuestionAnswer = useCallback(
+    (correct: boolean, detail?: TowerQuestionAnswerDetail) => {
+      if (!question || paused || feedback !== null || relicDraftOptions.length > 0) return;
+      if (correct) {
+        handleCorrectNormal(question.target, Boolean(detail?.assisted));
+      } else {
+        handleMiss(question.target, 'wrong', false);
+      }
+    },
+    [question, paused, feedback, relicDraftOptions.length, handleCorrectNormal, handleMiss]
+  );
+
+  const handleCastSkill = useCallback(
+    (skillId: TowerSkillId) => {
+      if (phase !== 'playing' || paused || feedback !== null || relicDraftOptions.length > 0) {
+        return;
+      }
+
+      const freeHintAvailable = relicMods.freeHintPerFloor && !freeHintUsedThisFloor;
+      const ctx = {
+        freezeActive: freezeRemainingMs > 0,
+        shieldActive,
+        hintUsed: usedHint,
+        freeHintAvailable,
+        isBossFloor: isActiveBoss,
+        locked: questionLockRef.current,
+      };
+      if (!canCastSkill(skillId, energy, ctx)) return;
+
+      const cost = getEffectiveSkillCost(skillId, ctx);
+      setEnergy((e) => Math.max(0, e - cost));
+
+      if (skillId === 'freeze') {
+        setFreezeRemainingMs(FREEZE_DURATION_MS);
+        soundService.playBossCorrectSound(1);
+        return;
+      }
+
+      if (skillId === 'shield') {
+        setShieldActive(true);
+        soundService.playBossCorrectSound(1);
+        return;
+      }
+
+      if (skillId === 'hint') {
+        setUsedHint(true);
+        if (freeHintAvailable) {
+          setFreeHintUsedThisFloor(true);
+        }
+        soundService.playBossCorrectSound(1);
+        return;
+      }
+
+      if (skillId === 'lightning') {
+        if (isActiveBoss && activeBossPrompt) {
+          handleBossStrike(true, true);
+        } else if (question) {
+          handleCorrectNormal(question.target, true);
+        }
+      }
+    },
+    [
+      phase,
+      paused,
+      feedback,
+      relicDraftOptions.length,
+      relicMods.freeHintPerFloor,
+      freeHintUsedThisFloor,
+      freezeRemainingMs,
+      shieldActive,
+      usedHint,
+      isActiveBoss,
+      energy,
+      activeBossPrompt,
+      handleBossStrike,
+      question,
+      handleCorrectNormal,
+    ]
+  );
+
+  // Countdown + freeze timer while playing
+  const isTimerFrozen = freezeRemainingMs > 0;
+  const isModalOpen = relicDraftOptions.length > 0;
+
+  const remainingMsRef = useRef(remainingMs);
+  const timeoutHandlerRef = useRef<() => void>(() => {});
+
   useEffect(() => {
-    if (phase !== 'playing' || paused || !question || feedback !== null) return;
+    remainingMsRef.current = remainingMs;
+  }, [remainingMs]);
+
+  useEffect(() => {
+    timeoutHandlerRef.current = () => {
+      if (isActiveBoss && activeBossPrompt) {
+        handleMiss(activeBossPrompt.target, 'timeout', true);
+      } else if (question) {
+        handleMiss(question.target, 'timeout', false);
+      }
+    };
+  }, [isActiveBoss, activeBossPrompt, question, handleMiss]);
+
+  useEffect(() => {
+    if (
+      phase !== 'playing' ||
+      paused ||
+      isModalOpen ||
+      feedback !== null ||
+      (!question && !isActiveBoss)
+    ) {
+      return;
+    }
 
     const timer = setInterval(() => {
-      setRemainingMs((prev) => {
-        const next = prev - TICK_MS;
-        if (next <= 0) {
-          return 0;
-        }
-        return next;
-      });
+      if (isTimerFrozen) {
+        setFreezeRemainingMs((prev) => Math.max(0, prev - TICK_MS));
+        return;
+      }
+      const next = Math.max(0, remainingMsRef.current - TICK_MS);
+      remainingMsRef.current = next;
+      setRemainingMs(next);
+      if (next <= 0) {
+        timeoutHandlerRef.current();
+      }
     }, TICK_MS);
 
     return () => clearInterval(timer);
-  }, [phase, paused, question, feedback]);
-
-  // Trigger timeout when remainingMs hits 0
-  useEffect(() => {
-    if (phase === 'playing' && !paused && question && feedback === null && remainingMs <= 0) {
-      handleMiss(question.target, 'timeout');
-    }
-  }, [phase, paused, question, feedback, remainingMs, handleMiss]);
-
-  const handleChoiceSelect = useCallback(
-    (chosen: TowerWordItem) => {
-      if (!question || paused || feedback !== null) return;
-      if (chosen.id === question.target.id) {
-        handleCorrect(question.target);
-      } else {
-        handleMiss(question.target, 'wrong');
-      }
-    },
-    [question, paused, feedback, handleCorrect, handleMiss]
-  );
-
-  const handleTypingSubmit = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!question || paused || feedback !== null) return;
-      const cleaned = typed.trim().toLowerCase();
-      if (!cleaned) return;
-      if (cleaned === question.target.word.trim().toLowerCase()) {
-        handleCorrect(question.target);
-      } else {
-        handleMiss(question.target, 'wrong');
-      }
-    },
-    [question, paused, feedback, typed, handleCorrect, handleMiss]
-  );
+  }, [phase, paused, isModalOpen, feedback, question, isActiveBoss, isTimerFrozen]);
 
   const returnToLobby = useCallback(() => {
     clearPendingTransition();
+    setRelicDraftOptions([]);
     setPhase('shell');
     setActiveTab('lobby');
   }, [clearPendingTransition]);
 
   const activeRule = AGE_RULE_COPY[meta.ageGroup];
-  const dangerProgress = question
-    ? Math.max(0, Math.min(1, 1 - remainingMs / question.durationMs))
-    : 0;
-  const comboMult = getComboMultiplier(combo);
+  const currentBiome = getTowerBiomeForWave(wave);
+  const dangerProgress =
+    durationMs > 0 ? Math.max(0, Math.min(1, 1 - remainingMs / durationMs)) : 0;
+  const comboMult = getComboMultiplier(combo, relicMods.comboTier2At, relicMods.comboTier3At);
 
   // ─── PLAYING PHASE ───
-  if (phase === 'playing' && question) {
+  if (phase === 'playing' && (question || isBossMode || isModalOpen)) {
+    const targetBadge = isBossMode
+      ? '👑 BOSS'
+      : meta.ageGroup === 0
+      ? '🔊 Nghe & Chạm'
+      : question?.target.emoji;
+
     return (
       <div
         data-testid="endless-playing"
+        data-biome={currentBiome.id}
+        style={{ '--tower-accent': currentBiome.accent } as React.CSSProperties}
         className="wb-root min-h-[calc(100vh-4rem)] rounded-[24px] px-3 py-4 sm:px-6 sm:py-6"
       >
-        <div className="mx-auto max-w-[920px] space-y-4">
+        <div className="mx-auto max-w-[920px] space-y-3.5">
           {/* Top Battle HUD */}
-          <header className="wb-wood-header flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-5">
-            <button
-              type="button"
-              data-testid="endless-back-lobby-btn"
-              onClick={returnToLobby}
-              className="wb-btn px-3 py-1.5 text-xs sm:text-sm"
-            >
-              ← Sảnh Đấu
-            </button>
+          <TowerTopHud
+            wave={wave}
+            hearts={hearts}
+            maxHearts={maxHearts}
+            combo={combo}
+            comboMult={comboMult}
+            score={score}
+            locale={locale}
+            biome={currentBiome}
+            shieldActive={shieldActive}
+            ownedRelics={ownedRelics}
+            mode={runMode}
+            onExit={returnToLobby}
+          />
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              {/* 3 Hearts */}
-              <div
-                data-testid="endless-hearts"
-                aria-label={`Còn ${hearts} trên ${MAX_HEARTS} tim`}
-                className="wb-row-box flex items-center gap-1 px-2.5 py-1"
-              >
-                {Array.from({ length: MAX_HEARTS }, (_, idx) => (
-                  <Heart
-                    key={idx}
-                    className={`h-4 w-4 ${
-                      idx < hearts
-                        ? 'fill-[#fb7185] text-[#fb7185]'
-                        : 'fill-transparent text-[#574133]'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              {/* Wave / Floor */}
-              <span
-                data-testid="endless-wave"
-                className="wb-row-box px-2.5 py-1 font-mono text-xs font-black text-[#ffd46b] sm:text-sm"
-              >
-                Tầng {wave}
-              </span>
-
-              {/* Combo */}
-              <span
-                data-testid="endless-combo"
-                className={`rounded-lg border-2 px-2.5 py-1 font-mono text-xs font-black sm:text-sm ${
-                  combo >= 6
-                    ? 'border-[#38bdf8] bg-[#0c4a6e]/70 text-[#7dd3fc]'
-                    : combo >= 3
-                    ? 'border-[#ffd46b] bg-[#78350f]/70 text-[#ffd46b]'
-                    : 'wb-row-box text-[#d6bfa3]'
-                }`}
-              >
-                🔥 x{combo}
-                {comboMult > 1 ? ` (×${comboMult})` : ''}
-              </span>
-
-              {/* Score */}
-              <span
-                data-testid="endless-score"
-                className="wb-row-highlight px-3 py-1 font-mono text-xs font-black text-[#fff3de] tabular-nums sm:text-sm"
-              >
-                {formatInt(score, locale)} điểm
-              </span>
-            </div>
-          </header>
+          {/* Floor Mini-Quest Banner */}
+          {varietyEnabled && floorQuest && (
+            <TowerQuestBanner
+              quest={floorQuest}
+              current={questStatus === 'completed' ? floorQuest.targetValue : 0}
+              completed={questStatus === 'completed'}
+              failed={questStatus === 'failed'}
+            />
+          )}
 
           {/* Main Tower Battle Board */}
-          <div className="wb-wood-board p-4 sm:p-6">
+          <div className="wb-wood-board space-y-3.5 p-4 sm:p-6">
             <SurvivalTowerCanvas
               mode="playing"
               wave={wave}
               hearts={hearts}
-              maxHearts={MAX_HEARTS}
+              maxHearts={maxHearts}
               combo={combo}
               dangerProgress={dangerProgress}
-              targetBadge={meta.ageGroup === 0 ? '🔊 Nghe & Chạm' : question.target.emoji}
+              targetBadge={targetBadge}
               hitSeq={hitSeq}
               damageSeq={damageSeq}
+              biomeId={currentBiome.id}
+              isBossFloor={isActiveBoss}
+              bossShields={bossShieldsLeft}
+              bossMaxShields={bossPrompts.length}
+              shieldActive={shieldActive}
+              freezeActive={isTimerFrozen}
+              hideOverlayBadges
             />
 
             {/* Countdown Danger Bar */}
-            <div className="mt-3">
+            <div>
               <div className="mb-1 flex items-center justify-between text-[11px] font-bold text-[#d6bfa3]">
-                <span>{AGE_GROUP_LABELS[meta.ageGroup]}</span>
+                <span>
+                  {isTimerFrozen
+                    ? `❄️ Đang Đóng Băng · ${(freezeRemainingMs / 1000).toFixed(1)}s`
+                    : `${AGE_GROUP_LABELS[meta.ageGroup]} · ${currentBiome.emoji} ${currentBiome.name}`}
+                </span>
                 <span className="font-mono tabular-nums">
                   {(remainingMs / 1000).toFixed(1)}s
                 </span>
@@ -616,13 +1217,14 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
                 <div
                   className="h-full transition-all duration-100"
                   style={{
-                    width: `${Math.max(0, Math.min(100, (remainingMs / question.durationMs) * 100))}%`,
-                    background:
-                      dangerProgress > 0.72
-                        ? '#f43f5e'
-                        : combo >= 6
-                        ? '#38bdf8'
-                        : '#f59e0b',
+                    width: `${Math.max(0, Math.min(100, (remainingMs / Math.max(1, durationMs)) * 100))}%`,
+                    background: isTimerFrozen
+                      ? '#38bdf8'
+                      : dangerProgress > 0.72
+                      ? '#f43f5e'
+                      : combo >= 6
+                      ? '#38bdf8'
+                      : currentBiome.accent,
                   }}
                 />
               </div>
@@ -634,9 +1236,11 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
                 role="status"
                 data-testid="endless-feedback"
                 data-kind={feedback.kind}
-                className={`mt-3 rounded-lg border-2 px-3.5 py-2 text-center text-sm font-black ${
+                className={`rounded-lg border-2 px-3.5 py-2 text-center text-sm font-black ${
                   feedback.kind === 'hit'
                     ? 'border-[#34d399] bg-[#064e3b]/80 text-[#a7f3d0]'
+                    : feedback.kind === 'info'
+                    ? 'border-[#38bdf8] bg-[#0c4a6e]/80 text-[#bae6fd]'
                     : 'border-[#fb7185] bg-[#881337]/80 text-[#fecdd3]'
                 }`}
               >
@@ -644,194 +1248,70 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
               </div>
             )}
 
-            {/* Age-Adaptive Interaction Panel */}
-            <div className="mt-4">
-              {meta.ageGroup === 0 ? (
-                /* 0–3 tuổi: Listen & Tap 1 of 2 visual cards */
-                <div data-testid="endless-mode-age-0" className="space-y-4">
-                  <div className="wb-row-box flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#ffd46b]">
-                        Nghe từ tiếng Anh & chạm đúng hình
-                      </p>
-                      <p className="mt-0.5 text-lg font-black text-[#fff3de]">
-                        &ldquo;{question.target.word}&rdquo;
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      data-testid="endless-speak-btn"
-                      onClick={() => speakTarget(question.target.word, 0)}
-                      className="wb-btn wb-btn-cta inline-flex items-center gap-1.5 px-4 py-2 text-sm"
-                    >
-                      <Volume2 className="h-4 w-4" />
-                      <span>Nghe lại</span>
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                    {question.choices.map((choice, idx) => {
-                      const showImg = Boolean(choice.slug && !failedSlugs[choice.slug]);
-                      return (
-                        <button
-                          key={choice.id}
-                          type="button"
-                          data-testid={`endless-choice-${idx}`}
-                          data-word={choice.word}
-                          disabled={feedback !== null}
-                          onClick={() => handleChoiceSelect(choice)}
-                          className="wb-btn flex flex-col items-center justify-center gap-2 p-4 text-center sm:p-6"
-                        >
-                          {showImg && choice.slug ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={`/kids/${choice.slug}.png`}
-                              alt={choice.vi}
-                              onError={() =>
-                                setFailedSlugs((prev) => ({ ...prev, [choice.slug!]: true }))
-                              }
-                              className="h-20 w-20 rounded-xl border-2 border-[#1c1008] bg-[#2a180d] object-contain p-1 sm:h-24 sm:w-24"
-                            />
-                          ) : (
-                            <span aria-hidden className="text-5xl sm:text-6xl">
-                              {choice.emoji}
-                            </span>
-                          )}
-                          <span className="text-base font-black text-[#fff3de] sm:text-lg">
-                            {choice.vi}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : meta.ageGroup === 1 ? (
-                /* 4–6 tuổi: Choose 1 of 3 English words by meaning/visual */
-                <div data-testid="endless-mode-age-1" className="space-y-4">
-                  <div className="wb-row-box flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden className="text-4xl">
-                        {question.target.emoji}
-                      </span>
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#ffd46b]">
-                          Chọn từ tiếng Anh đúng
-                        </p>
-                        <p className="mt-0.5 text-xl font-black text-[#fff3de]">
-                          {question.target.vi}
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      data-testid="endless-speak-btn"
-                      onClick={() => speakTarget(question.target.word, 1)}
-                      className="wb-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm"
-                    >
-                      <Volume2 className="h-4 w-4" />
-                      <span>Nghe gợi ý</span>
-                    </button>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {question.choices.map((choice, idx) => (
-                      <button
-                        key={choice.id}
-                        type="button"
-                        data-testid={`endless-choice-${idx}`}
-                        data-word={choice.word}
-                        disabled={feedback !== null}
-                        onClick={() => handleChoiceSelect(choice)}
-                        className="wb-btn px-4 py-4 text-center text-lg font-black text-[#fff3de]"
-                      >
-                        {choice.word}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            {/* Boss Stage OR 8-Mechanic Question Stage */}
+            <div>
+              {isBossMode ? (
+                <TowerBossStage
+                  wave={wave}
+                  biomeName={currentBiome.name}
+                  prompts={bossPrompts}
+                  currentIndex={bossPromptIndex}
+                  shieldsLeft={bossShieldsLeft}
+                  maxShields={bossPrompts.length}
+                  ageGroup={meta.ageGroup}
+                  disabled={feedback !== null || paused || isModalOpen}
+                  hintActive={usedHint}
+                  onStrike={(ok) => handleBossStrike(ok, false)}
+                  onSpeak={(w) => speakTarget(w, meta.ageGroup)}
+                />
               ) : (
-                /* 7–10 tuổi: Type the English word directly */
-                <form
-                  data-testid="endless-mode-age-2"
-                  onSubmit={handleTypingSubmit}
-                  className="space-y-4"
-                >
-                  <div className="wb-row-box flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#ffd46b]">
-                        Gõ từ tiếng Anh để bắn hạ thiên thạch
-                      </p>
-                      <p
-                        data-testid="endless-prompt-vi"
-                        className="mt-1 text-xl font-black text-[#fff3de] sm:text-2xl"
-                      >
-                        {question.target.vi}
-                      </p>
-                      <p className="mt-1 font-mono text-xs font-bold text-[#d6bfa3]">
-                        {question.target.word.length} chữ cái
-                        {usedHint
-                          ? ` · Gợi ý: "${question.target.word.slice(0, 2)}..."`
-                          : ''}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        data-testid="endless-speak-btn"
-                        onClick={() => speakTarget(question.target.word, 2)}
-                        className="wb-btn inline-flex items-center gap-1.5 px-3 py-2 text-xs"
-                      >
-                        <Volume2 className="h-4 w-4" />
-                        <span>Nghe</span>
-                      </button>
-                      <button
-                        type="button"
-                        data-testid="endless-hint-btn"
-                        disabled={usedHint || feedback !== null}
-                        onClick={() => setUsedHint(true)}
-                        className="wb-btn inline-flex items-center gap-1.5 px-3 py-2 text-xs disabled:opacity-50"
-                      >
-                        <Lightbulb className="h-4 w-4 text-[#ffd46b]" />
-                        <span>Gợi ý</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2.5 sm:flex-row">
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      autoComplete="off"
-                      spellCheck={false}
-                      data-testid="endless-type-input"
-                      aria-label="Nhập từ tiếng Anh"
-                      value={typed}
-                      disabled={feedback !== null}
-                      onChange={(e) => setTyped(e.target.value)}
-                      placeholder="Gõ từ tiếng Anh rồi nhấn Enter..."
-                      className="flex-1 rounded-xl border-[3px] border-[#1c1008] bg-[#25150b] px-4 py-3 font-mono text-base font-bold text-[#fff3de] placeholder-[#9c826b] focus:border-[#ffd46b] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      data-testid="endless-submit-btn"
-                      disabled={feedback !== null || !typed.trim()}
-                      className="wb-btn wb-btn-cta inline-flex items-center justify-center gap-1.5 px-6 py-3 text-sm sm:text-base disabled:opacity-50"
-                    >
-                      <Zap className="h-4 w-4" />
-                      <span>Bắn tia</span>
-                    </button>
-                  </div>
-                </form>
+                question && (
+                  <TowerQuestionStage
+                    key={questionKey}
+                    question={question}
+                    ageGroup={meta.ageGroup}
+                    disabled={feedback !== null || paused || isModalOpen}
+                    hintActive={usedHint}
+                    onAnswer={handleQuestionAnswer}
+                    onSpeak={(w) => speakTarget(w, meta.ageGroup)}
+                  />
+                )
               )}
             </div>
+
+            {/* Active Skill Bar */}
+            {varietyEnabled && (
+              <TowerSkillBar
+                energy={energy}
+                maxEnergy={MAX_ENERGY}
+                disabled={feedback !== null || paused || isModalOpen}
+                freezeActive={isTimerFrozen}
+                shieldActive={shieldActive}
+                hintUsed={usedHint}
+                freeHintAvailable={relicMods.freeHintPerFloor && !freeHintUsedThisFloor}
+                isBossFloor={isActiveBoss}
+                onCastSkill={handleCastSkill}
+              />
+            )}
           </div>
         </div>
+
+        {/* Post-Boss Relic Draft Modal */}
+        <TowerRelicModal
+          open={isModalOpen}
+          wave={wave}
+          options={relicDraftOptions}
+          onSelect={handleSelectRelic}
+          onSkip={handleSkipRelic}
+        />
       </div>
     );
   }
 
-  // ─── GAME OVER SUMMARY PHASE ───
-  if (phase === 'gameover' && summary) {
+  // ─── GAME OVER / VICTORY SUMMARY PHASE ───
+  if ((phase === 'gameover' || phase === 'victory') && summary) {
+    const isVictory = summary.outcome === 'victory';
+    const summaryBiome = getTowerBiomeForWave(Math.max(1, summary.waveReached));
     const totalAnswered = summary.correctCount + summary.wrongCount;
     const accuracy =
       totalAnswered > 0 ? Math.round((summary.correctCount / totalAnswered) * 100) : 0;
@@ -841,32 +1321,47 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
 
     return (
       <div
-        data-testid="endless-gameover"
+        data-testid={isVictory ? 'endless-victory' : 'endless-gameover'}
+        data-biome={summaryBiome.id}
         className="wb-root min-h-[calc(100vh-4rem)] rounded-[24px] px-3 py-4 sm:px-6 sm:py-6"
       >
         <div className="mx-auto max-w-[760px]">
           <div className="wb-wood-board space-y-5 p-5 sm:p-7">
             <div className="text-center">
               <p className="font-mono text-xs font-extrabold uppercase tracking-[0.16em] text-[#ffd46b]">
-                Tháp Sinh Tồn Pixel · Tổng Kết
+                Tháp Sinh Tồn Pixel · {isVictory ? 'Chiến Thắng' : 'Tổng Kết'}
               </p>
-              <h2 className="mt-1 text-2xl font-black text-[#fff3de] sm:text-3xl">
-                🏰 Tường thành đã hết tim!
+              <h2 className="mt-1 inline-flex items-center justify-center gap-2 text-2xl font-black text-[#fff3de] sm:text-3xl">
+                {isVictory ? (
+                  <>
+                    <Trophy className="h-7 w-7 text-[#ffd46b]" />
+                    <span>
+                      {summary.mode === 'sprint-15'
+                        ? 'Chinh Phục Đỉnh 15 Tầng!'
+                        : 'Thanh Tẩy Sổ Tay Thành Công!'}
+                    </span>
+                  </>
+                ) : (
+                  <span>🏰 Tường thành đã hết tim!</span>
+                )}
               </h2>
               {summary.isNewBest && summary.score > 0 && (
-                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#ffd46b] px-3 py-1 text-xs font-black text-[#1c1008]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Kỷ lục cá nhân mới!
-                </span>
+                <div className="mt-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ffd46b] px-3 py-1 text-xs font-black text-[#1c1008]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Kỷ lục cá nhân mới!
+                  </span>
+                </div>
               )}
             </div>
 
             <SurvivalTowerCanvas
-              mode="gameover"
+              mode={isVictory ? 'lobby' : 'gameover'}
               wave={Math.max(1, summary.waveReached)}
-              hearts={0}
-              maxHearts={MAX_HEARTS}
-              combo={0}
+              hearts={isVictory ? Math.max(1, hearts) : 0}
+              maxHearts={maxHearts}
+              combo={isVictory ? summary.maxCombo : 0}
+              biomeId={summaryBiome.id}
             />
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -950,11 +1445,13 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
   }
 
   // ─── PIXEL ARENA SHELL (LOBBY / RANK / BADGES / SETTINGS) ───
+  const lobbyBiome = getTowerBiomeForWave(Math.max(1, meta.bestMetric));
+
   return (
     <PixelArenaShell
       arenaId="endless"
       title="Tháp Sinh Tồn Pixel"
-      subtitle="Thủ thành từ vựng theo từng tầng Wave"
+      subtitle="5 Vùng Sinh Thái · 8 Dạng Bài · Mini-Boss & Cổ Vật"
       badgeLetter="S"
       accentColor="#f59e0b"
       activeTab={activeTab}
@@ -964,22 +1461,24 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
       onExit={onExit}
       settingsExtra={
         <div className="wb-row-box p-4 text-xs font-semibold leading-relaxed text-[#d6bfa3]">
-          <p className="font-black text-[#fff3de]">Cơ chế tốc độ Tháp Sinh Tồn:</p>
+          <p className="font-black text-[#fff3de]">Cơ chế Tháp Sinh Tồn Pixel v2:</p>
           <p className="mt-1">
-            Mỗi tầng Wave hoàn thành sẽ tăng nhẹ tốc độ rơi của thiên thạch. Nhóm 0–3 tuổi ưu tiên
-            nghe & chạm hình, 4–6 tuổi chọn 1/3 từ, và 7–10 tuổi gõ chính tả trực tiếp.
+            Mỗi 5 tầng đổi 1 vùng sinh thái mới (Đá Cổ · Băng Giá · Dung Nham · Pháo Đài Mây · Đỉnh
+            Vũ Trụ) và gặp Mini-Boss phá khiên để chọn Cổ Vật. Sạc Năng lượng để tung 4 kỹ năng chủ
+            động (F1–F4).
           </p>
         </div>
       }
     >
       {activeTab === 'lobby' && (
-        <div data-testid="endless-lobby" className="space-y-5">
+        <div data-testid="endless-lobby" data-biome={lobbyBiome.id} className="space-y-5">
           <SurvivalTowerCanvas
             mode="lobby"
             wave={Math.max(1, meta.bestMetric)}
-            hearts={MAX_HEARTS}
-            maxHearts={MAX_HEARTS}
+            hearts={BASE_MAX_HEARTS}
+            maxHearts={BASE_MAX_HEARTS}
             combo={0}
+            biomeId={lobbyBiome.id}
           />
 
           {/* Personal Records Strip */}
@@ -1008,6 +1507,33 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
                 {meta.plays}
               </p>
             </div>
+          </div>
+
+          {/* 3-Mode Selector */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs font-extrabold uppercase tracking-[0.14em] text-[#ffd46b]">
+                Chọn chế độ leo tháp
+              </p>
+              <button
+                type="button"
+                data-testid="tower-variety-toggle"
+                aria-pressed={varietyEnabled}
+                onClick={() => setVarietyEnabled((v) => !v)}
+                className={`rounded-lg border-2 px-3 py-1 text-xs font-black transition-all ${
+                  varietyEnabled
+                    ? 'border-[#ffd46b] bg-[#5c361c] text-[#ffd46b]'
+                    : 'border-[#574133] bg-[#2a180d] text-[#d6bfa3]'
+                }`}
+              >
+                {varietyEnabled ? '✨ Đa dạng 8 dạng bài' : '⌨️ Thuần gõ cổ điển'}
+              </button>
+            </div>
+            <TowerModeSelector
+              value={runMode}
+              onChange={setRunMode}
+              hardWordsCount={hardWordsCount}
+            />
           </div>
 
           {/* Age-Adapted Rules Card */}
@@ -1119,7 +1645,9 @@ const EndlessGame: React.FC<GameProps> = ({ words, paused = false, onStatsUpdate
                             : 'bg-[#2a180d] text-[#d6bfa3]'
                         }`}
                       >
-                        {unlocked ? 'Đã mở khóa' : `Mốc Tầng ${badge.wave}`}
+                        {unlocked
+                          ? 'Đã mở khóa'
+                          : badge.requirementLabel ?? `Mốc Tầng ${badge.wave}`}
                       </span>
                     </div>
                     <p className="mt-1 text-xs font-medium leading-relaxed text-[#d6bfa3]">
