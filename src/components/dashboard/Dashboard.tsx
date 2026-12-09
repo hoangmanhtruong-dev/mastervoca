@@ -13,7 +13,6 @@ import { FREE_RESCUE_PER_DAY, SHIELD_COST_XP } from '@/config/pricing';
 import { TIER_NAMES, type LeagueData, zoneOf } from '@/services/leagueService';
 import { TierBadge } from '@/components/modals/LeagueModal';
 import { Mascot } from '@/components/widgets/Mascot';
-import { GuidedDailyModal } from '@/components/dashboard/GuidedDailyModal';
 import { fadingWordIds, memorySnapshot, rescueMinutes } from '@/lib/learning/memory';
 import { buildRoadmap } from '@/lib/learning/roadmap';
 import { EntitlementService } from '@/services/entitlementService';
@@ -30,7 +29,6 @@ import {
   Check,
   Download,
   Flame,
-  Gamepad2,
   Lock,
   Map,
   Play,
@@ -172,7 +170,6 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
   const authEnabled = isAuthFeatureEnabled();
   const m = buildDashboardModel(stats, topics, dueCount);
   const [hardIdx, setHardIdx] = useState(0);
-  const [guidedOpen, setGuidedOpen] = useState(false);
   const { isWindowsWeb } = useInstallPrompt();
   const [storeBannerDismissed, setStoreBannerDismissed] = useState<boolean>(() => isWebStoreBannerDismissed());
   const showWindowsStoreBanner = isWindowsWeb && !storeBannerDismissed;
@@ -280,9 +277,9 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
   const isAvatarUrl = Boolean(profileAvatar && (profileAvatar.startsWith('http') || profileAvatar.startsWith('/')));
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3 md:grid md:grid-rows-[auto_minmax(0,1fr)_auto]">
+    <div className="space-y-3">
       {/* ROW 1: Compact Header Bar (~52px) */}
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-2 shadow-xs">
+      <header className="flex flex-wrap items-center justify-between gap-2.5 rounded-[22px] border border-line/70 bg-surface/90 px-3.5 py-2 shadow-sm">
         {/* Left: Avatar + Greeting + Date */}
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line/80 bg-soft text-[19px] font-bold">
@@ -358,8 +355,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
                 title={t('Mua ({n} XP)', { n: SHIELD_COST_XP })}
                 className="inline-flex h-5 items-center gap-0.5 rounded-full border border-[#1C1400]/25 bg-[#1C1400]/15 px-1.5 text-[10px] font-black text-[#1C1400] transition hover:bg-[#1C1400]/25 disabled:opacity-55"
               >
-                <Plus aria-hidden className="h-2.5 w-2.5" />
-                <Shield aria-hidden className="h-2.5 w-2.5" />
+                +🛡️
               </button>
             )}
             {stats.shieldUsed?.date === m.today && (
@@ -435,7 +431,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               role="region"
               aria-label={locale === 'en' ? 'Download MasterVoca for Windows' : 'Tải MasterVoca cho Windows'}
               data-testid="windows-store-web-banner"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/12 pl-2.5 pr-1 text-[11.5px] font-bold text-[var(--accent)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#2B5CFF]/35 bg-[#2B5CFF]/12 pl-2.5 pr-1 text-[11.5px] font-bold text-[#2B5CFF]"
             >
               <a
                 href={buildStoreUrl('web_dashboard_banner')}
@@ -462,9 +458,9 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
       </header>
 
       {/* ROW 2: Hero Split (8 cols Weekly Boss Pixel Dragon | 4 cols Hard Words + Next Lesson) */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 items-stretch gap-3 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-12">
         {/* Left 8 cols: TRÙM CUỐI TUẦN Hero Centerpiece */}
-        <div className="flex min-h-0 flex-col lg:col-span-8">
+        <div className="flex flex-col lg:col-span-8">
           <WeeklyBossBanner
             stats={stats}
             isPro={isPro}
@@ -477,10 +473,10 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
         </div>
 
         {/* Right 4 cols: Stacked Từ khó cần ôn + Bài học tiếp theo */}
-        <div className="flex h-full min-h-0 flex-col gap-3 lg:col-span-4">
+        <div className="flex h-full flex-col gap-3 lg:col-span-4">
           {/* Top: Từ khó cần ôn (w-hard) */}
           {hw ? (
-            <Widget className="flex min-h-0 flex-1 flex-col justify-between rounded-2xl! border border-line bg-surface p-3.5! shadow-xs" i={1} label={t('Từ khó cần ôn')} testId="w-hard">
+            <Widget className="flex flex-1 flex-col justify-between p-3.5!" i={1} label={t('Từ khó cần ôn')} testId="w-hard">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <WidgetLabel className="flex items-center gap-1.5">
@@ -575,7 +571,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               </div>
             </Widget>
           ) : (
-            <Widget className="flex shrink-0 flex-col justify-between gap-2.5 rounded-2xl! border border-line bg-surface p-3.5! shadow-xs" i={1} label={t('Sổ tay từ khó')} testId="w-hard">
+            <Widget className="flex flex-1 flex-col justify-between p-3.5!" i={1} label={t('Sổ tay từ khó')} testId="w-hard">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <WidgetLabel className="flex items-center gap-1.5">
@@ -629,33 +625,8 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             </Widget>
           )}
 
-          {/* Middle: Lộ trình 10 phút hôm nay (nổi bật ngay cột phải) */}
-          <button
-            type="button"
-            data-testid="guided-daily-btn"
-            onClick={() => setGuidedOpen(true)}
-            className="flex shrink-0 items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-gradient-to-r from-emerald-500/18 to-teal-500/14 px-4 py-3 text-left text-ink shadow-xs transition hover:border-emerald-400/60 hover:brightness-105 active:scale-[0.98]"
-          >
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-xs">
-                <Sparkles aria-hidden className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-extrabold leading-tight">
-                  {locale === 'en' ? '10-min Guided Path' : 'Lộ trình 10 phút hôm nay'}
-                </p>
-                <p className="truncate text-[11.5px] font-medium text-muted">
-                  {locale === 'en' ? '5 new words · SRS · 1 fun game' : 'Học 5 từ · Ôn nhanh · 1 ván Game vui'}
-                </p>
-              </div>
-            </div>
-            <span className="shrink-0 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-white">
-              {locale === 'en' ? 'Start' : 'Bắt đầu'}
-            </span>
-          </button>
-
           {/* Bottom: Bài học tiếp theo (w-continue) */}
-          <Widget tone="blue" className="flex min-h-0 flex-1 flex-col justify-between overflow-visible! rounded-2xl! p-3.5! shadow-xs" i={2} label={t('Gợi ý hôm nay')} testId="w-continue">
+          <Widget tone="blue" className="flex flex-1 flex-col justify-between overflow-visible! p-3.5!" i={2} label={t('Gợi ý hôm nay')} testId="w-continue">
             <div className="flex items-start justify-between gap-2.5">
               <div className="min-w-0 flex-1">
                 <WidgetLabel>{eyebrow}</WidgetLabel>
@@ -698,7 +669,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               </div>
             )}
 
-            <div className="mt-3">
+            <div className="mt-2.5">
               <button
                 type="button"
                 data-testid="hero-primary-btn"
@@ -714,14 +685,14 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
       </div>
 
       {/* ROW 3: Compact Bottom Strip (2x2cm Square Memory Tile + Horizontal 7-Day Activity Strip) */}
-      <div className="flex shrink-0 flex-col items-stretch gap-3 sm:flex-row">
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row">
         {/* Compact 2x2cm (~96x96px) Memory Square Tile — avoid button.widget width:100% override */}
         <button
           type="button"
           onClick={onOpenReport ?? onOpenStats}
           aria-label={t('Trí nhớ')}
           data-testid="w-memory"
-          className="rise flex h-[84px] w-full shrink-0 flex-row items-center justify-between gap-2 rounded-2xl border border-line bg-surface p-3 text-ink shadow-xs transition hover:-translate-y-0.5 hover:border-accent/50 active:scale-[0.98] sm:h-[92px] sm:w-[92px] sm:flex-col sm:justify-center sm:gap-1"
+          className="rise flex h-[84px] w-full shrink-0 flex-row items-center justify-between gap-2 rounded-[22px] border border-line/70 bg-surface p-3 text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent/50 active:scale-[0.98] sm:h-[96px] sm:w-[96px] sm:flex-col sm:justify-center sm:gap-1"
         >
           <div className="flex items-center gap-2 sm:flex-col sm:gap-0.5">
             <Brain aria-hidden className="h-4 w-4 text-accent" />
@@ -737,7 +708,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
 
         {/* Horizontal 7-Day Activity Strip + Unified Quick Shortcuts (No Level Card) */}
         <Widget
-          className="flex flex-1 flex-col justify-between gap-3 rounded-2xl! border border-line bg-surface px-4! py-2.5! shadow-xs md:flex-row md:items-center"
+          className="flex flex-1 flex-col justify-between gap-3 rounded-[22px]! px-4! py-3! md:flex-row md:items-center"
           i={4}
           label={t('7 ngày qua')}
           testId="w-week"
@@ -808,16 +779,15 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               type="button"
               data-testid="all-modes"
               onClick={onOpenGames}
-              className={`${compactPill} border border-line bg-soft text-ink hover:border-accent/50 hover:brightness-105`}
+              className={`${compactPill} border border-line/80 bg-soft text-ink hover:border-accent/50 hover:brightness-110`}
             >
-              <Gamepad2 aria-hidden className="h-3.5 w-3.5 text-accent" />
-              <span>{GAMES.length} {locale === 'en' ? 'Games' : 'Trò chơi'}</span>
+              <span>🎮 {GAMES.length} {locale === 'en' ? 'Games' : 'Trò chơi'}</span>
             </button>
             <button
               type="button"
               data-testid="open-roadmap"
               onClick={onOpenRoadmap ?? onSetGoal ?? (() => onOpenBand(currentBandId))}
-              className={`${compactPill} border border-line bg-soft text-ink hover:border-accent/50 hover:brightness-105`}
+              className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
             >
               <Map aria-hidden className="h-3.5 w-3.5 text-accent" />
               <span>{locale === 'en' ? 'Roadmap' : 'Lộ trình'}</span>
@@ -826,10 +796,9 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               <button
                 type="button"
                 onClick={onOpenKids}
-                className={`${compactPill} border border-amber-400/35 bg-amber-500/15 text-ink hover:bg-amber-500/25`}
+                className={`${compactPill} border border-line/60 bg-soft/60 text-muted hover:text-ink`}
               >
-                <Sparkles aria-hidden className="h-3.5 w-3.5 text-amber-400" />
-                <span>{locale === 'en' ? 'Kids' : 'Bé Học'}</span>
+                <span>🐣 {locale === 'en' ? 'Kids' : 'Bé Học'}</span>
               </button>
             )}
           </div>
@@ -838,7 +807,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
 
       {/* Optional Slim Weekly League Strip (only when auth + league active) */}
       {authEnabled && leagueMode !== 'off' && (
-        <Widget className="shrink-0 rounded-2xl! border border-line bg-surface px-4! py-2.5! shadow-xs" i={6} label={t('Giải đấu tuần')} testId="w-league">
+        <Widget className="px-4! py-2.5!" i={6} label={t('Giải đấu tuần')} testId="w-league">
           {leagueMode === 'signin' || !league ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2.5">
@@ -889,31 +858,6 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             </div>
           )}
         </Widget>
-      )}
-      {guidedOpen && (
-        <GuidedDailyModal
-          topicName={nextTopic ? nextTopic.topic.titleVi || nextTopic.topic.title : undefined}
-          topicDone={nextTopic?.done}
-          topicTotal={nextTopic?.total}
-          dueCount={Math.max(dueCount, rescueCount)}
-          wordsToday={m.kills}
-          dailyGoal={m.goal}
-          onStudy={() => {
-            setGuidedOpen(false);
-            if (nextTopic && onStudyTopic) onStudyTopic(nextTopic.topic);
-            else onStudySuggestion();
-          }}
-          onReview={() => {
-            setGuidedOpen(false);
-            if (rescueCount > 0 && onRescue) onRescue();
-            else onOpenNotebook();
-          }}
-          onPlay={() => {
-            setGuidedOpen(false);
-            onOpenGames();
-          }}
-          onClose={() => setGuidedOpen(false)}
-        />
       )}
     </div>
   );

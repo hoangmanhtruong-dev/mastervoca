@@ -7,12 +7,12 @@
 
 /* Bảng màu lưới widget (bento): nền đen #09090B, widget #1C1C1E, ô lồng #2C2C2E; bản sáng đảo lại */
 :root {
-  --bg: #F5F5F7;
-  --surface: #FFFFFF;
+  --bg: #f2f2f7;
+  --surface: #ffffff;
   --ink: #111113;
   --muted: #6b6b73;
-  --line: rgba(0, 0, 0, 0.08);
-  --soft: #ECECF0;
+  --line: #e5e5ea;
+  --soft: #f2f2f7;
   --brand: #2b5cff;
   --accent: #2b5cff;
   --accent-strong: #1f45c8;
@@ -36,29 +36,29 @@
 }
 
 .dark {
-  --bg: #0f1322;
-  --surface: #181f36;
-  --ink: #f8fafc;
-  --muted: #9aa7c7;
-  --line: rgba(165, 180, 252, 0.14);
-  --soft: #232c4a;
-  --brand: #60a5fa;
-  --accent: #60a5fa;
-  --accent-strong: #3b82f6;
+  --bg: #09090b;
+  --surface: #1c1c1e;
+  --ink: #ffffff;
+  --muted: #a1a1aa;
+  --line: #2c2c2e;
+  --soft: #2c2c2e;
+  --brand: #5aa2ff;
+  --accent: #5aa2ff;
+  --accent-strong: #2b5cff;
   --sun: #ffd60a;
   --sun-ink: #ffd60a;
   --ok: #30d158;
-  --bad: #ff5a52;
-  --shadow: 0 2px 10px -4px rgb(0 0 0 / 0.35);
+  --bad: #ff453a;
+  --shadow: none;
 
-  --ink-soft: #dce3f5;
+  --ink-soft: #d4d4d8;
   --pill-on-bg: #ffffff;
-  --pill-on-fg: #0f1322;
+  --pill-on-fg: #09090b;
   --band-1: #30d158;
-  --band-2: #60a5fa;
+  --band-2: #5aa2ff;
   --band-3: #c98bff;
   --band-4: #ff9f0a;
-  --on-band: #0f1322;
+  --on-band: #09090b;
   --meaning: #ffd60a;
 }
 
@@ -155,15 +155,15 @@ body {
 .widget {
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 36px;
   background: var(--surface);
   color: var(--ink);
-  padding: 20px;
+  padding: 24px;
   box-shadow: var(--shadow);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-.widget:hover { transform: translateY(-2px); }
-.widget:active { transform: scale(0.99); }
+.widget:hover { transform: translateY(-4px) scale(1.012); }
+.widget:active { transform: scale(0.985); }
 .widget--blue { background: #2b5cff; color: #fff; box-shadow: none; }
 .widget--yellow { background: #ffd60a; color: #1c1400; box-shadow: none; }
 .widget--nested { background: var(--soft); }
@@ -367,13 +367,10 @@ html[data-titlebar]:not([data-mini]) body { padding-top: var(--titlebar-h); }
 html[data-titlebar]:not([data-mini]) .island-dock { z-index: 76; }
 /* Đảo đã nằm trên thanh tiêu đề nên bỏ phần giữ chỗ trong trang (giữ nguyên bề ngang) */
 html[data-titlebar]:not([data-mini]) .island-slot { height: 0; }
-html[data-titlebar]:not([data-mini]) .island-slot-wrap { height: 0; padding-top: 0; }
-html[data-titlebar]:not([data-mini]) header.focus-dim { top: 0; }
-html[data-titlebar]:not([data-mini]) .app-shell-brand { display: none; }
+html[data-titlebar]:not([data-mini]) .island-slot-wrap { padding-top: 0; }
 html[data-titlebar]:not([data-mini]) .fc-main { margin-top: 0; padding-top: 0.75rem; }
 /* Các khung cao đúng một màn hình phải trừ thanh tiêu đề */
 html[data-titlebar]:not([data-mini]) .h-screen { height: calc(100vh - var(--titlebar-h)); }
-html[data-titlebar]:not([data-mini]) .h-dvh { height: calc(100dvh - var(--titlebar-h)); }
 html[data-titlebar]:not([data-mini]) .min-h-screen { min-height: calc(100vh - var(--titlebar-h)); }
 html[data-titlebar]:not([data-mini]) .max-h-screen { max-height: calc(100vh - var(--titlebar-h)); }
 @media (min-width: 1024px) {
@@ -432,12 +429,17 @@ html[data-titlebar]:not([data-mini]) [role='dialog'].fixed.inset-0 { top: var(--
   :is(.fx-lift, #main button[class*='bg-[#2B5CFF]']):not(:disabled):active { translate: 0 0; scale: 0.97; }
 
   /* Thẻ bấm được: nhấc nhẹ */
-  #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]) { transition: translate 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]) { transition: translate 0.22s var(--ease), box-shadow 0.22s var(--ease); }
   #main :is(.widget.cursor-pointer, .widget[data-status], .widget[data-game]):hover {
-    translate: 0 -2px;
-    box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.38);
+    translate: 0 -3px;
+    box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.55);
   }
-  #main button.widget.cursor-pointer:active { scale: 0.99; }
+  #main button.widget.cursor-pointer:active { scale: 0.985; }
+
+  /* Vệt sáng theo con trỏ cho thẻ và nút chính (toạ độ do PointerGlow đặt) */
+  :is(.fx-glow, #main .widget.cursor-pointer, #main .widget[data-status], #main .widget[data-game], #main button[class*='bg-[#2B5CFF]']):hover {
+    background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 70%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-nav > button, :is(#main, [role='dialog']) button, .fx-icon, .fx-lift, #main .widget { scale: none !important; translate: none !important; }

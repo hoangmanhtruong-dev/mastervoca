@@ -959,7 +959,6 @@ export default function Home() {
           onOpenMini={desktop && activeProfile?.world !== 'kid' ? () => setMini(true) : undefined}
           words={allWords}
           onStatsUpdate={setStats}
-          fill={view === 'dashboard' || view === 'learn' || view === 'games' || view === 'notebook' || view === 'shop'}
         >
           {showInstallNudge && (
             <InstallNudgeBar className="mb-4" onDismiss={() => setShowInstallNudge(false)} />

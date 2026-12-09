@@ -8,11 +8,11 @@ import { AvatarFrame } from '@/components/widgets/AvatarFrame';
 import { priceOf, type Rarity, type ShopItem } from '@/config/shop';
 import { formatInt } from '@/lib/core/format';
 
-export const RARITY: Record<Rarity, { label: string; color: string; badgeBg: string }> = {
-  common: { label: 'Phổ thông', color: '#6b7280', badgeBg: '#4b5563' },
-  rare: { label: 'Hiếm', color: '#22c55e', badgeBg: '#15803d' },
-  epic: { label: 'Sử thi', color: '#a855f7', badgeBg: '#7e22ce' },
-  legendary: { label: 'Huyền thoại', color: '#f59e0b', badgeBg: '#b45309' },
+export const RARITY: Record<Rarity, { label: string; color: string }> = {
+  common: { label: 'Phổ thông', color: '#9ca3af' },
+  rare: { label: 'Hiếm', color: '#22c55e' },
+  epic: { label: 'Sử thi', color: '#a855f7' },
+  legendary: { label: 'Huyền thoại', color: '#f59e0b' },
 };
 
 /** Trạng thái của một vật phẩm đối với người chơi (do ShopPage tính) */
@@ -163,13 +163,13 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, state, balance, select
         data-flash={flash ? 'true' : undefined}
         animate={flash ? { boxShadow: [`0 0 0 0 ${rarity.color}00`, `0 0 0 6px ${rarity.color}aa`, `0 0 34px 8px ${rarity.color}66`, `0 0 0 0 ${rarity.color}00`] } : { boxShadow: `0 0 0 0 ${rarity.color}00` }}
         transition={{ duration: 1.1 }}
-        className={`relative flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-3 shadow-sm ${selected ? 'ring-2 ring-[var(--accent)]' : ''}`}
+        className={`relative flex h-full flex-col gap-3 rounded-[26px] bg-surface p-3 ${selected ? 'ring-2 ring-[var(--accent)]' : ''}`}
         style={{ borderTop: `3px solid ${rarity.color}` }}
       >
-        <button type="button" onClick={onSelect} aria-label={`${t('Xem trước')}: ${t(item.nameKey)}`} aria-pressed={selected} data-testid={`shop-select-${item.id}`} className="block rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+        <button type="button" onClick={onSelect} aria-label={`${t('Xem trước')}: ${t(item.nameKey)}`} aria-pressed={selected} data-testid={`shop-select-${item.id}`} className="block text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[20px]">
           <span className="relative block">
             <ItemVisual item={item} avatar={avatar} />
-            <span data-testid={`rarity-${item.id}`} className="absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm" style={{ background: rarity.badgeBg }}>
+            <span data-testid={`rarity-${item.id}`} className="absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black" style={{ background: rarity.color }}>
               {t(rarity.label)}
             </span>
             {item.sale ? (
