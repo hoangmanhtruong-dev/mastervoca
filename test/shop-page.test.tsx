@@ -6,8 +6,7 @@ import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { ShopPage } from '@/components/shop/ShopPage';
 import { StorageService } from '@/services/storageService';
 import { EntitlementService } from '@/services/entitlementService';
-import { EXAM_TOPICS } from '@/data/exam';
-import { applyScene } from '@/lib/accent';
+import { applyScene } from '@/lib/core/accent';
 import type { UserStats } from '@/types/vocab';
 import { emptyStats } from './helpers';
 
@@ -136,13 +135,6 @@ describe('ShopPage (trang Cửa hàng)', () => {
     expect(StorageService.getStats()).toMatchObject({ spent: 800, owned: ['pack-it'] });
     expect(screen.getByTestId('shop-pack-it').textContent).toContain('Mở bộ từ');
     expect(screen.getByTestId('shop-pack-finance').textContent).toContain('800'); // chỉ 200 XP còn lại: chưa đủ tiền
-
-    const topics = EXAM_TOPICS;
-    const locked = EntitlementService.getLockedTopicIds(topics, false);
-    const unlocked = EntitlementService.getLockedTopicIds(topics, false, new Set(['it']));
-    expect(topics.filter((t) => t.exam === 'it').some((t) => locked.has(t.id))).toBe(true); // Free: chỉ 2 chủ đề đầu
-    expect(topics.filter((t) => t.exam === 'it').some((t) => unlocked.has(t.id))).toBe(false);
-    expect(topics.filter((t) => t.exam === 'finance').some((t) => unlocked.has(t.id))).toBe(true); // bộ khác vẫn khoá
   });
 
   it('kho nội dung: người dùng Pro thấy bộ từ đã mở sẵn', () => {

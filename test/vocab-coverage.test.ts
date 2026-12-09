@@ -2,21 +2,17 @@
 import { LEVEL_BANDS, VOCABULARY_TOPICS } from '@/data/vocabData';
 import { BAND_0_BASIC_TOPICS } from '@/data/vocabBand0_Basics';
 import { BAND_35_VERB_TOPICS } from '@/data/vocabBand35_Verbs';
-import { BAND_55_VERB_TOPICS } from '@/data/vocabBand55_Verbs';
-import { BAND_70_VERB_TOPICS } from '@/data/vocabBand70_Verbs';
 import { FREE_TOPICS_PER_BAND } from '@/config/pricing';
 import { EntitlementService } from '@/services/entitlementService';
 
 const wordsOf = (band: string) => VOCABULARY_TOPICS.filter((t) => t.band === band).flatMap((t) => t.words);
-const newTopics = [...BAND_0_BASIC_TOPICS, ...BAND_35_VERB_TOPICS, ...BAND_55_VERB_TOPICS, ...BAND_70_VERB_TOPICS];
+const newTopics = [...BAND_0_BASIC_TOPICS, ...BAND_35_VERB_TOPICS];
 
-describe('độ phủ từ vựng theo band', () => {
-  it('band càng cao, mỗi chủ đề càng nhiều từ; nhãn cấp độ đếm đúng số từ', () => {
-    expect(wordsOf('0-3.0')).toHaveLength(400);
+describe('độ phủ từ vựng theo band (0–10 tuổi · Band 0–4.5)', () => {
+  it('mỗi cấp độ đếm đúng số từ và nhãn cấp độ khớp dữ liệu thật', () => {
+    expect(wordsOf('0-3.0')).toHaveLength(550);
     for (const t of VOCABULARY_TOPICS.filter((x) => x.band === '3.5-5.0')) expect(t.words, t.id).toHaveLength(15);
-    for (const t of VOCABULARY_TOPICS.filter((x) => x.band === '5.5-6.5')) expect(t.words, t.id).toHaveLength(20);
-    for (const t of VOCABULARY_TOPICS.filter((x) => x.band === '7.0-8.0')) expect(t.words, t.id).toHaveLength(25);
-    expect(VOCABULARY_TOPICS.reduce((n, t) => n + t.words.length, 0)).toBe(3355);
+    expect(VOCABULARY_TOPICS.reduce((n, t) => n + t.words.length, 0)).toBe(1345);
     for (const b of LEVEL_BANDS) expect(b.badge).toContain(`(${wordsOf(b.id).length} từ)`);
   });
 
@@ -71,20 +67,17 @@ describe('độ phủ từ vựng theo band', () => {
     const count = (band: string, pos: string) => wordsOf(band).filter((w) => w.partOfSpeech === pos).length;
     expect(count('0-3.0', 'verb')).toBeGreaterThanOrEqual(68);
     expect(count('0-3.0', 'adverb')).toBeGreaterThanOrEqual(20);
-    for (const b of ['3.5-5.0', '5.5-6.5', '7.0-8.0']) expect(count(b, 'adverb'), b).toBeGreaterThanOrEqual(10);
-    expect(VOCABULARY_TOPICS.flatMap((t) => t.words).filter((w) => w.partOfSpeech === 'verb').length).toBeGreaterThanOrEqual(160);
+    expect(count('3.5-5.0', 'adverb')).toBeGreaterThanOrEqual(10);
+    expect(VOCABULARY_TOPICS.flatMap((t) => t.words).filter((w) => w.partOfSpeech === 'verb').length).toBeGreaterThanOrEqual(100);
   });
 
-  it('gói Free: toàn bộ Band 0 (400 từ) mở; mỗi cấp còn lại mở 8 chủ đề đầu; Pro mở hết', () => {
+  it('gói Free cho phụ huynh: mở 3 chủ đề đầu mỗi cấp độ (0–3.0 và 3.5–4.5); Pro mở hết', () => {
     const locked = EntitlementService.getLockedTopicIds(VOCABULARY_TOPICS, false);
-    expect(VOCABULARY_TOPICS.filter((t) => t.band === '0-3.0' && locked.has(t.id))).toHaveLength(0);
-    for (const b of ['3.5-5.0', '5.5-6.5', '7.0-8.0'] as const) {
+    for (const b of ['0-3.0', '3.5-5.0'] as const) {
       const inBand = VOCABULARY_TOPICS.filter((t) => t.band === b);
       expect(inBand.filter((t) => !locked.has(t.id))).toHaveLength(FREE_TOPICS_PER_BAND);
       expect(inBand.slice(0, FREE_TOPICS_PER_BAND).every((t) => !locked.has(t.id))).toBe(true);
     }
-    const freeWords = VOCABULARY_TOPICS.filter((t) => !locked.has(t.id)).reduce((n, t) => n + t.words.length, 0);
-    expect(freeWords).toBeGreaterThanOrEqual(600); // người học Free có hơn 600 từ để học
     expect(EntitlementService.getLockedTopicIds(VOCABULARY_TOPICS, true).size).toBe(0);
   });
 });

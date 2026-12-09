@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { REGION_NAMES, REGION_SIZE, regionCount, regionNameKey, regionOf } from '@/lib/adventureRegions';
-import { islandLayout } from '@/components/map3d/layout';
+import { REGION_NAMES, REGION_SIZE, regionCount, regionNameKey, regionOf } from '@/lib/games/adventureRegions';
+import { islandLayout } from '@/components/games/adventure/map3d/layout';
 
 describe('Vùng của bản đồ phiêu lưu', () => {
   it('mỗi vùng 10 đảo; số vùng làm tròn lên, tối thiểu 1', () => {

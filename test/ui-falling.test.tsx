@@ -3,7 +3,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { FallingWordsArena } from '@/components/FallingWordsArena';
+import { FallingWordsArena } from '@/components/games/falling/FallingWordsArena';
 import { soundService } from '@/services/soundService';
 import { emptyStats, makeWord } from './helpers';
 import type { VocabWord } from '@/types/vocab';

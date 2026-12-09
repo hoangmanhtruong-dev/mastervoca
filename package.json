@@ -1,10 +1,11 @@
 {
   "name": "study-voca",
-  "version": "0.1.0",
+  "version": "3.0.6",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:tauri": "next build && node tools/prune-tauri-out.mjs",
     "start": "next start",
     "lint": "eslint",
     "desktop:dev": "tauri dev",

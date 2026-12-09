@@ -5237,7 +5237,7 @@ dependencies = [
 
 [[package]]
 name = "wordshooter"
-version = "2.6.0"
+version = "3.0.6"
 dependencies = [
  "log",
  "serde",

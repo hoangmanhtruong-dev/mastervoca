@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { soundService } from '@/services/soundService';
 import { useLocale } from '@/i18n/LocaleProvider';
 import type { KidsTopic } from '@/data/kidsData';
-import { buildMemoryDeck, memoryStars, MEMORY_PAIRS } from '@/lib/kids';
+import { buildMemoryDeck, memoryStars, MEMORY_PAIRS } from '@/lib/learning/kids';
 import { KidsPicture } from './KidsPicture';
 import { speakKids } from './KidsCards';
 

@@ -86,7 +86,7 @@ describe('hiệu lực Pro', () => {
 
   it('revalidate thu hồi Pro khi localStorage bị sửa tay', async () => {
     localStorage.setItem('study_voca_entitlement_v1', JSON.stringify({ plan: 'lifetime', source: 'license', key: 'WS1.eyJ2IjoxfQ.AAAA' }));
-    expect(EntitlementService.isPro()).toBe(true); // trước khi kiểm tra lại
+    expect(EntitlementService.isPro()).toBe(true);
     await EntitlementService.revalidate();
     expect(EntitlementService.isPro()).toBe(false);
   });
@@ -118,18 +118,16 @@ describe('hiệu lực Pro', () => {
 
 describe('giới hạn gói Free', () => {
   const topics = [
-    ...Array.from({ length: 12 }, (_, i) => makeTopic(`a${i}`, '0-3.0')), // cấp nhập môn: mở hết
-    ...Array.from({ length: 10 }, (_, i) => makeTopic(`b${i}`, '3.5-5.0')),
-    ...Array.from({ length: 9 }, (_, i) => makeTopic(`c${i}`, '5.5-6.5')),
+    ...Array.from({ length: 5 }, (_, i) => makeTopic(`a${i}`, '0-3.0')),
+    ...Array.from({ length: 5 }, (_, i) => makeTopic(`b${i}`, '3.5-5.0')),
     makeTopic('custom-1', '3.5-5.0'),
   ];
 
-  it('cấp nhập môn (0-3.0) miễn phí toàn bộ; các cấp còn lại khoá từ chủ đề thứ 9 trở đi; chủ đề tự nạp luôn mở', () => {
-    expect(FREE_OPEN_BANDS).toEqual(['0-3.0']);
-    expect(FREE_TOPICS_PER_BAND).toBe(8);
+  it('miễn phí 3 chủ đề đầu của mỗi cấp độ (0-3.0 và 3.5-4.5); chủ đề tự nạp luôn mở', () => {
+    expect(FREE_OPEN_BANDS).toEqual([]);
+    expect(FREE_TOPICS_PER_BAND).toBe(3);
     const locked = EntitlementService.getLockedTopicIds(topics, false);
-    expect([...locked].sort()).toEqual(['b8', 'b9', 'c8']);
-    expect([...locked].some((id) => id.startsWith('a'))).toBe(false);
+    expect([...locked].sort()).toEqual(['a3', 'a4', 'b3', 'b4']);
     expect(locked.has('custom-1')).toBe(false);
   });
 
@@ -138,7 +136,7 @@ describe('giới hạn gói Free', () => {
   });
 
   it('số từ còn lại hôm nay', () => {
-    expect(FREE_DAILY_WORDS).toBeGreaterThanOrEqual(40); // đủ rộng để vượt mục tiêu ngày (20)
+    expect(FREE_DAILY_WORDS).toBeGreaterThanOrEqual(40);
     expect(EntitlementService.remainingToday(0, false)).toBe(FREE_DAILY_WORDS);
     expect(EntitlementService.remainingToday(7, false)).toBe(FREE_DAILY_WORDS - 7);
     expect(EntitlementService.remainingToday(999, false)).toBe(0);

@@ -1,8 +1,9 @@
 import type { Session } from '@supabase/supabase-js';
-import { getSupabase, isBackendConfigured } from '@/lib/supabase';
-import { isValidNameParts } from '@/lib/displayNames';
+import { getSupabase, isBackendConfigured } from '@/lib/core/supabase';
+import { isAuthFeatureEnabled } from '@/config/features';
+import { isValidNameParts } from '@/lib/core/displayNames';
 import { SyncService } from '@/services/syncService';
-import type { SignupMeta } from '@/lib/ageGate';
+import type { SignupMeta } from '@/lib/core/ageGate';
 
 export type AuthStatus = 'unconfigured' | 'loading' | 'guest' | 'signedIn';
 
@@ -31,7 +32,8 @@ export interface AuthResult {
   detail?: string;
 }
 
-const INITIAL: AuthState = { status: isBackendConfigured ? 'loading' : 'unconfigured' };
+const UNCONFIGURED: AuthState = { status: 'unconfigured' };
+const INITIAL: AuthState = { status: isAuthFeatureEnabled() && isBackendConfigured ? 'loading' : 'unconfigured' };
 let state: AuthState = INITIAL;
 const listeners = new Set<() => void>();
 let started = false;
@@ -76,11 +78,15 @@ export const AuthService = {
     };
   },
 
-  getSnapshot: (): AuthState => state,
-  getServerSnapshot: (): AuthState => INITIAL,
+  getSnapshot: (): AuthState => (isAuthFeatureEnabled() ? state : UNCONFIGURED),
+  getServerSnapshot: (): AuthState => (isAuthFeatureEnabled() ? INITIAL : UNCONFIGURED),
 
   /** Gọi một lần khi app khởi động */
   async init() {
+    if (!isAuthFeatureEnabled()) {
+      emit(UNCONFIGURED);
+      return;
+    }
     if (started) return;
     started = true;
     const sb = getSupabase();
@@ -96,6 +102,7 @@ export const AuthService = {
 
   /** Bước 1: gửi mã 6 số tới email (create = tạo tài khoản mới, kèm năm sinh/xác nhận phụ huynh) */
   async sendCode(email: string, opts: { create?: boolean; captchaToken?: string; meta?: SignupMeta } = {}): Promise<AuthResult> {
+    if (!isAuthFeatureEnabled()) return { ok: false, error: 'unconfigured' };
     const sb = getSupabase();
     if (!sb) return { ok: false, error: 'unconfigured' };
     const clean = email.trim().toLowerCase();
@@ -120,6 +127,7 @@ export const AuthService = {
 
   /** Bước 2: xác minh mã */
   async verifyCode(email: string, code: string): Promise<AuthResult> {
+    if (!isAuthFeatureEnabled()) return { ok: false, error: 'unconfigured' };
     const sb = getSupabase();
     if (!sb) return { ok: false, error: 'unconfigured' };
     try {
@@ -131,6 +139,7 @@ export const AuthService = {
   },
 
   async signOut() {
+    if (!isAuthFeatureEnabled()) return;
     const sb = getSupabase();
     if (!sb) return;
     await sb.auth.signOut();
@@ -142,6 +151,7 @@ export const AuthService = {
    * Máy chủ tự thêm 4 chữ số để không trùng.
    */
   async setDisplayName(adjective: string | null, animal: string | null): Promise<AuthResult> {
+    if (!isAuthFeatureEnabled()) return { ok: false, error: 'unconfigured' };
     const sb = getSupabase();
     if (!sb) return { ok: false, error: 'unconfigured' };
     if ((adjective === null) !== (animal === null) || (adjective !== null && animal !== null && !isValidNameParts(adjective, animal))) {
@@ -159,6 +169,7 @@ export const AuthService = {
 
   /** Xoá tài khoản và toàn bộ dữ liệu trên máy chủ (dữ liệu trên máy này được giữ lại) */
   async deleteAccount(): Promise<AuthResult> {
+    if (!isAuthFeatureEnabled()) return { ok: false, error: 'unconfigured' };
     const sb = getSupabase();
     if (!sb) return { ok: false, error: 'unconfigured' };
     try {

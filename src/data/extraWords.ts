@@ -1,12 +1,5 @@
 import type { Topic, VocabWord } from '@/types/vocab';
 import { EXTRA_35 } from './extra/band35';
-import { EXTRA_55A } from './extra/band55a';
-import { EXTRA_55B } from './extra/band55b';
-import { EXTRA_55C } from './extra/band55c';
-import { EXTRA_70A } from './extra/band70a';
-import { EXTRA_70B } from './extra/band70b';
-import { EXTRA_70C } from './extra/band70c';
-import { EXTRA_70D } from './extra/band70d';
 
 type PartOfSpeech = VocabWord['partOfSpeech'];
 
@@ -17,13 +10,6 @@ type PartOfSpeech = VocabWord['partOfSpeech'];
  */
 export const EXTRA_WORDS: Record<string, string[]> = {
   ...EXTRA_35,
-  ...EXTRA_55A,
-  ...EXTRA_55B,
-  ...EXTRA_55C,
-  ...EXTRA_70A,
-  ...EXTRA_70B,
-  ...EXTRA_70C,
-  ...EXTRA_70D,
 };
 
 const POS: readonly PartOfSpeech[] = ['noun', 'verb', 'adjective', 'adverb', 'phrase'];

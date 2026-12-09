@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_LABEL_KEY, CATEGORY_ORDER, DEFAULT_GAME, GAMES, getGame } from '@/games/registry';
-import { meaningOf, exampleMeaningOf } from '@/lib/meaning';
+import { meaningOf, exampleMeaningOf } from '@/lib/learning/meaning';
 import { makeWord } from './helpers';
 
 describe('registry game', () => {

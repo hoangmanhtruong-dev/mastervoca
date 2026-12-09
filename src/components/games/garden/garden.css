@@ -1,0 +1,75 @@
+/* Vườn Từ Vựng — Cozy 2.5D Pixel Art & macOS Bento UI */
+
+.gd-bento {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16);
+}
+
+.dark .gd-bento {
+  background: rgba(20, 24, 33, 0.88);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+.gd-btn {
+  font-weight: 800;
+  border-radius: 14px;
+  border-bottom: 4px solid rgba(0, 0, 0, 0.25);
+  transition: transform 90ms ease, filter 120ms ease, border-bottom-width 90ms ease;
+}
+
+.gd-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.gd-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+
+.gd-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gd-btn-emerald {
+  background: linear-gradient(180deg, #34d399, #059669);
+  color: #ffffff;
+  border-bottom-color: #065f46;
+}
+
+.gd-btn-blue {
+  background: linear-gradient(180deg, #38bdf8, #2563eb);
+  color: #ffffff;
+  border-bottom-color: #1e40af;
+}
+
+.gd-btn-amber {
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  color: #451a03;
+  border-bottom-color: #b45309;
+}
+
+.gd-btn-rose {
+  background: linear-gradient(180deg, #fb7185, #e11d48);
+  color: #ffffff;
+  border-bottom-color: #9f1239;
+}
+
+.gd-btn-neutral {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-bottom: 4px solid #94a3b8;
+}
+
+.dark .gd-btn-neutral {
+  background: #1e2330;
+  color: #f8fafc;
+  border-color: #334155;
+  border-bottom: 4px solid #0f172a;
+}

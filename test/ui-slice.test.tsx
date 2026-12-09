@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import SliceGame from '@/components/SliceGame';
+import SliceGame from '@/components/games/slice/SliceGame';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 

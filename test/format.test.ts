@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { formatInt } from '@/lib/format';
+import { formatInt } from '@/lib/core/format';
 
 describe('formatInt (định dạng số không phụ thuộc locale của máy)', () => {
   it('tiếng Việt dùng dấu chấm, tiếng Anh dùng dấu phẩy; mặc định là tiếng Việt (cùng ngôn ngữ gốc với lần dựng trên máy chủ)', () => {

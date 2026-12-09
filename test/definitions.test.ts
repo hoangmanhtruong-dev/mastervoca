@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { VOCABULARY_TOPICS } from '@/data/vocabData';
 import { DEFINITIONS_EN } from '@/data/definitionsEn';
-import { exampleMeaningOf, meaningOf } from '@/lib/meaning';
+import { exampleMeaningOf, meaningOf } from '@/lib/learning/meaning';
 import { makeWord } from './helpers';
 
 const words = VOCABULARY_TOPICS.flatMap((t) => t.words);
 
 describe('định nghĩa tiếng Anh', () => {
-  it('có ít nhất 1.960 từ (gốc + bổ sung), id không trùng', () => {
-    expect(words.length).toBeGreaterThanOrEqual(1960);
+  it('có ít nhất 900 từ (gốc + bổ sung · Band 0–4.5), id không trùng', () => {
+    expect(words.length).toBeGreaterThanOrEqual(900);
     expect(new Set(words.map((w) => w.id)).size).toBe(words.length);
   });
 

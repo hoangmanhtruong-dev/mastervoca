@@ -1,0 +1,152 @@
+/* Màn học từ vựng (Khám phá từ · Tự kiểm tra · Tổng kết) */
+
+.fc-stage {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.fc-stage::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 36% at 15% 10%, rgb(43 92 255 / 0.16), transparent 70%),
+    radial-gradient(36% 32% at 85% 12%, rgb(94 92 230 / 0.12), transparent 70%);
+  filter: blur(12px);
+}
+
+.dark .fc-stage::before {
+  background:
+    radial-gradient(44% 38% at 15% 10%, rgb(43 92 255 / 0.24), transparent 70%),
+    radial-gradient(38% 34% at 85% 12%, rgb(94 92 230 / 0.16), transparent 70%);
+}
+
+/* Bề mặt thẻ đọc tương phản cao */
+.fc-glass {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 16px 36px -20px rgb(15 23 42 / 0.18);
+}
+
+.dark .fc-glass {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-color: rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 18px 42px -20px rgb(0 0 0 / 0.65);
+}
+
+/* Dải tiêu điểm trên cùng của thẻ Khám phá: gradient xanh thương hiệu thu gọn */
+.fc-hero-strip {
+  color: #fff;
+  background:
+    radial-gradient(110% 120% at 100% 0%, rgb(255 255 255 / 0.18), transparent 55%),
+    linear-gradient(135deg, #2b5cff 0%, #3d52e6 60%, #5046d6 100%);
+}
+
+.fc-hero-btn {
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+
+.fc-hero-btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.26);
+}
+
+/* Ô lõm bên trong thẻ (ví dụ, mẹo nhớ, thống kê, ô nhập) */
+.fc-inset {
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.dark .fc-inset {
+  background: rgb(255 255 255 / 0.045);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* Nút phụ */
+.fc-btn {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.fc-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+
+.fc-btn[aria-pressed='true'] {
+  background: var(--pill-on-bg);
+  color: var(--pill-on-fg);
+}
+
+/* Phân đoạn (segmented control) */
+.fc-seg {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.dark .fc-seg {
+  background: rgb(255 255 255 / 0.07);
+}
+
+/* Chuyển thẻ mượt 160ms */
+.fc-swap {
+  animation: fc-swap 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Chuyển chế độ 200ms */
+.fc-mode-enter {
+  animation: fc-mode-enter 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes fc-swap {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fc-mode-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động */
+.fc-reduce-motion .fc-swap,
+.fc-reduce-motion .fc-mode-enter {
+  animation: none !important;
+}
+
+.fc-reduce-motion * {
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-swap,
+  .fc-mode-enter {
+    animation: none !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fc-glass {
+    background: var(--surface);
+  }
+}

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { buildParentQuestion } from '@/lib/kids';
+import { buildParentQuestion } from '@/lib/learning/kids';
 import { X } from 'lucide-react';
 
 /** Cổng phụ huynh: chỉ người lớn giải được phép cộng mới thoát khỏi chế độ Bé học */

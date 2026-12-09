@@ -4,7 +4,7 @@ import React from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { Bar, Widget, WidgetLabel } from '@/components/widgets/primitives';
 import { goalTitleKey } from '@/components/roadmap/GoalSetupModal';
-import type { LearningGoal, PlanItem, RoadmapPlan } from '@/lib/roadmap';
+import type { LearningGoal, PlanItem, RoadmapPlan } from '@/lib/learning/roadmap';
 import { ArrowRight, Check, Gamepad2, GraduationCap, Map, RotateCcw, Target } from 'lucide-react';
 
 interface TodayPlanCardProps {

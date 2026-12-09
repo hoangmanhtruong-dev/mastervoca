@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { KIDS_TOPICS } from '@/data/kidsData';
 import { StorageService } from '@/services/storageService';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { findKidsTopic, kidsLimitReached, kidsPracticeIds, kidsTopicProgress, kidsTotalStars, type KidsActivity } from '@/lib/kids';
+import { findKidsTopic, kidsLimitReached, kidsPracticeIds, kidsTopicProgress, kidsTotalStars, type KidsActivity } from '@/lib/learning/kids';
 import type { UserStats } from '@/types/vocab';
 import { KidsCards } from './KidsCards';
 import { KidsListen } from './KidsListen';

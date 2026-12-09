@@ -14,7 +14,7 @@ import {
   tierUp,
   TIME_BONUS_PER_TIER,
   WARN_AT,
-} from '@/lib/trueFalse';
+} from '@/lib/games/trueFalse';
 import type { VocabWord } from '@/types/vocab';
 
 const makeWord = (id: string, word = id): VocabWord => ({

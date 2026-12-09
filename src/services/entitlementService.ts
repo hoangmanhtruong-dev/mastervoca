@@ -1,5 +1,6 @@
 import { Topic } from '@/types/vocab';
 import { LICENSE_PUBLIC_JWK } from '@/config/licensePublicKey';
+import { isProFeatureEnabled } from '@/config/features';
 import { FAMILY_MAX_PROFILES, FREE_DAILY_WORDS, FREE_EXAM_TOPICS_PER_EXAM, FREE_MAX_PROFILES, FREE_OPEN_BANDS, FREE_TOPICS_PER_BAND, PRO_MAX_PROFILES, PaidPlan } from '@/config/pricing';
 
 export type Plan = 'free' | PaidPlan | 'school';
@@ -39,6 +40,13 @@ const STORAGE_KEY = 'study_voca_entitlement_v1';
 const EVENT = 'study-voca-entitlement';
 
 const FREE: Entitlement = { plan: 'free' };
+const FREE_ACCESS_ENTITLEMENT: Entitlement = { plan: 'lifetime', source: 'license', licensee: 'MasterVoca Free Access' };
+/** Mô hình Freemium cho phụ huynh (0–10 tuổi); chỉ mở khoá sẵn khi truyền NEXT_PUBLIC_UNLOCK_ALL=1 */
+const UNLOCK_ALL = process.env.NEXT_PUBLIC_UNLOCK_ALL === '1' && process.env.NODE_ENV !== 'test';
+const getDefaultEntitlement = (): Entitlement => {
+  if (!isProFeatureEnabled()) return FREE_ACCESS_ENTITLEMENT;
+  return UNLOCK_ALL ? { plan: 'lifetime', source: 'license', licensee: 'MasterVoca Pro' } : FREE;
+};
 
 const todayLocal = (): string => {
   const d = new Date();
@@ -76,12 +84,13 @@ export class EntitlementService {
   }
 
   public static parse(raw: string): Entitlement {
-    if (!raw) return FREE;
+    if (!isProFeatureEnabled()) return FREE_ACCESS_ENTITLEMENT;
+    if (!raw) return getDefaultEntitlement();
     try {
       const e = JSON.parse(raw) as Entitlement;
-      return e && typeof e.plan === 'string' ? e : FREE;
+      return e && typeof e.plan === 'string' ? e : getDefaultEntitlement();
     } catch {
-      return FREE;
+      return getDefaultEntitlement();
     }
   }
 
@@ -90,6 +99,7 @@ export class EntitlementService {
   }
 
   public static isPro(e: Entitlement = this.get()): boolean {
+    if (!isProFeatureEnabled()) return true;
     if (e.plan === 'free') return false;
     if (e.plan === 'lifetime') return true;
     if (e.expiresAt) return e.expiresAt >= todayLocal();
@@ -98,6 +108,7 @@ export class EntitlementService {
 
   /** Số hồ sơ tối đa trên máy theo gói: Free 2, Pro 3, Gia đình 5 */
   public static maxProfiles(e: Entitlement = this.get()): number {
+    if (!isProFeatureEnabled()) return FAMILY_MAX_PROFILES;
     if (!this.isPro(e)) return FREE_MAX_PROFILES;
     return e.plan === 'family' ? FAMILY_MAX_PROFILES : PRO_MAX_PROFILES;
   }
@@ -163,6 +174,7 @@ export class EntitlementService {
 
   /** Khởi động: kiểm tra lại chữ ký của khoá đã lưu, thu hồi nếu bị sửa tay trong localStorage */
   public static async revalidate(): Promise<void> {
+    if (!isProFeatureEnabled()) return;
     const e = this.get();
     if (e.plan === 'free' || e.source !== 'license') return;
     if (!e.key) return this.save(FREE);

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Flame, Play } from 'lucide-react';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { AvatarFrame } from '@/components/AvatarFrame';
+import { AvatarFrame } from '@/components/widgets/AvatarFrame';
 import { RARITY } from '@/components/shop/ItemCard';
 import { shopItem, type ShopItem } from '@/config/shop';
 import { soundService } from '@/services/soundService';

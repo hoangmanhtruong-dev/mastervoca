@@ -3,7 +3,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { ResultScreen } from '@/components/ResultScreen';
+import { ResultScreen } from '@/components/study/ResultScreen';
 import { emptyStats, makeWord } from './helpers';
 import type { RoundResult } from '@/types/vocab';
 

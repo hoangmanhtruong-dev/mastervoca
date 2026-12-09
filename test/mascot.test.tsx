@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { Mascot, type MascotMood } from '@/components/Mascot';
+import { Mascot, type MascotMood } from '@/components/widgets/Mascot';
 
 afterEach(() => {
   cleanup();

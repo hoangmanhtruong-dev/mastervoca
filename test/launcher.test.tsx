@@ -3,11 +3,11 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { GameLauncher } from '@/components/GameLauncher';
+import { GameLauncher } from '@/components/games/GameLauncher';
 import { GAMES } from '@/games/registry';
 import { EN } from '@/i18n/en';
 import { FEATURED, GAME_COLOR } from '@/config/gameColors';
-import { filterCatalog, gameGroup, groupCounts, GROUP_ORDER, GROUP_TAB_KEY, GROUP_TAG_KEY, RULE_PILLS } from '@/lib/gameCatalog';
+import { filterCatalog, gameGroup, groupCounts, GROUP_ORDER, GROUP_TAB_KEY, GROUP_TAG_KEY, RULE_PILLS } from '@/lib/games/gameCatalog';
 import { emptyStats, makeTopic, makeWord } from './helpers';
 import type { LevelBand, Topic } from '@/types/vocab';
 

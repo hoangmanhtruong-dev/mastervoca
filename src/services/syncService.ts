@@ -1,7 +1,7 @@
 import { DayHistory, SrsEntry, Topic, UserStats } from '@/types/vocab';
 import { StorageService } from '@/services/storageService';
-import { isDailyGoal, isSpeechRate } from '@/lib/prefs';
-import { sanitizeGoal } from '@/lib/roadmap';
+import { isDailyGoal, isSpeechRate } from '@/lib/core/prefs';
+import { sanitizeGoal } from '@/lib/learning/roadmap';
 
 /**
  * Đồng bộ local-first: kéo thay đổi từ máy chủ, gộp vào dữ liệu cục bộ, rồi đẩy thay đổi cục bộ lên.
@@ -123,6 +123,7 @@ export function buildStatsRow(stats: UserStats): StatsRow {
       ...(stats.speechRate !== undefined ? { speechRate: stats.speechRate } : {}),
       ...(stats.autoSpeak !== undefined ? { autoSpeak: stats.autoSpeak } : {}),
       ...(stats.reduceMotion !== undefined ? { reduceMotion: stats.reduceMotion } : {}),
+      ...(stats.graphicsQuality ? { graphicsQuality: stats.graphicsQuality } : {}),
       ...(stats.goal ? { goal: stats.goal } : {}),
     },
     updated_at: toIso(stats.updatedAt ?? Date.now()),
@@ -172,7 +173,7 @@ export function mergePulled(local: UserStats, localTopics: Topic[], pulled: Pull
     if (toMs(s.updated_at) > (local.updatedAt ?? 0)) {
       stats.streak = s.streak;
       if (s.last_active) stats.lastActiveDate = s.last_active;
-      const st = s.settings as Partial<Pick<UserStats, 'soundEnabled' | 'transitionSpeed' | 'graphicsMode' | 'dailyGoal' | 'voiceAccent' | 'speechRate' | 'autoSpeak' | 'reduceMotion'>>;
+      const st = s.settings as Partial<Pick<UserStats, 'soundEnabled' | 'transitionSpeed' | 'graphicsMode' | 'dailyGoal' | 'voiceAccent' | 'speechRate' | 'autoSpeak' | 'reduceMotion' | 'graphicsQuality'>>;
       if (typeof st.soundEnabled === 'boolean') stats.soundEnabled = st.soundEnabled;
       if (st.transitionSpeed === 0.5 || st.transitionSpeed === 2 || st.transitionSpeed === 4) stats.transitionSpeed = st.transitionSpeed;
       if (st.graphicsMode === '2d' || st.graphicsMode === '3d') stats.graphicsMode = st.graphicsMode;
@@ -181,6 +182,7 @@ export function mergePulled(local: UserStats, localTopics: Topic[], pulled: Pull
       if (typeof st.speechRate === 'number' && isSpeechRate(st.speechRate)) stats.speechRate = st.speechRate;
       if (typeof st.autoSpeak === 'boolean') stats.autoSpeak = st.autoSpeak;
       if (typeof st.reduceMotion === 'boolean') stats.reduceMotion = st.reduceMotion;
+      if (st.graphicsQuality === 'auto' || st.graphicsQuality === 'high' || st.graphicsQuality === 'eco') stats.graphicsQuality = st.graphicsQuality;
       const goal = sanitizeGoal((s.settings as { goal?: unknown }).goal);
       if (goal) stats.goal = goal;
       stats.updatedAt = toMs(s.updated_at);

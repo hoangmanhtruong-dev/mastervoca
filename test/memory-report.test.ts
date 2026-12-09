@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { buildWeeklyReport, rememberedOn } from '@/lib/memoryReport';
+import { buildWeeklyReport, rememberedOn } from '@/lib/learning/memoryReport';
 import { StorageService } from '@/services/storageService';
-import { addDays } from '@/lib/dates';
+import { addDays } from '@/lib/core/dates';
 import { emptyStats } from './helpers';
 import type { UserStats } from '@/types/vocab';
 

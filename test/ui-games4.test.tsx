@@ -5,10 +5,10 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
 import { FREE_TOPICS_PER_BAND } from '@/config/pricing';
-import BridgeGame from '@/components/BridgeGame';
-import LetterStackGame from '@/components/LetterStackGame';
-import WordGridGame from '@/components/WordGridGame';
-import AdventureMap from '@/components/AdventureMap';
+import BridgeGame from '@/components/games/bridge/BridgeGame';
+import LetterStackGame from '@/components/games/letterstack/LetterStackGame';
+import WordGridGame from '@/components/games/wordgrid/WordGridGame';
+import AdventureMap from '@/components/games/adventure/AdventureMap';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import type { GameProps } from '@/games/types';
 import { emptyStats, makeWord } from './helpers';
@@ -298,134 +298,47 @@ describe('Nối chữ trong lưới (tương tác)', () => {
   });
 });
 
-describe('Bản đồ phiêu lưu (tương tác)', () => {
-  const topic = (id: string, band: VocabWord['band'] = '0-3.0') =>
-    NAMES.slice(0, 6).map((w, i) => makeWord(`${id}-${i}`, w, { topicId: id, topicName: `Đảo ${id}`, band }));
-  const words = [...topic('t1'), ...topic('t2'), ...topic('t3'), ...topic('t4'), ...topic('o1', '3.5-5.0')];
+describe('Bản đồ phiêu lưu — LexiMap 3D Pixel Voxel (tương tác)', () => {
+  const words = NAMES.map((w, i) => makeWord(`lm-${i}`, w, { vietnamese: `nghĩa ${w}`, band: '0-3.0' }));
 
   const Harness: React.FC<{ initial?: Partial<UserStats> }> = ({ initial }) => {
     const [stats, setStats] = useState<UserStats>(() => emptyStats(initial));
-    return <AdventureMap words={words} band="0-3.0" stats={stats} onStatsUpdate={setStats} onFinishRound={vi.fn()} onExit={vi.fn()} />;
+    return <AdventureMap words={words} stats={stats} onStatsUpdate={setStats} onFinishRound={vi.fn()} onExit={vi.fn()} />;
   };
-  const islands = () => [...document.querySelectorAll('[data-testid="island"]')];
-  const stageBtns = () => [...document.querySelectorAll<HTMLButtonElement>('[data-testid="stage"]')];
-  const stageStars = (b: HTMLElement) => b.querySelectorAll('svg.fill-sun').length;
   const click = (el: Element) => act(() => void fireEvent.click(el));
 
-  it('lúc đầu chỉ đảo 1 mở và chỉ chặng 1 bấm được; chỉ hiện các đảo của cấp đang chọn', () => {
+  it('hiển thị bản đồ Voxel 8 đảo, đổi chương A1 → C1 và mở thẻ chi tiết đảo khi bấm', () => {
     wrap(<Harness />);
-    expect(islands()).toHaveLength(4);
-    expect(islands().map((i) => i.getAttribute('data-open'))).toEqual(['true', 'false', 'false', 'false']);
-    const stages = stageBtns();
-    expect(stages).toHaveLength(5);
-    expect(stages.map((s) => !s.disabled)).toEqual([true, false, false, false, false]);
+    expect(screen.getByTestId('leximap-adventure')).toBeTruthy();
+    expect(screen.getByTestId('lm-node-0')).toBeTruthy();
+    expect(screen.getByTestId('lm-node-7')).toBeTruthy();
+
+    // Bấm đảo đầu tiên -> mở Popover với nút Vào ải ngay
+    click(screen.getByTestId('lm-node-0'));
+    expect(screen.getByTestId('lm-node-popover')).toBeTruthy();
+    expect(screen.getByTestId('lm-enter-node')).toBeTruthy();
+
+    // Đổi sang chương Ch.2 Đảo Tiểu học Lớp 3–5 (3.5–4.5)
+    click(screen.getByTestId('lm-chapter-3.5-5.0'));
+    expect(screen.queryByTestId('lm-node-popover')).toBeNull();
+    expect(screen.getByTestId('lm-node-0')).toBeTruthy();
   });
 
-  it('thắng chặng: được sao, mở chặng kế; thua: 0 sao, chặng kế vẫn khoá, có nút thử lại', () => {
+  it('vào Đấu trường 3D từ đảo, bắt đầu trận đấu, trả lời và chuyển tab Bảng xếp hạng Voxel', () => {
     wrap(<Harness />);
-    click(stageBtns()[0]);
-    expect(screen.getByText('STUB GAME')).toBeTruthy();
-    click(screen.getByText('stub-lose'));
-    expect(screen.getByText('Chưa qua chặng, thử lại nhé')).toBeTruthy();
-    click(screen.getByText('Thử lại chặng này'));
-    click(screen.getByText('stub-win'));
-    expect(screen.getByText('Qua chặng!')).toBeTruthy();
-    expect(StorageService.getStats().adventure!.t1.stars[0]).toBe(3);
-    click(screen.getByText('Về bản đồ'));
-    expect(stageBtns()[1].disabled).toBe(false);
-    expect(stageBtns()[2].disabled).toBe(true);
-    expect(stageStars(stageBtns()[0])).toBe(3);
-  });
+    click(screen.getByTestId('lm-node-0'));
+    click(screen.getByTestId('lm-enter-node'));
+    expect(screen.getByTestId('lm-battle-pre')).toBeTruthy();
 
-  it('thua sau khi đã có sao không làm mất sao cũ', () => {
-    wrap(<Harness initial={{ adventure: { t1: { stars: [2] } } }} />);
-    StorageService.recordAdventureStage('t1', 0, 2);
-    click(stageBtns()[0]);
-    click(screen.getByText('stub-lose'));
-    expect(StorageService.getStats().adventure!.t1.stars[0]).toBe(2);
-  });
+    click(screen.getByTestId('lm-start-battle'));
+    expect(screen.getByTestId('lm-battle-arena')).toBeTruthy();
+    expect(screen.getByTestId('lm-ans-0')).toBeTruthy();
 
-  it('hoàn thành 5 chặng thì báo xong đảo và mở đảo kế tiếp', () => {
-    wrap(<Harness />);
-    click(stageBtns()[0]);
-    for (let s = 0; s < 5; s++) {
-      click(screen.getByText('stub-win'));
-      if (s < 4) click(screen.getByText('Chặng tiếp theo'));
-    }
-    expect(screen.getByText(/Hoàn thành đảo "Đảo t1"/)).toBeTruthy();
-    click(screen.getByText('Về bản đồ'));
-    expect(islands().map((i) => i.getAttribute('data-open'))).toEqual(['true', 'true', 'false', 'false']);
-    expect(within(islands()[0] as HTMLElement).getByText('Đã hoàn thành')).toBeTruthy();
-  });
-
-  it('cấp nhập môn (0-3.0) miễn phí hết: đảo thứ 4 mở được khi đảo trước đã xong, không báo "Cần Pro"', () => {
-    const done = { stars: [1, 1, 1, 1, 1] };
-    wrap(<Harness initial={{ adventure: { t1: done, t2: done, t3: done } }} />);
-    expect(islands().map((i) => i.getAttribute('data-open'))).toEqual(['true', 'true', 'true', 'true']);
-    expect(screen.queryByText('Cần Pro')).toBeNull();
-  });
-
-  it('cấp khác: đảo vượt quyền gói Free (từ đảo thứ 9) vẫn khoá dù đảo trước đã xong, hiện "Cần Pro"', () => {
-    const many = Array.from({ length: FREE_TOPICS_PER_BAND + 1 }, (_, i) => topic(`n${i + 1}`, '3.5-5.0')).flat();
-    const done = { stars: [1, 1, 1, 1, 1] };
-    const adventure = Object.fromEntries(Array.from({ length: FREE_TOPICS_PER_BAND }, (_, i) => [`n${i + 1}`, done]));
-    const Pro: React.FC = () => {
-      const [stats, setStats] = useState<UserStats>(() => emptyStats({ adventure }));
-      return <AdventureMap words={many} band="3.5-5.0" stats={stats} onStatsUpdate={setStats} onFinishRound={vi.fn()} onExit={vi.fn()} />;
-    };
-    wrap(<Pro />);
-    const open = islands().map((i) => i.getAttribute('data-open'));
-    expect(open).toHaveLength(FREE_TOPICS_PER_BAND + 1);
-    expect(open.slice(0, FREE_TOPICS_PER_BAND).every((o) => o === 'true')).toBe(true);
-    expect(open[FREE_TOPICS_PER_BAND]).toBe('false');
-    expect(within(islands()[FREE_TOPICS_PER_BAND] as HTMLElement).getByText('Cần Pro')).toBeTruthy();
-  });
-
-  it('bản đồ đánh dấu "Đang ở đây" ở đảo mở đầu tiên chưa xong, kèm tiến độ và luật chơi; bấm đảo khoá thì giải thích lý do', () => {
-    const done = { stars: [1, 1, 1, 1, 1] };
-    wrap(<Harness initial={{ adventure: { t1: done } }} />);
-    expect(islands().map((i) => i.getAttribute('data-current'))).toEqual(['false', 'true', 'false', 'false']);
-    expect(within(islands()[1] as HTMLElement).getByText('Đang ở đây')).toBeTruthy();
-    expect(within(screen.getByRole('progressbar')).queryByText('x')).toBeNull();
-    expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('1');
-    // Luật chơi gom vào một nút mở hộp thoại (trang gọn trong một màn hình)
-    expect(screen.queryByText(/Mỗi đảo có 5 chặng/)).toBeNull();
-    click(screen.getByRole('button', { name: 'Luật chơi' }));
-    const rules = screen.getByRole('dialog', { name: 'Luật chơi' });
-    expect(within(rules).getByText(/Mỗi đảo có 5 chặng/)).toBeTruthy();
-    click(within(rules).getByRole('button', { name: 'Đóng' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
-    // Panel chi tiết mặc định là đảo hiện tại (đảo 2): đủ 5 chặng; chọn đảo 4 (khoá) thì không có chặng nào
-    expect(stageBtns()).toHaveLength(5);
-    click(within(islands()[3] as HTMLElement).getByRole('button'));
-    expect(stageBtns()).toHaveLength(0);
-    expect(screen.getByText('Hoàn thành đảo trước để mở')).toBeTruthy();
-  });
-
-  it('chia vùng 10 đảo: có tên vùng, bấm tên vùng khác thì hiện đảo của vùng đó (đảo vùng sau vẫn khoá tuần tự)', () => {
-    const many = Array.from({ length: 12 }, (_, i) => topic(`z${i + 1}`)).flat();
-    const Big: React.FC = () => {
-      const [stats, setStats] = useState<UserStats>(() => emptyStats());
-      return <AdventureMap words={many} band="0-3.0" stats={stats} onStatsUpdate={setStats} onFinishRound={vi.fn()} onExit={vi.fn()} />;
-    };
-    wrap(<Big />);
-    expect(islands()).toHaveLength(10);
-    expect(screen.getByTestId('region-name').textContent).toBe('Làng Khởi Đầu');
-    const btns = screen.getAllByTestId('region-btn');
-    expect(btns).toHaveLength(2);
-    expect(screen.getByText('Vùng 1/2')).toBeTruthy();
-    click(btns[1]);
-    expect(screen.getByTestId('region-name').textContent).toBe('Đồng Cỏ Xanh');
-    expect(islands()).toHaveLength(2);
-    expect(islands()[0].textContent).toContain('11. Đảo z11');
-    expect(islands()[0].getAttribute('data-open')).toBe('false');
-    expect(stageBtns()).toHaveLength(0);
-  });
-
-  it('đổi cấp độ hiện các đảo của cấp đó', () => {
-    wrap(<Harness />);
-    click(screen.getByRole('tab', { name: '3.5-5.0' }));
-    expect(islands()).toHaveLength(1);
-    expect(islands()[0].textContent).toContain('Đảo o1');
+    // Chuyển sang tab Bảng xếp hạng (hiện modal xác nhận rời trận -> xác nhận -> mở BXH)
+    click(screen.getByTestId('lm-nav-leaderboard'));
+    click(screen.getByText('Vẫn thoát trận'));
+    click(screen.getByTestId('lm-nav-leaderboard'));
+    expect(screen.getByTestId('lm-leaderboard')).toBeTruthy();
+    expect(screen.getByText('Giải Đấu Kim Cương')).toBeTruthy();
   });
 });

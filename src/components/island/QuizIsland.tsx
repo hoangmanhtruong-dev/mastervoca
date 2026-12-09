@@ -4,9 +4,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { Waveform, useSpeechActivity } from '@/components/island/Waveform';
-import { formatInt } from '@/lib/format';
+import { formatInt } from '@/lib/core/format';
 import { CountUp } from '@/components/widgets/primitives';
-import { streakLevel, WARN_SECONDS } from '@/lib/quiz';
+import { streakLevel, WARN_SECONDS } from '@/lib/games/quiz';
 import { Check, Clock, Flame, HelpCircle, Trophy, X, Zap } from 'lucide-react';
 
 export type QuizNoticeKind = 'right' | 'wrong' | 'timeout' | 'streak' | 'fast' | 'lifeline' | 'finish';

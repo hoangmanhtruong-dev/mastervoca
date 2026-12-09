@@ -18,7 +18,7 @@ import {
   WORD_PALETTE,
   type Cell,
   type WordGrid,
-} from '@/lib/wordGrid';
+} from '@/lib/games/wordGrid';
 import type { VocabWord } from '@/types/vocab';
 import { makeWord } from './helpers';
 

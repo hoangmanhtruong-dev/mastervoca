@@ -25,7 +25,7 @@ describe('bàn phím nhiều bố cục', () => {
   });
 
   it('các arena gõ chữ đều xử lý bộ gõ (IME)', () => {
-    for (const f of ['src/components/FallingWordsArena.tsx', 'src/components/TypingLauncherArena.tsx']) {
+    for (const f of ['src/components/games/falling/FallingWordsArena.tsx', 'src/components/games/classic/TypingLauncherArena.tsx']) {
       expect(readFileSync(f, 'utf8'), f).toContain('isImeKey');
     }
   });

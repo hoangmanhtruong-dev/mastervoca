@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { LevelBand, VocabWord } from '@/types/vocab';
-import { buildRoadmap, clampTarget, estimateBand, pathTopics, placementQuiz, sanitizeGoal, todayPlan, type LearningGoal } from '@/lib/roadmap';
+import { buildRoadmap, clampTarget, estimateBand, pathTopics, placementQuiz, sanitizeGoal, todayPlan, type LearningGoal } from '@/lib/learning/roadmap';
 import { makeTopic, makeWord } from './helpers';
 
 const TODAY = '2026-03-10';
 const mk = (id: string, band: LevelBand, n: number) => makeTopic(id, band, Array.from({ length: n }, (_, i) => makeWord(`${id}-${i}`, `${id}w${i}`, { topicId: id, band })));
-const topics = [mk('a', '0-3.0', 10), mk('b', '0-3.0', 10), mk('c', '3.5-5.0', 20), mk('d', '5.5-6.5', 30), mk('custom-x', '3.5-5.0', 5)];
-const goal = (over: Partial<LearningGoal> = {}): LearningGoal => ({ kind: 'ielts65', start: '0-3.0', target: '5.5-6.5', minutes: 10, setAt: TODAY, ...over });
+const topics = [mk('a', '0-3.0', 10), mk('b', '0-3.0', 10), mk('c', '3.5-5.0', 20), mk('d', '3.5-5.0', 30), mk('custom-x', '3.5-5.0', 5)];
+const goal = (over: Partial<LearningGoal> = {}): LearningGoal => ({ kind: 'talk', start: '0-3.0', target: '3.5-5.0', minutes: 10, setAt: TODAY, ...over });
 
 describe('lộ trình theo mục tiêu', () => {
   it('đường đi gồm chủ đề hệ thống từ cấp hiện tại tới cấp đích, bỏ chủ đề tự nạp', () => {
     expect(pathTopics(topics, goal()).map((t) => t.id)).toEqual(['a', 'b', 'c', 'd']);
-    expect(pathTopics(topics, goal({ start: '3.5-5.0', target: '3.5-5.0' })).map((t) => t.id)).toEqual(['c']);
+    expect(pathTopics(topics, goal({ start: '3.5-5.0', target: '3.5-5.0' })).map((t) => t.id)).toEqual(['c', 'd']);
   });
 
   it('không có hạn chót: mỗi ngày học đủ số từ theo thời gian học, ngày xong dự kiến theo đó', () => {
@@ -46,7 +46,7 @@ describe('lộ trình theo mục tiêu', () => {
   });
 
   it('chia các tuần theo số từ/ngày × 7, chủ đề xong không nằm trong tuần, tuần có ngày bắt đầu/kết thúc', () => {
-    const more = [...topics.slice(0, 4), mk('e', '5.5-6.5', 40)];
+    const more = [...topics.slice(0, 4), mk('e', '3.5-5.0', 40)];
     const p = buildRoadmap(more, goal({ minutes: 5 }), [], TODAY); // 8 từ/ngày => 56 từ/tuần, còn 110 từ
     expect(p.weeks[0]).toMatchObject({ week: 1, startDate: TODAY, endDate: '2026-03-16' });
     // chủ đề thuộc tuần chứa từ đầu tiên của nó: a(0) b(10) c(20) d(40) e(70)
@@ -73,9 +73,9 @@ describe('lộ trình theo mục tiêu', () => {
     expect(sanitizeGoal({ ...goal(), minutes: 99 })).toBeUndefined();
     expect(sanitizeGoal({ ...goal(), setAt: 'hôm nay' })).toBeUndefined();
     expect(sanitizeGoal(null)).toBeUndefined();
-    expect(sanitizeGoal({ ...goal({ start: '7.0-8.0', target: '3.5-5.0' }), examDate: 'abc' })).toMatchObject({ start: '3.5-5.0', target: '3.5-5.0' });
-    expect(sanitizeGoal({ ...goal({ start: '7.0-8.0', target: '3.5-5.0' }), examDate: 'abc' })!.examDate).toBeUndefined();
-    expect(clampTarget('5.5-6.5', '3.5-5.0')).toBe('5.5-6.5');
+    expect(sanitizeGoal({ ...goal({ start: '3.5-5.0', target: '0-3.0' }), examDate: 'abc' })).toMatchObject({ start: '0-3.0', target: '0-3.0' });
+    expect(sanitizeGoal({ ...goal({ start: '3.5-5.0', target: '0-3.0' }), examDate: 'abc' })!.examDate).toBeUndefined();
+    expect(clampTarget('3.5-5.0', '0-3.0')).toBe('3.5-5.0');
   });
 });
 
@@ -96,7 +96,7 @@ describe('kế hoạch hôm nay', () => {
 
 describe('kiểm tra trình độ nhanh', () => {
   const big = [
-    ...(['0-3.0', '3.5-5.0', '5.5-6.5', '7.0-8.0'] as LevelBand[]).map((band, bi) =>
+    ...(['0-3.0', '3.5-5.0'] as LevelBand[]).map((band, bi) =>
       makeTopic(`p${bi}`, band, Array.from({ length: 12 }, (_, i) => makeWord(`p${bi}-${i}`, `word${bi}x${i}`, { topicId: `p${bi}`, band, vietnamese: `nghĩa ${bi}-${i}` })))
     ),
   ];
@@ -104,7 +104,7 @@ describe('kiểm tra trình độ nhanh', () => {
 
   it('mỗi cấp 4 câu, đáp án đúng nằm trong 4 lựa chọn khác nhau, cố định theo seed', () => {
     const qs = placementQuiz(big, mean);
-    expect(qs).toHaveLength(16);
+    expect(qs).toHaveLength(8);
     for (const q of qs) {
       expect(q.options).toHaveLength(4);
       expect(new Set(q.options).size).toBe(4);
@@ -116,12 +116,12 @@ describe('kiểm tra trình độ nhanh', () => {
   it('ước lượng cấp: cấp đầu tiên đúng dưới 3/4 là cấp cần học', () => {
     const qs = placementQuiz(big, mean);
     const all = qs.map((q) => q.answer);
-    expect(estimateBand(qs, all)).toBe('7.0-8.0'); // đúng hết
+    expect(estimateBand(qs, all)).toBe('3.5-5.0'); // đúng hết
     const wrongFrom = (band: LevelBand) => qs.map((q, i) => (q.band === band ? (q.answer + 1) % 4 : all[i]));
     expect(estimateBand(qs, wrongFrom('0-3.0'))).toBe('0-3.0');
-    expect(estimateBand(qs, wrongFrom('5.5-6.5'))).toBe('5.5-6.5');
-    // sai 1/4 ở cấp 3.5-5.0 vẫn tính là vững
-    const oneWrong = all.map((a, i) => (i === qs.findIndex((q) => q.band === '3.5-5.0') ? (a + 1) % 4 : a));
-    expect(estimateBand(qs, oneWrong)).toBe('7.0-8.0');
+    expect(estimateBand(qs, wrongFrom('3.5-5.0'))).toBe('3.5-5.0');
+    // sai 1/4 ở cấp 0-3.0 vẫn tính là vững
+    const oneWrong = all.map((a, i) => (i === qs.findIndex((q) => q.band === '0-3.0') ? (a + 1) % 4 : a));
+    expect(estimateBand(qs, oneWrong)).toBe('3.5-5.0');
   });
 });

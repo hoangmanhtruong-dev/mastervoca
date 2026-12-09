@@ -4,9 +4,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Check, Lock, Zap } from 'lucide-react';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { AvatarFrame } from '@/components/AvatarFrame';
+import { AvatarFrame } from '@/components/widgets/AvatarFrame';
 import { priceOf, type Rarity, type ShopItem } from '@/config/shop';
-import { formatInt } from '@/lib/format';
+import { formatInt } from '@/lib/core/format';
 
 export const RARITY: Record<Rarity, { label: string; color: string }> = {
   common: { label: 'Phổ thông', color: '#9ca3af' },

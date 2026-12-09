@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getSupabase } from '@/lib/supabase';
-import { activeStatsKey } from '@/lib/profiles';
+import { getSupabase } from '@/lib/core/supabase';
+import { isAuthFeatureEnabled } from '@/config/features';
+import { activeStatsKey } from '@/lib/core/profiles';
 import { addLeagueXp, fetchMyLeague, splitXp, type LeagueData } from '@/services/leagueService';
 
 const PERIODIC_MS = 5 * 60 * 1000;
@@ -28,6 +29,7 @@ const writeSent = (n: number) => {
  * không gửi XP cũ trước lúc bật. Hạng và bảng xếp hạng do máy chủ tính; `refresh` lấy bản mới nhất.
  */
 export function useLeague(userId: string | undefined, xp: number) {
+  const effectiveUserId = isAuthFeatureEnabled() ? userId : undefined;
   const [league, setLeague] = useState<LeagueData | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
   const xpRef = useRef(xp);
@@ -37,8 +39,9 @@ export function useLeague(userId: string | undefined, xp: number) {
   const busy = useRef(false);
 
   const flush = useCallback(async () => {
+    if (!isAuthFeatureEnabled()) return;
     const sb = getSupabase();
-    if (!sb || !userId || busy.current) return;
+    if (!sb || !effectiveUserId || busy.current) return;
     busy.current = true;
     try {
       const current = xpRef.current;
@@ -61,11 +64,12 @@ export function useLeague(userId: string | undefined, xp: number) {
     } finally {
       busy.current = false;
     }
-  }, [userId]);
+  }, [effectiveUserId]);
 
   const refresh = useCallback(async () => {
+    if (!isAuthFeatureEnabled()) return;
     const sb = getSupabase();
-    if (!sb || !userId) return;
+    if (!sb || !effectiveUserId) return;
     setStatus('loading');
     try {
       await flush();
@@ -74,24 +78,24 @@ export function useLeague(userId: string | undefined, xp: number) {
     } catch {
       setStatus('error');
     }
-  }, [userId, flush]);
+  }, [effectiveUserId, flush]);
 
   useEffect(() => {
-    if (!userId) return;
+    if (!effectiveUserId) return;
     const first = setTimeout(() => void refresh(), 0);
     const id = setInterval(() => void refresh(), PERIODIC_MS);
     return () => {
       clearTimeout(first);
       clearInterval(id);
     };
-  }, [userId, refresh]);
+  }, [effectiveUserId, refresh]);
 
   // Có XP mới: gửi sau một nhịp ngắn để gộp lô
   useEffect(() => {
-    if (!userId) return;
+    if (!effectiveUserId) return;
     const id = setTimeout(() => void flush(), 60_000);
     return () => clearTimeout(id);
-  }, [userId, xp, flush]);
+  }, [effectiveUserId, xp, flush]);
 
-  return { league: userId ? league : null, status: userId ? status : 'idle', refresh };
+  return { league: effectiveUserId ? league : null, status: effectiveUserId ? status : 'idle', refresh };
 }

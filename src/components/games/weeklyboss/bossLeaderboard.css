@@ -1,0 +1,137 @@
+/* MasterVoca — Bảng xếp hạng Pixel-Art 2D Ấm Cổ Điển (Tavern Guild Board) */
+
+.tavern-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #1b120e;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(242, 168, 75, 0.16), transparent 55%),
+    radial-gradient(circle at 12% 45%, rgba(232, 118, 56, 0.1), transparent 40%),
+    radial-gradient(circle at 88% 45%, rgba(232, 118, 56, 0.1), transparent 40%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 18px),
+    repeating-linear-gradient(90deg, rgba(255, 213, 115, 0.025) 0 1px, transparent 1px 36px);
+  color: #fff2d6;
+  border: 4px solid #120a07;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.px-board {
+  position: relative;
+  background: linear-gradient(180deg, #332118 0%, #291a13 100%);
+  border: 4px solid #120a07;
+  box-shadow:
+    inset 0 3px 0 #543728,
+    inset 0 -4px 0 #1b100b,
+    0 6px 0 #120a07;
+}
+
+.px-inset {
+  background: #21150f;
+  border: 3px solid #150c08;
+  box-shadow:
+    inset 0 3px 0 #120a07,
+    inset 0 -2px 0 #3e291e;
+}
+
+.px-btn {
+  background: #382319;
+  color: #fff2d6;
+  border: 3px solid #120a07;
+  box-shadow:
+    inset 0 3px 0 #5a3a2a,
+    inset 0 -3px 0 #1e110b,
+    0 3px 0 #120a07;
+  font-weight: 800;
+  transition: transform 80ms steps(2), filter 120ms ease;
+}
+
+.px-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.px-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 0 #1e110b;
+}
+
+.px-btn-gold {
+  background: linear-gradient(180deg, #ffd573 0%, #f2a84b 55%, #de8632 100%);
+  color: #1b100b;
+  border: 3px solid #120a07;
+  box-shadow:
+    inset 0 3px 0 #fff2c2,
+    inset 0 -3px 0 #9c4d14,
+    0 3px 0 #120a07;
+  font-weight: 900;
+  transition: transform 80ms steps(2), filter 120ms ease;
+}
+
+.px-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.px-btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 0 #9c4d14;
+}
+
+.px-rivet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #d98e3b;
+  border: 2px solid #120a07;
+  box-shadow: inset 2px 2px 0 #ffe099;
+}
+
+.px-title-shadow {
+  text-shadow:
+    -2px -2px 0 #120a07,
+    2px -2px 0 #120a07,
+    -2px 2px 0 #120a07,
+    2px 2px 0 #120a07,
+    0 5px 0 #120a07;
+}
+
+@keyframes px-torch {
+  0%, 100% { transform: scaleY(1); filter: brightness(1); }
+  50% { transform: scaleY(1.08); filter: brightness(1.18); }
+}
+
+.px-torch-flicker {
+  animation: px-torch 650ms steps(3) infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes px-crown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.px-crown-bob {
+  animation: px-crown 1.2s steps(2) infinite;
+}
+
+@keyframes px-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.px-cursor-blink {
+  animation: px-cursor 900ms steps(2) infinite;
+}
+
+@keyframes px-ember-float {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-90px); opacity: 0; }
+}
+
+.px-ember {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffd573;
+  box-shadow: 0 0 8px #f2a84b;
+  animation: px-ember-float 3.4s linear infinite;
+}

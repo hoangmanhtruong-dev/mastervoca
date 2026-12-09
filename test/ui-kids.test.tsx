@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vite
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { KidsMode } from '@/components/kids/KidsMode';
-import { AppShell } from '@/components/AppShell';
+import { AppShell } from '@/components/layout/AppShell';
 import { KIDS_TOPICS } from '@/data/kidsData';
-import { buildMemoryDeck, findKidsTopic } from '@/lib/kids';
-import { mulberry32 } from '@/lib/rng';
+import { buildMemoryDeck, findKidsTopic } from '@/lib/learning/kids';
+import { mulberry32 } from '@/lib/core/rng';
 import { soundService } from '@/services/soundService';
 import { StorageService } from '@/services/storageService';
 import { emptyStats } from './helpers';

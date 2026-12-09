@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { StorageService } from '@/services/storageService';
-import { applyAccent } from '@/lib/accent';
-import { rankFeatured } from '@/lib/gameRank';
+import { applyAccent } from '@/lib/core/accent';
+import { rankFeatured } from '@/lib/games/gameRank';
 import { emptyStats } from './helpers';
 
 vi.mock('@/services/soundService', () => ({ soundService: { setSoundEnabled: vi.fn(), speakWord: vi.fn() } }));

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Zap } from 'lucide-react';
 import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { formatInt } from '@/lib/format';
+import { formatInt } from '@/lib/core/format';
 import { priceOf, type ShopItem } from '@/config/shop';
 import { ItemVisual } from '@/components/shop/ItemCard';
 

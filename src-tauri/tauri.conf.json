@@ -2,13 +2,13 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "MasterVoca",
   "mainBinaryName": "MasterVoca",
-  "version": "2.6.0",
+  "version": "3.0.6",
   "identifier": "com.wordshooter.app",
   "build": {
     "frontendDist": "../out",
     "devUrl": "http://localhost:3000",
     "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build"
+    "beforeBuildCommand": "npm run build:tauri"
   },
   "app": {
     "windows": [
@@ -50,8 +50,8 @@
     "publisher": "MTD Studio",
     "copyright": "Copyright © 2026 MTD Studio",
     "category": "Education",
-    "shortDescription": "MasterVoca - học từ vựng tiếng Anh bằng flashcard và game phản xạ",
-    "longDescription": "Học từ vựng tiếng Anh từ cơ bản đến nâng cao bằng flashcard ngắt quãng và 19 trò chơi phản xạ. Dữ liệu lưu ngay trên máy, không cần tài khoản.",
+    "shortDescription": "MasterVoca - học từ vựng tiếng Anh offline với flashcard, SRS và 19 trò chơi phản xạ",
+    "longDescription": "Học từ vựng tiếng Anh nền tảng (Mẫu giáo & Tiểu học) theo chương với flashcard thông minh, ôn tập ngắt quãng SRS, Sổ tay từ khó và 19 trò chơi phản xạ. Chạy offline, dữ liệu lưu ngay trên máy.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

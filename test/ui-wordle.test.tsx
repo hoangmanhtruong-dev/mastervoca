@@ -3,10 +3,12 @@ import React, { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import WordleGame from '@/components/WordleGame';
-import { WordleStore } from '@/lib/wordleStore';
-import { dailyWord } from '@/lib/wordle';
-import { addDays } from '@/lib/dates';
+import WordleGame from '@/components/games/wordle/WordleGame';
+import { WordleStore } from '@/lib/games/wordleStore';
+import { dailyWord } from '@/lib/games/wordle';
+import { loadArenaMeta, saveArenaAgeGroup } from '@/lib/games/pixelArenaMeta';
+import { StorageService } from '@/services/storageService';
+import { soundService } from '@/services/soundService';
 import type { LevelBand, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 
@@ -17,6 +19,9 @@ vi.mock('@/services/soundService', () => ({
     playErrorSound: vi.fn(),
     playShootSound: vi.fn(),
     playHitSound: vi.fn(),
+    playBossCorrectSound: vi.fn(),
+    playBossStreakFanfare: vi.fn(),
+    playBossWrongSound: vi.fn(),
   },
 }));
 
@@ -24,6 +29,7 @@ const TODAY = '2026-03-10';
 
 beforeEach(() => {
   localStorage.clear();
+  vi.clearAllMocks();
   vi.useFakeTimers();
   vi.setSystemTime(new Date(`${TODAY}T12:00:00`));
 });
@@ -35,22 +41,35 @@ afterEach(() => {
 });
 
 const wrap = (ui: React.ReactElement) => render(<LocaleProvider>{ui}</LocaleProvider>);
-const advance = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 const press = (key: string) => act(() => void fireEvent.keyDown(window, { key }));
+const typeWord = (w: string) => w.split('').forEach((ch) => press(ch));
+const submitWord = (w: string) => {
+  typeWord(w);
+  press('Enter');
+};
 
-describe('Giao diện Đoán từ mỗi ngày (WordleGame)', () => {
-  const pool = ['planet', 'garden', 'bridge', 'castle', 'dragon', 'forest', 'hunter', 'island', 'jungle', 'knight'].map((w, i) =>
-    makeWord(`b0-${String(i).padStart(3, '0')}`, w, { band: '0-3.0', topicId: 'sys' })
-  );
+describe('Flagship #3: Mật Mã Cổ Ngữ Pixel (WordleGame)', () => {
+  const pool: VocabWord[] = [
+    // Từ 3 chữ cái cho nhóm 0–3 tuổi
+    makeWord('b0-s01', 'cat', { band: '0-3.0', topicId: 'animal', vietnamese: 'con mèo' }),
+    makeWord('b0-s02', 'dog', { band: '0-3.0', topicId: 'animal', vietnamese: 'con chó' }),
+    makeWord('b0-s03', 'sun', { band: '0-3.0', topicId: 'weather', vietnamese: 'mặt trời' }),
+    // Từ 4 chữ cái cho nhóm 4–6 tuổi
+    makeWord('b0-m01', 'bird', { band: '0-3.0', topicId: 'animal', vietnamese: 'con chim' }),
+    makeWord('b0-m02', 'cake', { band: '0-3.0', topicId: 'food', vietnamese: 'bánh ngọt' }),
+    // Từ 6 chữ cái cho nhóm 7–10 tuổi (chuẩn dailyWord 5–9 chữ)
+    ...['planet', 'garden', 'bridge', 'castle', 'dragon', 'forest', 'hunter', 'island'].map((w, i) =>
+      makeWord(`b0-${String(i).padStart(3, '0')}`, w, {
+        band: '0-3.0',
+        topicId: 'sys',
+        vietnamese: `nghĩa của ${w}`,
+        example: `Look at the ${w} today.`,
+      })
+    ),
+  ];
 
-  const answer = () => dailyWord(pool, '0-3.0', TODAY)!;
-  const typeWord = (w: string) => w.split('').forEach((ch) => press(ch));
-  const submitWord = (w: string) => {
-    typeWord(w);
-    press('Enter');
-  };
+  const answer7to10 = () => dailyWord(pool, '0-3.0', TODAY)!;
 
-  /** Harness giữ useState<UserStats> thật */
   const Harness: React.FC<{
     words?: VocabWord[];
     band?: LevelBand;
@@ -70,301 +89,182 @@ describe('Giao diện Đoán từ mỗi ngày (WordleGame)', () => {
     );
   };
 
-  /** Harness giả lập trang cha re-render với onStatsUpdate mới liên tục */
-  const FlappingHarness: React.FC<{
-    words?: VocabWord[];
-    band?: LevelBand;
-  }> = ({ words = pool, band = '0-3.0' }) => {
-    const [stats, setStats] = useState<UserStats>(() => emptyStats());
-    return (
-      <WordleGame
-        words={words}
-        band={band}
-        stats={stats}
-        onStatsUpdate={(s) => setStats(s)}
-        onExit={vi.fn()}
-        onFinishRound={vi.fn()}
-      />
-    );
-  };
+  it('Sảnh Đấu hiển thị PixelArenaShell, CipherTempleCanvas, chuỗi ngày, điểm cao nhất và 2 nút chơi', () => {
+    const onExit = vi.fn();
+    wrap(<Harness onExit={onExit} />);
 
-  it('đảo thu gọn đúng chuẩn: 6 chấm lượt, chip cấp độ, không có button nào trong đảo', () => {
-    wrap(<Harness />);
-    const island = screen.getByTestId('wd-island');
-    expect(island.getAttribute('data-state')).toBe('collapsed');
-    expect(island.querySelectorAll('button')).toHaveLength(0);
+    expect(screen.getByTestId('pixel-arena-shell').getAttribute('data-arena-id')).toBe('wordle');
+    expect(screen.getByText('Mật Mã Cổ Ngữ Pixel')).toBeTruthy();
+    expect(screen.getByTestId('wordle-lobby')).toBeTruthy();
+    expect(screen.getByTestId('cipher-temple-canvas')).toBeTruthy();
+    expect(screen.getByTestId('wordle-lobby-streak').textContent).toContain('0');
+    expect(screen.getByTestId('wordle-lobby-best-score').textContent).toContain('0');
 
-    // 6 chấm lượt đoán
-    for (let i = 0; i < 6; i++) {
-      const dot = screen.getByTestId(`wd-dot-${i}`);
-      expect(dot.getAttribute('data-state')).toBe('unused');
-    }
+    expect(screen.getByTestId('wordle-daily-btn').textContent).toContain('Giải Mật Mã Hôm Nay');
+    expect(screen.getByTestId('wordle-endless-btn').textContent).toContain('Chơi Vô Hạn');
 
-    // Chip cấp độ ở bên phải
-    expect(screen.getByTestId('wd-right').textContent).toContain('0-3.0');
+    fireEvent.click(screen.getByTestId('pa-exit-btn'));
+    expect(onExit).toHaveBeenCalledTimes(1);
   });
 
-  it('gõ chưa đủ chữ rồi Enter: đảo nở sự kiện warn, role=status hiện thông báo và không tiêu lượt', () => {
+  it('chuyển tab BXH, Huy hiệu (1 · 7 · 14 · 30 ngày) và Tuỳ chỉnh 3 nhóm tuổi', () => {
     wrap(<Harness />);
-    typeWord('pla');
-    press('Enter');
 
-    const ev = screen.getByTestId('wd-island-event');
-    expect(ev.getAttribute('data-kind')).toBe('warn');
-    expect(ev.textContent).toContain('Chưa đủ 6 chữ');
-    expect(screen.getByRole('status').textContent).toBe('Chưa đủ 6 chữ');
-    expect(WordleStore.getDay(TODAY, '0-3.0').guesses).toHaveLength(0);
+    // Tab BXH
+    fireEvent.click(screen.getByTestId('pa-tab-rank'));
+    expect(screen.getByTestId('pixel-arena-leaderboard')).toBeTruthy();
+    expect(screen.getByTestId('pa-tab-family')).toBeTruthy();
+    expect(screen.getByTestId('pa-tab-week')).toBeTruthy();
+
+    // Tab Huy hiệu
+    fireEvent.click(screen.getByTestId('pa-tab-badges'));
+    expect(screen.getByTestId('wordle-badges-panel')).toBeTruthy();
+    expect(screen.getByTestId('wordle-badge-cipher-1')).toBeTruthy();
+    expect(screen.getByTestId('wordle-badge-cipher-7')).toBeTruthy();
+    expect(screen.getByTestId('wordle-badge-cipher-14')).toBeTruthy();
+    expect(screen.getByTestId('wordle-badge-cipher-30')).toBeTruthy();
+
+    // Tab Tuỳ chỉnh -> chọn nhóm 0–3 tuổi
+    fireEvent.click(screen.getByTestId('pa-tab-settings'));
+    expect(screen.getByTestId('pa-settings-panel')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('pa-age-0'));
+    expect(loadArenaMeta('wordle').ageGroup).toBe(0);
+    expect(screen.getByTestId('pa-age-0').getAttribute('aria-checked')).toBe('true');
+
+    // Chọn nhóm 4–6 tuổi
+    fireEvent.click(screen.getByTestId('pa-age-1'));
+    expect(loadArenaMeta('wordle').ageGroup).toBe(1);
   });
 
-  it('gửi lượt đoán hợp lệ: ô đổi data-state, đảo nở sự kiện info đúng số chữ đúng vị trí và sai chỗ', () => {
+  it('thích ứng 3 nhóm tuổi: 0–3t chọn từ 3 chữ kèm emoji & nghĩa, 4–6t chọn từ 3–4 chữ, 7–10t ẩn nghĩa tới khi bấm gợi ý', () => {
+    // 0–3 tuổi
+    saveArenaAgeGroup('wordle', 0);
     wrap(<Harness />);
-    // Giả sử answer là 'dragon' (hoặc từ dailyWord)
-    const ans = answer().word;
-    // Tạo lượt đoán sai nhưng cùng độ dài 6
-    submitWord('zzzzzz');
-
-    const ev = screen.getByTestId('wd-island-event');
-    expect(ev.getAttribute('data-kind')).toBe('info');
-    expect(ev.textContent).toContain('chữ đúng vị trí');
-
-    // Chờ đảo thu gọn để ô left chứa các chấm lượt hiển thị lại
-    advance(1500);
-
-    // Chấm lượt 0 chuyển trạng thái absent
-    expect(screen.getByTestId('wd-dot-0').getAttribute('data-state')).toBe('absent');
-
-    // Các ô ở hàng 0 có data-state
-    const allCells = document.querySelectorAll('[data-state]');
-    const cellStates = Array.from(allCells).map((c) => c.getAttribute('data-state'));
-    expect(cellStates).toContain('absent');
-    void ans;
-  });
-
-  it('đoán đúng từ: đảo báo finish, WordleStore và 6 widget cập nhật', () => {
-    wrap(<Harness />);
-    submitWord(answer().word);
-
-    const ev = screen.getByTestId('wd-island-event');
-    expect(ev.getAttribute('data-kind')).toBe('finish');
-    expect(ev.textContent).toContain('Chính xác! 1/6');
-
-    // WordleStore cập nhật
-    const storeStats = WordleStore.getStats();
-    expect(storeStats.won).toBe(1);
-    expect(storeStats.played).toBe(1);
-    expect(storeStats.streak).toBe(1);
-    expect(storeStats.distribution[0]).toBe(1);
-
-    // 6 widget thông số
-    expect(screen.getByTestId('wd-stat-streak').textContent).toContain('1');
-    expect(screen.getByTestId('wd-stat-best').textContent).toContain('1');
-    expect(screen.getByTestId('wd-stat-winrate').textContent).toContain('100%');
-    expect(screen.getByTestId('wd-stat-played').textContent).toContain('1');
-    expect(screen.getByTestId('wd-stat-distribution').textContent).toContain('1');
-    expect(screen.getByTestId('wd-stat-today').textContent).toContain('Thắng (1/6)');
-
-    // Chờ sự kiện finish kết thúc để đảo thu về collapsed, các chấm lượt hiển thị lại
-    advance(3000);
-
-    // Chấm lượt 0 có trạng thái correct
-    expect(screen.getByTestId('wd-dot-0').getAttribute('data-state')).toBe('correct');
-  });
-
-  it('lượt thứ 6: đảo chuyển mức warn, đoán sai lượt 6 thì báo bad kèm đáp án, widget today báo Thua', () => {
-    wrap(<Harness />);
-    const ans = answer().word;
-
-    // Gửi 5 lượt đoán sai
-    for (let i = 0; i < 5; i++) {
-      submitWord('zzzzzz');
-      advance(1500);
-    }
-
-    // Đảo ở mức warn vì đang ở lượt cuối
-    const island = screen.getByTestId('wd-island');
-    expect(island.getAttribute('data-level')).toBe('warn');
-
-    // Gửi lượt thứ 6 sai
-    submitWord('zzzzzz');
-
-    const ev = screen.getByTestId('wd-island-event');
-    expect(ev.getAttribute('data-kind')).toBe('bad');
-    expect(ev.textContent).toContain(ans.toUpperCase());
-
-    // Widget Hôm nay chuyển thành Thua (6/6)
-    expect(screen.getByTestId('wd-stat-today').textContent).toContain('Thua (6/6)');
-    expect(screen.getByTestId('wd-stat-streak').textContent).toContain('0');
-  });
-
-  it('thắng/thua rồi mở lại cùng ngày thì khôi phục nguyên vẹn trạng thái', () => {
-    wrap(<Harness />);
-    submitWord(answer().word);
-    expect(screen.getByText('Chính xác! Bạn đoán đúng sau 1 lượt.')).toBeTruthy();
-
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
+    expect(screen.getByTestId('wordle-age-badge').textContent).toContain('0–3 tuổi · 3 chữ');
+    expect(screen.getByTestId('wordle-age-emoji')).toBeTruthy();
+    expect(screen.getByTestId('wordle-meaning-hint')).toBeTruthy();
     cleanup();
 
+    // 4–6 tuổi
+    saveArenaAgeGroup('wordle', 1);
     wrap(<Harness />);
-    expect(screen.getByText('Chính xác! Bạn đoán đúng sau 1 lượt.')).toBeTruthy();
-    expect(screen.getByTestId('wd-stat-today').textContent).toContain('Thắng (1/6)');
-    expect(screen.getByTestId('wd-dot-0').getAttribute('data-state')).toBe('correct');
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
+    expect(screen.getByTestId('wordle-age-badge').textContent).toContain('4–6 tuổi');
+    expect(screen.getByTestId('wordle-meaning-hint')).toBeTruthy();
+    cleanup();
+
+    // 7–10 tuổi
+    saveArenaAgeGroup('wordle', 2);
+    wrap(<Harness />);
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
+    expect(screen.getByTestId('wordle-age-badge').textContent).toContain('7–10 tuổi · 6 chữ');
+    expect(screen.queryByTestId('wordle-meaning-hint')).toBeNull();
+    fireEvent.click(screen.getByTestId('wordle-hint-meaning-btn'));
+    expect(screen.getByTestId('wordle-meaning-hint')).toBeTruthy();
   });
 
-  it('sao chép kết quả: nút chia sẻ gọi clipboard và đảo báo info Đã sao chép kết quả', async () => {
-    const writeTextMock = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, {
-      clipboard: { writeText: writeTextMock },
-    });
-
+  it('gõ bàn phím cứng & ảo, chấm ô đá cổ ngữ (absent/present/correct), phát âm và hé lộ 1 chữ', () => {
     wrap(<Harness />);
-    submitWord(answer().word);
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
 
-    const shareBtn = screen.getByText('Chia sẻ kết quả');
-    await act(async () => {
-      fireEvent.click(shareBtn);
-    });
+    // Gõ thiếu chữ rồi Enter -> báo lỗi, không tiêu lượt
+    typeWord('abc');
+    press('Enter');
+    expect(screen.getByRole('status').textContent).toContain('Chưa đủ 6 chữ');
+    expect(WordleStore.getDay(TODAY, '0-3.0').guesses).toHaveLength(0);
 
-    expect(writeTextMock).toHaveBeenCalledTimes(1);
-    const ev = screen.getByTestId('wd-island-event');
-    expect(ev.getAttribute('data-kind')).toBe('info');
-    expect(ev.textContent).toContain('Đã sao chép kết quả');
-  });
+    // Xoá hết bằng Backspace
+    press('Backspace');
+    press('Backspace');
+    press('Backspace');
 
-  it('mốc chuỗi 3 ngày: sau sự kiện finish xuất hiện sự kiện streak', () => {
-    // Lưu stats đã thắng 2 ngày liên tiếp
-    WordleStore.saveStats(
-      {
-        played: 2,
-        won: 2,
-        streak: 2,
-        best: 2,
-        lastWonDate: addDays(TODAY, -1),
-        distribution: [0, 2, 0, 0, 0, 0],
-      },
-      TODAY
+    // Nghe phát âm
+    fireEvent.click(screen.getByTestId('wordle-speak-btn'));
+    expect(soundService.speakWord).toHaveBeenCalledWith(answer7to10().word);
+
+    // Hé lộ 1 chữ
+    fireEvent.click(screen.getByTestId('wordle-reveal-letter-btn'));
+    expect(screen.getByTestId('wordle-revealed-letters').textContent).toContain(
+      answer7to10().word[0].toUpperCase()
     );
 
-    wrap(<Harness />);
-    submitWord(answer().word);
-
-    // Sự kiện finish xuất hiện ngay
-    expect(screen.getByTestId('wd-island-event').getAttribute('data-kind')).toBe('finish');
-
-    // Sau 2700ms, sự kiện mốc chuỗi streak xuất hiện
-    advance(2800);
-    const streakEv = screen.getByTestId('wd-island-event');
-    expect(streakEv.getAttribute('data-kind')).toBe('streak');
-    expect(streakEv.textContent).toContain('Chuỗi 3 ngày');
-  });
-
-  it('bàn phím ảo: click các phím chữ và nút Gửi hoạt động như gõ phím', () => {
-    wrap(<Harness />);
-    const keyboard = screen.getByLabelText('Bàn phím ảo');
-    const ans = answer().word;
-
-    // Gõ từng ký tự qua bàn phím ảo
-    for (const ch of ans) {
-      const keyBtn = within(keyboard).getByRole('button', { name: ch.toUpperCase() });
-      fireEvent.click(keyBtn);
-    }
-
-    // Bấm nút Gửi
-    const submitBtn = within(keyboard).getByRole('button', { name: 'Gửi' });
-    fireEvent.click(submitBtn);
-
-    expect(screen.getByTestId('wd-island-event').getAttribute('data-kind')).toBe('finish');
-    expect(screen.getByTestId('wd-stat-today').textContent).toContain('Thắng (1/6)');
-  });
-
-  it('FlappingHarness: callback đổi mỗi lần render không làm hỏng trò', () => {
-    wrap(<FlappingHarness />);
+    // Gửi 1 lượt sai toàn bộ chữ
     submitWord('zzzzzz');
-    expect(screen.getByTestId('wd-island-event').getAttribute('data-kind')).toBe('info');
-    submitWord(answer().word);
-    expect(screen.getByTestId('wd-island-event').getAttribute('data-kind')).toBe('finish');
-    expect(WordleStore.getDay(TODAY, '0-3.0').status).toBe('won');
+    expect(screen.getByTestId('wordle-cell-0-0').getAttribute('data-state')).toBe('absent');
+    expect(soundService.playBossWrongSound).toHaveBeenCalled();
+
+    // Gõ đúng đáp án qua bàn phím ảo
+    const keyboard = screen.getByTestId('wordle-keyboard');
+    const ans = answer7to10().word;
+    for (const ch of ans) {
+      fireEvent.click(within(keyboard).getByRole('button', { name: ch.toUpperCase() }));
+    }
+    fireEvent.click(screen.getByTestId('wordle-submit-btn'));
+
+    // Ô hàng 1 chuyển xanh ngọc (correct), rương mở ('won'), đã dùng gợi ý -> SRS vẫn ghi nhận hoàn thành
+    expect(screen.getByTestId('wordle-cell-1-0').getAttribute('data-state')).toBe('correct');
+    expect(screen.getByTestId('cipher-temple-canvas').getAttribute('data-state')).toBe('won');
+    expect(screen.getByTestId('wd-result-word').textContent?.trim().toLowerCase()).toBe(ans);
+    expect(screen.getByTestId('wd-result-guesses').textContent).toContain('2/6');
+    expect(StorageService.getStats().completedWordIds).toContain(answer7to10().id);
   });
 
-  it('hướng dẫn cách chơi: hiện lần đầu khi chưa xem, có hàng chữ mẫu HOUSE và đóng lại lưu localStorage', () => {
+  it('thắng Mật Mã Hôm Nay: phát âm RPG, ghi recordArenaRun, mở khóa huy hiệu Giải Mã 1 ngày', () => {
     wrap(<Harness />);
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
 
-    // Thẻ hướng dẫn hiện lần đầu
-    expect(screen.getByTestId('wd-rules-card')).toBeTruthy();
-    expect(within(screen.getByTestId('wd-rules-card')).getByRole('heading', { name: 'Cách chơi' })).toBeTruthy();
-    expect(screen.getByText('Mỗi ngày một từ')).toBeTruthy();
-    expect(screen.getByText('Đoán từ & màu ô')).toBeTruthy();
-    expect(screen.getByText('Tăng chuỗi ngày thắng')).toBeTruthy();
+    const ans = answer7to10().word;
+    submitWord(ans);
 
-    // Hàng ô mẫu HOUSE
-    const sampleRow = screen.getByLabelText('HOUSE');
-    expect(sampleRow).toBeTruthy();
-    expect(within(sampleRow).getByText('H')).toBeTruthy();
-    expect(within(sampleRow).getByText('O')).toBeTruthy();
-    expect(within(sampleRow).getByText('U')).toBeTruthy();
-    expect(within(sampleRow).getByText('S')).toBeTruthy();
-    expect(within(sampleRow).getByText('E')).toBeTruthy();
+    expect(soundService.playBossStreakFanfare).toHaveBeenCalled();
+    expect(WordleStore.getStats()).toMatchObject({ won: 1, played: 1, streak: 1 });
 
-    // Giải thích màu sắc và gợi ý nghĩa
-    expect(screen.getByText('Đúng chữ và đúng vị trí.')).toBeTruthy();
-    expect(screen.getByText('Có chữ nhưng sai vị trí.')).toBeTruthy();
-    expect(screen.getByText('Không có chữ này trong từ.')).toBeTruthy();
-    expect(screen.getByText('Gợi ý là nghĩa tiếng Việt nằm trên lưới.')).toBeTruthy();
+    const meta = loadArenaMeta('wordle');
+    expect(meta.bestScore).toBeGreaterThan(0);
+    expect(meta.bestMetric).toBe(1);
+    expect(meta.unlockedBadges).toContain('cipher-1');
 
-    // Chưa bấm đóng thì localStorage chưa có cờ
-    expect(localStorage.getItem('study_voca_wordle_rules_seen')).toBeNull();
-
-    // Bấm nút "Đã hiểu" để đóng
-    fireEvent.click(screen.getByTestId('wd-rules-close'));
-    expect(screen.queryByTestId('wd-rules-card')).toBeNull();
-    expect(localStorage.getItem('study_voca_wordle_rules_seen')).toBe('true');
+    // Quay về Sảnh Đấu & kiểm tra tab Huy hiệu đã mở cipher-1
+    fireEvent.click(screen.getByTestId('wordle-return-lobby-btn'));
+    expect(screen.getByTestId('wordle-lobby-streak').textContent).toContain('1');
+    fireEvent.click(screen.getByTestId('pa-tab-badges'));
+    expect(screen.getByTestId('wordle-badge-cipher-1').getAttribute('data-unlocked')).toBe('true');
   });
 
-  it('nút ? mở lại hướng dẫn cách chơi và nút X đóng lại', () => {
-    // Đã lưu cờ trong localStorage -> không tự hiện
-    localStorage.setItem('study_voca_wordle_rules_seen', 'true');
+  it('thua sau 6 lượt: rương chuyển trạng thái lost, ghi SRS wrong & hiển thị đáp án', () => {
     wrap(<Harness />);
-    expect(screen.queryByTestId('wd-rules-card')).toBeNull();
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
 
-    // Bấm nút '?' để mở lại
-    fireEvent.click(screen.getByTestId('wd-help-btn'));
-    expect(screen.getByTestId('wd-rules-card')).toBeTruthy();
-
-    // Đóng bằng nút X
-    fireEvent.click(screen.getByTestId('wd-rules-close-x'));
-    expect(screen.queryByTestId('wd-rules-card')).toBeNull();
-  });
-
-  it('kết thúc ván thắng: hiện rõ đáp án, nghĩa, số lượt đoán, chuỗi hiện tại và Từ mới vào ngày mai', () => {
-    wrap(<Harness />);
-    submitWord(answer().word);
-
-    // Đáp án
-    expect(screen.getByTestId('wd-result-word').textContent?.trim().toLowerCase()).toBe(answer().word.toLowerCase());
-    // Nghĩa
-    expect(screen.getByTestId('wd-result-meaning')).toBeTruthy();
-    // Số lượt đoán
-    expect(screen.getByTestId('wd-result-guesses').textContent).toContain('1/6');
-    // Chuỗi hiện tại
-    expect(screen.getByTestId('wd-result-streak').textContent).toContain('1');
-    // Từ mới vào ngày mai
-    expect(screen.getByText('Từ mới vào ngày mai')).toBeTruthy();
-  });
-
-  it('kết thúc ván thua: hiện rõ đáp án, nghĩa, số lượt đoán 6/6, chuỗi hiện tại và Từ mới vào ngày mai', () => {
-    wrap(<Harness />);
     for (let i = 0; i < 6; i++) {
       submitWord('zzzzzz');
-      advance(1500);
     }
 
-    // Đáp án
-    expect(screen.getByTestId('wd-result-word').textContent?.trim().toLowerCase()).toBe(answer().word.toLowerCase());
-    // Nghĩa
-    expect(screen.getByTestId('wd-result-meaning')).toBeTruthy();
-    // Số lượt đoán
+    expect(soundService.playBossWrongSound).toHaveBeenCalledWith(true);
+    expect(screen.getByTestId('cipher-temple-canvas').getAttribute('data-state')).toBe('lost');
+    expect(screen.getByTestId('wd-result-word').textContent?.trim().toLowerCase()).toBe(
+      answer7to10().word
+    );
     expect(screen.getByTestId('wd-result-guesses').textContent).toContain('6/6');
-    // Chuỗi hiện tại (về 0 khi thua)
-    expect(screen.getByTestId('wd-result-streak').textContent).toContain('0');
-    // Từ mới vào ngày mai
-    expect(screen.getByText('Từ mới vào ngày mai')).toBeTruthy();
+    expect(StorageService.getStats().mistypedWordIds).toContain(answer7to10().id);
+  });
+
+  it('chế độ Chơi Vô Hạn: vào từ Sảnh Đấu, giải xong chuyển sang vòng #2 mượt mà', () => {
+    // Chọn nhóm 0–3t (3 chữ: cat, dog, sun) để dễ xác định và thử chơi tiếp vô hạn
+    saveArenaAgeGroup('wordle', 0);
+    wrap(<Harness />);
+    fireEvent.click(screen.getByTestId('wordle-endless-btn'));
+
+    expect(screen.getByTestId('wordle-mode-badge').textContent).toContain('Chơi Vô Hạn · Vòng #1');
+
+    // Thua nhanh 6 lượt để lộ kết quả và bấm Từ Tiếp Theo
+    for (let i = 0; i < 6; i++) {
+      submitWord('zzz');
+    }
+    expect(screen.getByTestId('wordle-result-panel')).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId('wordle-next-endless-btn'));
+    expect(screen.getByTestId('wordle-mode-badge').textContent).toContain('Chơi Vô Hạn · Vòng #2');
+    expect(screen.getByTestId('wordle-cell-0-0').getAttribute('data-state')).toBe('empty');
   });
 });

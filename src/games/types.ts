@@ -25,6 +25,8 @@ export type GameId =
   | 'adventure';
 
 export type GameCategory = 'meaning' | 'spelling' | 'listening' | 'context' | 'retention';
+export type GameTier = 'flagship' | 'quick';
+export type GameAgeGroup = 0 | 1 | 2;
 
 /** Hợp đồng chung: mọi game nhận cùng props và báo kết quả bằng RoundResult */
 export interface GameProps {
@@ -45,6 +47,10 @@ export interface GameDefinition {
   nameKey: string;
   descKey: string;
   category: GameCategory;
+  /** Tầng hiển thị ở GameLauncher: 4 Flagship Pixel Arenas hoặc 15 Quick Games */
+  tier: GameTier;
+  /** Nhóm tuổi phù hợp: 0 = 0–3 tuổi, 1 = 4–6 tuổi, 2 = 7–10 tuổi */
+  ageGroups: readonly GameAgeGroup[];
   access: 'free' | 'pro';
   /**
    * 'topic': người chơi chọn chủ đề; 'learned': tự lấy từ các từ đã học;

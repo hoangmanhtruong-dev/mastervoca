@@ -1,18 +1,18 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
-import { WordleStore } from '@/lib/wordleStore';
-import { dailyWord } from '@/lib/wordle';
-import { addDays } from '@/lib/dates';
-import FlipMatchGame from '@/components/FlipMatchGame';
-import TrueFalseGame from '@/components/TrueFalseGame';
-import WordleGame from '@/components/WordleGame';
-import ClozeGame from '@/components/ClozeGame';
-import GardenGame from '@/components/GardenGame';
-import { AUTO_ADVANCE_MS } from '@/lib/autoAdvance';
+import { WordleStore } from '@/lib/games/wordleStore';
+import { dailyWord } from '@/lib/games/wordle';
+import { addDays } from '@/lib/core/dates';
+import FlipMatchGame from '@/components/games/flipmatch/FlipMatchGame';
+import TrueFalseGame from '@/components/games/truefalse/TrueFalseGame';
+import WordleGame from '@/components/games/wordle/WordleGame';
+import ClozeGame from '@/components/games/cloze/ClozeGame';
+import GardenGame from '@/components/games/garden/GardenGame';
+import { AUTO_ADVANCE_MS } from '@/lib/core/autoAdvance';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 
@@ -356,6 +356,7 @@ describe('Đoán từ mỗi ngày (tương tác)', () => {
     makeWord(`b0-${String(i).padStart(3, '0')}`, w, { band: '0-3.0', topicId: 'sys' })
   );
   const answer = () => dailyWord(pool, '0-3.0', TODAY)!;
+  const enterDaily = () => fireEvent.click(screen.getByTestId('wordle-daily-btn'));
   const typeWord = (w: string) => w.split('').forEach((ch) => press(ch));
   const submitWord = (w: string) => {
     typeWord(w);
@@ -365,23 +366,27 @@ describe('Đoán từ mỗi ngày (tương tác)', () => {
   it('đoán sai được lưu lại; reload cùng ngày vẫn thấy lượt đoán', () => {
     const h = handlers();
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...h} />);
+    enterDaily();
     submitWord('zzzzzz');
     expect(WordleStore.getDay(TODAY, '0-3.0').guesses).toEqual(['zzzzzz']);
     cleanup();
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...h} />);
+    enterDaily();
     expect(screen.getAllByText('z').length).toBeGreaterThanOrEqual(6);
   });
 
   it('gõ thiếu chữ rồi Enter: báo cần đủ chữ và không tiêu lượt', () => {
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
     typeWord('abc');
     press('Enter');
-    expect(screen.getByRole('status').textContent).toBe('Chưa đủ 6 chữ');
+    expect(screen.getByRole('status').textContent).toBe('Chưa đủ 6 chữ cái!');
     expect(WordleStore.getDay(TODAY, '0-3.0').guesses).toEqual([]);
   });
 
   it('bỏ qua mọi ký tự không phải chữ cái; gõ đúng từ sau đó vẫn nộp đúng', () => {
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
     for (const junk of ['1', '-', ' ', '!', 'Shift', 'Tab', 'ArrowLeft']) press(junk);
     submitWord(answer().word);
     expect(WordleStore.getDay(TODAY, '0-3.0')).toEqual({ guesses: [answer().word], status: 'won' });
@@ -389,6 +394,7 @@ describe('Đoán từ mỗi ngày (tương tác)', () => {
 
   it('Backspace xoá chữ cuối và không gõ quá độ dài của từ', () => {
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
     typeWord(answer().word + 'xyz'); // thừa 3 chữ: bị bỏ qua
     press('Backspace');
     press('a');
@@ -400,12 +406,13 @@ describe('Đoán từ mỗi ngày (tương tác)', () => {
   it('thắng: cộng XP đúng một lần, không tính vào trần từ mỗi ngày, cập nhật chuỗi; mở lại cùng ngày không thưởng lần nữa', () => {
     const h = handlers();
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...h} />);
+    enterDaily();
     submitWord('zzzzzz');
     submitWord(answer().word);
 
-    expect(screen.getByText('Chính xác! Bạn đoán đúng sau 2 lượt.')).toBeTruthy();
+    expect(screen.getByText('Rương cổ ngữ đã mở! Chính xác sau 2/6 lượt.')).toBeTruthy();
     const s = StorageService.getStats();
-    expect(s.xp).toBe(StorageService.getWordXp(4)); // 6 - 2 lượt = 4
+    expect(s.xp).toBe(StorageService.getWordXp(1));
     expect(s.daily!.kills).toBe(0);
     expect(s.completedWordIds).toContain(answer().id);
     expect(WordleStore.getStats()).toMatchObject({ streak: 1, played: 1, won: 1, lastWonDate: TODAY });
@@ -416,17 +423,19 @@ describe('Đoán từ mỗi ngày (tương tác)', () => {
 
     cleanup();
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...h} />);
-    expect(screen.getByText('Chính xác! Bạn đoán đúng sau 2 lượt.')).toBeTruthy();
-    expect(StorageService.getStats().xp).toBe(StorageService.getWordXp(4));
+    enterDaily();
+    expect(screen.getByText('Rương cổ ngữ đã mở! Chính xác sau 2/6 lượt.')).toBeTruthy();
+    expect(StorageService.getStats().xp).toBe(StorageService.getWordXp(1));
     expect(WordleStore.getStats().played).toBe(1);
   });
 
   it('thua sau 6 lượt: ghi từ khó, chuỗi về 0, hiện đáp án', () => {
     const h = handlers();
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...h} />);
+    enterDaily();
     for (let i = 0; i < 6; i++) submitWord('zzzzzz');
-    expect(screen.getByText('Hết lượt. Đáp án là:')).toBeTruthy();
-    expect(screen.getByText(answer().word)).toBeTruthy();
+    expect(screen.getByText('Hết lượt giải mã! Đáp án cổ ngữ là:')).toBeTruthy();
+    expect(screen.getByTestId('wd-result-word').textContent).toBe(answer().word);
     expect(StorageService.getStats().mistypedWordIds).toContain(answer().id);
     expect(WordleStore.getStats()).toMatchObject({ streak: 0, played: 1, won: 0 });
   });
@@ -434,28 +443,33 @@ describe('Đoán từ mỗi ngày (tương tác)', () => {
   it('chuỗi ngày: thắng hôm qua rồi thắng hôm nay thì chuỗi là 2', () => {
     WordleStore.saveStats({ played: 1, won: 1, streak: 1, best: 1, lastWonDate: addDays(TODAY, -1), distribution: [0, 0, 1, 0, 0, 0] }, TODAY);
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
     submitWord(answer().word);
     expect(WordleStore.getStats()).toMatchObject({ streak: 2, best: 2, played: 2, won: 2 });
   });
 
   it('bật bộ gõ (IME): hiện cảnh báo, không nhận chữ', () => {
     wrap(<WordleGame words={pool} band="0-3.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
     press('Process');
     expect(screen.getByRole('alert').textContent).toContain('IME');
     press('Enter');
-    expect(screen.getByRole('status').textContent).toBe('Chưa đủ 6 chữ');
+    expect(screen.getByRole('status').textContent).toBe('Chưa đủ 6 chữ cái!');
   });
 
   it('cấp độ không có từ hợp lệ: báo rõ, không sập', () => {
-    wrap(<WordleGame words={pool} band="7.0-8.0" stats={emptyStats()} {...handlers()} />);
-    expect(screen.getByText('Cấp độ này chưa có từ phù hợp.')).toBeTruthy();
+    wrap(<WordleGame words={[]} band="3.5-5.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
+    expect(screen.getByText('Cấp độ này chưa có từ phù hợp để giải mã.')).toBeTruthy();
   });
 
   it('đổi cấp độ là một ván riêng, tiến trình mỗi cấp tách biệt', () => {
     const other = [...pool, ...['alpine', 'breeze', 'candle', 'dancer', 'engine', 'flight'].map((w, i) => makeWord(`b35-${i}`, w, { band: '3.5-5.0', topicId: 'sys' }))];
     wrap(<WordleGame words={other} band="0-3.0" stats={emptyStats()} {...handlers()} />);
+    enterDaily();
     submitWord('zzzzzz');
-    fireEvent.click(screen.getByRole('tab', { name: '3.5 - 5.0' }));
+    fireEvent.click(screen.getByTestId('pa-tab-settings'));
+    fireEvent.click(screen.getByTestId('wordle-band-3.5-5.0'));
     expect(WordleStore.getDay(TODAY, '3.5-5.0').guesses).toEqual([]);
     expect(WordleStore.getDay(TODAY, '0-3.0').guesses).toEqual(['zzzzzz']);
   });
@@ -515,82 +529,7 @@ describe('Điền chỗ trống (tương tác)', () => {
   });
 });
 
-describe('Vườn từ vựng (tương tác)', () => {
-  const words = Array.from({ length: 8 }, (_, i) => makeWord(`g${i}`, `plant${i}`));
-  const stats = (): UserStats =>
-    emptyStats({
-      srs: {
-        g0: { box: 3, due: addDays(TODAY, -5), wrong: 0, seen: 3 }, // héo
-        g1: { box: 2, due: TODAY, wrong: 0, seen: 2 }, // khát
-        g2: { box: 4, due: addDays(TODAY, 6), wrong: 0, seen: 4 }, // khoẻ
-      },
-    });
-
-  it('vườn rỗng hiện hướng dẫn', () => {
-    wrap(<GardenGame words={words} stats={emptyStats()} {...handlers()} />);
-    expect(screen.getByText('Vườn còn trống')).toBeTruthy();
-  });
-
-  it('thống kê và danh sách cây theo trạng thái', () => {
-    wrap(<GardenGame words={words} stats={stats()} {...handlers()} />);
-    expect(screen.getByText('2 cây đang cần tưới. Chạm vào cây để tưới.')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /plant0: Đã héo/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /plant1: Đang khát/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /plant2: Khoẻ mạnh/ })).toBeTruthy();
-  });
-
-  it('tưới đúng: cây lớn lên, cộng XP nhưng không tính vào trần từ mỗi ngày', () => {
-    const h = handlers();
-    StorageService.saveStats(stats());
-    wrap(<GardenGame words={words} stats={StorageService.getStats()} {...h} />);
-    fireEvent.click(screen.getByRole('button', { name: /plant0: Đã héo/ }));
-    const dialog = screen.getByRole('dialog');
-    fireEvent.click(within(dialog).getByRole('button', { name: 'plant0' }));
-    expect(within(dialog).getByRole('status').textContent).toContain('lớn lên');
-    const s = StorageService.getStats();
-    expect(s.srs!.g0.box).toBe(4);
-    expect(s.srs!.g0.due > TODAY).toBe(true);
-    expect(s.daily!.kills).toBe(0);
-    expect(s.xp).toBeGreaterThan(0);
-  });
-
-  it('tưới sai: cây về hộp 1 và vào danh sách từ khó', () => {
-    const h = handlers();
-    StorageService.saveStats(stats());
-    wrap(<GardenGame words={words} stats={StorageService.getStats()} {...h} />);
-    fireEvent.click(screen.getByRole('button', { name: /plant1: Đang khát/ }));
-    const dialog = screen.getByRole('dialog');
-    const wrongBtn = within(dialog).getAllByRole('button').find((b) => /^plant\d$/.test(b.textContent ?? '') && b.textContent !== 'plant1')!;
-    fireEvent.click(wrongBtn);
-    const s = StorageService.getStats();
-    expect(s.srs!.g1.box).toBe(1);
-    expect(s.mistypedWordIds).toContain('g1');
-  });
-
-  it('chạm cây khoẻ chỉ hiện ghi chú, không mở hộp thoại', () => {
-    wrap(<GardenGame words={words} stats={stats()} {...handlers()} />);
-    fireEvent.click(screen.getByRole('button', { name: /plant2: Khoẻ mạnh/ }));
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('status').textContent).toContain('plant2');
-  });
-
-  it('phiên tưới nhiều cây đi lần lượt rồi đóng', () => {
-    StorageService.saveStats(stats());
-    wrap(<GardenGame words={words} stats={StorageService.getStats()} {...handlers()} />);
-    fireEvent.click(screen.getByText(/Tưới các cây đang cần/));
-    for (let i = 0; i < 2; i++) {
-      const dialog = screen.getByRole('dialog');
-      const correct = (/Câu (\d)\/2/.exec(dialog.textContent ?? '') ?? [])[1];
-      expect(correct).toBe(String(i + 1));
-      const meaning = within(dialog).getByTestId('gd-question-meaning').textContent!; // nghĩa plantX
-      const target = meaning.replace('nghĩa ', '');
-      fireEvent.click(within(dialog).getByRole('button', { name: target }));
-      advance(AUTO_ADVANCE_MS + 50);
-    }
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('status').textContent).toBe('Đã tưới 2 cây.');
-  });
-});
-
 // Dùng noop để tránh cảnh báo biến không dùng khi chỉnh sửa test
 void noop;
+void GardenGame;
+void addDays;

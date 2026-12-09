@@ -1,0 +1,2102 @@
+{
+  "b35-001": {
+    "soundBridge": "\"Đét-ti-nây-sần\" → Đến tận nơi sân",
+    "visualStory": "Cả nhà kéo vali đi thật xa, vừa bước chân đến tận nơi sân bãi biển xanh rì là bé reo lên: tới điểm đến rồi!"
+  },
+  "b35-002": {
+    "soundBridge": "\"Ai-ti-nơ-rơ-ri\" → Ai tỉ mỉ ghi",
+    "visualStory": "Trước chuyến du lịch, ai tỉ mỉ ghi từng giờ ăn, giờ chơi vào cuốn sổ nhỏ xinh thì có ngay một lịch trình thật gọn gàng."
+  },
+  "b35-003": {
+    "soundBridge": "\"Pát-xần-giơ\" → Phát sân chờ",
+    "visualStory": "Mỗi hành khách cầm chiếc vé màu vàng đứng ở sân chờ tàu hỏa, háo hức đợi bác lái tàu tuýt còi."
+  },
+  "b35-004": {
+    "soundBridge": "\"Xu-vơ-nia\" → Xứ vừa ghé qua",
+    "visualStory": "Rời xứ vừa ghé qua, bé chọn một chiếc móc khóa hình vỏ sò lấp lánh làm quà lưu niệm tặng bạn thân."
+  },
+  "b35-005": {
+    "soundBridge": "\"Đi-pa-chờ\" → Đi ba giờ",
+    "visualStory": "Đồng hồ sân bay điểm đúng ba giờ, bảng đèn bật sáng báo giờ khởi hành của chiếc máy bay cánh trắng."
+  },
+  "b35-006": {
+    "soundBridge": "\"Cờ-miút\" → Cứ miệt mài đi",
+    "visualStory": "Sáng nào chú mèo đeo cà vạt cũng đạp xe đi qua cây cầu đỏ, quãng đường đi làm hằng ngày tuy quen mà vui."
+  },
+  "b35-007": {
+    "soundBridge": "\"Ích-scơ-sần\" → Ít giờ đi sân rừng",
+    "visualStory": "Cuối tuần lớp bé rủ nhau đi dã ngoại ngắn ngày ở khu rừng thông, trải thảm cỏ xanh ăn bánh mì và nghe chim hót."
+  },
+  "b35-008": {
+    "soundBridge": "\"Lắc-gịch\" → Lắc rịch vali",
+    "visualStory": "Chiếc vali hành lý màu cam đầy ắp quần áo lăn bánh lắc rịch trên sàn sân bay theo chân bé."
+  },
+  "b35-009": {
+    "soundBridge": "\"Ờ-com-mơ-đây-sần\" → Ở gọn ngay đây sẵn",
+    "visualStory": "Vừa tới thị trấn ven biển, chú gấu lễ tân mở cửa căn phòng ấm cúng: chỗ ở gọn gàng đã dọn sẵn cho cả nhà rồi!"
+  },
+  "b35-010": {
+    "soundBridge": "\"Xai-xi-ing\" → Say sưa nhìn",
+    "visualStory": "Ngồi trên xe buýt hai tầng mui trần, bé say sưa nhìn tháp đồng hồ và cầu đá trong buổi tham quan ngắm cảnh."
+  },
+  "b35-011": {
+    "soundBridge": "\"Re-dơ-vây-sần\" → Rẽ giữ chỗ sẵn",
+    "visualStory": "Mẹ gọi điện trước để giữ một chiếc bàn gần cửa sổ, nhờ đặt chỗ sẵn nên cả nhà tới nơi là có ghế ngồi ngay."
+  },
+  "band-35-travel-x01": {
+    "soundBridge": "\"Bo-đing pát\" → Bước đi qua cửa",
+    "visualStory": "Bé giơ tấm thẻ lên máy bay có mã vạch cho cô tiếp viên quét tít một cái rồi vui vẻ bước qua cửa lên khoang."
+  },
+  "band-35-travel-x02": {
+    "soundBridge": "\"Đi-lây\" → Đi lề mề",
+    "visualStory": "Đám mây mưa bay ngang làm chuyến tàu phải chờ thêm nửa tiếng, sự chậm trễ khiến bé có thêm thời gian đọc truyện tranh."
+  },
+  "band-35-travel-x03": {
+    "soundBridge": "\"Tua-rít ờ-trác-sần\" → Tour thích ồ trắc chắn",
+    "visualStory": "Lâu đài cổ tích trên đỉnh đồi đẹp đến nỗi đoàn khách nào cũng ồ lên thích thú tại điểm tham quan du lịch này."
+  },
+  "band-35-travel-x04": {
+    "soundBridge": "\"Rao chíp\" → Rảo vòng tròn chuyến đi",
+    "visualStory": "Chiếc máy bay vẽ một vòng tròn từ nhà ra đảo rồi quay về đúng chỗ cũ, đó chính là chuyến đi khứ hồi."
+  },
+  "b35-012": {
+    "soundBridge": "\"Cơ-rích-kiu-lầm\" → Cứ ghi kìa lắm môn",
+    "visualStory": "Bảng gỗ đầu năm học ghi đủ môn Toán, Vẽ, Âm nhạc và Khoa học, xếp thành chương trình giảng dạy thật sinh động."
+  },
+  "b35-013": {
+    "soundBridge": "\"Ờ-xai-mần\" → Ở xài bút làm",
+    "visualStory": "Cô giáo giao cho mỗi nhóm một bài tập lớn làm mô hình hệ Mặt Trời, cả nhóm xúm lại cắt giấy và tô màu."
+  },
+  "b35-014": {
+    "soundBridge": "\"Quo-li-phi-cây-sần\" → Qua lớp thi lấy giấy chứng",
+    "visualStory": "Sau khi vượt qua kỳ thi nấu ăn, đầu bếp nhí tự hào treo tấm bằng cấp chuyên môn lên bức tường bếp."
+  },
+  "b35-015": {
+    "soundBridge": "\"Đét-lai\" → Đích vạch cuối",
+    "visualStory": "Cuốn lịch bàn khoanh đỏ ngày thứ Sáu như vạch đích hạn chót nộp bài, nhắc bé hoàn thành bức tranh sớm."
+  },
+  "b35-016": {
+    "soundBridge": "\"Gờ-rát-giu-ết\" → Ra lớp tung mũ hết",
+    "visualStory": "Ngày tốt nghiệp ra trường, các anh chị mặc áo choàng xanh đồng loạt tung chiếc mũ vuông bay cao lên trời."
+  },
+  "b35-017": {
+    "soundBridge": "\"Xco-lơ-síp\" → Xứng có lộc xếp hạng",
+    "visualStory": "Nhờ chăm đọc sách và đạt điểm cao, bạn nhỏ nhận được phong bì học bổng lấp lánh ngôi sao vàng."
+  },
+  "b35-018": {
+    "soundBridge": "\"I-va-liu-ây-sần\" → Ý vẽ lưu ấn nhận xét",
+    "visualStory": "Cuối học kỳ, thầy giáo cẩn thận ghi lời khen và góp ý vào phiếu đánh giá năng lực của từng học sinh."
+  },
+  "b35-019": {
+    "soundBridge": "\"In-tơn-síp\" → In tập sự thử việc",
+    "visualStory": "Mùa hè, anh trai đến tiệm bánh làm kỳ thực tập, đội mũ trắng học cách nhào bột và nướng bánh cùng bác thợ."
+  },
+  "b35-020": {
+    "soundBridge": "\"Tiu-i-sần\" → Tiêu ý sắm tiền học",
+    "visualStory": "Bố bỏ tiền vào chiếc phong bì ghi chữ học phí để đóng cho khóa học vẽ cuối tuần của bé."
+  },
+  "b35-021": {
+    "soundBridge": "\"Xơ-ti-phi-cật\" → Sở thích thi đạt giấy thật",
+    "visualStory": "Bơi hết chiều dài hồ bơi, bé được thầy trao tấm chứng chỉ có con dấu đỏ tươi thật oách."
+  },
+  "b35-022": {
+    "soundBridge": "\"Léc-chờ\" → Lắng nghe thầy chờ",
+    "visualStory": "Trong giảng đường hình vòng cung, hàng trăm sinh viên chăm chú ghi chép bài giảng về các vì sao."
+  },
+  "band-35-education-x01": {
+    "soundBridge": "\"Xì-mét-tơ\" → Xếp mốc thời gian",
+    "visualStory": "Một năm học được chia làm hai học kỳ rõ ràng, mỗi học kỳ kết thúc bằng một buổi liên hoan thật vui."
+  },
+  "band-35-education-x02": {
+    "soundBridge": "\"In-rôu\" → In tên vào sổ",
+    "visualStory": "Bé háo hức viết tên mình vào sổ đăng ký nhập học lớp đàn piano tại nhà văn hóa thiếu nhi."
+  },
+  "band-35-education-x03": {
+    "soundBridge": "\"Mây-giơ\" → Mê giờ học chính",
+    "visualStory": "Chị gái rất mê vẽ nhà cửa nên chọn Kiến trúc làm chuyên ngành chính khi bước vào đại học."
+  },
+  "band-35-education-x04": {
+    "soundBridge": "\"Kem-pớt\" → Cắm trại giữa sân trường",
+    "visualStory": "Khuôn viên trường đại học rộng thênh thang với thảm cỏ xanh, hàng cây cổ thụ và thư viện mái vòm."
+  },
+  "b35-023": {
+    "soundBridge": "\"In-phéc-sần\" → In vết sưng",
+    "visualStory": "Vết trầy ở đầu gối phải rửa sạch và dán băng keo ngay để vi khuẩn không chui vào gây nhiễm trùng."
+  },
+  "b35-024": {
+    "soundBridge": "\"Trít-mần\" → Trị mau lành",
+    "visualStory": "Bác sĩ gấu trúc nhẹ nhàng bôi thuốc và quấn băng, giúp phương pháp điều trị trở nên êm ái và mau lành."
+  },
+  "b35-025": {
+    "soundBridge": "\"Xta-mi-nơ\" → Xài mãi không mệt nà",
+    "visualStory": "Chú sóc tập chạy mỗi sáng nên có sức bền dẻo dai, chạy ba vòng công viên mà vẫn cười tươi rói."
+  },
+  "b35-026": {
+    "soundBridge": "\"Me-đi-tây-sần\" → Mê đi tới sân yên",
+    "visualStory": "Bé ngồi khoanh chân trên tấm thảm êm, nhắm mắt hít thở chậm rãi để thiền định cho tâm trí dịu nhẹ như đám mây."
+  },
+  "b35-027": {
+    "soundBridge": "\"Ri-cơ-vơ-ri\" → Rồi khỏe về đi",
+    "visualStory": "Sau vài ngày uống nước cam và nghỉ ngơi, bé đã phục hồi sức khỏe hoàn toàn và chạy ra sân đá bóng."
+  },
+  "b35-028": {
+    "soundBridge": "\"Niu-tri-sần-nít\" → Nấu chất dinh dưỡng ít ngọt",
+    "visualStory": "Cô chuyên gia dinh dưỡng vẽ chiếc đĩa cầu vồng gồm rau xanh, trái cây và cá để giúp các bạn nhỏ lớn nhanh."
+  },
+  "b35-029": {
+    "soundBridge": "\"Xim-tầm\" → Xì mũi tầm ngầm",
+    "visualStory": "Hắt hơi liên tục và mũi đỏ ửng là những triệu chứng báo hiệu bé sắp bị cảm lạnh."
+  },
+  "b35-030": {
+    "soundBridge": "\"The-rơ-pi\" → Thở êm rồi hết bí",
+    "visualStory": "Nghe nhạc dịu êm kết hợp tập giãn cơ là một liệu pháp trị liệu giúp cơ thể thư thái và vui vẻ hơn."
+  },
+  "b35-031": {
+    "soundBridge": "\"Queo-nớt\" → Khỏe nét từ trong",
+    "visualStory": "Ăn ngon, ngủ đủ và cười thật nhiều mỗi ngày tạo nên sức khỏe toàn diện cả thân lẫn tâm."
+  },
+  "b35-032": {
+    "soundBridge": "\"In-đua-rần\" → Ý đua đường dài bền",
+    "visualStory": "Chú lạc đà đi qua sa mạc nắng gió không bỏ cuộc nhờ có sức chịu đựng vô cùng dẻo dai."
+  },
+  "b35-033": {
+    "soundBridge": "\"Pờ-ri-xcríp-sần\" → Phải ghi kỹ sẵn đơn",
+    "visualStory": "Bác sĩ viết nắn nót tên thuốc và cách uống vào tờ đơn thuốc rồi đưa cho mẹ mang ra hiệu thuốc."
+  },
+  "band-35-health-x01": {
+    "soundBridge": "\"Đai-ợt\" → Đều ăn ít dầu",
+    "visualStory": "Một chế độ ăn uống cân bằng với cơm, rau củ, sữa và trái cây giúp bé tràn đầy năng lượng suốt cả ngày."
+  },
+  "band-35-health-x02": {
+    "soundBridge": "\"In-giơ-ri\" → Ý ngã giờ rỉ đau",
+    "visualStory": "Cầu thủ nhí trượt chân trên cỏ bị chấn thương nhẹ ở cổ chân nên phải ngồi nghỉ chườm đá."
+  },
+  "band-35-health-x03": {
+    "soundBridge": "\"Vác-xin\" → Vác khiên bảo vệ",
+    "visualStory": "Mũi tiêm vắc-xin giống như chiếc khiên tí hon giúp cơ thể đánh đuổi các chú vi-rút tinh nghịch."
+  },
+  "band-35-health-x04": {
+    "soundBridge": "\"Chéc-ắp\" → Check đo từ đầu lên",
+    "visualStory": "Sáu tháng một lần, bé đi khám sức khỏe tổng quát để đo chiều cao, cân nặng và nghe nhịp tim thình thịch."
+  },
+  "b35-034": {
+    "soundBridge": "\"Ha-bi-tát\" → Hàng bụi đất làm nhà",
+    "visualStory": "Rừng tre xanh mát là môi trường sống tự nhiên yêu thích của chú gấu trúc mũm mĩm."
+  },
+  "b35-035": {
+    "soundBridge": "\"Goai-lai\" → Quanh rừng sống tự do",
+    "visualStory": "Hươu cao cổ, voi và ngựa vằn tung tăng chạy trên thảo nguyên tạo nên thế giới động vật hoang dã tuyệt đẹp."
+  },
+  "b35-036": {
+    "soundBridge": "\"Pờ-lu-sần\" → Phủ khói lù mù sân",
+    "visualStory": "Khói đen từ ống xả bay mù mịt làm bầu trời xám xịt, khiến mọi người càng muốn chung tay giảm ô nhiễm."
+  },
+  "b35-037": {
+    "soundBridge": "\"Ri-xai-cồ\" → Rồi xoay vòng lại",
+    "visualStory": "Chai nhựa cũ được rửa sạch, xoay vòng tái chế thành chậu trồng hoa xinh xắn đặt bên cửa sổ."
+  },
+  "b35-038": {
+    "soundBridge": "\"Clai-mợt\" → Quanh năm mát hay nắng",
+    "visualStory": "Vùng núi cao có khí hậu mát mẻ quanh năm, còn vùng biển thì đầy nắng ấm và gió lộng."
+  },
+  "b35-039": {
+    "soundBridge": "\"I-câu-xít-tầm\" → Ý cây ao xếp thành vòng",
+    "visualStory": "Trong chiếc ao nhỏ, bèo xanh, chú cá con và đàn chuồn chuồn nương tựa nhau tạo thành một hệ sinh thái hài hòa."
+  },
+  "b35-040": {
+    "soundBridge": "\"Đi-da-xtơ\" → Đi tránh bão to",
+    "visualStory": "Khi cơn bão lớn ập tới, cả thị trấn cùng giúp nhau gia cố mái nhà để vượt qua thảm họa thiên tai an toàn."
+  },
+  "b35-041": {
+    "soundBridge": "\"Ích-xtinh-sần\" → Ít dần rồi tắt hẳn",
+    "visualStory": "Những chú khủng long khổng lồ ngày nay chỉ còn trong viện bảo tàng vì chúng đã rơi vào sự tuyệt chủng từ rất lâu."
+  },
+  "b35-042": {
+    "soundBridge": "\"Con-xơ-vây-sần\" → Cùng giữ vẹn nguyên sân rừng",
+    "visualStory": "Các cô chú kiểm lâm trồng thêm cây non và bảo vệ tổ chim để thực hiện công việc bảo tồn thiên nhiên."
+  },
+  "b35-043": {
+    "soundBridge": "\"O-ga-ních\" → Ở gần đất sạch",
+    "visualStory": "Vườn cà chua hữu cơ chỉ tưới nước mưa và bón phân tự nhiên nên quả nào cũng đỏ mọng, thơm ngọt."
+  },
+  "b35-044": {
+    "soundBridge": "\"In-đên-giợt\" → Ý đang gặp nguy hiểm",
+    "visualStory": "Số lượng rùa biển ngày càng ít đi nên chúng thuộc nhóm loài có nguy cơ tuyệt chủng cần được cả thế giới che chở."
+  },
+  "band-35-nature-x01": {
+    "soundBridge": "\"Xpi-xi\" → Xếp từng giống sinh vật",
+    "visualStory": "Cuốn sách ảnh thiên nhiên giới thiệu hàng trăm loài bướm rực rỡ với đôi cánh mang đủ sắc màu."
+  },
+  "band-35-nature-x02": {
+    "soundBridge": "\"Rên-pho-rít\" → Rừng mưa rì rào",
+    "visualStory": "Rừng mưa nhiệt đới lúc nào cũng xanh mướt, tán cây cao vút đón những hạt mưa rơi tí tách cho vẹt và khỉ vui chơi."
+  },
+  "band-35-nature-x03": {
+    "soundBridge": "\"Goai-phai-ơ\" → Quanh rừng bùng lửa",
+    "visualStory": "Mùa khô nắng gắt dễ xảy ra cháy rừng, nên các bác lính cứu hỏa luôn trực sẵn trực thăng phun nước bảo vệ cây xanh."
+  },
+  "band-35-nature-x04": {
+    "soundBridge": "\"Lít-tơ\" → Lặt rác rơi bừa",
+    "visualStory": "Thấy vỏ kẹo rơi trên bãi cỏ, nhóm bạn nhỏ liền nhặt rác xả bừa bãi bỏ vào thùng để công viên luôn sạch bong."
+  },
+  "b35-045": {
+    "soundBridge": "\"Xờ-mát phôn\" → Sáng mắt phết luôn",
+    "visualStory": "Chiếc điện thoại thông minh nằm gọn trong lòng bàn tay vừa gọi video cho ông bà vừa mở bản đồ chỉ đường."
+  },
+  "b35-046": {
+    "soundBridge": "\"Pờ-lát-phom\" → Phẳng lỳ nền lớn",
+    "visualStory": "Nền tảng học trực tuyến giống như một sân khấu phẳng rộng lớn nơi thầy cô và học sinh khắp nơi cùng gặp gỡ."
+  },
+  "b35-047": {
+    "soundBridge": "\"An-gơ-ri-đầm\" → Ăn khớp ghi từng bước",
+    "visualStory": "Chú rô-bốt giải mê cung theo từng bước rõ ràng như công thức nấu ăn, đó chính là thuật toán thông minh của máy tính."
+  },
+  "b35-048": {
+    "soundBridge": "\"Cờ-néc-sần\" → Cầu nối sẵn",
+    "visualStory": "Những tia sóng xanh nối liền máy tính của bé với lớp học tiếng Anh tạo nên kết nối mạng thật mượt mà."
+  },
+  "b35-049": {
+    "soundBridge": "\"Đao-lốt\" → Đưa xuống máy luôn",
+    "visualStory": "Nhấn vào mũi tên chỉ xuống, cuốn truyện tranh điện tử bay vèo từ đám mây tải dữ liệu thẳng về máy tính bảng."
+  },
+  "b35-050": {
+    "soundBridge": "\"Xai-bơ xì-kiu-rơ-ti\" → Sân mạng giữ kỹ đi",
+    "visualStory": "Chú hiệp sĩ số đội mũ giáp khóa chặt cổng máy tính để giữ an ninh mạng, không cho kẻ xấu ghé thăm."
+  },
+  "b35-051": {
+    "soundBridge": "\"Đi-vai\" → Đi đâu cũng mang xài",
+    "visualStory": "Từ đồng hồ thông minh, máy tính bảng đến loa nghe nhạc, mỗi thiết bị điện tử đều là trợ thủ nhỏ tiện ích."
+  },
+  "b35-052": {
+    "soundBridge": "\"Goai-ơ-lợt\" → Quên luôn dây rợ",
+    "visualStory": "Chiếc tai nghe không dây nhỏ xíu giúp bé vừa nghe nhạc vừa nhảy múa khắp phòng mà chẳng vướng víu sợi dây nào."
+  },
+  "b35-053": {
+    "soundBridge": "\"Xờ-trim-ming\" → Suối phim chảy mịn",
+    "visualStory": "Bộ phim hoạt hình phát trực tuyến mượt như dòng suối nhỏ, bé chỉ cần bấm nút là xem được ngay không cần chờ tải."
+  },
+  "b35-054": {
+    "soundBridge": "\"Áp-li-cây-sần\" → App liền tay bấm",
+    "visualStory": "Trên màn hình đầy những ô vuông sắc màu, mỗi ứng dụng phần mềm mở ra một trò chơi học từ vựng hay vẽ tranh thú vị."
+  },
+  "b35-055": {
+    "soundBridge": "\"Vơ-chùa\" → Vào thế giới ảo",
+    "visualStory": "Đeo chiếc kính thực tế ảo lên, bé bỗng thấy mình đang đi dạo giữa các hành tinh lấp lánh ngay trong phòng khách."
+  },
+  "band-35-tech-x01": {
+    "soundBridge": "\"Pát-quợt\" → Phải nhớ chữ khóa",
+    "visualStory": "Cánh cửa kho báu trên máy tính chỉ mở khi bé gõ đúng dãy mật khẩu bí mật gồm cả chữ và số."
+  },
+  "band-35-tech-x02": {
+    "soundBridge": "\"Ắp-đết\" → Úp phiên bản mới nhất",
+    "visualStory": "Bấm nút cập nhật xong, trò chơi trên máy tính bảng có thêm bản đồ mới tinh và nhân vật chú cáo cực dễ thương."
+  },
+  "band-35-tech-x03": {
+    "soundBridge": "\"Tắt-xờ-crin\" → Chạm nhẹ màn hình",
+    "visualStory": "Bé dùng đầu ngón tay chạm nhẹ lên màn hình cảm ứng là chú bướm vẽ trên đó lập tức vỗ cánh bay lên."
+  },
+  "band-35-tech-x04": {
+    "soundBridge": "\"Cha-giơ\" → Cho pin đầy giờ",
+    "visualStory": "Chiếc điện thoại báo pin yếu liền được cắm vào bộ sạc, chỉ một lúc sau thanh pin lại xanh đầy tràn năng lượng."
+  },
+  "b35-056": {
+    "soundBridge": "\"In-xtrơ-mần\" → In tiếng nhạc ngân",
+    "visualStory": "Góc âm nhạc bày đủ đàn guitar, sáo trúc và trống nhỏ, mỗi nhạc cụ vang lên một âm thanh trong trẻo khác nhau."
+  },
+  "b35-057": {
+    "soundBridge": "\"Pơ-pho-mần\" → Phô diễn thật ấn tượng",
+    "visualStory": "Ánh đèn sân khấu bật sáng, dàn hợp xướng thiếu nhi cất tiếng hát tạo nên màn biểu diễn rộn ràng."
+  },
+  "b35-058": {
+    "soundBridge": "\"Phét-ti-vồ\" → Phất cờ hội vui ồ",
+    "visualStory": "Cả quảng trường treo đèn lồng rực rỡ, tiếng trống và tiếng cười vang khắp lễ hội văn hóa mùa thu."
+  },
+  "b35-059": {
+    "soundBridge": "\"Éc-xì-bi-sần\" → Em xem bức tranh xếp sẵn",
+    "visualStory": "Trong phòng lớn sáng choang, hàng chục bức tranh vẽ bằng sáp màu của học sinh được treo ngay ngắn ở buổi triển lãm."
+  },
+  "b35-060": {
+    "soundBridge": "\"Cờ-ri-ây-ti-vơ-ti\" → Cứ vẽ ý tưởng tí hon",
+    "visualStory": "Từ một hộp giấy cũ, bé cắt dán thành tòa lâu đài tên lửa, ai nhìn cũng trầm trồ trước óc sáng tạo tuyệt vời."
+  },
+  "b35-061": {
+    "soundBridge": "\"O-đi-ần\" → Ồ đông người xem",
+    "visualStory": "Khi màn ảo thuật chú thỏ chui ra từ chiếc mũ kết thúc, cả khán giả bên dưới đồng loạt vỗ tay rào rào."
+  },
+  "b35-062": {
+    "soundBridge": "\"Ma-xtơ pít\" → Mãi giữ bức tuyệt tác",
+    "visualStory": "Bức tranh bầu trời đầy sao đẹp mê hồn được đặt trong khung vàng lộng lẫy như một kiệt tác nghệ thuật để đời."
+  },
+  "b35-063": {
+    "soundBridge": "\"Re-cờ-ri-ây-sần\" → Ra công viên chơi thư giãn",
+    "visualStory": "Chiều Chủ nhật, cả nhà thả diều, đạp xe và chơi cầu lông như những hoạt động giải trí giúp đầu óc thật sảng khoái."
+  },
+  "b35-064": {
+    "soundBridge": "\"Cầm-pâu-dơ\" → Cầm bút phổ nốt nhạc",
+    "visualStory": "Ngồi bên cây đàn piano gỗ, bác nhạc sĩ sáng tác viết những nốt nhạc nhảy múa lên tờ giấy kẻ ô."
+  },
+  "b35-065": {
+    "soundBridge": "\"Xi-nê-ma\" → Xem phim nét mà",
+    "visualStory": "Bé ôm hộp bắp rang bơ thơm phức bước vào rạp chiếu phim tối đèn, háo hức nhìn lên màn ảnh khổng lồ."
+  },
+  "b35-066": {
+    "soundBridge": "\"Xờ-le-bờ-rơ-ti\" → Sao lớn ai cũng biết đi",
+    "visualStory": "Cô ca sĩ nổi tiếng bước trên thảm đỏ vẫy tay cười tươi trước ống kính máy ảnh của các bạn nhỏ hâm mộ."
+  },
+  "band-35-arts-x01": {
+    "soundBridge": "\"Ga-lơ-ri\" → Ghé lượn xem tranh đi",
+    "visualStory": "Bé đi nhẹ chân trong phòng trưng bày nghệ thuật, ngắm từng bức tranh phong cảnh sông nước thanh bình."
+  },
+  "band-35-arts-x02": {
+    "soundBridge": "\"Xờ-cắp-tơ\" → Xắt khắc tượng đẹp cơ",
+    "visualStory": "Từ khối đất sét tròn vo, nhà điêu khắc khéo léo gọt đẽo thành chú sư tử oai phong đang mỉm cười."
+  },
+  "band-35-arts-x03": {
+    "soundBridge": "\"Po-trệt\" → Phác họa gương mặt thật",
+    "visualStory": "Bé vẽ bức chân dung bà ngoại với mái tóc bạc và cặp kính tròn thật hiền hậu để tặng ngày sinh nhật bà."
+  },
+  "band-35-arts-x04": {
+    "soundBridge": "\"Ta-lần-tịt\" → Tài năng cực đỉnh",
+    "visualStory": "Bạn nhỏ mới tám tuổi đã kéo đàn violin réo rắt như chim sơn ca, ai cũng khen là nhạc công nhí có tài năng."
+  },
+  "b35-067": {
+    "soundBridge": "\"Đít-cao\" → Đi chợ bớt giá cao",
+    "visualStory": "Cửa hàng sách treo tấm biển đỏ giảm giá một nửa, bé vui mừng mua được hai cuốn truyện mà vẫn dư tiền bỏ heo đất."
+  },
+  "b35-068": {
+    "soundBridge": "\"Cắt-xtơ-mơ\" → Khách tới mua đồ",
+    "visualStory": "Cô bán bánh mỉm cười chào từng vị khách hàng bước vào tiệm có mùi bơ sữa thơm lừng."
+  },
+  "b35-069": {
+    "soundBridge": "\"Ba-gần\" → Bán rẻ bất ngờ gần như cho",
+    "visualStory": "Mẹ tìm được chiếc áo khoác ấm áp đẹp lung linh với giá siêu mềm, đúng là một món hời tuyệt vời."
+  },
+  "b35-070": {
+    "soundBridge": "\"Ri-xít\" → Rút giấy in tiền",
+    "visualStory": "Thanh toán xong ở siêu thị, máy in chạy rẹt rẹt ra tờ biên lai nhỏ ghi rõ giá từng hộp sữa và quả táo."
+  },
+  "b35-071": {
+    "soundBridge": "\"Pơ-chợt\" → Phải chọn mua ngay",
+    "visualStory": "Sau khi đếm tiền tiết kiệm trong chú heo đất, bé quyết định mua sắm một bộ màu nước mới tinh."
+  },
+  "b35-072": {
+    "soundBridge": "\"Bắt-giợt\" → Bỏ giỏ tính tiền vừa đủ",
+    "visualStory": "Mẹ chia ngân sách hằng tháng vào các phong bì nhỏ: tiền ăn, tiền sách vở và tiền đi chơi cuối tuần."
+  },
+  "b35-073": {
+    "soundBridge": "\"Cơ-rần-xi\" → Cầm tiền từng xứ đi",
+    "visualStory": "Mỗi đất nước có đơn vị tiền tệ riêng như đồng Việt Nam, đô la hay yên Nhật với hình in thật đẹp mắt."
+  },
+  "b35-074": {
+    "soundBridge": "\"Ga-rần-ti\" → Gắn giấy bảo hành đi",
+    "visualStory": "Mua chiếc xe đạp mới, bác chủ tiệm đưa tờ giấy bảo hành một năm để cả nhà yên tâm đạp xe vi vu."
+  },
+  "b35-075": {
+    "soundBridge": "\"Ri-phăn\" → Rồi gửi lại phần tiền",
+    "visualStory": "Đôi giày đặt nhầm cỡ được gửi trả cửa hàng, ngay hôm sau mẹ nhận lại đủ khoản tiền hoàn lại."
+  },
+  "b35-076": {
+    "soundBridge": "\"Ích-xpen-xíp\" → Ít tiền xem phải xìu",
+    "visualStory": "Chiếc tàu hỏa đồ chơi khổng lồ trong tủ kính có giá đắt đỏ quá nên bé quyết tâm tiết kiệm thêm."
+  },
+  "b35-077": {
+    "soundBridge": "\"In-vét-mần\" → In vốn nuôi cây lớn dần",
+    "visualStory": "Bố nói mua sách hay và học tiếng Anh mỗi ngày chính là khoản đầu tư quý giá nhất cho tương lai."
+  },
+  "band-35-shopping-x01": {
+    "soundBridge": "\"Chéc-ao\" → Check giỏ hàng rồi ra",
+    "visualStory": "Cả nhà đẩy xe đầy trái cây xếp hàng ngay ngắn tại quầy thanh toán chờ cô thu ngân quét mã vạch."
+  },
+  "band-35-shopping-x02": {
+    "soundBridge": "\"Loi-ồ-ti cát\" → Luôn yêu tiệm tích thẻ",
+    "visualStory": "Mỗi lần mua bánh mì, mẹ đưa thẻ khách hàng thân thiết để tích đủ mười ngôi sao đổi một chiếc bánh ngọt miễn phí."
+  },
+  "band-35-shopping-x03": {
+    "soundBridge": "\"Ờ-phót\" → Ồ đủ tiền mua rồi",
+    "visualStory": "Sau hai tháng nuôi heo đất, bé cuối cùng cũng có đủ tiền để mua chiếc diều hình cá mập mơ ước."
+  },
+  "band-35-shopping-x04": {
+    "soundBridge": "\"Xe-cần hen\" → Qua tay thứ hai vẫn bền",
+    "visualStory": "Ở hội chợ trao đổi đồ chơi, bé mua được chiếc xe đạp đồ cũ nhưng vẫn bóng loáng và chạy bon bon."
+  },
+  "b35-078": {
+    "soundBridge": "\"Trơ-đí-sần\" → Trò đi sân",
+    "visualStory": "Ngày Tết, cả làng rủ nhau ra sân đình chơi trò đi sân kéo co và gói bánh chưng, giữ gìn truyền thống phong tục đẹp từ đời ông bà."
+  },
+  "b35-079": {
+    "soundBridge": "\"Se-lơ-brây\" → Xe lỡ bay",
+    "visualStory": "Đội bóng nhí thắng giải, cả lớp tung bóng bay như xe lỡ bay lên trời để tổ chức ăn mừng, kỷ niệm ngày chiến thắng rực rỡ."
+  },
+  "b35-080": {
+    "soundBridge": "\"Se-ri-mơ-ni\" → Xê ly mơ ni",
+    "visualStory": "Trong buổi lễ khai giảng trang trọng, thầy hiệu trưởng nâng chiếc ly mơ ni nhỏ xíu đánh trống tùng tùng mở màn năm học mới."
+  },
+  "b35-081": {
+    "soundBridge": "\"He-ri-tịt\" → Hè đi tích",
+    "visualStory": "Nghỉ hè đi thăm di tích cố đô, bé mang sổ ghi chép lại bao nhiêu di sản văn hóa lịch sử quý giá của đất nước."
+  },
+  "b35-082": {
+    "soundBridge": "\"Cơ-miu-nơ-ti\" → Cơm mưu nở tí",
+    "visualStory": "Hàng xóm góp mỗi nhà một món, nồi cơm mưu nở tí thơm lừng chia cho cả cộng đồng dân cư cùng quây quần vui vẻ."
+  },
+  "b35-083": {
+    "soundBridge": "\"Vo-lân-tia\" → Vô lần tia",
+    "visualStory": "Các anh chị mặc áo xanh vô lần từng tia nắng sớm đi trồng cây và quét rác công viên, đúng là những tình nguyện viên cống hiến hết mình."
+  },
+  "b35-084": {
+    "soundBridge": "\"Dze-nơ-rây-sần\" → Gieo nơ rây sân",
+    "visualStory": "Ông bà, bố mẹ và các cháu cùng gieo hạt hoa trước sân, nối tiếp yêu thương qua từng thế hệ trong gia đình."
+  },
+  "b35-085": {
+    "soundBridge": "\"Cát-tầm\" → Cắt tấm",
+    "visualStory": "Trước giao thừa, nhà nào cũng cắt tấm giấy đỏ dán câu đối trước cửa theo tập quán quen thuộc đã có từ lâu đời."
+  },
+  "b35-086": {
+    "soundBridge": "\"Hót-pi-ta-lơ-ti\" → Hót bi ta lơ tí",
+    "visualStory": "Khách đến chơi nhà, chú chim hót líu lo còn chủ nhà rót trà nóng mời bánh ngọt, thể hiện lòng hiếu khách nồng hậu."
+  },
+  "b35-087": {
+    "soundBridge": "\"Ri-lây-sần-síp\" → Rỉ lấy sân xích",
+    "visualStory": "Hai bạn nhỏ chia nhau từng chiếc xích đu ngoài sân, nhờ biết nhường nhịn nên mối quan hệ tình bạn ngày càng gắn bó."
+  },
+  "b35-088": {
+    "soundBridge": "\"Đai-vơ-xơ-ti\" → Đầy vở xơ ti",
+    "visualStory": "Quyển vở vẽ của bé đầy đủ sắc màu trang phục từ Bắc chí Nam, khoe trọn sự đa dạng văn hóa rực rỡ khắp năm châu."
+  },
+  "band-35-society-x01": {
+    "soundBridge": "\"Crao-địt\" → Cao đứng kít",
+    "visualStory": "Tối Trung thu, con phố đèn lồng đông đúc đến mức ai cũng phải nhón chân cao đứng kít nhau mới thấy đoàn múa lân."
+  },
+  "band-35-society-x02": {
+    "soundBridge": "\"I-quó-lơ-ti\" → Ý quả lê tí",
+    "visualStory": "Cô giáo chia quả lê thành những miếng đều tăm tắp cho cả bạn nam lẫn bạn nữ, dạy cả lớp về sự bình đẳng công bằng."
+  },
+  "band-35-society-x03": {
+    "soundBridge": "\"Póp-iu-lây-sần\" → Bóp yến lấy sân",
+    "visualStory": "Thành phố nhộn nhịp đông người đến mức đàn chim yến phải nhường sân, biểu đồ dân số tăng vọt từng năm."
+  },
+  "band-35-society-x04": {
+    "soundBridge": "\"Lâu-cồ\" → Lâu cổ",
+    "visualStory": "Bác bán bánh giò sống ở khu phố lâu cổ nên thuộc từng con hẻm, đúng là người dân thuộc địa phương chính gốc."
+  },
+  "b35-089": {
+    "soundBridge": "\"Co-lích\" → Co lịch",
+    "visualStory": "Hai cô chú cùng ngồi xem cuốn lịch bàn và chia nhau phần việc ở văn phòng, họ là những đồng nghiệp rất ăn ý."
+  },
+  "b35-090": {
+    "soundBridge": "\"In-tơ-viu\" → In tờ víu",
+    "visualStory": "Anh Nam in tờ hồ sơ gọn gàng, bước vào phòng cười thật tươi để tham gia buổi phỏng vấn xin việc đầu tiên."
+  },
+  "b35-091": {
+    "soundBridge": "\"Con-trắc\" → Con chắc",
+    "visualStory": "Cả hai bên đọc kỹ từng dòng rồi ký tên \"con chắc chắn đồng ý\" lên bản hợp đồng lao động pháp lý."
+  },
+  "b35-092": {
+    "soundBridge": "\"Prơ-mâu-sần\" → Bờ mầu sân",
+    "visualStory": "Chú gấu làm việc chăm chỉ nên được mời lên bục cao nhận hoa và bảng tên mới, đánh dấu sự thăng chức đầy tự hào."
+  },
+  "b35-093": {
+    "soundBridge": "\"Uốc-plây\" → Ước lấy",
+    "visualStory": "Ai cũng ước có một góc bàn đầy ánh nắng, cây xanh và tiếng cười như nơi làm việc công sở hiện đại này."
+  },
+  "b35-094": {
+    "soundBridge": "\"Prơ-phé-sần\" → Bờ phết sân",
+    "visualStory": "Bác sĩ, giáo viên và họa sĩ cùng vẽ ước mơ trên sân trường, mỗi nghề nghiệp chuyên môn đều đáng quý như nhau."
+  },
+  "b35-095": {
+    "soundBridge": "\"Âu-vơ-tham\" → Âu vờ tham",
+    "visualStory": "Đồng hồ đã điểm 7 giờ tối mà đèn văn phòng vẫn sáng, chú kỹ sư đang làm việc ngoài giờ để kịp hoàn thành cây cầu mới."
+  },
+  "b35-096": {
+    "soundBridge": "\"Me-nịt-mần\" → Mẹ nít mần",
+    "visualStory": "Mẹ lập bảng giờ học, giờ chơi và giờ đọc sách rất khoa học, giống như ban quản lý siêu tài ba điều hành cả nhà."
+  },
+  "b35-097": {
+    "soundBridge": "\"Áp-li-cần\" → Áp ly cần",
+    "visualStory": "Chị Lan cầm tập hồ sơ và chiếc ly nước giữ bình tĩnh trước cửa phòng, chị là người nộp hồ sơ xin việc rất tự tin."
+  },
+  "b35-098": {
+    "soundBridge": "\"Tim-uốc\" → Tim ước",
+    "visualStory": "Năm bạn nhỏ chung nhịp tim cùng nhau lắp xong mô hình tên lửa khổng lồ nhờ tinh thần làm việc nhóm tuyệt vời."
+  },
+  "b35-099": {
+    "soundBridge": "\"Ích-spia-ri-ần\" → Ích bia rỉ ân",
+    "visualStory": "Qua mỗi chuyến đi cắm trại, bé tích lũy thêm nhiều bài học bổ ích, biến thành kinh nghiệm thực tế quý báu."
+  },
+  "band-35-work-x01": {
+    "soundBridge": "\"Se-lơ-ri\" → Xe lờ ri",
+    "visualStory": "Cuối tháng nhận tiền lương, bố lái chiếc xe nhỏ đưa cả nhà đi ăn kem và mua sách truyện mới cho hai chị em."
+  },
+  "band-35-work-x02": {
+    "soundBridge": "\"Im-ploi-ơ\" → Im lòi ơ",
+    "visualStory": "Cô chủ tiệm bánh đứng im lắng nghe ý kiến của nhân viên rồi thưởng thêm bánh ngọt, đúng là người sử dụng lao động tốt bụng."
+  },
+  "band-35-work-x03": {
+    "soundBridge": "\"Re-diu-mây\" → Rẽ dịu mây",
+    "visualStory": "Tờ sơ yếu lý lịch của anh Minh trình bày sáng sủa như bầu trời rẽ mây, ghi rõ mọi kỹ năng và thành tích nổi bật."
+  },
+  "band-35-work-x04": {
+    "soundBridge": "\"Pát-tham\" → Bát tham",
+    "visualStory": "Anh sinh viên chỉ làm việc nửa buổi chiều ở tiệm sách để sáng đi học, đó là công việc bán thời gian vừa sức."
+  },
+  "b35-100": {
+    "soundBridge": "\"Con-phi-đần\" → Con phi dần",
+    "visualStory": "Bé tập đạp xe hai bánh, miệng reo \"con phi dần rồi này!\" rồi thả tay vẫy mẹ đầy tự tin."
+  },
+  "b35-101": {
+    "soundBridge": "\"Đít-xơ-poi-tịt\" → Đứt xơ bói tịt",
+    "visualStory": "Trời bỗng đổ mưa đúng lúc chuẩn bị thả diều khiến dây diều ướt nhẹp, cả nhóm ngồi nhìn cửa sổ đầy thất vọng, hụt hẫng."
+  },
+  "b35-102": {
+    "soundBridge": "\"In-thiu-di-át-tích\" → In thêu dì át tích",
+    "visualStory": "Các bạn nhỏ giơ tay cao vút, mắt sáng long lanh khi cô phát giấy vẽ, ai cũng nhiệt tình, hào hứng tràn đầy."
+  },
+  "b35-103": {
+    "soundBridge": "\"Po-dơ-típ\" → Bó dưa tiếp",
+    "visualStory": "Trời nắng gắt nhưng bé vẫn mỉm cười mang bó dưa hấu mát lạnh mời bạn, giữ tinh thần tích cực, lạc quan yêu đời."
+  },
+  "b35-104": {
+    "soundBridge": "\"A-giu-mần\" → Á giữ mần",
+    "visualStory": "Trong buổi hùng biện ở lớp, Minh đưa ra ba ví dụ sắc bén để bảo vệ ý kiến của mình, tạo thành một luận điểm thuyết phục."
+  },
+  "b35-105": {
+    "soundBridge": "\"Pơ-spéc-típ\" → Bờ bé tiếp",
+    "visualStory": "Đứng trên đồi cao nhìn xuống thành phố khác hẳn khi đứng dưới phố, giúp bé có thêm một góc nhìn, quan điểm cá nhân thật mới mẻ."
+  },
+  "b35-106": {
+    "soundBridge": "\"Re-cơ-men\" → Rẽ cơ men",
+    "visualStory": "Đọc xong cuốn truyện hay quá, bé chạy sang nhà bạn vỗ vai \"cậu đọc thử đi!\" để khuyên dùng, giới thiệu điều tốt đẹp."
+  },
+  "b35-107": {
+    "soundBridge": "\"Pơ-suây\" → Bờ xoay",
+    "visualStory": "Bé nói năng nhẹ nhàng, vẽ cả bản đồ công viên đẹp mê ly để thuyết phục bố mẹ cuối tuần đưa cả nhà đi dã ngoại."
+  },
+  "b35-108": {
+    "soundBridge": "\"Cần-xi-đờ\" → Cần suy đó",
+    "visualStory": "Trước khi chọn mua hộp bút màu hay bộ xếp hình, bé đặt hai món lên bàn suy nghĩ thật kỹ để cân nhắc kỹ lưỡng."
+  },
+  "b35-109": {
+    "soundBridge": "\"Ơt-van-tịt\" → Ớt vạn tích",
+    "visualStory": "Chú hươu cao cổ có chiếc cổ dài giúp hái quả trên ngọn cây dễ dàng, đó chính là lợi thế, ưu điểm vượt trội của chú."
+  },
+  "b35-110": {
+    "soundBridge": "\"Pre-phơ-rần\" → Bẻ phở gần",
+    "visualStory": "Giữa kem sô-cô-la và kem dâu, bé luôn chọn kem dâu trước tiên vì đó là sở thích ưu tiên hơn của bé."
+  },
+  "band-35-opinion-x01": {
+    "soundBridge": "\"Ơ-gri\" → Ơ ghi",
+    "visualStory": "Nghe bạn đề xuất đi đá bóng chiều nay, cả đội gật đầu cái rụp \"ơ ghi tên tớ luôn!\" tỏ ý hoàn toàn đồng ý."
+  },
+  "band-35-opinion-x02": {
+    "soundBridge": "\"Đít-ớt-van-tịt\" → Đứt ớt vạn tích",
+    "visualStory": "Đôi giày quá rộng làm chú thỏ chạy chậm lại trong cuộc thi, trở thành một điểm bất lợi lớn trên đường đua."
+  },
+  "band-35-opinion-x03": {
+    "soundBridge": "\"In mai ơ-pin-nhần\" → In mai ở bên nhận",
+    "visualStory": "Bé giơ bảng nhỏ vẽ bóng đèn sáng rực và mở lời \"theo ý kiến của tôi, chúng ta nên trồng thêm hoa ở sân trường!\""
+  },
+  "band-35-opinion-x04": {
+    "soundBridge": "\"Cần-vin\" → Cần vịn",
+    "visualStory": "Chị Hoa mang kính lúp cho em xem gân lá xanh mướt, nhờ bằng chứng rõ ràng nên chị dễ dàng thuyết phục em tin ngay."
+  },
+  "b35-111": {
+    "soundBridge": "\"Len-lo\" → Lên lo",
+    "visualStory": "Bác chủ nhà cầm chùm chìa khóa sáng bóng lên lo sửa lại bóng đèn và vòi nước cho gia đình mới dọn đến thuê."
+  },
+  "b35-112": {
+    "soundBridge": "\"Te-nần\" → Té nâng",
+    "visualStory": "Gia đình mới chuyển vali vào căn hộ sạch sẽ, ký sổ nhận chìa khóa và trở thành những người thuê nhà thân thiện."
+  },
+  "b35-113": {
+    "soundBridge": "\"Mo-gịt\" → Mơ gạch",
+    "visualStory": "Bố mẹ mơ xây ngôi nhà gạch đỏ ấm cúng nên đến ngân hàng ký khoản vay thế chấp mua nhà và trả dần mỗi tháng."
+  },
+  "b35-114": {
+    "soundBridge": "\"Sắp-ớp\" → Sắp ấp",
+    "visualStory": "Ra khỏi trung tâm ồn ào là tới vùng ngoại ô thanh bình, nơi có vườn cây xanh mát và tiếng chim sắp ấp trứng trên cành."
+  },
+  "b35-115": {
+    "soundBridge": "\"Re-nơ-vây\" → Rẽ nơ vây",
+    "visualStory": "Cả nhà cùng lăn sơn màu vàng kem và treo rèm mới, cải tạo, tân trang ngôi nhà cũ trở nên sáng bừng sức sống."
+  },
+  "b35-116": {
+    "soundBridge": "\"Ơ-pát-mần\" → Ở bát mần",
+    "visualStory": "Trên tầng mười tòa chung cư có căn hộ ấm cúng với ban công trồng hoa hồng, nơi cả nhà quây quần bên mâm cơm."
+  },
+  "b35-117": {
+    "soundBridge": "\"Phơ-nít\" → Phở nít",
+    "visualStory": "Mở cửa căn phòng mới, bàn ghế, giường tủ và đèn học đã xếp ngay ngắn sẵn sàng, đúng là căn nhà được trang bị sẵn nội thất."
+  },
+  "b35-118": {
+    "soundBridge": "\"Li-xờ\" → Ly sứ",
+    "visualStory": "Chủ nhà và khách thuê đặt chiếc ly sứ bên cạnh tờ giấy xanh rồi cùng ký tên vào bản hợp đồng cho thuê dài hạn."
+  },
+  "b35-119": {
+    "soundBridge": "\"Pro-pơ-ti\" → Bờ rô bờ ti",
+    "visualStory": "Ngôi nhà có mảnh vườn nhỏ và hàng rào trắng là bất động sản, tài sản sở hữu quý giá mà gia đình giữ gìn suốt nhiều năm."
+  },
+  "b35-120": {
+    "soundBridge": "\"Đi-po-dịt\" → Đi bỏ giữ",
+    "visualStory": "Trước khi nhận nhà thuê, bố gửi trước một khoản tiền đặt cọc giữ chỗ cho bác chủ nhà để đảm bảo giữ căn hộ."
+  },
+  "b35-121": {
+    "soundBridge": "\"Nây-bơ-hút\" → Này bờ hút",
+    "visualStory": "Chiều mát, trẻ con trong khu dân cư xung quanh cùng nhau đạp xe, nhảy dây dưới hàng cây xanh trước cổng nhà."
+  },
+  "band-35-housing-x01": {
+    "soundBridge": "\"Diu-ti-lơ-ti\" → Dịu tí lơ ti",
+    "visualStory": "Bật công tắc có đèn sáng, mở vòi có nước mát, bếp có ga nấu cơm — tất cả đều là các dịch vụ điện, nước, ga thiết yếu trong nhà."
+  },
+  "band-35-housing-x02": {
+    "soundBridge": "\"Rum-mây\" → Rùm mây",
+    "visualStory": "Hai anh sinh viên chia nhau căn phòng gọn gàng, cùng dọn dẹp và nấu ăn tối, đúng là đôi bạn cùng phòng vui tính."
+  },
+  "band-35-housing-x03": {
+    "soundBridge": "\"Spây-sớt\" → Bày sớt",
+    "visualStory": "Phòng khách rộng rãi thênh thang đến mức bé trải hẳn tấm thảm lớn bày đồ chơi lego mà vẫn còn thừa nhiều chỗ chạy nhảy."
+  },
+  "band-35-housing-x04": {
+    "soundBridge": "\"Diu-ti-lơ-ti biu\" → Dịu tí lơ ti bưu",
+    "visualStory": "Đầu tháng, chú bưu tá gửi tờ hóa đơn điện nước, nên cả nhà luôn nhớ tắt đèn, khóa vòi nước khi ra khỏi phòng."
+  },
+  "b35-122": {
+    "soundBridge": "\"On-trơ-prơ-nơ\" → Ổn trò bờ nơ",
+    "visualStory": "Chị Linh mở tiệm bánh thủ công từ căn bếp nhỏ rồi phát triển thành chuỗi cửa hàng lớn, đúng là một doanh nhân khởi nghiệp tài năng."
+  },
+  "b35-123": {
+    "soundBridge": "\"Stre-tơ-dzi\" → Xe tơ đi",
+    "visualStory": "Trước ván cờ vua quan trọng, bé vẽ sơ đồ từng nước đi trên giấy để vạch ra chiến lược dài hạn thật thông minh."
+  },
+  "b35-124": {
+    "soundBridge": "\"Ét-vơ-tai-dinh\" → Ép vở tài dinh",
+    "visualStory": "Tấm áp phích rực rỡ vẽ ly nước cam mát lạnh treo khắp phố là hoạt động quảng cáo tiếp thị giúp ai nhìn thấy cũng muốn thử."
+  },
+  "b35-125": {
+    "soundBridge": "\"Cần-siu-mơ\" → Cần siêu mơ",
+    "visualStory": "Mẹ đẩy xe hàng trong siêu thị chọn từng hộp sữa tươi ngon cho gia đình, mẹ chính là một người tiêu dùng thông thái."
+  },
+  "b35-126": {
+    "soundBridge": "\"Hâu-seo\" → Hầu xeo",
+    "visualStory": "Chú bán trái cây nhập liền cả trăm thùng táo từ vườn với mức giá sỉ số lượng lớn, gọi là mua bán buôn."
+  },
+  "b35-127": {
+    "soundBridge": "\"Pro-phịt\" → Bờ rô phít",
+    "visualStory": "Hội chợ trường bán nước chanh hết veo, trừ tiền mua đường và chanh đi, lớp bé vẫn dư hẳn một hộp tiền lợi nhuận ròng."
+  },
+  "b35-128": {
+    "soundBridge": "\"Re-vơ-niu\" → Rẽ vờ níu",
+    "visualStory": "Cuối ngày bán sách, cô thủ quỹ đếm toàn bộ số tiền thu về trong két để ghi sổ tổng doanh thu của cửa hàng."
+  },
+  "b35-129": {
+    "soundBridge": "\"Cơ-mơ-sồ\" → Cờ mơ xô",
+    "visualStory": "Khu phố có hàng trăm cửa tiệm mua bán sầm uất và đoạn phim giới thiệu sản phẩm trên tivi, tất cả đều mang tính thương mại."
+  },
+  "b35-130": {
+    "soundBridge": "\"Cầm-pe-ti-tơ\" → Cầm bé ti tờ",
+    "visualStory": "Hai tiệm kem đứng đối diện nhau cùng sáng tạo vị kem mới ngon hơn để thu hút khách, họ là đối thủ cạnh tranh công bằng."
+  },
+  "b35-131": {
+    "soundBridge": "\"Ri-têu\" → Rỉ kêu",
+    "visualStory": "Cửa hàng tạp hóa đầu ngõ bán từng cây bút, từng quyển vở theo hình thức bán lẻ trực tiếp cho khách ghé mua mỗi ngày."
+  },
+  "b35-132": {
+    "soundBridge": "\"En-tơ-prai\" → Én tơ bay",
+    "visualStory": "Từ xưởng đồ chơi gỗ nhỏ xíu, chú Hải xây dựng thành một doanh nghiệp lớn mạnh xuất khẩu sản phẩm bay khắp năm châu."
+  },
+  "band-35-business-x01": {
+    "soundBridge": "\"Stát-ắp\" → Sát ấp",
+    "visualStory": "Ba người bạn trẻ lập một công ty khởi nghiệp làm ứng dụng học tiếng Anh vui nhộn ngay trong căn phòng nhỏ tràn đầy năng lượng."
+  },
+  "band-35-business-x02": {
+    "soundBridge": "\"In-vét\" → In vét",
+    "visualStory": "Bé bỏ tiền lì xì vào ống heo để mua hạt giống trồng vườn dâu tây, giống như đầu tư thông minh chờ ngày thu hoạch."
+  },
+  "band-35-business-x03": {
+    "soundBridge": "\"Bren\" → Bền",
+    "visualStory": "Chiếc ba lô có biểu tượng chú gấu nhỏ bền đẹp suốt năm năm học khiến cả trường nhớ ngay tên thương hiệu nổi tiếng ấy."
+  },
+  "band-35-business-x04": {
+    "soundBridge": "\"Lót\" → Lọt",
+    "visualStory": "Trời mưa làm gian hàng bong bóng bán không hết, tiền thu về ít hơn tiền vốn bỏ ra nên bị một khoản lỗ nhỏ."
+  },
+  "b35-133": {
+    "soundBridge": "\"Brót-cát\" → Bờ rót cát",
+    "visualStory": "Từ tháp truyền hình cao vút, làn sóng âm thanh lan tỏa khắp mọi miền để phát sóng truyền hình, truyền thanh trận bóng đá trực tiếp."
+  },
+  "b35-134": {
+    "soundBridge": "\"Dzơ-nơ-lít\" → Giờ nở lít",
+    "visualStory": "Cô nhà báo cầm sổ tay và chiếc bút ghi chép nhanh thoăn thoắt những câu chuyện hay về các bạn nhỏ trồng rừng."
+  },
+  "b35-135": {
+    "soundBridge": "\"Hét-lai\" → Hết lai",
+    "visualStory": "Dòng chữ in đậm to nhất nằm ngay đầu trang báo như đang reo vang tin vui, đó chính là tiêu đề trang nhất, tít báo nổi bật."
+  },
+  "b35-136": {
+    "soundBridge": "\"Xen-xơ-síp\" → Xem sơ xích",
+    "visualStory": "Bác biên tập cầm kính lúp xem sơ từng trang truyện để lọc bỏ nội dung không phù hợp với trẻ em, gọi là sự kiểm duyệt nội dung."
+  },
+  "b35-137": {
+    "soundBridge": "\"Ca-vơ-rịt\" → Cá vỡ rịch",
+    "visualStory": "Từ báo giấy đến tivi đều đồng loạt đưa tin về ngày hội sách thiếu nhi, tạo nên mức độ đưa tin, độ bao phủ tin tức rộng khắp."
+  },
+  "b35-138": {
+    "soundBridge": "\"Me-gơ-din\" → Mẹ gỡ dinh",
+    "visualStory": "Cuốn tạp chí chuyên đề khoa học in màu bóng loáng đầy hình khủng long và vũ trụ mà bé thích đọc mỗi cuối tuần."
+  },
+  "b35-139": {
+    "soundBridge": "\"In-tơ-viu\" → In tơ viu",
+    "visualStory": "Chú phóng viên cầm micro trò chuyện vui vẻ với nhà vô địch cờ vua nhí trên truyền hình trong một buổi phỏng vấn đối thoại thú vị."
+  },
+  "b35-140": {
+    "soundBridge": "\"Táp-loi\" → Tấp lôi",
+    "visualStory": "Tờ báo khổ nhỏ in chữ to rực rỡ chuyện giật gân để tấp lôi kéo người đi đường mua đọc, người ta gọi là báo lá cải."
+  },
+  "b35-141": {
+    "soundBridge": "\"E-đi-to-ri-ồ\" → É đi tờ ri ô",
+    "visualStory": "Ở trang giữa tờ báo có một khung chữ trang trọng nêu quan điểm chính thức của tổng biên tập, đó là bài xã luận đại diện tòa soạn."
+  },
+  "b35-142": {
+    "soundBridge": "\"Ri-pó-tơ\" → Rỉ bỏ tờ",
+    "visualStory": "Anh phóng viên hiện trường mặc áo mưa đứng ngay trước cổng hội chợ, cầm micro tường thuật trực tiếp không khí sôi động."
+  },
+  "b35-143": {
+    "soundBridge": "\"Sơ-kiu-lây-sần\" → Sơ cứu lấy sân",
+    "visualStory": "Sáng sớm, xe tải chở hàng nghìn chồng báo mới in tỏa đi khắp thành phố, con số đó chính là số lượng bản in phát hành."
+  },
+  "band-35-media-x01": {
+    "soundBridge": "\"Pót-cát\" → Bót cát",
+    "visualStory": "Trước giờ đi ngủ, bé đeo tai nghe thưởng thức chương trình podcast kể chuyện cổ tích êm dịu phát từ điện thoại."
+  },
+  "band-35-media-x02": {
+    "soundBridge": "\"Viu-ơ\" → Víu ơ",
+    "visualStory": "Cả nhà quây quần trước màn hình xem chương trình thế giới động vật, mỗi thành viên đều là một người xem chăm chú."
+  },
+  "band-35-media-x03": {
+    "soundBridge": "\"Pắp-lít\" → Bắp lít",
+    "visualStory": "Bài thơ về mùa xuân của bé được in thành sách và đăng lên báo thiếu nhi, đánh dấu lần đầu tiên tác phẩm được xuất bản."
+  },
+  "band-35-media-x04": {
+    "soundBridge": "\"Phây-niu\" → Phẩy níu",
+    "visualStory": "Có người bịa chuyện chú voi biết bay lên mạng câu view, cô giáo nhắc cả lớp kiểm tra nguồn kỹ để không tin vào tin giả."
+  },
+  "b35-144": {
+    "soundBridge": "\"Cần-dze-sần\" → Cần dẹp sân",
+    "visualStory": "Giờ tan tầm, ô tô và xe máy xếp hàng dài nhích từng chút một trên phố, tạo nên cảnh ùn tắc giao thông đông nghẹt."
+  },
+  "b35-145": {
+    "soundBridge": "\"Tơ-biu-lần\" → Tờ bưu lần",
+    "visualStory": "Máy bay đi ngang đám mây dày khiến ly nước trên bàn hơi rung lắc nhẹ, cơ trưởng báo đang có sự nhiễu loạn không khí và nhắc thắt dây an toàn."
+  },
+  "b35-146": {
+    "soundBridge": "\"Ne-vi-gây-sần\" → Nè ví gây sân",
+    "visualStory": "Màn hình bản đồ trên ô tô hiện mũi tên xanh chỉ từng khúc rẽ chính xác nhờ hệ thống định vị dẫn đường thông minh."
+  },
+  "b35-147": {
+    "soundBridge": "\"Ích-sprét-uây\" → Ích bé quay",
+    "visualStory": "Con đường cao tốc thẳng tắp có sáu làn xe chạy vun vút giúp gia đình bé đến biển sớm hơn hẳn một tiếng đồng hồ."
+  },
+  "b35-148": {
+    "soundBridge": "\"In-frơ-strắc-chờ\" → In phở chắc chờ",
+    "visualStory": "Cầu vượt, đường sắt, hầm chui và đèn tín hiệu ghép lại như bộ khung vững chắc tạo nên cơ sở hạ tầng giao thông đô thị."
+  },
+  "b35-149": {
+    "soundBridge": "\"Pơ-đét-tri-ần\" → Bờ đét đi ân",
+    "visualStory": "Bé nắm tay mẹ đi bộ trên vỉa hè rồi chờ đèn xanh sang đường ở vạch kẻ trắng dành riêng cho người đi bộ."
+  },
+  "b35-150": {
+    "soundBridge": "\"Cơ-miu-tơ\" → Cơm mưu tờ",
+    "visualStory": "Sáng nào chú Minh cũng quẹt thẻ lên tàu điện đi làm rồi tối lại đi tàu về nhà, chú là một người đi làm bằng phương tiện công cộng quen thuộc."
+  },
+  "b35-151": {
+    "soundBridge": "\"Tơ-mi-nồ\" → Tờ mì nô",
+    "visualStory": "Gia đình kéo vali bước vào sảnh kính rộng lớn có bảng giờ bay sáng rực, đó chính là nhà ga đón khách sân bay."
+  },
+  "b35-152": {
+    "soundBridge": "\"Âu-vơ-pát\" → Âu vờ bát",
+    "visualStory": "Cây cầu vượt cong cong bắc ngang qua ngã tư đông xe giúp người đi bộ băng qua đường thật an toàn phía trên cao."
+  },
+  "b35-153": {
+    "soundBridge": "\"Tâu-uây\" → Tàu quay",
+    "visualStory": "Ô tô chạy tới làn tự động có barie mở lên sau khi quẹt thẻ, đó là tuyến đường có trạm thu phí hiện đại."
+  },
+  "b35-154": {
+    "soundBridge": "\"Sát-tồ\" → Sát tổ",
+    "visualStory": "Chiếc xe buýt nhỏ màu xanh chạy qua lại liên tục đưa khách từ bãi đỗ xe vào thẳng cổng công viên, gọi là xe buýt trung chuyển tuyến ngắn."
+  },
+  "band-35-transport-adv-x01": {
+    "soundBridge": "\"Tham-tây-bồ\" → Tham tây bồ",
+    "visualStory": "Bảng điện tử ở nhà ga ghi rõ giờ tàu đến và giờ tàu đi từng phút, giúp hành khách xem lịch chạy tàu xe thật tiện lợi."
+  },
+  "band-35-transport-adv-x02": {
+    "soundBridge": "\"Ke-rịt\" → Kẽ rịch",
+    "visualStory": "Đoàn tàu hỏa nối dài mười toa tàu sơn xanh trắng, bé ngồi cạnh cửa sổ toa đầu ngắm cánh đồng lúa lướt qua."
+  },
+  "band-35-transport-adv-x03": {
+    "soundBridge": "\"Phe\" → Phè",
+    "visualStory": "Bước lên xe buýt, bé bỏ tiền xu vào hộp thu vé trả đúng giá vé đi xe rồi nhận tờ vé nhỏ xinh từ bác tài."
+  },
+  "band-35-transport-adv-x04": {
+    "soundBridge": "\"Pắp-lích trán-spót\" → Bắp lịch chắn bót",
+    "visualStory": "Xe buýt, tàu điện ngầm và tàu hỏa chở cùng lúc hàng trăm người đi học, đi làm là các phương tiện công cộng giúp đường phố bớt kẹt xe."
+  },
+  "b35-155": {
+    "soundBridge": "\"Tua-nơ-mần\" → Tua năm lần",
+    "visualStory": "Khán giả thích mê nên bấm tua năm lần pha đánh bóng đẹp mắt ở giải đấu thể thao cuối tuần."
+  },
+  "b35-156": {
+    "soundBridge": "\"Re-phơ-ri\" → Rẽ phăng đi",
+    "visualStory": "Chú trọng tài thổi còi toét một tiếng rồi rẽ phăng đi giữa hai đội bóng để nhắc các cầu thủ đá công bằng."
+  },
+  "b35-157": {
+    "soundBridge": "\"Chem-pi-ần-síp\" → Chạm biên nhận cúp",
+    "visualStory": "Vừa chạy chạm biên về đích, đội bạn nhỏ reo vang khi giành chức vô địch toàn trường."
+  },
+  "b35-158": {
+    "soundBridge": "\"Ơ-pâu-nần\" → Ở bên cạnh đấu",
+    "visualStory": "Cậu bạn áo xanh đứng ở bên cạnh lưới chính là đối thủ trực tiếp rất nhanh nhẹn trong trận cầu lông."
+  },
+  "b35-159": {
+    "soundBridge": "\"Át-le-tích\" → Ắt lẹ thích",
+    "visualStory": "Ai chạy nhanh nhảy xa ắt lẹ và thích mê môn điền kinh trên sân cỏ rực nắng."
+  },
+  "b35-160": {
+    "soundBridge": "\"X-péc-tây-tờ\" → Xếp ghế vỗ tay",
+    "visualStory": "Hàng trăm khán giả xếp ghế ngồi kín khán đài, vỗ tay cổ vũ rộn ràng cho các vận động viên."
+  },
+  "b35-161": {
+    "soundBridge": "\"Trâu-phi\" → Trâu phi về đích",
+    "visualStory": "Chú trâu con phi nhanh nhất cánh đồng nên được trao chiếc cúp chiến thắng vàng lấp lánh."
+  },
+  "b35-162": {
+    "soundBridge": "\"Me-ra-thòn\" → Mê ra đường chạy tròn",
+    "visualStory": "Các vận động viên mê chạy bộ ra đường từ sáng sớm để chinh phục cuộc chạy đường trường 42km."
+  },
+  "b35-163": {
+    "soundBridge": "\"Quo-li-phai\" → Qua lý phải",
+    "visualStory": "Nhờ tập luyện chăm chỉ, đội bóng đã vượt qua vòng loại đúng luật để đủ điều kiện lọt vào vòng trong."
+  },
+  "b35-164": {
+    "soundBridge": "\"X-tây-đi-ầm\" → Sân đầy âm thanh",
+    "visualStory": "Cả sân vận động lớn đầy ắp âm thanh reo hò khi tiếng còi khai cuộc vang lên."
+  },
+  "b35-165": {
+    "soundBridge": "\"Vích-tơ-ri\" → Vít cờ đi",
+    "visualStory": "Cả đội cùng giơ cao và vít cờ đi một vòng sân để ăn mừng chiến thắng vẻ vang."
+  },
+  "band-35-sports-x01": {
+    "soundBridge": "\"Cốt\" → Cố lên nhé",
+    "visualStory": "Thầy huấn luyện viên đứng ngoài đường biên cầm bảng chiến thuật, luôn hô to 'cố lên nhé' tiếp sức cho cả đội."
+  },
+  "band-35-sports-x02": {
+    "soundBridge": "\"X-co\" → Sút có bàn",
+    "visualStory": "Tiền đạo nhí sút có lực vào góc lưới để ghi bàn thắng mở tỉ số cho lớp mình."
+  },
+  "band-35-sports-x03": {
+    "soundBridge": "\"Me-đồ\" → Mê đeo lấp lánh",
+    "visualStory": "Bé nào cũng mê đeo chiếc huy chương vàng tròn xoe, sáng lấp lánh trên cổ sau hội khỏe."
+  },
+  "band-35-sports-x04": {
+    "soundBridge": "\"Đro\" → Đều rõ tỉ số",
+    "visualStory": "Hai đội đá hay ngang tài ngang sức, tỉ số 2-2 đều rõ ràng nên kết thúc bằng một trận hoà vui vẻ."
+  },
+  "b35-166": {
+    "soundBridge": "\"Đe-li-cơ-xi\" → Đĩa ly cầu kỳ",
+    "visualStory": "Đầu bếp bày món đặc sản quý trên đĩa ly cầu kỳ thơm nức mũi khiến thực khách trầm trồ."
+  },
+  "b35-167": {
+    "soundBridge": "\"Ph-lây-vờ\" → Phải lấy vị",
+    "visualStory": "Mẹ nếm thử nồi súp để chắc chắn món ăn đã lấy đủ hương vị ngọt thanh và thơm ngon."
+  },
+  "b35-168": {
+    "soundBridge": "\"Áp-pơ-tai-dờ\" → Ăn bé tí cho đã",
+    "visualStory": "Trước bữa chính, cả nhà ăn bé tí bánh mì bơ tỏi làm món khai vị cho bụng thêm hào hứng."
+  },
+  "b35-169": {
+    "soundBridge": "\"Ve-giơ-te-ri-ần\" → Về giỏ rau tươi ăn",
+    "visualStory": "Cô thỏ mang về giỏ rau củ tươi xanh để nấu một bữa ăn chay thanh đạm không có thịt."
+  },
+  "b35-170": {
+    "soundBridge": "\"Xi-dần-ninh\" → Xíu dần nêm",
+    "visualStory": "Bố rắc từng xíu muối tiêu làm gia vị nêm nếm để nồi canh vừa miệng cả gia đình."
+  },
+  "b35-171": {
+    "soundBridge": "\"X-pe-sơ-lơ-ti\" → Siêu đặc biệt tí",
+    "visualStory": "Quán phở góc phố có món bò kho siêu đặc biệt, là đặc sản sở trường ai đến cũng gọi."
+  },
+  "b35-172": {
+    "soundBridge": "\"Qui-din\" → Quý vị nếm",
+    "visualStory": "Lễ hội giới thiệu nhiều món ngon để quý vị nếm thử tinh hoa nền ẩm thực từ khắp các nước."
+  },
+  "b35-173": {
+    "soundBridge": "\"Re-xơ-pi\" → Rẽ sang bếp ghi",
+    "visualStory": "Bé rẽ sang bếp ghi chép cẩn thận từng bước vào sổ công thức nấu ăn bí mật của bà ngoại."
+  },
+  "b35-174": {
+    "soundBridge": "\"In-gri-đi-ần\" → In ghi đầy đủ",
+    "visualStory": "Trên túi bánh có in ghi đầy đủ các nguyên liệu tươi ngon như bột mì, trứng gà và sữa tươi."
+  },
+  "b35-175": {
+    "soundBridge": "\"Niu-tri-sần\" → Nuôi trí sáng",
+    "visualStory": "Bữa sáng đủ rau, trứng và sữa giúp cung cấp dinh dưỡng nuôi cơ thể khỏe mạnh và trí óc sáng suốt."
+  },
+  "b35-176": {
+    "soundBridge": "\"Hót-pi-ta-lơ-ti\" → Hỏi thăm tận tình",
+    "visualStory": "Chủ nhà luôn mỉm cười, rót trà và hỏi thăm tận tình thể hiện sự hiếu khách nồng hậu."
+  },
+  "band-35-culinary-x01": {
+    "soundBridge": "\"Bây-c\" → Bánh ấm thơm",
+    "visualStory": "Mẹ bật lò nướng bánh bông lan vàng ươm, mùi bánh ấm thơm bay khắp gian bếp nhỏ."
+  },
+  "band-35-culinary-x02": {
+    "soundBridge": "\"X-pai-xi\" → Xì khói cay",
+    "visualStory": "Cắn miếng mì trộn ớt đỏ, chú mèo hoạt hình xì khói vì vị cay nồng nhưng vẫn khen ngon."
+  },
+  "band-35-culinary-x03": {
+    "soundBridge": "\"G-riu\" → Gắp riu lửa",
+    "visualStory": "Bố gắp từng con cá đặt lên vỉ than hồng riu lửa để nướng cá thơm phức ngoài sân vườn."
+  },
+  "band-35-culinary-x04": {
+    "soundBridge": "\"Po-sần\" → Phần sẵn",
+    "visualStory": "Cô cấp dưỡng chia cơm và rau thành từng phần sẵn đều nhau cho khẩu phần của mỗi bạn nhỏ."
+  },
+  "b35-177": {
+    "soundBridge": "\"Óp-ti-mít-tích\" → Ôm tia nắng thích",
+    "visualStory": "Dù trời vừa mưa xong, bé vẫn mỉm cười ôm tia nắng cầu vồng với tinh thần thật lạc quan."
+  },
+  "b35-178": {
+    "soundBridge": "\"Xim-pơ-thi\" → Xích lại bên tí",
+    "visualStory": "Thấy bạn buồn vì làm rơi kem, Lan xích lại bên cạnh an ủi bằng tất cả sự đồng cảm ấm áp."
+  },
+  "b35-179": {
+    "soundBridge": "\"Ph-rắt-trây-tịt\" → Phát rầu trầy trật",
+    "visualStory": "Xếp mãi mà tòa tháp lego cứ đổ trầy trật khiến cậu bé hơi bực bội, nản lòng một chút."
+  },
+  "b35-180": {
+    "soundBridge": "\"Am-bi-sớt\" → Ắt bay xa",
+    "visualStory": "Bạn nhỏ có hoài bão lớn, luôn mơ ước ắt sẽ bay xa thành phi hành gia khám phá vũ trụ."
+  },
+  "b35-181": {
+    "soundBridge": "\"Pây-sần\" → Đợi bên sân",
+    "visualStory": "Cậu bé ngồi đợi bên sân chăm sóc mầm cây từng ngày, rèn luyện sự nhẫn nại và kiên trì."
+  },
+  "b35-182": {
+    "soundBridge": "\"Át-ti-tiu\" → Ứng xử tươi",
+    "visualStory": "Gặp thầy cô, bé luôn khoanh tay chào với thái độ ứng xử lễ phép và nụ cười tươi rói."
+  },
+  "b35-183": {
+    "soundBridge": "\"Ge-nơ-rớt\" → Chia nhiều rất tốt",
+    "visualStory": "Chú sóc hào phóng chia nửa giỏ hạt dẻ thơm bùi cho các bạn rừng xanh cùng ăn."
+  },
+  "b35-184": {
+    "soundBridge": "\"Ge-lớt\" → Ghé liếc",
+    "visualStory": "Thấy em được tặng chiếc xe đạp mới, anh cứ ghé liếc nhìn vì hơi ghen tị nhưng rồi lại vui cùng em."
+  },
+  "b35-185": {
+    "soundBridge": "\"Xen-xơ-típ\" → Xem xúc động kịp",
+    "visualStory": "Bạn mèo con rất nhạy cảm, chỉ cần xem một bộ phim cảm động là mắt đã rưng rưng."
+  },
+  "b35-186": {
+    "soundBridge": "\"Mâu-ti-vây\" → Mau tiến vậy",
+    "visualStory": "Lời khen của cô giáo giúp truyền động lực để cả lớp mau tiến bộ và học thật hăng say."
+  },
+  "b35-187": {
+    "soundBridge": "\"Pơ-xơ-na-lơ-ti\" → Bạn riêng nét tí",
+    "visualStory": "Mỗi bạn trong lớp đều có một nét riêng đáng yêu tạo nên tính cách thú vị không lẫn vào đâu."
+  },
+  "band-35-psychology-x01": {
+    "soundBridge": "\"X-trét-phun\" → Sắp tràn bài luôn",
+    "visualStory": "Tuần thi có quá nhiều bài tập sắp tràn bàn khiến ai cũng thấy hơi căng thẳng, cần hít thở sâu."
+  },
+  "band-35-psychology-x02": {
+    "soundBridge": "\"Cam\" → Cam tâm dịu êm",
+    "visualStory": "Hít một hơi thật sâu và uống ngụm nước cam mát, bé giữ được sự bình tĩnh trước khi lên sân khấu."
+  },
+  "band-35-psychology-x03": {
+    "soundBridge": "\"Con-phi-đần\" → Con phi lên đàn",
+    "visualStory": "Tập luyện kỹ ở nhà nên con bước lên sân khấu đàn thật hay với đầy sự tự tin."
+  },
+  "band-35-psychology-x04": {
+    "soundBridge": "\"Lôn-li\" → Lẻ loi đi",
+    "visualStory": "Chú gấu con đi dạo một mình thấy hơi cô đơn, lẻ loi cho đến khi gặp đàn chim sẻ rủ chơi cùng."
+  },
+  "b35-188": {
+    "soundBridge": "\"Re-giu-lây-sần\" → Rẽ giữ lối sẵn",
+    "visualStory": "Bảng nội quy công viên nhắc mọi người rẽ giữ lối sẵn, tuân thủ đúng quy định pháp lý và trật tự."
+  },
+  "b35-189": {
+    "soundBridge": "\"Xi-ti-dần\" → Xứ ta dân",
+    "visualStory": "Mỗi bạn nhỏ đều là một công dân gương mẫu của xứ ta, biết giữ gìn đường phố xanh sạch đẹp."
+  },
+  "b35-190": {
+    "soundBridge": "\"Pe-nồ-ti\" → Bị nêu tên đi",
+    "visualStory": "Ai đá bóng phạm lỗi trong vòng cấm sẽ bị trọng tài thổi còi chịu mức phạt đền ngay lập tức."
+  },
+  "b35-191": {
+    "soundBridge": "\"Uýt-nớt\" → Mắt nhìn nét",
+    "visualStory": "Chú chim sẻ đậu trên cành cây nhìn rõ nét chú mèo làm vỡ chậu hoa nên trở thành nhân chứng trực tiếp."
+  },
+  "b35-192": {
+    "soundBridge": "\"In-vét-ti-gây\" → In vết tìm ngay",
+    "visualStory": "Thám tử nhí cầm kính lúp soi dấu chân in vết trên cát để điều tra làm rõ vụ chiếc bánh biến mất."
+  },
+  "b35-193": {
+    "soundBridge": "\"I-li-gồ\" → Đi lẹ gờ cấm",
+    "visualStory": "Chạy xe vượt đèn đỏ qua vạch cấm là hành động bất hợp pháp, trái luật giao thông rất nguy hiểm."
+  },
+  "b35-194": {
+    "soundBridge": "\"Cót-rum\" → Cốc gõ trong phòng",
+    "visualStory": "Bác thẩm phán gõ búa cốc cốc vang lên giữa phòng xử án trang nghiêm để bắt đầu phiên tòa."
+  },
+  "b35-195": {
+    "soundBridge": "\"Pơ-mít-sần\" → Phải mời xin",
+    "visualStory": "Trước khi mượn bút chì của bạn, bé luôn hỏi xin lịch sự để nhận được sự cho phép."
+  },
+  "b35-196": {
+    "soundBridge": "\"O-tho-rơ-ti\" → Ở trên quản lý",
+    "visualStory": "Các cô chú thuộc cơ quan thẩm quyền ở phường luôn quản lý, chăm lo để khu phố bình yên."
+  },
+  "b35-197": {
+    "soundBridge": "\"Gớt-tít\" → Giữ thẳng cán cân",
+    "visualStory": "Nữ thần cầm chiếc cân thẳng tắp không nghiêng bên nào, tượng trưng cho công lý và sự công bằng."
+  },
+  "b35-198": {
+    "soundBridge": "\"Xơ-kiu-rơ-ti\" → Sợ chi nữa đi",
+    "visualStory": "Có chú bảo vệ trực cổng trường ngày đêm đảm bảo an ninh an toàn nên các bạn nhỏ chẳng còn sợ chi."
+  },
+  "band-35-law-basic-x01": {
+    "soundBridge": "\"Ơ-rét\" → Ở yên hết",
+    "visualStory": "Chú cảnh sát hoạt hình hô 'đứng yên hết!' rồi bắt giữ tên trộm bánh quy trong câu chuyện cổ tích."
+  },
+  "band-35-law-basic-x02": {
+    "soundBridge": "\"Phai\" → Phải nộp ngay",
+    "visualStory": "Đỗ xe sai chỗ quy định thì bác tài xế phải nộp một khoản tiền phạt để rút kinh nghiệm."
+  },
+  "band-35-law-basic-x03": {
+    "soundBridge": "\"Loi-ờ\" → Lo giúp người",
+    "visualStory": "Cô luật sư thông minh cầm tập hồ sơ dày, luôn lo lắng bảo vệ quyền lợi chính đáng cho mọi người."
+  },
+  "band-35-law-basic-x04": {
+    "soundBridge": "\"Rai\" → Rất đúng lẽ",
+    "visualStory": "Mọi trẻ em đều có quyền được đi học, vui chơi và sống yêu thương theo lẽ đúng của pháp luật."
+  },
+  "b35-199": {
+    "soundBridge": "\"Phơ-tóc-grơ-phi\" → Phóng ảnh ghi",
+    "visualStory": "Cậu bé mê nghệ thuật nhiếp ảnh nên cầm máy đi khắp công viên phóng ống kính ghi lại nụ cười của hoa lá."
+  },
+  "b35-200": {
+    "soundBridge": "\"C-ráp-mần-síp\" → Khéo làm xịn",
+    "visualStory": "Bác nghệ nhân khéo tay chạm khắc chiếc hộp gỗ tinh xảo, khoe trọn tay nghề thủ công bậc thầy."
+  },
+  "b35-201": {
+    "soundBridge": "\"Ga-đần-ninh\" → Ra đất nâng cây",
+    "visualStory": "Sáng Chủ nhật, hai chị em ra đất trồng hoa và tưới cây, tận hưởng thú vui làm vườn thật xanh mát."
+  },
+  "b35-202": {
+    "soundBridge": "\"Cơ-léc-sần\" → Có lấy xếp sẵn",
+    "visualStory": "Nam giữ gìn bộ sưu tập tem bưu chính quý hiếm, mỗi con tem đều được xếp sẵn ngay ngắn trong cuốn sổ."
+  },
+  "b35-203": {
+    "soundBridge": "\"Pót-tơ-ri\" → Bóp đất tròn đi",
+    "visualStory": "Đôi tay bé bóp đất sét quay tròn trên bàn xoay để nặn chiếc bình gốm xinh xắn trong xưởng làm gốm."
+  },
+  "b35-204": {
+    "soundBridge": "\"X-cắp-chờ\" → Xẻ khắc chờ",
+    "visualStory": "Chú nghệ sĩ tỉ mỉ đục đẽo khối đá trắng để tạo nên tác phẩm điêu khắc hình chú ngựa tung vó."
+  },
+  "b35-205": {
+    "soundBridge": "\"Út-guốc\" → Gỗ uốn khéo",
+    "visualStory": "Ông nội cưa bào gỗ uốn khéo làm chiếc ghế nhỏ xinh, đó là sản phẩm nghề mộc đầy tự hào."
+  },
+  "b35-206": {
+    "soundBridge": "\"Pa-sần\" → Phát sáng lên",
+    "visualStory": "Mỗi khi vẽ tranh, mắt bé phát sáng lấp lánh vì đó chính là niềm đam mê cháy bỏng của em."
+  },
+  "b35-207": {
+    "soundBridge": "\"O-ri-ga-mi\" → Ô kìa giấy gấp kì",
+    "visualStory": "Chỉ từ một tờ giấy vuông màu hồng, bé gấp thành chú hạc giấy tuyệt đẹp nhờ nghệ thuật origami."
+  },
+  "b35-208": {
+    "soundBridge": "\"Ca-pần-tri\" → Cưa bào cây",
+    "visualStory": "Trong xưởng mộc thơm mùi gỗ thông, chú thợ cưa bào cây để làm nghề thợ mộc đóng tủ bàn chắc chắn."
+  },
+  "b35-209": {
+    "soundBridge": "\"Hen-đi-c-ráp\" → Hai tay ghép",
+    "visualStory": "Các bạn nhỏ dùng hai tay khéo léo đan tre ghép mây thành những món đồ thủ công mỹ nghệ đáng yêu."
+  },
+  "band-35-hobbies-x01": {
+    "soundBridge": "\"Nít-tinh\" → Nối sợi tinh tế",
+    "visualStory": "Mùa đông đến, bà ngoại ngồi bên cửa sổ nối từng sợi len ấm áp với thú vui đan len tặng cháu."
+  },
+  "band-35-hobbies-x02": {
+    "soundBridge": "\"X-c-ráp-búc\" → Sắp ghép vào sách",
+    "visualStory": "Bé cắt dán ảnh du lịch và vé xem phim sắp ghép thật đẹp vào cuốn sổ lưu niệm của riêng mình."
+  },
+  "band-35-hobbies-x03": {
+    "soundBridge": "\"Am-mơ-tờ\" → Ăn mặc tự do chơi",
+    "visualStory": "Anh họa sĩ nghiệp dư chỉ vẽ tranh vào cuối tuần cho vui chứ không phải nghề kiếm sống chuyên nghiệp."
+  },
+  "band-35-hobbies-x04": {
+    "soundBridge": "\"Tây-c ắp\" → Tay cầm tập",
+    "visualStory": "Nghỉ hè năm nay, Minh quyết định tay cầm vợt bắt đầu một sở thích mới là chơi cầu lông."
+  },
+  "b35-210": {
+    "soundBridge": "\"Con-ti-nần\" → Khắp nơi liền đất",
+    "visualStory": "Nhìn lên quả địa cầu, bé chỉ tay đếm bảy châu lục rộng lớn trải dài khắp mặt đất."
+  },
+  "b35-211": {
+    "soundBridge": "\"Pơ-nin-xơ-lơ\" → Biển nhìn xúm lại",
+    "visualStory": "Dải đất vươn ra khơi được sóng biển xúm lại vây quanh cả ba mặt gọi là bán đảo tuyệt đẹp."
+  },
+  "b35-212": {
+    "soundBridge": "\"I-quây-tờ\" → Ở giữa chia đôi",
+    "visualStory": "Đường xích đạo giống như chiếc thắt lưng ấm áp chạy ngang ở giữa chia đôi Trái Đất thành hai nửa."
+  },
+  "b35-213": {
+    "soundBridge": "\"He-mi-x-phia\" → Hai nửa khối cầu",
+    "visualStory": "Bổ đôi quả cam tròn giống như chia Trái Đất thành Bắc bán cầu và Nam bán cầu vậy."
+  },
+  "b35-214": {
+    "soundBridge": "\"Vô-cây-nâu\" → Vỡ khói nâu",
+    "visualStory": "Ngọn núi lửa ầm ầm phun khói nâu và dòng nham thạch đỏ rực trong bộ phim khoa học về Trái Đất."
+  },
+  "b35-215": {
+    "soundBridge": "\"O-tơ-phô\" → Nước đổ phà phà",
+    "visualStory": "Từ vách núi cao, dòng thác nước đổ xuống phà phà tung bọt trắng xóa lấp lánh dưới nắng."
+  },
+  "b35-216": {
+    "soundBridge": "\"Len-x-kếp\" → Lên núi ngắm đẹp",
+    "visualStory": "Đứng trên đồi cao nhìn xuống đồng lúa xanh rì, cả nhà trầm trồ trước phong cảnh thiên nhiên hùng vĩ."
+  },
+  "b35-217": {
+    "soundBridge": "\"Ken-nhần\" → Khe núi nhận dòng",
+    "visualStory": "Giữa hai vách đá dựng đứng là một hẻm núi sâu hun hút nơi dòng sông xanh len lỏi chảy qua."
+  },
+  "b35-218": {
+    "soundBridge": "\"Bao-đơ-ri\" → Bao đường đi",
+    "visualStory": "Hàng cây râm bụt nở hoa đỏ chạy bao quanh vườn tạo thành đường ranh giới tự nhiên giữa hai nhà."
+  },
+  "b35-219": {
+    "soundBridge": "\"Cốt-lai\" → Cong lượn dài",
+    "visualStory": "Trên bản đồ Việt Nam, đường bờ biển cong lượn dài hình chữ S ôm lấy biển Đông xanh biếc."
+  },
+  "b35-220": {
+    "soundBridge": "\"G-lây-xờ\" → Giống lớp đá lạnh",
+    "visualStory": "Ở vùng cực lạnh giá, những khối băng tuyết tích tụ ngàn năm tạo thành dòng sông băng khổng lồ."
+  },
+  "band-35-geography-x01": {
+    "soundBridge": "\"Đe-dợt\" → Đầy cát rực",
+    "visualStory": "Chú lạc đà thong thả bước đi giữa sa mạc đầy cát vàng rực nắng và vài cây xương rồng xanh."
+  },
+  "band-35-geography-x02": {
+    "soundBridge": "\"P-la-tâu\" → Phẳng lặng trên cao",
+    "visualStory": "Vùng đất rộng phẳng lặng nằm tít trên núi cao mát mẻ như Đà Lạt được gọi là cao nguyên."
+  },
+  "band-35-geography-x03": {
+    "soundBridge": "\"Đeo-ta\" → Đất phù sa ta",
+    "visualStory": "Nơi cửa sông bồi đắp đất phù sa màu mỡ trồng đầy lúa chín vàng là vùng châu thổ trù phú."
+  },
+  "band-35-geography-x04": {
+    "soundBridge": "\"Ai-lần\" → Ai lội nước ra",
+    "visualStory": "Hòn đảo Phú Quốc xanh mướt nằm giữa biển khơi, ai muốn ra thăm đều đi tàu hoặc máy bay qua nước."
+  },
+  "b35-221": {
+    "soundBridge": "\"Co-lích\" → Cùng làm việc",
+    "visualStory": "Bố và các cô chú đồng nghiệp cùng làm việc chung một văn phòng, hay giúp đỡ nhau rất vui vẻ."
+  },
+  "b35-222": {
+    "soundBridge": "\"Ơ-quây-tần\" → Ồ quen tên",
+    "visualStory": "Gặp bác hàng xóm ở siêu thị, mẹ mỉm cười chào người quen biết xã giao mới chỉ biết tên."
+  },
+  "b35-223": {
+    "soundBridge": "\"Cầm-pa-nhần\" → Cùng bạn nhân đôi vui",
+    "visualStory": "Chú cún nhỏ luôn chạy lon ton bên cạnh như người bạn đồng hành trung thành trong mỗi chuyến dã ngoại."
+  },
+  "b35-224": {
+    "soundBridge": "\"Con-ph-lích\" → Cãi phắt lệch ý",
+    "visualStory": "Hai bạn nhỏ lệch ý nhau khi chọn trò chơi nên xảy ra chút mâu thuẫn, nhưng oẳn tù tì là hết ngay."
+  },
+  "b35-225": {
+    "soundBridge": "\"Em-pơ-thi\" → Em hiểu bạn tí",
+    "visualStory": "Khi biết đặt mình vào vị trí của bạn để hiểu nỗi buồn của bạn, em đang thể hiện sự thấu cảm."
+  },
+  "b35-226": {
+    "soundBridge": "\"Nơ-gâu-si-ây\" → Nói gọn sao êm",
+    "visualStory": "Hai anh em ngồi nói chuyện êm xuôi để thương lượng xem hôm nay xem phim hoạt hình hay đọc truyện."
+  },
+  "b35-227": {
+    "soundBridge": "\"Com-p-rơ-mai\" → Cùng bớt mỗi bên",
+    "visualStory": "Một bạn thích ăn kem dâu, bạn kia thích sô-cô-la nên cả hai cùng nhượng bộ thỏa hiệp chọn ly kem hai vị."
+  },
+  "b35-228": {
+    "soundBridge": "\"Re-cần-xai\" → Rồi cười xóa sai",
+    "visualStory": "Sau lúc giận dỗi, hai người bạn thân bắt tay cười xòa hòa giải, hàn gắn lại tình bạn đẹp."
+  },
+  "b35-229": {
+    "soundBridge": "\"Mít-ăn-đơ-x-ten\" → Mất ý đang nghe",
+    "visualStory": "Vì nghe nhầm 'con cá' thành 'con gà' nên chú vịt đã hiểu lầm ý của bạn mèo."
+  },
+  "b35-230": {
+    "soundBridge": "\"Trớt-guơ-đi\" → Trọn vẹn giữ lời",
+    "visualStory": "Lan luôn giữ bí mật và trả đồ đúng hẹn nên ai trong lớp cũng khen bạn là người đáng tin cậy."
+  },
+  "b35-231": {
+    "soundBridge": "\"Cơ-la-bơ-rây\" → Cùng làm bày vẽ",
+    "visualStory": "Cả tổ bốn bạn cùng làm việc nhóm, hợp tác vẽ bức tranh báo tường siêu rực rỡ."
+  },
+  "band-35-relationships-x01": {
+    "soundBridge": "\"Trớt\" → Trao hết niềm tin",
+    "visualStory": "Chú chim non dang cánh tập bay vì tin tưởng tuyệt đối có chim mẹ luôn bay sát bên che chở."
+  },
+  "band-35-relationships-x02": {
+    "soundBridge": "\"Ghét ơ-loong uýt\" → Gắn lòng đi cùng",
+    "visualStory": "Bạn mới chuyển đến rất thân thiện, nhanh chóng gắn lòng hoà hợp với tất cả các bạn trong lớp."
+  },
+  "band-35-relationships-x03": {
+    "soundBridge": "\"A-giu\" → Ào ạt giữ ý",
+    "visualStory": "Hai chú sóc ào ạt giữ ý mình nên cãi nhau chí chóe xem quả thông nào to hơn."
+  },
+  "band-35-relationships-x04": {
+    "soundBridge": "\"Loi-ồ\" → Luôn ở bên",
+    "visualStory": "Chú chó nhỏ luôn ở bên chờ đợi chủ trước cổng nhà, thật xứng đáng là người bạn trung thành."
+  },
+  "b35-232": {
+    "soundBridge": "\"Ga-mần\" → Gà mần áo mới",
+    "visualStory": "Chú gà trống tinh nghịch mở xưởng may, tự tay mần từng chiếc áo quần vải bông thơm tho treo kín sào."
+  },
+  "b35-233": {
+    "soundBridge": "\"Wo-đrôp\" → Vô đồ rộp",
+    "visualStory": "Bé mở cánh tủ quần áo to đùng, hàng chục bộ váy áo gọn gàng cứ như sắp nhảy ra chào đón mỗi sáng."
+  },
+  "b35-234": {
+    "soundBridge": "\"Tây-lờ\" → Tay lẹ",
+    "visualStory": "Bác thợ may có đôi tay lẹ như chớp, chỉ cần vài đường kéo và mũi kim là chiếc áo đo riêng đã hoàn thành."
+  },
+  "b35-235": {
+    "soundBridge": "\"Ớc-xé-xơ-ri\" → Ước xé xơ ri (kèm phụ kiện)",
+    "visualStory": "Cô bé đeo chiếc kẹp tóc hình quả sơ-ri đỏ mọng cùng chiếc túi nhỏ xinh, bộ phụ kiện làm ai cũng phải ngắm nhìn."
+  },
+  "b35-236": {
+    "soundBridge": "\"Xin-the-tịch\" → Xin thẻ tích (sợi tổng hợp)",
+    "visualStory": "Trong phòng thí nghiệm vui nhộn, rô-bốt quét thẻ tích điểm rồi kéo ra những cuộn sợi nhân tạo óng ánh đủ màu."
+  },
+  "b35-237": {
+    "soundBridge": "\"Sơ-tây-nơ-bồ\" → Sợ tây nỡ bỏ",
+    "visualStory": "Chiếc áo làm từ sợi tre bền vững mặc hoài không cũ, đến cả khách phương Tây cũng thích mê chẳng nỡ bỏ đi."
+  },
+  "b35-238": {
+    "soundBridge": "\"Vin-tịch\" → Vinh tích (đồ cổ)",
+    "visualStory": "Bà ngoại tích trữ chiếc áo khoác cổ điển từ thời xưa trong rương gỗ, càng lâu năm lại càng quý giá và đẹp mắt."
+  },
+  "b35-239": {
+    "soundBridge": "\"Tren-xét-tờ\" → Trên xe tờ (báo mốt)",
+    "visualStory": "Chị gái đứng trên xe diễu hành cầm tờ tạp chí mốt mới nhất, ai nhìn theo cũng muốn mặc đẹp giống người dẫn đầu xu hướng."
+  },
+  "b35-240": {
+    "soundBridge": "\"Phé-brịch\" → Phải biết (chọn vải)",
+    "visualStory": "Muốn may chiếc váy thật êm ái thì phải biết sờ thử từng cuộn chất liệu vải lụa và vải bông mềm mại."
+  },
+  "b35-241": {
+    "soundBridge": "\"Pát-tần\" → Bát tần (hoa văn)",
+    "visualStory": "Trên chiếc khăn choàng in đầy họa tiết hoa cúc và chấm bi xếp thành từng tầng đều tăm tắp như vẽ."
+  },
+  "b35-242": {
+    "soundBridge": "\"E-li-gần\" → Ê-lê gần (công chúa)",
+    "visualStory": "Nàng công chúa bước nhẹ nhàng trong chiếc đầm trắng thanh lịch, vẻ trang nhã khiến cả khu vườn như bừng sáng."
+  },
+  "band-35-fashion-x01": {
+    "soundBridge": "\"Xờ-líp\" → Sờ lì (tay áo)",
+    "visualStory": "Cậu bé kéo hai ống tay áo sơ mi xắn gọn lên khuỷu tay để sẵn sàng vẽ tranh mà không lo dính màu."
+  },
+  "band-35-fashion-x02": {
+    "soundBridge": "\"Phít\" → Khít (vừa vặn)",
+    "visualStory": "Đôi giày thể thao mới xỏ vào chân vừa khít êm ru, bé chạy nhảy khắp sân mà chẳng hề bị tuột hay đau gót."
+  },
+  "band-35-fashion-x03": {
+    "soundBridge": "\"Đi-zai-nờ\" → Đi vẽ nơ",
+    "visualStory": "Nhà thiết kế tài hoa cầm bút chì đi vẽ những chiếc nơ bướm lộng lẫy lên bản phác thảo váy áo rực rỡ."
+  },
+  "band-35-fashion-x04": {
+    "soundBridge": "\"Ke-zu-ồ\" → Kẻ dù ô (áo thường ngày)",
+    "visualStory": "Cuối tuần đi dạo công viên, bé chỉ cần mặc áo phông kẻ sọc giản dị cùng quần jean thường ngày là thật thoải mái."
+  },
+  "b35-243": {
+    "soundBridge": "\"Tran-zác-sần\" → Chuyển chắc xong",
+    "visualStory": "Mẹ quẹt thẻ thanh toán ở siêu thị, tiếng tít vang lên báo hiệu giao dịch ngân hàng đã chuyển chắc xong trong tích tắc."
+  },
+  "b35-244": {
+    "soundBridge": "\"In-vét-mần\" → In vé mầm (cây tiền)",
+    "visualStory": "Chú sóc bỏ hạt dẻ vào khu vườn đặc biệt như một khoản đầu tư, mùa sau cây lớn lên cho gấp nhiều lần quả ngọt."
+  },
+  "b35-245": {
+    "soundBridge": "\"Ô-vơ-đráp\" → Ố vơ đáp (quá mức)",
+    "visualStory": "Chiếc ví phép thuật báo đèn vàng khi chủ nhân rút quá số tiền đang có, nhắc nhở về khoản thấu chi cần trả lại sớm."
+  },
+  "b35-246": {
+    "soundBridge": "\"In-trớt\" → Ín trớt (thêm lãi)",
+    "visualStory": "Gửi tiền vào chú heo đất ngân hàng, mỗi tháng chú lại đẻ thêm vài đồng xu lấp lánh gọi là tiền lãi."
+  },
+  "b35-247": {
+    "soundBridge": "\"Cơ-rần-xi\" → Cờ rần xi (tiền các nước)",
+    "visualStory": "Mỗi quốc gia có lá cờ riêng và tờ tiền tệ riêng: Việt Nam dùng đồng, Mỹ dùng đô-la, Nhật Bản dùng yên."
+  },
+  "b35-248": {
+    "soundBridge": "\"Bắt-gi-tinh\" → Bắt chi tính",
+    "visualStory": "Trước khi đi nhà sách, bé ngồi tính toán chia tiền tiêu vặt vào từng phong bì nhỏ để lập ngân sách thật thông minh."
+  },
+  "b35-249": {
+    "soundBridge": "\"Be-lần\" → Bè lấn (cân bằng số dư)",
+    "visualStory": "Màn hình cây ATM hiện rõ con số dư tài khoản cân đối gọn gàng sau khi trừ đi tiền mua sách vở."
+  },
+  "b35-250": {
+    "soundBridge": "\"Ri-xít\" → Ghi xít (hóa đơn)",
+    "visualStory": "Cô thu ngân in ra tờ hóa đơn dài ghi xít từng món đồ chơi và kẹo ngọt để bé cất làm biên nhận."
+  },
+  "b35-251": {
+    "soundBridge": "\"Beng-rắp-xi\" → Băng rập xì (hết sạch tiền)",
+    "visualStory": "Cửa hàng kẹo trong trò chơi cờ tỷ phú tiêu xài hoang phí đến mức két sắt trống rỗng, đành tuyên bố phá sản."
+  },
+  "b35-252": {
+    "soundBridge": "\"Xây-vingz\" → Xây vinh (tích lũy)",
+    "visualStory": "Mỗi ngày bỏ ống heo một ít tiền lẻ, chẳng mấy chốc bé đã có khoản tiền tiết kiệm kha khá để mua xe đạp mới."
+  },
+  "b35-253": {
+    "soundBridge": "\"Ích-xpen-đi-chờ\" → Ích chi tiêu chờ",
+    "visualStory": "Cuốn sổ tay màu xanh ghi lại toàn bộ khoản chi tiêu trong tháng của gia đình từ tiền điện nước đến sách truyện."
+  },
+  "band-35-banking-x01": {
+    "soundBridge": "\"Ơ-cao\" → Ở cao (két tài khoản)",
+    "visualStory": "Mỗi khách hàng ở ngân hàng đều có một ngăn két số riêng gọi là tài khoản để giữ tiền thật an toàn."
+  },
+  "band-35-banking-x02": {
+    "soundBridge": "\"Quýt-đro\" → Rút rõ (tiền mặt)",
+    "visualStory": "Bố bấm mã số trên máy ATM và rút ra những tờ tiền mới cứng phẳng phiu để đi chợ cuối tuần."
+  },
+  "band-35-banking-x03": {
+    "soundBridge": "\"Lôn\" → Luôn (mượn rồi trả)",
+    "visualStory": "Chú gấu mở tiệm bánh nhưng thiếu vốn nên đến ngân hàng xin một khoản vay, hứa bán bánh ngon rồi trả đủ đúng hẹn."
+  },
+  "band-35-banking-x04": {
+    "soundBridge": "\"Đét\" → Đẹt (ví vì nợ)",
+    "visualStory": "Vì mượn quá nhiều kẹo của bạn mà chưa trả, chiếc túi của Tí xẹp đẹt cùng mảnh giấy ghi khoản nợ cần thanh toán."
+  },
+  "b35-254": {
+    "soundBridge": "\"O-đi-ần\" → Ồ đi ăn (xem kịch đông vui)",
+    "visualStory": "Hàng trăm khán giả ngồi kín rạp hát, mắt sáng rực hướng lên sân khấu chờ màn ảo thuật bắt đầu."
+  },
+  "b35-255": {
+    "soundBridge": "\"Pơ-pho-mần\" → Phô màn (biểu diễn)",
+    "visualStory": "Đèn sân khấu bật sáng, đội múa lân trình diễn một buổi biểu diễn sôi động khiến cả trường reo hò."
+  },
+  "b35-256": {
+    "soundBridge": "\"Cầm-pâu-zờ\" → Cầm phâu giờ (viết nhạc)",
+    "visualStory": "Vị nhạc sĩ ngồi bên cây đàn dương cầm, đặt từng nốt nhạc nhảy múa lên khuông giấy để sáng tác bản giao hưởng."
+  },
+  "b35-257": {
+    "soundBridge": "\"Ri-hơ-xồ\" → Rì hờ xô (tập dượt trước)",
+    "visualStory": "Trước đêm diễn chính thức, cả lớp mặc trang phục làm buổi tổng duyệt để thuộc làu từng lời thoại và bước nhảy."
+  },
+  "b35-258": {
+    "soundBridge": "\"Pre-mi-e\" → Phim mê ơ (ra mắt đầu tiên)",
+    "visualStory": "Thảm đỏ trải dài trước rạp chiếu phim trong buổi công chiếu đầu tiên, các bạn nhỏ háo hức ôm hộp bỏng ngô."
+  },
+  "b35-259": {
+    "soundBridge": "\"Sao-trác\" → Sao chắc (nhạc phim hay)",
+    "visualStory": "Nghe giai điệu nhạc phim quen thuộc vang lên, bé nhận ra ngay bộ phim hoạt hình về chú sư tử dũng cảm."
+  },
+  "b35-260": {
+    "soundBridge": "\"Đóc-kiu-men-tri\" → Đọc kiểu mến trí",
+    "visualStory": "Bộ phim tài liệu quay cận cảnh đàn chim cánh cụt ngoài đời thực giúp bé học thêm bao điều kỳ thú về thiên nhiên."
+  },
+  "b35-261": {
+    "soundBridge": "\"Đai-réc-tờ\" → Đài rẹt tờ (kịch bản)",
+    "visualStory": "Bác đạo diễn cầm chiếc loa nhỏ hô to 'Diễn!', chỉ huy cả đoàn quay phim và diễn viên phối hợp nhịp nhàng."
+  },
+  "b35-262": {
+    "soundBridge": "\"Xê-le-brơ-ti\" → Xe lễ bự tí",
+    "visualStory": "Cô ca sĩ nổi tiếng bước xuống từ chiếc xe sang trọng, tươi cười vẫy tay và ký tặng người hâm mộ."
+  },
+  "b35-263": {
+    "soundBridge": "\"Ơ-plo\" → Ồ pháo (vỗ tay)",
+    "visualStory": "Khi bản nhạc kết thúc, cả hội trường đồng loạt vỗ tay rào rào như tiếng pháo hoa tán thưởng tài năng."
+  },
+  "b35-264": {
+    "soundBridge": "\"Bóc-óp-phít\" → Bóc hộp vé (phòng vé)",
+    "visualStory": "Bộ phim hoạt hình hay đến nỗi quầy phòng vé bán sạch vé cả tuần, lập kỷ lục doanh thu cực khủng."
+  },
+  "band-35-entertainment-x01": {
+    "soundBridge": "\"Xi-quồ\" → Xí phần kế",
+    "visualStory": "Xem xong tập một quá hấp dẫn, bé liền xí chỗ chờ ra mắt phần tiếp theo để xem chú rồng bay đi đâu."
+  },
+  "band-35-entertainment-x02": {
+    "soundBridge": "\"Plót\" → Phải lót (cốt truyện)",
+    "visualStory": "Cuốn truyện trinh thám có cốt truyện lắt léo đầy bất ngờ khiến bé đọc một mạch chẳng muốn rời trang sách."
+  },
+  "band-35-entertainment-x03": {
+    "soundBridge": "\"Cát\" → Các (diễn viên)",
+    "visualStory": "Cuối phim, màn hình hiện lên danh sách dàn diễn viên tài năng đã hóa thân thành công chúa, hiệp sĩ và chú mèo."
+  },
+  "band-35-entertainment-x04": {
+    "soundBridge": "\"Sắp-tai-tồ\" → Sắp tài tờ (chữ dưới màn hình)",
+    "visualStory": "Dòng chữ phụ đề chạy gọn gàng bên dưới màn hình giúp bé hiểu ngay câu thoại vui nhộn của nhân vật nước ngoài."
+  },
+  "b35-265": {
+    "soundBridge": "\"Mai-phun-nớt\" → Mãi phún nết (tập trung)",
+    "visualStory": "Bé hít thở thật sâu, lắng nghe tiếng chim hót ngay lúc này để thực hành chánh niệm cho tâm trí bình an."
+  },
+  "b35-266": {
+    "soundBridge": "\"Niu-tri-sần-nít\" → Níu trí xanh ít (bữa ăn đủ chất)",
+    "visualStory": "Cô chuyên gia dinh dưỡng vẽ đĩa thức ăn cầu vồng gồm rau xanh, trái cây và sữa để giúp bé cao lớn khỏe mạnh."
+  },
+  "b35-267": {
+    "soundBridge": "\"In-xom-ni-ơ\" → Ịn xóm nỉ ơ (trằn trọc)",
+    "visualStory": "Chú cú mèo bị chứng mất ngủ, đếm tới một nghìn con cừu trắng mà hai mắt vẫn mở tròn xoe giữa đêm."
+  },
+  "b35-268": {
+    "soundBridge": "\"Xe-đần-tơ-ri\" → Xe đần tới rì (ngồi ì)",
+    "visualStory": "Nếu cả ngày chỉ ngồi ì một chỗ xem tivi ít vận động thì đôi chân sẽ mỏi nhừ như chiếc xe lâu ngày không chạy."
+  },
+  "b35-269": {
+    "soundBridge": "\"Hai-đrây-sần\" → Hai chai sẵn (uống nước)",
+    "visualStory": "Bé luôn mang theo bình nước mát bên mình để uống đủ nước suốt cả ngày, giúp cơ thể tươi tỉnh như cây được tưới."
+  },
+  "b35-270": {
+    "soundBridge": "\"Quốc-ao\" → Quất áo (tập thể dục)",
+    "visualStory": "Sáng nào bố cũng mặc bộ đồ thể thao ra công viên làm một buổi tập luyện nhảy dây và chống đẩy thật hăng say."
+  },
+  "b35-271": {
+    "soundBridge": "\"Me-đi-tây-sần\" → Mê đi tĩnh sân",
+    "visualStory": "Dưới tán cây xanh mát, bé ngồi xếp bằng nhắm mắt thiền định vài phút để đầu óc nhẹ nhõm và tập trung hơn."
+  },
+  "b35-272": {
+    "soundBridge": "\"Ích-zo-sần\" → Ít gió dần (hết hơi)",
+    "visualStory": "Chạy liền năm vòng quanh sân bóng dưới nắng làm cậu bé thở hổn hển, ngã phịch xuống cỏ vì kiệt sức."
+  },
+  "b35-273": {
+    "soundBridge": "\"Mơ-te-bơ-li-zầm\" → Mở tiệc bợ lý dần",
+    "visualStory": "Bên trong bụng bé có một nhà máy trao đổi chất chăm chỉ biến cơm và rau thành năng lượng để bé chạy nhảy cả ngày."
+  },
+  "b35-274": {
+    "soundBridge": "\"In-đua-rần\" → In đua rần (chạy bền)",
+    "visualStory": "Nhờ tập chạy bộ mỗi sáng, chú thỏ có sức bền dẻo dai vượt qua cả chặng đường leo núi dài mà không bỏ cuộc."
+  },
+  "b35-275": {
+    "soundBridge": "\"Queo-bi-inh\" → Quẻ bình yên",
+    "visualStory": "Ăn ngon, ngủ kỹ và luôn mỉm cười với bạn bè là bí quyết giữ gìn sức khỏe thể chất lẫn hạnh phúc tinh thần."
+  },
+  "band-35-health-lifestyle-x01": {
+    "soundBridge": "\"Ke-lơ-ri\" → Kể lơ ri (năng lượng món ăn)",
+    "visualStory": "Mỗi quả táo hay lát bánh mì đều mang theo những hạt năng lượng nhỏ xíu gọi là calo giúp cơ thể hoạt động."
+  },
+  "band-35-health-lifestyle-x02": {
+    "soundBridge": "\"Pót-chờ\" → Bớt chơ (lưng thẳng)",
+    "visualStory": "Cô giáo nhắc cả lớp giữ tư thế ngồi thẳng lưng ngay ngắn khi viết bài để không bị gù lưng hay mỏi cổ."
+  },
+  "band-35-health-lifestyle-x03": {
+    "soundBridge": "\"Xờ-trét\" → Sờ trệt (vươn dài)",
+    "visualStory": "Chú mèo con vừa thức giấc liền vươn vai duỗi dài hai chân trước giãn cơ thật khoan khoái."
+  },
+  "band-35-health-lifestyle-x04": {
+    "soundBridge": "\"Giốc-ginh\" → Dốc nhẹ (chạy chậm)",
+    "visualStory": "Hai ông cháu xỏ giày chạy bộ chậm quanh hồ nước mát lành, vừa chạy vừa trò chuyện ríu rít."
+  },
+  "b35-276": {
+    "soundBridge": "\"Đrao\" → Đào ao (tìm nước)",
+    "visualStory": "Cả mùa hè không một giọt mưa làm mặt ruộng nứt nẻ khô cằn, các bạn nhỏ trong truyện cùng nhau đào ao trữ nước chống hạn hán."
+  },
+  "b35-277": {
+    "soundBridge": "\"Bờ-li-zợt\" → Bợ ly dợt (tuyết bay mù trời)",
+    "visualStory": "Trận bão tuyết thổi vù vù trắng xóa cả khung cửa sổ, chú gấu bông ngồi trong nhà ôm ly ca cao ấm nóng."
+  },
+  "b35-278": {
+    "soundBridge": "\"Hơ-ri-cần\" → Hơ đi cần (cẩn thận bão lớn)",
+    "visualStory": "Cơn bão xoáy khổng lồ quay tít ngoài biển khiến cành dừa nghiêng ngả, cả làng chài nhanh tay chằng chống nhà cửa an toàn."
+  },
+  "b35-279": {
+    "soundBridge": "\"Mon-xun\" → Món xuân (mưa gió mùa)",
+    "visualStory": "Mùa gió mùa kéo mây đen ùn ùn mang theo những cơn mưa rào mát rượi tưới tắm cho cánh đồng lúa xanh mướt."
+  },
+  "b35-280": {
+    "soundBridge": "\"Pho-cát\" → Phố cát (dự báo nắng mưa)",
+    "visualStory": "Cô dẫn chương trình đứng trước bản đồ mặt trời và đám mây đọc bản tin dự báo thời tiết để cả nhà biết mai có cần mang ô không."
+  },
+  "b35-281": {
+    "soundBridge": "\"Hiu-mi-đơ-ti\" → Hiu mị ướt tí",
+    "visualStory": "Hôm nào độ ẩm không khí lên cao, nền gạch nhà cứ ướt ẩm nhẹ còn quần áo phơi mãi mới khô."
+  },
+  "b35-282": {
+    "soundBridge": "\"E-vơ-lan\" → Em vờ lăn (tuyết lở)",
+    "visualStory": "Trên đỉnh núi tuyết cao ngất, một khối tuyết lớn bất ngờ trượt ầm ầm xuống sườn dốc tạo thành trận lở tuyết."
+  },
+  "b35-283": {
+    "soundBridge": "\"Đao-po\" → Đổ bồ (mưa trút nước)",
+    "visualStory": "Bầu trời bỗng đổ ào trận mưa rào như ai đó nghiêng cả xô nước lớn từ trên mây xuống sân trường."
+  },
+  "b35-284": {
+    "soundBridge": "\"Hít-quây\" → Hết quạt (nắng nóng)",
+    "visualStory": "Đợt nắng nóng kéo dài làm mặt đường hầm hập như chảo rang, cả nhà phải bật quạt mát và ăn dưa hấu giải nhiệt."
+  },
+  "b35-285": {
+    "soundBridge": "\"Thăn-đơ-xto\" → Thân đỡ to (sấm chớp ầm ầm)",
+    "visualStory": "Cơn dông tố kéo tới với những tia chớp sáng lòa và tiếng sấm rền vang như bác khổng lồ đang đánh trống trên mây."
+  },
+  "b35-286": {
+    "soundBridge": "\"Mai-ồ\" → Mai ổn (trời dịu mát)",
+    "visualStory": "Thời tiết mùa thu thật ôn hòa, nắng vàng nhè nhẹ và gió thổi dịu mát rất tuyệt cho buổi dã ngoại."
+  },
+  "band-35-weather-climate-x01": {
+    "soundBridge": "\"Phờ-lắt\" → Phải lật (thuyền đi qua lũ)",
+    "visualStory": "Mưa lớn nhiều ngày làm nước sông dâng cao tràn vào đường làng gây lũ lụt, mọi người phải dùng thuyền nhỏ để di chuyển."
+  },
+  "band-35-weather-climate-x02": {
+    "soundBridge": "\"Tem-prơ-chờ\" → Xem bảng chờ (nhiệt kế)",
+    "visualStory": "Bé nhìn cột màu đỏ trên chiếc nhiệt kế treo tường để xem nhiệt độ hôm nay là mát mẻ hay nóng bức."
+  },
+  "band-35-weather-climate-x03": {
+    "soundBridge": "\"Bri-z\" → Biển rì (gió nhẹ)",
+    "visualStory": "Làn gió nhẹ từ biển thổi qua làm những chiếc chong chóng giấy trên tay bé xoay tít thật vui mắt."
+  },
+  "band-35-weather-climate-x04": {
+    "soundBridge": "\"Phri-zinh\" → Phải rùng (lạnh cóng)",
+    "visualStory": "Sáng mùa đông lạnh cóng như trong tủ đá, bé phải quấn khăn len dày và đeo găng tay ấm áp trước khi ra đường."
+  },
+  "b35-287": {
+    "soundBridge": "\"Pe-rơ-me-địch\" → Bé ra mê địch (đội cứu hộ)",
+    "visualStory": "Chú nhân viên y tế cứu hộ mặc áo phản quang mang chiếc túi thuốc đỏ chạy thật nhanh đến giúp người cần chăm sóc."
+  },
+  "b35-288": {
+    "soundBridge": "\"I-ve-kiu-ây\" → Đi về khu ấy (nơi an toàn)",
+    "visualStory": "Khi chuông diễn tập vang lên, cô giáo hướng dẫn cả lớp xếp hàng ngay ngắn sơ tán ra sân trường thoáng đãng."
+  },
+  "b35-289": {
+    "soundBridge": "\"Ben-địch\" → Băng dính (gạc y tế)",
+    "visualStory": "Bé bị trầy nhẹ đầu gối lúc đá bóng, mẹ liền rửa sạch rồi quấn cuộn băng gạc trắng tinh êm ái."
+  },
+  "b35-290": {
+    "soundBridge": "\"Em-biu-lần\" → Em biểu lần (nhường đường xe cứu thương)",
+    "visualStory": "Chiếc xe cứu thương bật đèn xanh đỏ nhấp nháy hú còi 'tò te', các xe khác liền nép gọn sang bên nhường đường."
+  },
+  "b35-291": {
+    "soundBridge": "\"Ke-zu-ồ-ti\" → Kể rõ tí (nạn nhân cần giúp)",
+    "visualStory": "Trong buổi tập huấn an toàn, đội cứu hộ học cách kiểm tra số người bị ảnh hưởng để kịp thời hỗ trợ không bỏ sót ai."
+  },
+  "b35-292": {
+    "soundBridge": "\"Phớt-ây\" → Phát ấy (hộp sơ cứu đầu tiên)",
+    "visualStory": "Chiếc hộp màu trắng có hình chữ thập đỏ chứa bông băng và thuốc sát trùng để làm sơ cứu ban đầu ngay khi cần."
+  },
+  "b35-293": {
+    "soundBridge": "\"Ơ-gần-xi\" → Ớ gần xì (cấp bách)",
+    "visualStory": "Thấy vòi nước trong vườn bị rò mạnh, bé cảm nhận ngay sự khẩn cấp và chạy vội đi gọi bố khóa van lại."
+  },
+  "b35-294": {
+    "soundBridge": "\"Rét-kiu\" → Rẽ cứu (chú mèo nhỏ)",
+    "visualStory": "Chú lính cứu hỏa bắc chiếc thang cao vút lên cành cây để giải cứu chú mèo con đang kêu meo meo trên đó."
+  },
+  "b35-295": {
+    "soundBridge": "\"Pri-co-sần\" → Phòng có sẵn",
+    "visualStory": "Đội mũ bảo hiểm mỗi khi đạp xe là biện pháp phòng ngừa thông minh giúp bé luôn an toàn trên mọi cung đường."
+  },
+  "b35-296": {
+    "soundBridge": "\"Cơ-li-zần\" → Cố lách dần (tránh va chạm)",
+    "visualStory": "Hai chiếc xe đồ chơi điều khiển chạy ngược chiều không kịp rẽ nên xảy ra một cú va chạm nhẹ làm cả hai bật lùi lại."
+  },
+  "b35-297": {
+    "soundBridge": "\"Xơ-vai-vờ\" → Sợ vài giờ (vẫn an toàn)",
+    "visualStory": "Sau cơn bão lớn trong truyện cổ tích, chú chim nhỏ tìm được hốc cây ấm áp và trở thành người sống sót dũng cảm."
+  },
+  "band-35-emergency-x01": {
+    "soundBridge": "\"In-giợt\" → Ín giật (đau chân)",
+    "visualStory": "Chú cún con mải rượt bướm bị trẹo chân nhẹ, cậu chủ nhỏ liền bế chú bị thương lên giường chăm sóc chu đáo."
+  },
+  "band-35-emergency-x02": {
+    "soundBridge": "\"I-mơ-gần-xi éc-xít\" → Ý mở gần xí lối ra",
+    "visualStory": "Tấm biển màu xanh lá có hình người chạy phát sáng trong rạp chiếu phim chỉ rõ lối thoát hiểm để mọi người ra ngoài nhanh nhất."
+  },
+  "band-35-emergency-x03": {
+    "soundBridge": "\"Phai-ơ ích-xtinh-gui-sờ\" → Phải ơ xịt tắt lửa",
+    "visualStory": "Chiếc bình chữa cháy màu đỏ treo ngay ngắn ở hành lang có thể phun bọt trắng xóa dập tắt ngọn lửa nhỏ trong nháy mắt."
+  },
+  "band-35-emergency-x04": {
+    "soundBridge": "\"Co pho hép\" → Còi phố hét (kêu cứu)",
+    "visualStory": "Khi bị lạc ở siêu thị, bé đứng yên tại chỗ và lên tiếng gọi trợ giúp từ cô nhân viên mặc đồng phục."
+  },
+  "b35-298": {
+    "soundBridge": "\"Đét-lai\" → Đích lại (hạn chót)",
+    "visualStory": "Vạch đích trên tờ lịch được khoanh tròn màu đỏ nhắc nhở hạn chót nộp bài vẽ để bé hoàn thành thật sớm."
+  },
+  "b35-299": {
+    "soundBridge": "\"Xu-pơ-vai\" → Siêu phụ vai (giám sát)",
+    "visualStory": "Chị lớp trưởng đứng quan sát và hướng dẫn cả nhóm trang trí bảng tin, giám sát để mọi việc diễn ra suôn sẻ."
+  },
+  "b35-300": {
+    "soundBridge": "\"Prơ-mâu-sần\" → Phải mở sân (thăng chức)",
+    "visualStory": "Nhờ làm việc chăm chỉ và sáng tạo, chú kỹ sư được tặng bó hoa tươi và nhận quyết định thăng chức lên làm trưởng nhóm."
+  },
+  "b35-301": {
+    "soundBridge": "\"Păng-chu-ồ\" → Bằng chuông (đúng giờ)",
+    "visualStory": "Đồng hồ vừa điểm bảy giờ sáng là bạn Nam đã có mặt trước cổng trường, ai cũng khen cậu thật đúng giờ."
+  },
+  "b35-302": {
+    "soundBridge": "\"I-ni-sơ-típ\" → Ý nghĩ sớm tiếp (chủ động)",
+    "visualStory": "Không đợi ai nhắc, bé chủ động bày ra sáng kiến làm thùng rác tái chế đặt ngay góc lớp học."
+  },
+  "b35-303": {
+    "soundBridge": "\"Quốc-lôt\" → Quá lốt (khối lượng việc)",
+    "visualStory": "Chồng sách bài tập cao ngất trên bàn cho thấy khối lượng công việc hôm nay khá nhiều, cần chia nhỏ ra làm từng chút."
+  },
+  "b35-304": {
+    "soundBridge": "\"Ơ-prây-zồ\" → Ơ phê rõ (đánh giá)",
+    "visualStory": "Cuối tháng, bác quản lý ngồi trao đổi nhẹ nhàng để đánh giá năng lực và khen ngợi những tiến bộ của từng nhân viên."
+  },
+  "b35-305": {
+    "soundBridge": "\"Men-to-xíp\" → Mến trò xếp (kèm cặp)",
+    "visualStory": "Anh đầu bếp kỳ cựu tận tình cầm tay chỉ việc cho cậu học việc mới trong chương trình hướng dẫn kèm cặp nghề."
+  },
+  "b35-306": {
+    "soundBridge": "\"Re-zích-nây-sần\" → Rẽ dịch nơi sân (nghỉ việc)",
+    "visualStory": "Chú họa sĩ viết lá đơn xin thôi việc thật lịch sự để chuyển sang mở một xưởng vẽ tranh thiếu nhi của riêng mình."
+  },
+  "b35-307": {
+    "soundBridge": "\"Ô-vơ-tam\" → Ố vượt tầm (giờ làm)",
+    "visualStory": "Trời đã tối và đèn đường bật sáng mà bố vẫn ở lại văn phòng làm thêm giờ để hoàn thành kịp bản vẽ cầu mới."
+  },
+  "b35-308": {
+    "soundBridge": "\"Quo-li-phai\" → Qua lý phải (đủ bằng cấp)",
+    "visualStory": "Cô bác sĩ treo tấm bằng tốt nghiệp loại giỏi trên tường, chứng tỏ cô hoàn toàn đủ trình độ chuyên môn chăm sóc bệnh nhân."
+  },
+  "band-35-workplace-x01": {
+    "soundBridge": "\"Mi-tinh\" → Mình tính (họp bàn)",
+    "visualStory": "Cả nhóm ngồi quây quần quanh chiếc bàn tròn trong cuộc họp vui vẻ để cùng nhau bàn kế hoạch tổ chức hội chợ."
+  },
+  "band-35-workplace-x02": {
+    "soundBridge": "\"Phít-béc\" → Phản hồi bét (góp ý)",
+    "visualStory": "Sau khi bé đọc xong bài văn, cô giáo ghi những dòng nhận xét góp ý chân thành giúp bé viết ngày càng hay hơn."
+  },
+  "band-35-workplace-x03": {
+    "soundBridge": "\"Ri-xpon-xơ-bồ\" → Rất bổn phận bồ",
+    "visualStory": "Bé được giao nhiệm vụ tưới cây mỗi sáng và luôn làm tròn bổn phận, đúng là một bạn nhỏ rất biết chịu trách nhiệm."
+  },
+  "band-35-workplace-x04": {
+    "soundBridge": "\"Ri-mốt quốc\" → Rì mốt (từ xa) làm việc",
+    "visualStory": "Chỉ cần chiếc máy tính xách tay kết nối mạng, mẹ có thể làm việc từ xa ngay tại bàn học ở nhà mà không cần đến công ty."
+  },
+  "b35-309": {
+    "soundBridge": "\"Đít-cắp-vơ-ri\" → Đi cặp vở ghi",
+    "visualStory": "Bé mang cặp vở đi ghi chép trong rừng thì bất ngờ tìm thấy một loài bướm phát sáng chưa ai biết — đúng là một sự khám phá khoa học kỳ diệu!"
+  },
+  "b35-310": {
+    "soundBridge": "\"Pây-tần\" → Phải tên",
+    "visualStory": "Phát minh xong chiếc ô bay, bạn nhỏ chạy đi xin giấy chứng nhận phải ghi đúng tên mình để giữ bản quyền — đó là bằng sáng chế độc quyền."
+  },
+  "b35-311": {
+    "soundBridge": "\"Prô-tơ-tai\" → Phô tô tay",
+    "visualStory": "Trước khi làm cả nghìn chiếc rô-bốt, cô kỹ sư nặn thử bằng tay một bản phô tô đầu tiên — chính là mẫu thử nghiệm nguyên mẫu."
+  },
+  "b35-312": {
+    "soundBridge": "\"O-tơ-mết\" → Ô tô mệt",
+    "visualStory": "Chú ô tô đồ chơi không muốn mệt nữa nên gắn thêm nút bấm tự chạy và tự rửa xe — đó là tự động hóa quy trình."
+  },
+  "b35-313": {
+    "soundBridge": "\"Re-vơ-lu-sần-nai\" → Rẽ vô lối này",
+    "visualStory": "Chiếc xe đạp biết bay rủ mọi người rẽ vô lối trên mây, làm thay đổi hoàn toàn cách đi học mỗi sáng — thật sự cách mạng hóa giao thông!"
+  },
+  "b35-314": {
+    "soundBridge": "\"Méc-cơ-ni-dầm\" → Méc cô nhìn rầm",
+    "visualStory": "Mở nắp đồng hồ ra, bé méc cô giáo nhìn những bánh răng quay rầm rầm ăn khớp nhau — đó là cơ chế vận hành bên trong máy."
+  },
+  "b35-315": {
+    "soundBridge": "\"I-phít-sần\" → Ít phí xăng",
+    "visualStory": "Chiếc xe buýt năng lượng mặt trời chạy cả ngày mà tốn cực ít phí xăng, vừa nhanh vừa tiết kiệm — thật là hiệu quả cao!"
+  },
+  "b35-316": {
+    "soundBridge": "\"Brếch-thru\" → Bứt rào thu",
+    "visualStory": "Bông hoa bí mật bứt qua hàng rào đá để đón nắng thu và nở rộ rực rỡ — giống như một bước đột phá lớn sau bao ngày nghiên cứu."
+  },
+  "b35-317": {
+    "soundBridge": "\"A-ti-phít-sồ\" → À, tí phất sô",
+    "visualStory": "Những bông tuyết trắng trong rạp chiếu phim hóa ra là do chú kỹ thuật phất xốp tạo thành chứ không phải tuyết thật — đồ nhân tạo do con người làm ra."
+  },
+  "b35-318": {
+    "soundBridge": "\"Lơ-bo-rơ-tơ-ri\" → Lọ bỏ rổ tí ghi",
+    "visualStory": "Căn phòng có hàng chục chiếc lọ thủy tinh xếp ngay ngắn trong rổ để các nhà khoa học pha màu và ghi chép — chính là phòng thí nghiệm."
+  },
+  "b35-319": {
+    "soundBridge": "\"Pai-ơ-nia\" → Bay ở nẻo kia",
+    "visualStory": "Chú chim ưng dũng cảm bay trước ở nẻo trời chưa ai đặt chân tới để dẫn đường cho cả đàn — giống người đi tiên phong mở đường."
+  },
+  "band-35-inventions-x01": {
+    "soundBridge": "\"In-ven-tơ\" → In vẽ tờ",
+    "visualStory": "Chú thỏ đeo kính tròn ngày nào cũng vẽ kín tờ giấy rồi chế tạo ra chiếc bút biết hát — chú đúng là một nhà phát minh tài ba!"
+  },
+  "band-35-inventions-x02": {
+    "soundBridge": "\"Ích-pe-ri-mần\" → Ít phép rí mần",
+    "visualStory": "Bé pha giấm với bột baking soda như làm ít phép màu tí hon khiến núi lửa đồ chơi phun bọt trắng xóa — một thí nghiệm siêu vui!"
+  },
+  "band-35-inventions-x03": {
+    "soundBridge": "\"Râu-bót\" → Rô bốt",
+    "visualStory": "Chú người máy bằng sắt có hai chiếc ăng-ten rung rinh giúp bé quét nhà và gấp chăn gọn gàng mỗi sáng — chú rô-bốt thân thiện."
+  },
+  "band-35-inventions-x04": {
+    "soundBridge": "\"Gát-giịt\" → Gắn rịt",
+    "visualStory": "Chiếc đồng hồ nhỏ xíu gắn rịt trên cổ tay vừa báo giờ, vừa bật đèn pin, vừa đếm bước chân — đúng là một món đồ công nghệ nhỏ tiện lợi."
+  },
+  "b35-320": {
+    "soundBridge": "\"Se-ri-mơ-ni\" → Xếp riêng mời nhi",
+    "visualStory": "Cả trường xếp hàng ngay ngắn trong bộ đồng phục trắng tinh, mời các bạn thiếu nhi lên chào cờ khai giảng — một buổi nghi lễ thật trang trọng."
+  },
+  "b35-321": {
+    "soundBridge": "\"He-ri-tịt\" → Hệ rì tích",
+    "visualStory": "Ngôi đình cổ có mái ngói cong và bức tranh rồng được truyền qua nhiều thế hệ, giữ lại bao tích xưa — đó là di sản văn hóa quý giá."
+  },
+  "b35-322": {
+    "soundBridge": "\"Se-lơ-brây-sần\" → Xe loa bày sân",
+    "visualStory": "Cả xóm kéo xe loa ra giữa sân, treo bóng bay và cắt bánh kem mừng đội bóng vô địch — một bữa tiệc ăn mừng rộn ràng."
+  },
+  "b35-323": {
+    "soundBridge": "\"Cắt-tơ-mơ-ri\" → Cất tờ mời ghi",
+    "visualStory": "Mỗi dịp Tết, gia đình bé đều cất sẵn bao lì xì đỏ để mừng tuổi ông bà như nếp quen lâu đời — một việc làm theo phong tục tập quán."
+  },
+  "b35-324": {
+    "soundBridge": "\"En-sét-tơ\" → Ơn xét tờ",
+    "visualStory": "Bà mở cuốn gia phả cũ, nhắc bé nhớ ơn những cụ kỵ đời xưa đã dựng nên ngôi làng — đó chính là tổ tiên của chúng ta."
+  },
+  "b35-325": {
+    "soundBridge": "\"Phốc-lo\" → Phố kể lời",
+    "visualStory": "Dưới gốc đa đầu làng, ông nội kể lại bao câu chuyện cổ tích về chú Cuội, chị Hằng được truyền miệng qua nhiều đời — đó là văn hóa dân gian."
+  },
+  "b35-326": {
+    "soundBridge": "\"Pơ-rết\" → Phố rực",
+    "visualStory": "Đoàn trống kèn, xe hoa và múa lân nối đuôi nhau đi khắp con phố rực rỡ cờ hoa — một cuộc diễu hành lễ hội náo nhiệt!"
+  },
+  "b35-327": {
+    "soundBridge": "\"Cót-tum\" → Khoác tùm",
+    "visualStory": "Đêm Trung thu, bé khoác tùm bộ đồ siêu nhân có áo choàng đỏ thêu sao vàng — một bộ trang phục lễ hội thật nổi bật."
+  },
+  "b35-328": {
+    "soundBridge": "\"Rích-chu-ồ\" → Rước chú ồ",
+    "visualStory": "Tiếng chiêng vang lên khi dân làng rước kiệu hoa vòng quanh sân đình theo đúng trình tự cổ xưa — đó là nghi thức tín ngưỡng trang nghiêm."
+  },
+  "b35-329": {
+    "soundBridge": "\"Sim-bo-lịch\" → Chim bồ lịch",
+    "visualStory": "Hình ảnh chú chim bồ câu trắng ngậm nhành ô-liu trên tấm lịch không chỉ là bức vẽ mà còn mang ý nghĩa tượng trưng cho hòa bình."
+  },
+  "b35-330": {
+    "soundBridge": "\"Phét-ti-vơ-ti\" → Phất tí cờ đi",
+    "visualStory": "Ai nấy đều cầm cờ hoa phất phới, cười nói rộn rã dưới ánh đèn lấp lánh — cả thị trấn ngập tràn không khí lễ hội tưng bừng."
+  },
+  "band-35-cultures-x01": {
+    "soundBridge": "\"Len-tần\" → Lên tầng",
+    "visualStory": "Đêm rằm, những chiếc đèn giấy hình cá chép tỏa sáng lung linh treo cao lên tận tầng hai của ngôi nhà — đó là đèn lồng."
+  },
+  "band-35-cultures-x02": {
+    "soundBridge": "\"Phai-ơ-uốc\" → Phải ồ ước",
+    "visualStory": "Giao thừa điểm 12 giờ, từng chùm ánh sáng đỏ vàng nở bung trên bầu trời đêm khiến bé phải ồ lên ước nguyện — đó là pháo hoa!"
+  },
+  "band-35-cultures-x03": {
+    "soundBridge": "\"Tem-pồ\" → Thêm bổ",
+    "visualStory": "Ngôi chùa mái cong nép dưới tán bồ đề xanh mát, vang tiếng chuông ngân bình yên — đó là đền, chùa."
+  },
+  "band-35-cultures-x04": {
+    "soundBridge": "\"Trơ-đi-sần-nồ đrét\" → Trò đi sân nô mặc đầm nét",
+    "visualStory": "Ngày lễ hội trường, các bạn nhỏ mặc áo dài thướt tha và khăn đóng rực rỡ ra sân biểu diễn — đó là trang phục truyền thống."
+  },
+  "b35-331": {
+    "soundBridge": "\"Ích-xplên\" → Ý xếp lên",
+    "visualStory": "Cô giáo xếp từng ý rõ ràng lên bảng kèm hình vẽ vui mắt để cả lớp hiểu ngay bài toán khó — cô đang giải thích."
+  },
+  "b35-332": {
+    "soundBridge": "\"Đít-crai\" → Đi kể ai",
+    "visualStory": "Bé kể tỉ mỉ cho mẹ nghe chú mèo lạc có bộ lông vàng, tai vểnh và chiếc nơ xanh — bé đang mô tả thật chi tiết."
+  },
+  "b35-333": {
+    "soundBridge": "\"Sơ-giét\" → Sao ghếch",
+    "visualStory": "Thấy trời nắng đẹp, Nam giơ tay nói: \"Sao mình không ra công viên thả diều nhỉ?\" — bạn đang gợi ý, đề xuất một ý hay."
+  },
+  "b35-334": {
+    "soundBridge": "\"Cơm-plên\" → Cầm phên",
+    "visualStory": "Chú gấu nhỏ cầm chiếc quạt nan phẩy mãi rồi càu nhàu vì trời nóng quá — chú đang phàn nàn."
+  },
+  "b35-335": {
+    "soundBridge": "\"Ơ-po-lơ-giải\" → Ở bỏ lỗi giải",
+    "visualStory": "Lỡ làm đổ hộp bút màu của bạn, bé cúi đầu nói lời dễ thương để mong bạn bỏ qua lỗi — bé đang xin lỗi chân thành."
+  },
+  "b35-336": {
+    "soundBridge": "\"Ơ-nao\" → Ớ nào",
+    "visualStory": "Bác bảo vệ cầm loa phóng thanh hô vang: \"Ớ các bạn nhỏ nào, ngày mai trường mình đi dã ngoại!\" — bác đang thông báo tin vui."
+  },
+  "b35-337": {
+    "soundBridge": "\"Men-sần\" → Mến sân",
+    "visualStory": "Trong bức thư gửi bà, bé chỉ nhắc thoáng qua chuyện mình rất mến sân chơi mới ở trường — đó là đề cập tới."
+  },
+  "b35-338": {
+    "soundBridge": "\"Ơt-mít\" → Ớt mít",
+    "visualStory": "Bị mẹ hỏi ai ăn vụng múi mít trên bàn, chú cún cụp tai gật đầu nhận lỗi ngay — chú đã dũng cảm thừa nhận."
+  },
+  "b35-339": {
+    "soundBridge": "\"Đì-nai\" → Đi ngay",
+    "visualStory": "Dù trên má vẫn dính đầy kem sô-cô-la, cậu bé lắc đầu quầy quậy chối bay biến rồi chạy đi ngay — cậu đang phủ nhận."
+  },
+  "b35-340": {
+    "soundBridge": "\"Pro-mít\" → Phở rõ mít",
+    "visualStory": "Hai bạn ngoắc tay nhau thật chặt, nói rõ ràng là cuối tuần sẽ cùng đi ăn phở rồi đọc truyện — hai bạn đang hứa với nhau."
+  },
+  "band-35-verbs-communication-x01": {
+    "soundBridge": "\"Rì-plai\" → Ghi lại",
+    "visualStory": "Nhận được tấm thiệp của người bạn ở xa, bé cầm bút ghi lại ngay mấy dòng hỏi thăm gửi về — bé đang trả lời, hồi đáp."
+  },
+  "band-35-verbs-communication-x02": {
+    "soundBridge": "\"Đít-cớt\" → Đi cắt",
+    "visualStory": "Cả nhóm ngồi quây quần quanh chiếc bàn, người góp ý vẽ tranh, người bàn cách cắt giấy dán báo tường — các bạn đang thảo luận sôi nổi."
+  },
+  "band-35-verbs-communication-x03": {
+    "soundBridge": "\"Uon\" → Quên ôn",
+    "visualStory": "Thấy vũng nước trơn trượt trước mặt, chú chim gõ kiến kêu to báo trước để các bạn sóc không bị ngã — chú đang cảnh báo."
+  },
+  "band-35-verbs-communication-x04": {
+    "soundBridge": "\"Rì-mai\" → Ghi mai",
+    "visualStory": "Mẹ dán tờ giấy màu vàng lên tủ lạnh ghi \"Mai nhớ mang áo mưa nhé!\" — mẹ đang nhắc nhở bé khỏi quên."
+  },
+  "band-35-verbs-communication-x05": {
+    "soundBridge": "\"Uýt-pơ\" → Út bờ",
+    "visualStory": "Hai chị em ghé sát tai nhau bên bờ cửa sổ, nói nhỏ xíu như gió thổi để giữ bí mật quà sinh nhật bố — hai bé đang thì thầm."
+  },
+  "b35-341": {
+    "soundBridge": "\"Đì-ve-lớp\" → Đi về lớp",
+    "visualStory": "Hạt đậu nhỏ trong chậu cây ở lớp học mỗi ngày lại cao thêm một đốt và mọc thêm lá xanh — cây đang phát triển thật nhanh."
+  },
+  "b35-342": {
+    "soundBridge": "\"In-cri\" → In kỳ",
+    "visualStory": "Mỗi tuần chăm chỉ đọc sách, số ngôi sao thưởng dán trên bảng của bé cứ cao vọt lên — số điểm đang tăng lên rõ rệt."
+  },
+  "b35-343": {
+    "soundBridge": "\"Rì-điu\" → Rỉ đều",
+    "visualStory": "Bé khóa bớt vòi nước để khỏi chảy phí và tắt đèn khi ra khỏi phòng giúp hóa đơn điện nhỏ lại — đó là giảm bớt."
+  },
+  "b35-344": {
+    "soundBridge": "\"Ơ-chíp\" → Ơ chíp",
+    "visualStory": "Sau bao ngày tập chạy bền, chú gà chíp cuối cùng cũng cán đích đầu tiên và nâng cao chiếc cúp vàng — chú đã đạt được mục tiêu!"
+  },
+  "b35-345": {
+    "soundBridge": "\"Ơ-tem\" → Ơ thêm",
+    "visualStory": "Dù xếp tháp gỗ bị đổ hai lần, bé vẫn hít sâu thử xếp lại thêm một lần nữa — bé đang cố gắng, thử sức không bỏ cuộc."
+  },
+  "b35-346": {
+    "soundBridge": "\"Me-nịt\" → Mẹ nịnh",
+    "visualStory": "Nhờ xếp thời khóa biểu gọn gàng, bé vừa làm xong bài tập, vừa tưới cây mà vẫn kịp chơi đá bóng — bé biết quản lý và xoay xở thời gian rất giỏi."
+  },
+  "b35-347": {
+    "soundBridge": "\"Ơ-voi\" → Ơ voi",
+    "visualStory": "Thấy vũng bùn to tướng giữa đường, chú voi con khéo léo bước vòng sang bên lề cỏ sạch — chú đang tránh vũng bùn."
+  },
+  "b35-348": {
+    "soundBridge": "\"Prì-pe\" → Phải bày",
+    "visualStory": "Tối hôm trước ngày cắm trại, bé bày sẵn ba lô, bình nước và đèn pin lên giường — bé đang chuẩn bị thật chu đáo."
+  },
+  "b35-349": {
+    "soundBridge": "\"Ơ-rên\" → Ở trên",
+    "visualStory": "Bé xếp truyện tranh ở ngăn trên, sách giáo khoa ở ngăn dưới ngay hàng thẳng lối — bé đang sắp xếp, bố trí lại giá sách."
+  },
+  "b35-350": {
+    "soundBridge": "\"Ghe-đơ\" → Ghé đỡ",
+    "visualStory": "Mùa thu về, đàn sóc rủ nhau ghé dưới tán cây nhặt thật nhiều hạt dẻ gom về đầy giỏ — chúng đang tập hợp, thu thập thức ăn."
+  },
+  "band-35-verbs-change-x01": {
+    "soundBridge": "\"Im-prup on\" → Im phút ôn",
+    "visualStory": "Nhờ ngồi im lặng ôn bài cẩn thận, điểm vẽ lần này của bé còn đẹp hơn hẳn bức tranh tháng trước — bé đã làm tốt hơn so với trước."
+  },
+  "band-35-verbs-change-x02": {
+    "soundBridge": "\"Ích-xpen\" → Ý xòe ben",
+    "visualStory": "Quả bóng bay được bơm thêm hơi cứ phồng to và xòe rộng dần ra như chiếc dù — nó đang mở rộng kích thước."
+  },
+  "band-35-verbs-change-x03": {
+    "soundBridge": "\"Rì-cắp-vơ\" → Ghi cặp vở",
+    "visualStory": "Sau mấy ngày nghỉ cảm lạnh uống nước cam, bé đã khỏe khoắn trở lại, vui vẻ xách cặp vở tới trường — bé đã hồi phục."
+  },
+  "band-35-verbs-change-x04": {
+    "soundBridge": "\"Ơ-đáp\" → Ở đáp",
+    "visualStory": "Chuyển sang ngôi trường mới, chú tắc kè hoa nhanh chóng đổi màu áo hòa cùng bạn bè và vui chơi thoải mái — chú biết thích nghi rất nhanh."
+  },
+  "band-35-verbs-change-x05": {
+    "soundBridge": "\"Tren-pho\" → Tranh phô",
+    "visualStory": "Chỉ với mấy hộp sơn màu và dây đèn sao, căn phòng cũ bỗng hóa thành con tàu vũ trụ lộng lẫy — căn phòng đã biến đổi hoàn toàn!"
+  },
+  "b35-351": {
+    "soundBridge": "\"I-me-gin\" → Ý mẹ nhìn",
+    "visualStory": "Nhắm mắt lại, bé thấy mình đang cưỡi trên lưng một chú cá voi biết bay lượn qua những đám mây kẹo bông — bé đang tưởng tượng."
+  },
+  "b35-352": {
+    "soundBridge": "\"Sơ-pâu\" → Sao bầu",
+    "visualStory": "Nhìn bầu trời kéo mây đen xám xịt, bé đoán: \"Mình cho rằng chiều nay trời sẽ đổ mưa rào\" — đó là cho rằng, giả sử."
+  },
+  "b35-353": {
+    "soundBridge": "\"Đao\" → Đâu",
+    "visualStory": "Nghe bạn kể có chú mèo biết lái ô tô, bé nheo mắt hỏi \"Đâu ra chuyện lạ vậy?\" — bé đang nghi ngờ."
+  },
+  "b35-354": {
+    "soundBridge": "\"Ích-xpéc\" → Ý xếp nét",
+    "visualStory": "Gần đến sinh nhật, bé ngồi bên cửa sổ ngóng bác đưa thư mang tới món quà ông ngoại gửi — bé đang mong đợi."
+  },
+  "b35-355": {
+    "soundBridge": "\"Ria-lai\" → Rõ ra ngay",
+    "visualStory": "Đang đi giữa đường, bé bỗng vỗ trán kêu \"À!\" vì chợt nhớ ra mình quên hộp bút màu ở nhà — bé vừa nhận ra."
+  },
+  "b35-356": {
+    "soundBridge": "\"Prì-phơ\" → Phải phở",
+    "visualStory": "Giữa đĩa bánh mì và bát phở nóng hổi, bé reo lên chọn ngay bát phở nghi ngút khói — bé thích phở hơn."
+  },
+  "b35-357": {
+    "soundBridge": "\"Quăn-đơ\" → Quanh đó",
+    "visualStory": "Ngắm bầu trời đêm đầy sao, bé chống cằm suy nghĩ không biết trên mặt trăng có cây đa thật không — bé đang tự hỏi."
+  },
+  "b35-358": {
+    "soundBridge": "\"Rì-grét\" → Ghi ghét",
+    "visualStory": "Mải chơi quên mang áo khoác nên bị lạnh run, bé buồn bã ước gì lúc sáng mình đã nghe lời mẹ — bé đang hối tiếc."
+  },
+  "b35-359": {
+    "soundBridge": "\"He-di-tết\" → Hè đi tết",
+    "visualStory": "Đứng trước ván nhảy bể bơi, chú vịt con bước lên một bước rồi lại rụt chân về chưa dám nhảy — chú đang do dự."
+  },
+  "b35-360": {
+    "soundBridge": "\"Nâu-tít\" → Nốt ít",
+    "visualStory": "Đi ngang qua vườn hoa, bé tinh mắt phát hiện ngay một chú bọ rùa chấm đỏ nhỏ xíu đậu trên chiếc lá — bé đã nhận thấy, để ý."
+  },
+  "band-35-verbs-mind-x01": {
+    "soundBridge": "\"Pho-ghíp\" → Phở gửi",
+    "visualStory": "Dù bạn lỡ làm rách trang vở, bé vẫn mỉm cười chia bánh cho bạn ăn chung và không giận nữa — bé đã tha thứ."
+  },
+  "band-35-verbs-mind-x02": {
+    "soundBridge": "\"Bì-lip\" → Bền lý",
+    "visualStory": "Dù bài múa hơi khó, bé vẫn vỗ ngực tự nhủ \"Mình làm được mà!\" — bé luôn tin tưởng vào bản thân."
+  },
+  "band-35-verbs-mind-x03": {
+    "soundBridge": "\"Ơ-sum\" → Ở xóm",
+    "visualStory": "Thấy đèn nhà hàng xóm tắt tối om, bé đoán ngay cả nhà bác ấy đã đi du lịch — bé mặc định, cho rằng như vậy dù chưa hỏi."
+  },
+  "band-35-verbs-mind-x04": {
+    "soundBridge": "\"Réc-cơ-nai\" → Rõ cả nốt này",
+    "visualStory": "Dù bạn cũ đội mũ rộng vành và đeo kính mát, bé vẫn nhận ngay ra nụ cười quen thuộc từ xa — bé đã nhận ra bạn."
+  },
+  "band-35-verbs-mind-x05": {
+    "soundBridge": "\"Ơ-pri-si-ết\" → Ơ quý siết",
+    "visualStory": "Được bạn cho đi nhờ ô dưới trời mưa, bé cảm động ôm chặt lấy bạn nói lời cảm ơn thật to — bé rất trân trọng, cảm kích."
+  },
+  "b35-361": {
+    "soundBridge": "\"Bo-râu\" → Bỏ rổ",
+    "visualStory": "Quên mang thước kẻ, bé sang bàn bên xin cầm tạm chiếc thước của bạn bỏ vào hộp dùng một lát rồi trả — đó là mượn."
+  },
+  "b35-362": {
+    "soundBridge": "\"Len\" → Lên",
+    "visualStory": "Thấy bạn không có bút chì, bé vui vẻ đưa lên một cây bút mới của mình cho bạn dùng tạm — đó là cho mượn."
+  },
+  "b35-363": {
+    "soundBridge": "\"Đì-li-vơ\" → Đi lấy vở",
+    "visualStory": "Chú shipper chạy xe đạp mang thùng truyện tranh mới tinh tới tận cổng nhà bé — chú đang giao hàng."
+  },
+  "b35-364": {
+    "soundBridge": "\"In-xto\" → In to",
+    "visualStory": "Bố mở máy tính bảng, tải ứng dụng học tiếng Anh có biểu tượng ngôi sao to rồi bấm cài vào máy — bố đang cài đặt."
+  },
+  "b35-365": {
+    "soundBridge": "\"Rì-pe\" → Rỉ bệ",
+    "visualStory": "Chiếc xe đạp bị tuột xích, ông nội lấy cờ-lê vặn lại thật chắc để xe chạy êm ru — ông đang sửa chữa."
+  },
+  "b35-366": {
+    "soundBridge": "\"Rì-plết\" → Rời bếp",
+    "visualStory": "Pin đồng hồ treo tường đã hết nên mẹ tháo cục pin cũ ra và lắp cục pin mới vào đúng chỗ đó — mẹ đang thay thế."
+  },
+  "b35-367": {
+    "soundBridge": "\"Cơ-léc\" → Cất nét",
+    "visualStory": "Mỗi lần đi biển, bé đều nhặt những vỏ ốc lấp lánh cất vào chiếc hộp gỗ xinh xắn — bé thích thu thập, sưu tầm vỏ ốc."
+  },
+  "b35-368": {
+    "soundBridge": "\"Đe-mịt\" → Đè móp",
+    "visualStory": "Quả bóng đá bay mạnh đập trúng hàng rào hoa khiến mấy chậu cây bị nứt vỡ — quả bóng đã làm hư hại chậu cây."
+  },
+  "b35-369": {
+    "soundBridge": "\"Me-giơ\" → Mẹ giữ",
+    "visualStory": "Bé đứng thẳng áp lưng vào tường, mẹ giữ thước dây đánh dấu xem năm nay bé cao thêm bao nhiêu xăng-ti-mét — mẹ đang đo chiều cao."
+  },
+  "b35-370": {
+    "soundBridge": "\"Prơ-vai\" → Phải vài",
+    "visualStory": "Bác đầu bếp chuẩn bị sẵn vài khay bánh mì, sữa tươi và trái cây cho cả đội bóng nạp năng lượng — bác đang cung cấp đồ ăn."
+  },
+  "band-35-verbs-practical-x01": {
+    "soundBridge": "\"Phích\" → Phít chặt",
+    "visualStory": "Bánh xe đồ chơi bị lỏng ốc, bé dùng tua-vít vặn phít chặt lại thế là xe lăn bon bon — bé vừa sửa chữa xong."
+  },
+  "band-35-verbs-practical-x02": {
+    "soundBridge": "\"Péc\" → Béc xếp",
+    "visualStory": "Trước chuyến đi biển, bé gấp gọn quần áo, kính bơi và mũ rộng vành xếp đầy chiếc va-li đỏ — bé đang đóng gói, xếp đồ."
+  },
+  "band-35-verbs-practical-x03": {
+    "soundBridge": "\"Clin ắp\" → Kín ắp",
+    "visualStory": "Chơi xong bộ xếp hình vương vãi khắp sàn, hai anh em gom sạch cho vào thùng gọn gàng bóng loáng — hai bạn đang dọn dẹp."
+  },
+  "band-35-verbs-practical-x04": {
+    "soundBridge": "\"O-đơ\" → Ô đồ",
+    "visualStory": "Cả nhà ngồi quanh bàn ăn xem thực đơn rồi gọi một đĩa cơm chiên và hai ly nước cam — cả nhà đang đặt hàng, gọi món."
+  },
+  "band-35-verbs-practical-x05": {
+    "soundBridge": "\"Rì-phiu\" → Rót đầy phiu",
+    "visualStory": "Uống cạn bình nước sau giờ thể dục, bé ra máy lọc rót đầy tràn lại cho mát lạnh — bé đang đổ đầy lại."
+  },
+  "b35-371": {
+    "soundBridge": "\"Éc-chu-ơ-li\" → Ấy chứ ở ly",
+    "visualStory": "Nhìn xa tưởng con sâu róm, lại gần hóa ra đó thực ra chỉ là một chiếc lá khô cuộn tròn — thực ra sự thật rất bất ngờ!"
+  },
+  "b35-372": {
+    "soundBridge": "\"Pho-chơ-nợt-li\" → Phố cho nốt ly",
+    "visualStory": "Trời bất chợt đổ mưa to nhưng thật may mắn thay trong ba lô bé lại có sẵn chiếc ô màu vàng rực rỡ."
+  },
+  "b35-373": {
+    "soundBridge": "\"Ăn-pho-chơ-nợt-li\" → Ẩn phở chưa nốt ly",
+    "visualStory": "Bé háo hức đi công viên chơi tàu lượn, nhưng không may công viên hôm nay lại đóng cửa để bảo trì."
+  },
+  "b35-374": {
+    "soundBridge": "\"Pro-bơ-bli\" → Phố bò đi",
+    "visualStory": "Nhìn đàn kiến nối đuôi nhau bò lên cao, bé đoán nhiều khả năng chiều nay trời sẽ có mưa rào."
+  },
+  "b35-375": {
+    "soundBridge": "\"Đe-phơ-nợt-li\" → Để phần nốt ly",
+    "visualStory": "Bé giơ ngón tay cái lên thật cao và khẳng định: \"Mình chắc chắn sẽ tham gia trận kéo co ngày mai!\""
+  },
+  "b35-376": {
+    "soundBridge": "\"Ri-sần-li\" → Rí sân ly",
+    "visualStory": "Mới mấy hôm trước thôi, góc sân trường còn trống mà gần đây đã mọc lên một vườn hoa hướng dương vàng rực."
+  },
+  "b35-377": {
+    "soundBridge": "\"Sắt-đần-li\" → Sát đền ly",
+    "visualStory": "Cả lớp đang yên lặng đọc sách thì một chú mèo con nhảy phốc qua cửa sổ kêu \"Meo!\" thật bất ngờ — thật là đột nhiên!"
+  },
+  "b35-378": {
+    "soundBridge": "\"I-ven-chu-ơ-li\" → Ý bền chờ lý",
+    "visualStory": "Tập đạp xe hai bánh ngã lên ngã xuống mấy buổi liền, nhờ kiên trì mà cuối cùng thì bé cũng chạy vi vu khắp sân!"
+  },
+  "b35-379": {
+    "soundBridge": "\"Nia-li\" → Nhích ly",
+    "visualStory": "Bức tranh tô màu chỉ còn đúng một góc mây nhỏ nữa là xong — bé đã hoàn thành gần như toàn bộ."
+  },
+  "b35-380": {
+    "soundBridge": "\"Hát-li\" → Hạt ly",
+    "visualStory": "Chú rùa đi chậm rì rì, cả buổi chiều mới nhích thêm được một bước nhỏ như hạt cát — chú hầu như không di chuyển bao nhiêu."
+  },
+  "band-35-adverbs-x01": {
+    "soundBridge": "\"I-mi-đi-ợt-li\" → Ý mì đi ớt ly",
+    "visualStory": "Vừa nghe tiếng chuông báo giờ ra chơi reo vang, các bạn nhỏ ùa ngay ra sân đá cầu không chậm một giây — ngay lập tức!"
+  },
+  "band-35-adverbs-x02": {
+    "soundBridge": "\"Ích-xpe-sồ-li\" → Ý xếp sô ly",
+    "visualStory": "Bé thích ăn tất cả các loại trái cây, nhưng đặc biệt là những quả xoài chín vàng ngọt lịm."
+  },
+  "band-35-adverbs-x03": {
+    "soundBridge": "\"Grét-giu-ơ-li\" → Ghé giữa ly",
+    "visualStory": "Mặt trời mọc lên từng chút một khiến bầu trời chuyển từ màu tím nhạt sang hồng rồi vàng rực — ánh sáng tỏa ra dần dần."
+  },
+  "band-35-adverbs-x04": {
+    "soundBridge": "\"Re-li\" → Rẽ ly",
+    "visualStory": "Ở vùng biển nắng ấm quanh năm, tuyết hầu như chẳng bao giờ rơi — ở đây hiếm khi thấy tuyết."
+  },
+  "band-35-adverbs-x05": {
+    "soundBridge": "\"O-mâu-xt\" → Ô mẫu sắt",
+    "visualStory": "Cốc sữa đầy sát miệng chỉ thiếu đúng một ngụm nhỏ nữa là đầy ắp — cốc sữa gần như đã đầy."
+  }
+}

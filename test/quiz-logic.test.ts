@@ -11,8 +11,8 @@ import {
   streakLevel,
   summarize,
   WARN_SECONDS,
-} from '@/lib/quiz';
-import { seededRng } from '@/lib/rng';
+} from '@/lib/games/quiz';
+import { seededRng } from '@/lib/core/rng';
 
 describe('Quiz: thời gian & cảnh báo', () => {
   it('thời gian từng loại câu hỏi và cảnh báo', () => {

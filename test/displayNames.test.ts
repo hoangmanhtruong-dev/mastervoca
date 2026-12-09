@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { NAME_ADJECTIVES, NAME_ANIMALS, isValidNameParts, parseName } from '@/lib/displayNames';
+import { NAME_ADJECTIVES, NAME_ANIMALS, isValidNameParts, parseName } from '@/lib/core/displayNames';
 
 const sql = readFileSync('supabase/migrations/20261113000100_generated_display_names.sql', 'utf8');
 

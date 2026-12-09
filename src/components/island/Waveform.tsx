@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useSyncExternalStore } from 'react';
-import { SPEECH_IDLE, speechStore, type SpeechActivity } from '@/lib/speechActivity';
+import { SPEECH_IDLE, speechStore, type SpeechActivity } from '@/lib/core/speechActivity';
 
 export const useSpeechActivity = (): SpeechActivity => useSyncExternalStore(speechStore.subscribe, speechStore.get, () => SPEECH_IDLE);
 

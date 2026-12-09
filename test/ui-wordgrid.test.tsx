@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
-import WordGridGame from '@/components/WordGridGame';
+import WordGridGame from '@/components/games/wordgrid/WordGridGame';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 

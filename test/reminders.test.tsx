@@ -3,9 +3,9 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { MemoryReportModal } from '@/components/MemoryReportModal';
-import { dueReminder, nextReminderAt, sanitizeReminder, DEFAULT_REMINDER } from '@/lib/reminders';
-import { addDays } from '@/lib/dates';
+import { MemoryReportModal } from '@/components/modals/MemoryReportModal';
+import { dueReminder, nextReminderAt, sanitizeReminder, DEFAULT_REMINDER } from '@/lib/core/reminders';
+import { addDays } from '@/lib/core/dates';
 import { emptyStats, makeWord } from './helpers';
 import type { UserStats } from '@/types/vocab';
 

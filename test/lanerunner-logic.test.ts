@@ -16,7 +16,7 @@ import {
   summarizeRunner,
   resolveGate,
   buildGates,
-} from '@/lib/laneRunner';
+} from '@/lib/games/laneRunner';
 import { emptyStats, makeWord } from './helpers';
 
 describe('Logic thuần Chạy đường đua (laneRunner)', () => {

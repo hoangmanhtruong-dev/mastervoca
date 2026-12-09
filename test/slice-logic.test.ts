@@ -15,7 +15,7 @@ import {
   MAX_SLOW,
   SLOW_DURATION_S,
   SLOW_FACTOR,
-} from '@/lib/slice';
+} from '@/lib/games/slice';
 
 describe('Logic chém chữ (src/lib/slice.ts)', () => {
   describe('Hằng số trò chơi', () => {

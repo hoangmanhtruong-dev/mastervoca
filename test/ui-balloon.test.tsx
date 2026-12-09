@@ -3,9 +3,9 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import BalloonRescueGame from '@/components/BalloonRescueGame';
+import BalloonRescueGame from '@/components/games/balloon/BalloonRescueGame';
 import { soundService } from '@/services/soundService';
-import { AUTO_ADVANCE_MS } from '@/lib/autoAdvance';
+import { AUTO_ADVANCE_MS } from '@/lib/core/autoAdvance';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 

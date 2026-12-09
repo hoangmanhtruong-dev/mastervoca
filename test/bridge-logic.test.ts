@@ -10,7 +10,7 @@ import {
   PLANKS,
   planScore,
   summarizeBridge,
-} from '@/lib/bridge';
+} from '@/lib/games/bridge';
 import { makeWord } from './helpers';
 
 describe('Bridge logic (hàm thuần và giá trị biên)', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { accountEligibility, ageFromBirthYear, buildSignupMeta, MIN_ACCOUNT_AGE, PARENT_CONSENT_UNDER } from '@/lib/ageGate';
-import { isDailyGoal, isSpeechRate, withDailyGoal } from '@/lib/prefs';
+import { accountEligibility, ageFromBirthYear, buildSignupMeta, MIN_ACCOUNT_AGE, PARENT_CONSENT_UNDER } from '@/lib/core/ageGate';
+import { isDailyGoal, isSpeechRate, withDailyGoal } from '@/lib/core/prefs';
 import { buildStatsRow, mergePulled } from '@/services/syncService';
 import { emptyStats } from './helpers';
 

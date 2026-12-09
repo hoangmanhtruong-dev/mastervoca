@@ -1,9 +1,9 @@
 import { DayHistory, Topic, UserStats, VocabWord } from '@/types/vocab';
-import { addDays, dayNumber, isoWeekKey, localDateString } from '@/lib/dates';
-import { LAPSE_ELAPSED_DAYS, memorySnapshot, SRS_DAYS } from '@/lib/memory';
-import { sanitizeGoal, type LearningGoal } from '@/lib/roadmap';
-import { activeCustomKey, activeStatsKey } from '@/lib/profiles';
-import { sanitizeReminder } from '@/lib/reminders';
+import { addDays, dayNumber, isoWeekKey, localDateString } from '@/lib/core/dates';
+import { applyBossSrsGrade, type BossRecallGrade, LAPSE_ELAPSED_DAYS, memorySnapshot, SRS_DAYS } from '@/lib/learning/memory';
+import { sanitizeGoal, type LearningGoal } from '@/lib/learning/roadmap';
+import { activeCustomKey, activeStatsKey } from '@/lib/core/profiles';
+import { sanitizeReminder } from '@/lib/core/reminders';
 import { FREE_MAX_SHIELDS, PRO_MAX_SHIELDS, PRO_MONTHLY_SHIELDS, SHIELD_COST_XP } from '@/config/pricing';
 import { EntitlementService } from '@/services/entitlementService';
 import { BOOST_HOUR_MS, BOOST_MAX_MS, isEquippable, isPermanent, priceOf, shopItem, type EquipCategory } from '@/config/shop';
@@ -368,6 +368,75 @@ export class StorageService {
     const stats = this.getStats();
     const cur = stats.boss![weekKey] ?? { best: 0, defeated: false };
     stats.boss![weekKey] = { best: Math.max(cur.best, Math.max(0, Math.round(score))), defeated: cur.defeated || defeated };
+    this.saveStats(stats);
+    return stats;
+  }
+
+  /**
+   * Ghi ngược kết quả một câu Trùm cuối tuần vào SRS theo 3 mức:
+   * - 'self': Tự nhớ đúng -> tăng hộp Leitner (chống farm cùng ngày), cộng XP đầy đủ, tính nhiệm vụ ngày
+   * - 'assisted': Đúng sau gợi ý / gần đúng -> giữ hộp & kéo lịch ôn sớm, cộng 50% XP cơ bản, KHÔNG vào Sổ tay từ khó
+   * - 'wrong': Sai -> về hộp 1, rớt vùng sắp quên, thêm vào Sổ tay từ khó & weeklyMisses, 0 XP
+   */
+  public static recordBossWordOutcome(
+    wordId: string,
+    grade: BossRecallGrade,
+    opts: { weekKey?: string; today?: string; countDaily?: boolean } = {}
+  ): UserStats {
+    const stats = this.getStats();
+    const today = opts.today ?? localDateString();
+    const wk = opts.weekKey ?? isoWeekKey(today);
+
+    stats.srs![wordId] = applyBossSrsGrade(stats.srs?.[wordId], grade, today);
+
+    if (grade === 'self') {
+      if (!stats.completedWordIds.includes(wordId)) {
+        stats.completedWordIds.push(wordId);
+      }
+      let gained = this.getWordXp(1);
+      if (this.boostActive(stats)) {
+        stats.boostXp = (stats.boostXp ?? 0) + gained;
+        gained *= 2;
+      }
+      if (opts.countDaily !== false) {
+        const daily = stats.daily!;
+        daily.kills += 1;
+        if (daily.kills >= daily.goal && !daily.claimed) {
+          daily.claimed = true;
+          gained += DAILY_BONUS_XP;
+        }
+      }
+      stats.xp += gained;
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('mastervoca:xp', { detail: { amount: gained, combo: 1 } }));
+      }
+      const day = (stats.history![today] ??= emptyDay());
+      day.words += 1;
+      day.xp += gained;
+    } else if (grade === 'assisted') {
+      if (!stats.completedWordIds.includes(wordId)) {
+        stats.completedWordIds.push(wordId);
+      }
+      let gained = Math.round(this.getWordXp(0) / 2);
+      if (this.boostActive(stats)) {
+        stats.boostXp = (stats.boostXp ?? 0) + gained;
+        gained *= 2;
+      }
+      stats.xp += gained;
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('mastervoca:xp', { detail: { amount: gained, combo: 0 } }));
+      }
+      const day = (stats.history![today] ??= emptyDay());
+      day.words += 1;
+      day.xp += gained;
+    } else {
+      if (!stats.mistypedWordIds.includes(wordId)) {
+        stats.mistypedWordIds.push(wordId);
+      }
+      const bucket = (stats.weeklyMisses![wk] ??= {});
+      bucket[wordId] = (bucket[wordId] ?? 0) + 1;
+    }
+
     this.saveStats(stats);
     return stats;
   }

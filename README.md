@@ -4,10 +4,10 @@
 
 # MasterVoca
 
-**Luyện thi TOEIC và VSTEP trên nền tảng từ vựng vững chắc.**
-Ứng dụng desktop cho Windows (Microsoft Store) kèm bản web, chạy offline, dữ liệu lưu trên máy.
+**Học từ vựng tiếng Anh offline qua Flashcard thông minh, SRS, bản đồ gốc từ và 19 trò chơi phản xạ.**
+Ứng dụng desktop cho Windows (Microsoft Store) kèm bản web, chạy offline, dữ liệu lưu ngay trên máy.
 
-[![Version](https://img.shields.io/badge/version-2.6.0-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.0.6-2563eb)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Web-0ea5e9)](#cài-đặt-và-chạy)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=000)](https://react.dev/)
@@ -36,46 +36,30 @@
 
 ## Giới thiệu
 
-MasterVoca là ứng dụng luyện thi **TOEIC** và **VSTEP** (kỹ năng Nghe, Đọc) do **MTD Studio** phát triển. Điểm khác biệt: mọi kỹ năng đều quay về từ vựng. Câu làm sai sẽ đưa từ liên quan vào Sổ tay và lịch ôn tập, để người học vừa luyện đề vừa lấp lỗ hổng từ vựng.
+MasterVoca là ứng dụng **học và luyện từ vựng tiếng Anh** do **MTD Studio** phát triển, tập trung vào phương pháp ghi nhớ chủ động (Active Recall), ôn tập ngắt quãng (SRS) và trò chơi hóa.
 
 Nguyên tắc thiết kế:
 
-- **Local-first, chạy offline.** Không cần tài khoản vẫn dùng đầy đủ. Đăng nhập chỉ để đồng bộ giữa các máy và tham gia bảng xếp hạng.
-- **Nội dung tự soạn.** Không dùng đề thi thật, không sao chép sách hay trang web khác. Mọi câu hỏi đều được người duyệt trước khi phát hành.
-- **Không có AI trong app.** AI chỉ hỗ trợ lúc soạn nội dung.
-- **Điểm là ước lượng.** App luyện theo *định dạng* TOEIC/VSTEP và không liên kết với tổ chức thi nào.
+- **Local-first, chạy offline 100%.** Không cần tài khoản, không phụ thuộc máy chủ; toàn bộ tiến độ, Sổ tay và hồ sơ lưu trực tiếp trên máy.
+- **Miễn phí mặc định.** Feature flags (`PRO_ENABLED`, `AUTH_ENABLED` trong `src/config/features.ts`) mặc định tắt để người học mở khóa trọn bộ từ vựng và trò chơi mà không có paywall.
+- **Nội dung tự biên soạn & làm giàu ngữ cảnh.** Mỗi từ đi kèm IPA, phát âm, nghĩa Anh–Việt, câu ví dụ, mẹo nhớ, mạng từ liên quan và cây gốc từ (Root Tree).
+- **Không có AI chạy trong app.** Dữ liệu làm giàu được biên soạn và kiểm định sẵn thành JSON tĩnh.
 
 ## Tính năng
 
-### Phòng thi TOEIC và VSTEP
-- Đề đầy đủ (TOEIC 200 câu, VSTEP 75 câu) và đề ngắn (TOEIC 50 câu, VSTEP 20 câu).
-- Trình chạy đề có đồng hồ, điều hướng theo phần, làm tiếp bài đang dở.
-- Chấm điểm ước lượng theo thang của từng kỳ thi, xem lại đáp án và lời giải.
-- Biểu đồ tiến bộ qua các lần thi, điểm mục tiêu do người học tự đặt.
+### Lộ trình từ vựng (Mẫu giáo & Tiểu học)
+- Hai cấp độ nền tảng được sắp xếp theo Chương rõ ràng: **Band 0–3.0** (Mẫu giáo & Lớp 1–2, Pre-A1/A1) và **Band 3.5–4.5** (Tiểu học Lớp 3–5, A1–A2).
+- **Học từ vựng v4**: Flashcard đa giác quan, ôn hồi tưởng ngược (`ReverseRecallArena`), ghép câu (`SentenceBuilder`), khám phá cây gốc từ (`RootTreeExplorer`), mạng từ (`WordWebModal`) và biểu đồ phân bổ trí nhớ SRS.
+- Sổ tay từ khó, báo cáo ghi nhớ, nạp danh sách từ riêng từ Excel/CSV/ghi chú và từ điển tra nhanh bằng phím tắt toàn hệ thống.
 
-### Từ vựng
-- Gần 2.000 từ chia theo 4 cấp độ (Band 0–3.0, 3.5–5.0, 5.5–6.5, 7.0–8.0+), mỗi từ có IPA, phát âm, nghĩa, ví dụ và collocation.
-- Flashcard, lịch ôn theo trí nhớ, Sổ tay từ khó, báo cáo ghi nhớ.
-- Nạp danh sách từ riêng từ Excel, CSV hoặc ghi chú.
-- Từ điển tra nhanh bằng phím tắt toàn hệ thống.
+### 19 Trò chơi phản xạ & 4 Đấu trường Pixel
+- **4 Đấu trường Pixel chủ lực**: **Trùm Cuối Tuần (Weekly Boss)** (4 trùm xoay vòng theo tuần, 3 nhóm tuổi 0–3 / 4–6 / 7–10, 7 vòng đặc biệt, chứng nhận & BXH gia đình), **Sinh tồn vô tận (`EndlessGame`)**, **Chạy đường đua (`LaneRunnerGame`)** và **Wordle mỗi ngày (`WordleGame`)**.
+- **15 Mini-game luyện phản xạ nhanh**: Chữ rơi, Nghe chép từ, Đúng sai tốc độ, Lật thẻ, Vườn từ vựng, Nghe rồi bắn, Điền chỗ trống, Cứu khinh khí cầu, Đập chuột, Chém chữ, Xây cầu, Xếp chữ rơi, Nối chữ trong lưới... có bộ lọc theo độ tuổi.
+- **Bản đồ phiêu lưu 3D / Voxel**, chuỗi ngày học, XP, cửa hàng vật phẩm, widget nổi và "tai thỏ" (`DynamicIsland`) ôn nhanh trên màn hình.
 
-### Trò chơi và động lực học
-- Hơn 19 trò chơi luyện từ: bắn chữ, Wordle, ô chữ, điền từ, đúng/sai, chạy làn, trùm tuần…
-- Bản đồ phiêu lưu, chuỗi ngày học, XP, giải đấu theo tuần, cửa hàng vật phẩm.
-- Widget nổi và "tai thỏ" trên màn hình để ôn nhanh khi đang làm việc khác.
-
-### Bé học (7–14 tuổi)
-- Lộ trình riêng với hình minh hoạ, giọng đọc và trò chơi đơn giản.
-- Nhiều hồ sơ trên một máy, có cổng xác nhận độ tuổi và phụ huynh.
-
-### Gói Free và Pro
-| | Free | Pro |
-|---|---|---|
-| Từ vựng | Chủ đề đầu mỗi cấp độ, giới hạn số từ mỗi ngày | Toàn bộ, không giới hạn |
-| Phòng thi | Đề ngắn | Đề đầy đủ |
-| Chủ đề tự nạp | Có | Có |
-
-Pro được mở qua Microsoft Store hoặc khoá kích hoạt (ký ECDSA P-256) cho trường và trung tâm.
+### Bé học & Nhiều hồ sơ
+- Chế độ Bé học riêng với hình minh hoạ SVG, giọng đọc và trò chơi đơn giản.
+- Hỗ trợ nhiều hồ sơ trên một máy, có cổng xác nhận độ tuổi và bảng điều khiển phụ huynh.
 
 ## Công nghệ
 
@@ -83,16 +67,16 @@ Pro được mở qua Microsoft Store hoặc khoá kích hoạt (ký ECDSA P-256
 |---|---|
 | Giao diện | Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript, Tailwind CSS 4 |
 | Hiệu ứng | Framer Motion, Three.js, Canvas 2D, canvas-confetti |
-| Âm thanh | Web Audio API, Web Speech API, giọng đọc tạo sẵn bằng Kokoro TTS |
+| Âm thanh | Web Audio API, Web Speech API |
 | Desktop | Tauri 2 (Rust): cửa sổ không viền, phím tắt toàn cục, thông báo, clipboard |
-| Backend (tuỳ chọn) | Supabase: đăng nhập bằng mã email, đồng bộ, bảng xếp hạng; Cloudflare Turnstile |
+| Backend (tắt mặc định) | Supabase (bật qua `NEXT_PUBLIC_ENABLE_AUTH=1`); Cloudflare Turnstile |
 | Kiểm thử | Vitest, Testing Library, jsdom |
 
 ```mermaid
 flowchart LR
     UI["Next.js + React<br/>(xuất tĩnh ra out/)"] --> Store[(localStorage<br/>tiến độ, Sổ tay, hồ sơ)]
-    UI --> Exams["public/exams<br/>đề thi + âm thanh"]
-    UI -. tuỳ chọn .-> Supa[(Supabase<br/>tài khoản, đồng bộ, xếp hạng)]
+    UI --> Data["public/data<br/>enrichment + gốc từ"]
+    UI -. tuỳ chọn .-> Supa[(Supabase<br/>tài khoản, đồng bộ, BXH)]
     Tauri["Tauri 2 (Rust)"] --> UI
     Tauri --> MSIX["Bộ cài .exe / gói .msix"]
 ```
@@ -103,21 +87,25 @@ flowchart LR
 .
 ├── src/
 │   ├── app/              # Route Next.js: trang chính, điều khoản, quyền riêng tư
-│   ├── components/       # Giao diện, chia theo khu vực (examroom, kids, island, shop, ...)
-│   ├── games/            # Khung trò chơi và registry
-│   ├── lib/              # Logic thuần: chấm điểm, lịch ôn, trò chơi, đề thi (lib/exam)
-│   ├── services/         # Lưu trữ, âm thanh, quyền Pro, đồng bộ
-│   ├── data/             # Bộ từ vựng, dữ liệu Bé học, dữ liệu đề
+│   ├── components/       # Giao diện theo miền: dashboard, study, learn, games (19 game), gamekit, kids, island, notebook, shop, modals, three, layout, widgets
+│   ├── games/            # Registry trò chơi và kiểu dùng chung (registry.ts, types.ts)
+│   ├── lib/              # Logic thuần tách theo 4 miền:
+│   │   ├── core/         # Tiện ích cốt lõi, store, prefs, profiles, theme, WebGL, island
+│   │   ├── dashboard/    # Thống kê, hồ sơ điểm số, báo cáo ngày, thẻ chia sẻ
+│   │   ├── games/        # Logic 19 trò chơi, Pixel Arena, Trùm Cuối Tuần, Voxel
+│   │   └── learning/     # Lịch ôn SRS, flashcard, phiên học, lộ trình, Bé học, sổ tay
+│   ├── services/         # Lưu trữ, âm thanh, quyền, đồng bộ, Trùm Cuối Tuần
+│   ├── data/             # Bộ từ vựng (Band 0–3.0, Band 3.5–4.5), dữ liệu Bé học
 │   ├── i18n/             # Chuỗi giao diện
-│   └── config/           # Giá, khoá công khai giấy phép
+│   └── config/           # Feature flags, chương học, màu sắc, cấu hình cửa hàng
 ├── public/
-│   ├── exams/            # Đề TOEIC/VSTEP (paper.json + âm thanh)
-│   ├── audio/  kids/  mascot/
+│   ├── data/             # Dữ liệu làm giàu từ vựng & chỉ mục gốc từ (JSON)
+│   ├── kids/  mascot/    # Hình minh hoạ Bé học và linh vật
 ├── src-tauri/            # Ứng dụng desktop Tauri (Rust, icon, cấu hình)
 ├── supabase/             # Migration SQL và kiểm thử RLS
 ├── test/                 # Bộ kiểm thử Vitest
-├── tools/                # Công cụ nội bộ: duyệt/lọc đề, TTS, đóng gói MSIX, ký khoá
-├── docs/                 # Tài liệu kỹ thuật: backend, danh sách kiểm thử
+├── tools/                # Công cụ tạo dữ liệu enrichment, kiểm định dataset, đóng gói MSIX, ký khoá
+├── docs/                 # Tài liệu kỹ thuật: backend, danh sách kiểm thử, nội dung Bé học & Store
 └── assets/brand/         # Logo, icon
 ```
 
@@ -162,7 +150,7 @@ npm test             # chạy một lần
 npm run test:watch   # chạy lại khi sửa
 ```
 
-Bộ kiểm thử bao gồm logic trò chơi, chấm điểm đề thi, lịch ôn, đồng bộ và các luồng giao diện chính. Kiểm thử thủ công theo [docs/TEST-CHECKLIST.md](docs/TEST-CHECKLIST.md).
+Bộ kiểm thử bao gồm logic trò chơi, phiên học từ vựng, lịch ôn SRS, Trùm Cuối Tuần, feature flags và các luồng giao diện chính. Kiểm thử thủ công theo [docs/TEST-CHECKLIST.md](docs/TEST-CHECKLIST.md).
 
 ## Tài liệu
 
@@ -172,8 +160,6 @@ Bộ kiểm thử bao gồm logic trò chơi, chấm điểm đề thi, lịch �
 | [docs/TEST-CHECKLIST.md](docs/TEST-CHECKLIST.md) | Danh sách kiểm thử thủ công |
 | [CHANGELOG.md](CHANGELOG.md) | Lịch sử phiên bản |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Hướng dẫn đóng góp |
-
-Một số comment trong mã có nhắc tới tài liệu thiết kế nội bộ (`docs/v3/...`, `docs/PLAN.md`). Các tài liệu này không công khai.
 
 ## Đóng góp
 
@@ -190,8 +176,6 @@ Copyright © 2026 MTD Studio.
 | Phần | Giấy phép |
 |---|---|
 | **Mã nguồn** | [PolyForm Noncommercial 1.0.0](LICENSE): được đọc, sửa, chạy và chia sẻ cho mục đích **phi thương mại**. Không được dùng để kiếm tiền. |
-| **Nội dung và thương hiệu**: từ vựng, đề thi, âm thanh, hình minh hoạ, linh vật, logo | [Bảo lưu mọi quyền](LICENSE-CONTENT.md): không được sao chép, trích xuất hay phát hành lại. |
+| **Nội dung và thương hiệu**: từ vựng, hình minh hoạ, linh vật, logo | [Bảo lưu mọi quyền](LICENSE-CONTENT.md): không được sao chép, trích xuất hay phát hành lại. |
 
 Muốn dùng cho mục đích thương mại, hãy liên hệ MTD Studio.
-
-TOEIC là thương hiệu của ETS. VSTEP là định dạng đánh giá năng lực tiếng Anh của Bộ Giáo dục và Đào tạo Việt Nam. MasterVoca không liên kết với, và không được bảo trợ bởi, các tổ chức này.

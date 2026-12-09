@@ -3,7 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { EN } from './en';
 import type { VocabWord } from '@/types/vocab';
-import { exampleMeaningOf, meaningOf } from '@/lib/meaning';
+import { exampleMeaningOf, meaningOf } from '@/lib/learning/meaning';
 
 export type Locale = 'vi' | 'en';
 type Vars = Record<string, string | number>;

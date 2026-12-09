@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { DynamicIsland } from '@/components/island/DynamicIsland';
-import { detectIslandEvents } from '@/lib/islandEvents';
-import { buildDashboardModel, dashboardHeadline, learnedWordCount } from '@/lib/dashboardModel';
+import { detectIslandEvents } from '@/lib/core/islandEvents';
+import { buildDashboardModel, dashboardHeadline, learnedWordCount } from '@/lib/dashboard/dashboardModel';
 import { emptyStats, makeTopic, makeWord } from './helpers';
 import type { UserStats } from '@/types/vocab';
 
@@ -155,9 +155,8 @@ describe('mô hình số liệu Tổng quan', () => {
     expect(m.todayAccuracy).toBe(90);
   });
 
-  it('tiêu đề: còn từ -> từ đến hạn -> hoàn thành', () => {
-    expect(dashboardHeadline({ remainingToGoal: 3, goal: 20 }, 9)).toEqual({ key: 'Còn {n} từ nữa là xong hôm nay.', vars: { n: 3 } });
-    expect(dashboardHeadline({ remainingToGoal: 0, goal: 20 }, 4)).toEqual({ key: '{n} từ đến hạn ôn đang chờ bạn.', vars: { n: 4 } });
-    expect(dashboardHeadline({ remainingToGoal: 0, goal: 20 }, 0).key).toBe('Mục tiêu hôm nay đã xong. Giỏi lắm!');
+  it('tiêu đề: còn từ -> hoàn thành mục tiêu', () => {
+    expect(dashboardHeadline({ remainingToGoal: 3, goal: 20 })).toEqual({ key: 'Còn {n} từ nữa là xong hôm nay.', vars: { n: 3 } });
+    expect(dashboardHeadline({ remainingToGoal: 0, goal: 20 }).key).toBe('Đã hoàn thành mục tiêu hôm nay');
   });
 });

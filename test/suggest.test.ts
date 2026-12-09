@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { suggestGameOfDay, suggestNext } from '@/lib/suggest';
-import { loadFavoriteGames, toggleFavoriteGame } from '@/lib/favorites';
+import { resolveHomeRecommendation, suggestGameOfDay, suggestNext } from '@/lib/learning/suggest';
+import { loadFavoriteGames, toggleFavoriteGame } from '@/lib/learning/favorites';
 import { makeTopic, makeWord } from './helpers';
 import type { Topic } from '@/types/vocab';
 
@@ -44,6 +44,30 @@ describe('suggestNext', () => {
     const everything = [...allBandDone, 'c-0', 'c-1', 'c-2', 'c-3'];
     expect(suggestNext({ ...base, topics, completedWordIds: everything })).toBeNull();
     expect(suggestNext({ ...base, topics: [] })).toBeNull();
+  });
+});
+
+describe('resolveHomeRecommendation', () => {
+  const topics = [topic('a', '0-3.0', 4), topic('b', '3.5-5.0', 4)];
+
+  it('thống nhất theo roadmapTopic khi đã đặt lộ trình (thẻ chính và Buổi học hôm nay cùng 1 bài)', () => {
+    const rec = resolveHomeRecommendation({ ...base, topics, roadmapTopic: topics[1] });
+    expect(rec.primary).toMatchObject({ kind: 'start', total: 4 });
+    expect(rec.primary && rec.primary.kind === 'start' && rec.primary.topic.id).toBe('b');
+    expect(rec.topic?.topic.id).toBe('b');
+  });
+
+  it('khi vừa có bài đang học dở vừa có từ đến hạn: ưu tiên bài đang học dở lên thẻ chính', () => {
+    const rec = resolveHomeRecommendation({ ...base, topics, completedWordIds: ['b-0', 'b-1'], dueCount: 5, roadmapTopic: topics[1] });
+    expect(rec.primary).toMatchObject({ kind: 'continue', done: 2, total: 4 });
+    expect(rec.primary && rec.primary.kind === 'continue' && rec.primary.topic.id).toBe('b');
+    expect(rec.topic?.topic.id).toBe('b');
+  });
+
+  it('khi chưa có bài đang học dở nhưng có từ đến hạn: đưa ôn tập lên thẻ chính và giữ bài mới cho Buổi học hôm nay', () => {
+    const rec = resolveHomeRecommendation({ ...base, topics, dueCount: 8, roadmapTopic: topics[1] });
+    expect(rec.primary).toEqual({ kind: 'review', count: 8 });
+    expect(rec.topic?.topic.id).toBe('b');
   });
 });
 

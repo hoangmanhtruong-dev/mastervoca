@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getSupabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/core/supabase';
+import { isAuthFeatureEnabled } from '@/config/features';
 import type { AuthState } from '@/services/authService';
 import { SyncService, type SyncStatus } from '@/services/syncService';
 import { createSupabaseTransport } from '@/services/supabaseTransport';
@@ -19,9 +20,11 @@ export function useCloudSync(auth: AuthState, onChanged: () => void) {
     onChangedRef.current = onChanged;
   });
 
-  const userId = auth.status === 'signedIn' ? auth.userId : undefined;
+  const authEnabled = isAuthFeatureEnabled();
+  const userId = authEnabled && auth.status === 'signedIn' ? auth.userId : undefined;
 
   const syncNow = useCallback(async () => {
+    if (!isAuthFeatureEnabled()) return;
     const sb = getSupabase();
     if (!sb || !userId) return;
     setStatus('syncing');

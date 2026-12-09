@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { AuthService, type AuthErrorCode, type AuthState } from '@/services/authService';
-import { NAME_ADJECTIVES, NAME_ANIMALS, parseName } from '@/lib/displayNames';
+import { NAME_ADJECTIVES, NAME_ANIMALS, parseName } from '@/lib/core/displayNames';
 import type { SyncStatus } from '@/services/syncService';
 import {
   accountEligibility,
@@ -13,7 +13,7 @@ import {
   isEmail,
   MIN_ACCOUNT_AGE,
   PARENT_CONSENT_UNDER,
-} from '@/lib/ageGate';
+} from '@/lib/core/ageGate';
 import { TURNSTILE_SITE_KEY, TurnstileWidget } from '@/components/settings/TurnstileWidget';
 import { Check, Cloud, CloudOff, Dices, Loader2, LogOut, Mail, RefreshCw, Trash2 } from 'lucide-react';
 

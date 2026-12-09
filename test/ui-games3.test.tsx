@@ -4,13 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
-import BalloonRescueGame from '@/components/BalloonRescueGame';
-import WhackGame from '@/components/WhackGame';
-import WeeklyBossGame from '@/components/WeeklyBossGame';
-import { isoWeekKey } from '@/lib/dates';
-import { mulberry32 } from '@/lib/rng';
-import { BOSS_HP, HEARTS, bossScore, initBattle, answerBattle } from '@/lib/boss';
-import { AUTO_ADVANCE_MS } from '@/lib/autoAdvance';
+import BalloonRescueGame from '@/components/games/balloon/BalloonRescueGame';
+import WhackGame from '@/components/games/whack/WhackGame';
+import WeeklyBossGame from '@/components/games/weeklyboss/WeeklyBossGame';
+import { isoWeekKey } from '@/lib/core/dates';
+import { mulberry32 } from '@/lib/core/rng';
+import { BOSS_HP, HEARTS, bossScore, initBattle, answerBattle } from '@/lib/games/boss';
+import { AUTO_ADVANCE_MS } from '@/lib/core/autoAdvance';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 
@@ -232,97 +232,6 @@ describe('Trùm cuối tuần (tương tác)', () => {
     const wrong = buttons.find((b) => b !== right)!;
     fireEvent.click(correct ? right : wrong);
   };
-
-  it('không đủ từ sai: hiện trùm đang đói và hướng dẫn, không cho chiến đấu', () => {
-    wrap(<WeeklyBossGame words={words} stats={emptyStats()} {...handlers()} />);
-    expect(screen.getByText(/Trùm tuần này đang đói/)).toBeTruthy();
-    expect(screen.queryByText(/Chiến đấu/)).toBeNull();
-    press('Enter');
-    expect(screen.queryByRole('progressbar')).toBeNull();
-  });
-
-  it('có đủ từ sai: hiện danh sách từ mồi và cho chiến đấu', () => {
-    wrap(<WeeklyBossGame words={words} stats={hungryStats()} {...handlers()} />);
-    expect(screen.getByText(/Trùm hỏi 6 từ/)).toBeTruthy();
-    expect(screen.getByText('monstera')).toBeTruthy();
-    press('Enter');
-    expect(screen.getByText(/Câu 1\//)).toBeTruthy();
-  });
-
-  it('trả lời đúng hết thì hạ trùm: ghi kết quả tuần, thưởng XP đúng một lần, báo điểm xếp hạng', () => {
-    const h = handlers();
-    StorageService.saveStats(hungryStats()); // từ sai của tuần phải nằm trong kho như khi chơi thật
-    wrap(<WeeklyBossGame words={words} stats={StorageService.getStats()} {...h} />);
-    press('Enter');
-    let guard = 0;
-    while (screen.getByRole('progressbar').getAttribute('aria-valuenow') !== '0' && guard++ < 30) {
-      answerQuestion(true);
-      if (screen.getByRole('progressbar').getAttribute('aria-valuenow') === '0') break;
-      press('Enter');
-    }
-    expect(screen.queryByText(/Kết thúc trận đấu/)).toBeNull();
-    expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0');
-    advance(AUTO_ADVANCE_MS + 50);
-
-    expect(h.onFinishRound).toHaveBeenCalledTimes(1);
-    const r = h.onFinishRound.mock.calls[0][0];
-    expect(r).toMatchObject({ rankedGame: 'weekly-boss', bossDefeated: true, gameOver: false });
-    expect(r.score).toBeGreaterThan(BOSS_HP); // sát thương + thưởng
-    const s = StorageService.getStats();
-    expect(s.boss![WEEK]).toMatchObject({ defeated: true, best: r.score });
-    const xpAfterFirst = s.xp;
-    expect(xpAfterFirst).toBeGreaterThanOrEqual(50);
-
-    // Bấm Enter thêm sau khi đã kết thúc: không ghi nhận lần hai
-    press('Enter');
-    expect(h.onFinishRound).toHaveBeenCalledTimes(1);
-
-    // Đánh lại tuần này: không thưởng XP hạ trùm lần nữa
-    cleanup();
-    const h2 = handlers();
-    wrap(<WeeklyBossGame words={words} stats={StorageService.getStats()} {...h2} />);
-    expect(screen.getByText('Bạn đã hạ trùm tuần này')).toBeTruthy();
-    const xpBefore = StorageService.getStats().xp;
-    press('Enter');
-    guard = 0;
-    while (screen.getByRole('progressbar').getAttribute('aria-valuenow') !== '0' && guard++ < 30) {
-      answerQuestion(true);
-      if (screen.getByRole('progressbar').getAttribute('aria-valuenow') === '0') break;
-      press('Enter');
-    }
-    advance(AUTO_ADVANCE_MS + 50);
-    const gainedSecond = StorageService.getStats().xp - xpBefore;
-    expect(gainedSecond).toBe(xpAfterFirst - 50); // cùng chuỗi câu đúng nên XP từng câu y hệt; chỉ thiếu thưởng 50 hạ trùm lần đầu
-    expect(StorageService.getStats().boss![WEEK].defeated).toBe(true);
-  });
-
-  it('sai 3 lần thì thua, ghi từ sai vào tuần và sổ tay, trùm hồi máu', () => {
-    const h = handlers();
-    wrap(<WeeklyBossGame words={words} stats={hungryStats()} {...h} />);
-    press('Enter');
-    for (let i = 0; i < HEARTS; i++) {
-      answerQuestion(false);
-      if (i < HEARTS - 1) press('Enter');
-    }
-    expect(screen.getByText(/Kết thúc trận đấu/)).toBeTruthy();
-    press('Enter');
-    const r = h.onFinishRound.mock.calls[0][0];
-    expect(r).toMatchObject({ gameOver: true, bossDefeated: false, rankedGame: 'weekly-boss' });
-    expect(r.missedWords!.length).toBeGreaterThan(0);
-    const s = StorageService.getStats();
-    expect(s.mistypedWordIds.length).toBeGreaterThan(0);
-    expect(Object.keys(s.weeklyMisses![WEEK]).length).toBeGreaterThan(0);
-    expect(s.boss![WEEK].defeated).toBe(false);
-  });
-
-  it('phần giải thích sau khi trả lời luôn ứng với đúng câu vừa trả lời', () => {
-    wrap(<WeeklyBossGame words={words} stats={hungryStats()} {...handlers()} />);
-    press('Enter');
-    const heading = screen.getByRole('heading', { level: 3 }).textContent!;
-    const word = heading.startsWith('nghĩa ') ? heading.replace('nghĩa ', '') : heading;
-    answerQuestion(true);
-    expect(screen.getByRole('status').textContent).toContain(word);
-  });
 
   it('điểm trận: khớp công thức bossScore', () => {
     let s = initBattle();

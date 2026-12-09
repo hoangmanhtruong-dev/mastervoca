@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { mulberry32 } from '@/lib/rng';
-import { buildBridgeQuestions, canPlayBridge } from '@/lib/bridge';
-import { catchLetter, catchTile, COLS, DECOYS, initStack, isStackable, isVisible, stepStack, timeFor, type StackState } from '@/lib/letterStack';
-import { adjacent, clueMask, generateGrid, isValidPath, lineCells, matchSelection, MIN_WORDS, spell, type Cell } from '@/lib/wordGrid';
-import { buildIslands, isIslandComplete, isIslandUnlocked, isStageUnlocked, islandStars, stageGame, starsFor, STAGES_PER_ISLAND } from '@/lib/adventure';
+import { mulberry32 } from '@/lib/core/rng';
+import { buildBridgeQuestions, canPlayBridge } from '@/lib/games/bridge';
+import { catchLetter, catchTile, COLS, DECOYS, initStack, isStackable, isVisible, stepStack, timeFor, type StackState } from '@/lib/games/letterStack';
+import { adjacent, clueMask, generateGrid, isValidPath, lineCells, matchSelection, MIN_WORDS, spell, type Cell } from '@/lib/games/wordGrid';
+import { buildIslands, isIslandComplete, isIslandUnlocked, isStageUnlocked, islandStars, stageGame, starsFor, STAGES_PER_ISLAND } from '@/lib/games/adventure';
 import { StorageService } from '@/services/storageService';
 import { emptyStats, makeWord } from './helpers';
 import type { RoundResult } from '@/types/vocab';

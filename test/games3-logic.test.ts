@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StorageService } from '@/services/storageService';
-import { isoWeekKey } from '@/lib/dates';
-import { seededRng } from '@/lib/rng';
-import { MAX_WRONG, guessLetter, initBalloon, isSolved, maskWord, wordScore, wrongLetters } from '@/lib/balloon';
-import { HOLES, ROUND_SECONDS, difficulty, holeLabel, keyToHole, planSpawn } from '@/lib/whack';
-import { LANES, buildGates, clampLane, moveLane, resolveGate, travelMs } from '@/lib/laneRunner';
-import { GRAVITY, isGone, launchFor, positionAt, segmentHitsCircle } from '@/lib/slice';
-import { BOSS_HP, HEAL_ON_MISS, HEARTS, answerBattle, bossFor, bossScore, buildBossDeck, damageFor, initBattle, pickBossWords } from '@/lib/boss';
+import { isoWeekKey } from '@/lib/core/dates';
+import { seededRng } from '@/lib/core/rng';
+import { MAX_WRONG, guessLetter, initBalloon, isSolved, maskWord, wordScore, wrongLetters } from '@/lib/games/balloon';
+import { HOLES, ROUND_SECONDS, difficulty, holeLabel, keyToHole, planSpawn } from '@/lib/games/whack';
+import { LANES, buildGates, clampLane, moveLane, resolveGate, travelMs } from '@/lib/games/laneRunner';
+import { GRAVITY, isGone, launchFor, positionAt, segmentHitsCircle } from '@/lib/games/slice';
+import { BOSS_HP, HEAL_ON_MISS, HEARTS, answerBattle, bossFor, bossScore, buildBossDeck, damageFor, initBattle, pickBossWords } from '@/lib/games/boss';
 import { emptyStats, makeWord } from './helpers';
 
 describe('tuần ISO', () => {

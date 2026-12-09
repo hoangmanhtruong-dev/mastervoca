@@ -231,7 +231,7 @@ describe('SyncService.run (hai thiết bị + máy chủ giả)', () => {
     StorageService.recordWordSuccess('w1', 0);
     StorageService.recordWordSuccess('w2', 0);
     StorageService.recordWordError('w3');
-    StorageService.saveCustomTopics([makeTopic('custom-1000', '5.5-6.5')]);
+    StorageService.saveCustomTopics([makeTopic('custom-1000', '3.5-5.0')]);
     const r1 = await SyncService.run(server.transport, 'user-1');
     expect(r1.pushed).toBe(3);
     expect(server.words.size).toBe(3);

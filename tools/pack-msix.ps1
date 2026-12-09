@@ -63,15 +63,28 @@ if ($LASTEXITCODE -ne 0) { throw 'makeappx thất bại' }
 
 # 6. (Tuỳ chọn) ký thử để cài trên máy dev. Gói nộp Store KHÔNG cần ký.
 if ($Sign) {
-  $cert = New-SelfSignedCertificate -Type Custom -Subject $Publisher -KeyUsage DigitalSignature -FriendlyName 'MasterVoca Dev' -CertStoreLocation 'Cert:\CurrentUser\My' -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+  $trusted = @(Get-ChildItem 'Cert:\LocalMachine\TrustedPeople' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Thumbprint)
+  $now = Get-Date
+  $cert = Get-ChildItem 'Cert:\CurrentUser\My' -ErrorAction SilentlyContinue |
+    Where-Object { $_.Subject -eq $Publisher -and $_.HasPrivateKey -and $_.NotAfter -gt $now -and ($trusted -contains $_.Thumbprint) } |
+    Sort-Object NotAfter -Descending |
+    Select-Object -First 1
+  $reused = $null -ne $cert
+  if (-not $reused) {
+    $cert = New-SelfSignedCertificate -Type Custom -Subject $Publisher -KeyUsage DigitalSignature -FriendlyName 'MasterVoca Dev' -CertStoreLocation 'Cert:\CurrentUser\My' -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+  }
   $pfx = Join-Path $outDir 'dev-cert.pfx'
   $pwd = ConvertTo-SecureString -String 'dev' -Force -AsPlainText
   Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $pwd | Out-Null
   & $signtool sign /fd SHA256 /a /f $pfx /p dev $msix
   if ($LASTEXITCODE -ne 0) { throw 'signtool thất bại' }
-  Write-Host "`nĐể cài thử: nhập chứng chỉ $pfx vào 'Trusted People' (PowerShell Admin):" -ForegroundColor Yellow
-  Write-Host "  Import-PfxCertificate -FilePath '$pfx' -CertStoreLocation Cert:\LocalMachine\TrustedPeople -Password (ConvertTo-SecureString 'dev' -AsPlainText -Force)"
-  Write-Host "  Add-AppxPackage '$msix'"
+  if ($reused) {
+    Write-Host "`nĐã tái sử dụng chứng chỉ dev đã tin cậy ($($cert.Thumbprint)) — có thể cài/cập nhật ngay." -ForegroundColor Green
+  } else {
+    Write-Host "`nĐể cài thử: nhập chứng chỉ $pfx vào 'Trusted People' (PowerShell Admin):" -ForegroundColor Yellow
+    Write-Host "  Import-PfxCertificate -FilePath '$pfx' -CertStoreLocation Cert:\LocalMachine\TrustedPeople -Password (ConvertTo-SecureString 'dev' -AsPlainText -Force)"
+    Write-Host "  Add-AppxPackage '$msix'"
+  }
 }
 
 Write-Host "`nXong: $msix" -ForegroundColor Green

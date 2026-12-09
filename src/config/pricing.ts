@@ -1,11 +1,11 @@
 // Cấu hình gói Free/Pro. Giá chỉ để hiển thị; giá thật do Partner Center quyết định.
 import type { LevelBand } from '@/types/vocab';
 
-// Gói Free đủ rộng để người mới học được thật sự (và giữ lại app), Pro mở phần còn lại.
-/** Các cấp độ miễn phí toàn bộ chủ đề: cấp nhập môn (400 từ cơ bản nhất) */
-export const FREE_OPEN_BANDS: readonly LevelBand[] = ['0-3.0'];
-/** Số chủ đề miễn phí đầu tiên của mỗi cấp độ còn lại */
-export const FREE_TOPICS_PER_BAND = 8;
+// Gói Free cho phụ huynh & bé 0–10 tuổi: Miễn phí Mẫu giáo (Bé học) + 3 chủ đề đầu mỗi cấp độ; Trả phí 1 lần mở trọn bộ Lớp 1–5.
+/** Các cấp độ miễn phí toàn bộ chủ đề (tab Bé học cho Mẫu giáo 0–5t luôn miễn phí riêng) */
+export const FREE_OPEN_BANDS: readonly LevelBand[] = [];
+/** Số chủ đề miễn phí đầu tiên của mỗi cấp độ (Lớp 1–2 Band 0–3.0 & Lớp 3–5 Band 3.5–4.5) */
+export const FREE_TOPICS_PER_BAND = 3;
 /** Số từ được hạ mỗi ngày: hơn 2 lần mục tiêu ngày (20) để người học có thể vượt mục tiêu */
 export const FREE_DAILY_WORDS = 50;
 /** Số phiên "Ôn 3 phút" (cứu từ sắp quên) mỗi ngày của gói Free; Pro không giới hạn */

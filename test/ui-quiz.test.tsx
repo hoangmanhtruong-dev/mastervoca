@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
-import { QuizArena } from '@/components/QuizArena';
-import { AUTO_ADVANCE_MS } from '@/lib/autoAdvance';
+import { QuizArena } from '@/components/games/quiz/QuizArena';
+import { AUTO_ADVANCE_MS } from '@/lib/core/autoAdvance';
 import type { RoundResult, UserStats, VocabWord } from '@/types/vocab';
 import { emptyStats, makeWord } from './helpers';
 

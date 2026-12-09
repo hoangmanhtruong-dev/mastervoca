@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RoundTracker } from '@/lib/roundTracker';
+import { RoundTracker } from '@/lib/learning/roundTracker';
 import { StorageService } from '@/services/storageService';
 import { makeWord } from './helpers';
 

@@ -7,7 +7,7 @@ import {
   speedBonus,
   summarizeCloze,
   type ClozeAnswerRecord,
-} from '@/lib/cloze';
+} from '@/lib/games/cloze';
 import { makeWord } from './helpers';
 
 describe('Logic trò Điền chỗ trống (cloze.ts)', () => {

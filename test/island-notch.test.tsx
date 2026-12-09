@@ -8,10 +8,10 @@ import { GameStatusIsland } from '@/components/island/GameStatusIsland';
 import { DockNav } from '@/components/fx/DockNav';
 import { islandReducer, resolveIslandMode, REST } from '@/components/island/islandMachine';
 import { DWELL_MS, LEAVE_MS, NEAR_MS, zoneOf } from '@/components/island/useIslandGestures';
-import { beatSpeech, beginSpeech, endSpeech, speechStore, SPEECH_WATCH_MS } from '@/lib/speechActivity';
-import { formatClock, idlePomodoro, pausePomodoro, pomodoroStore, remainingMs, settlePomodoro, startPomodoro } from '@/lib/pomodoro';
-import { islandPrefsStore, setIslandPrefs } from '@/lib/islandPrefs';
-import { monthGrid, wordOfDay } from '@/lib/islandData';
+import { beatSpeech, beginSpeech, endSpeech, speechStore, SPEECH_WATCH_MS } from '@/lib/core/speechActivity';
+import { formatClock, idlePomodoro, pausePomodoro, pomodoroStore, remainingMs, settlePomodoro, startPomodoro } from '@/lib/core/pomodoro';
+import { islandPrefsStore, setIslandPrefs } from '@/lib/core/islandPrefs';
+import { monthGrid, wordOfDay } from '@/lib/core/islandData';
 import { emptyStats, makeWord } from './helpers';
 
 const TODAY = '2026-03-10';

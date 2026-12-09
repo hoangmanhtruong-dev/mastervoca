@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dailyQuests, masteryBreakdown, recentAccuracy, weekDots, wrongSeverity, xpToNextLevel } from '@/lib/dashboardStats';
+import { dailyQuests, masteryBreakdown, recentAccuracy, weekDots, wrongSeverity, xpToNextLevel } from '@/lib/dashboard/dashboardStats';
 
 const h = (words: number, keys = 0, correct = 0) => ({ words, keys, correct, xp: 0, ms: 0 });
 

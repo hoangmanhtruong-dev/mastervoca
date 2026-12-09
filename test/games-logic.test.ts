@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StorageService } from '@/services/storageService';
-import { seededRng } from '@/lib/rng';
-import { addDays, dayNumber, localDateString } from '@/lib/dates';
+import { seededRng } from '@/lib/core/rng';
+import { addDays, dayNumber, localDateString } from '@/lib/core/dates';
 import {
   applyResult,
   buildShareText,
@@ -10,11 +10,11 @@ import {
   evaluateGuess,
   isWordleCandidate,
   keyStates,
-} from '@/lib/wordle';
-import { buildCloze, buildClozeQuestions } from '@/lib/cloze';
-import { buildGarden, gardenSummary, plantState } from '@/lib/garden';
-import { buildBoard, CRITICAL_AT, matchGain, MISS_PENALTY, TIME_LIMIT, timeBonus, WARN_AT } from '@/lib/flipMatch';
-import { multiplierFor, nextQuestion, pointsFor } from '@/lib/trueFalse';
+} from '@/lib/games/wordle';
+import { buildCloze, buildClozeQuestions } from '@/lib/games/cloze';
+import { buildGarden, gardenSummary, plantState } from '@/lib/games/garden';
+import { buildBoard, CRITICAL_AT, matchGain, MISS_PENALTY, TIME_LIMIT, timeBonus, WARN_AT } from '@/lib/games/flipMatch';
+import { multiplierFor, nextQuestion, pointsFor } from '@/lib/games/trueFalse';
 import { emptyStats, makeWord } from './helpers';
 
 describe('dates', () => {
@@ -85,7 +85,7 @@ describe('Wordle: từ của ngày', () => {
     const days = new Set(Array.from({ length: 20 }, (_, i) => dailyWord(pool, '0-3.0', addDays('2026-03-01', i))?.id));
     expect(days.size).toBeGreaterThan(5);
     expect(dailyWord(pool, '3.5-5.0', '2026-03-10')?.word).toBe('zebra');
-    expect(dailyWord(pool, '7.0-8.0', '2026-03-10')).toBeUndefined();
+    expect(dailyWord(pool.filter((w) => w.band === '0-3.0'), '3.5-5.0', '2026-03-10')).toBeUndefined();
   });
 });
 

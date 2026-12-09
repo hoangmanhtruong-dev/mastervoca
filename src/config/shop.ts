@@ -64,10 +64,10 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'frame-ember', category: 'frame', nameKey: 'Khung Lửa', descKey: 'Viền lửa đỏ cam rực rỡ', rarity: R.epic, price: 500, sale: 20, featured: true, frame: { from: '#ffb347', to: '#e11d48' } },
   { id: 'frame-gold', category: 'frame', nameKey: 'Khung Vàng', descKey: 'Dành cho người học kiên trì nhất', rarity: R.legendary, price: 900, frame: { from: '#fde68a', to: '#d97706' } },
   // ----- Danh hiệu -----
-  { id: 'title-sprout', category: 'title', nameKey: 'Mầm non chăm chỉ', descKey: 'Hiện cạnh tên bạn ở trang Tổng quan', rarity: R.common, price: 100, emoji: '🌱' },
-  { id: 'title-smith', category: 'title', nameKey: 'Thợ rèn từ', descKey: 'Hiện cạnh tên bạn ở trang Tổng quan', rarity: R.rare, price: 250, emoji: '🔨' },
-  { id: 'title-sage', category: 'title', nameKey: 'Hiền triết từ vựng', descKey: 'Hiện cạnh tên bạn ở trang Tổng quan', rarity: R.epic, price: 600, emoji: '📜' },
-  { id: 'title-legend', category: 'title', nameKey: 'Huyền thoại Voca', descKey: 'Hiện cạnh tên bạn ở trang Tổng quan', rarity: R.legendary, price: 1200, emoji: '👑' },
+  { id: 'title-sprout', category: 'title', nameKey: 'Mầm non chăm chỉ', descKey: 'Hiện cạnh tên bạn ở trang Home', rarity: R.common, price: 100, emoji: '🌱' },
+  { id: 'title-smith', category: 'title', nameKey: 'Thợ rèn từ', descKey: 'Hiện cạnh tên bạn ở trang Home', rarity: R.rare, price: 250, emoji: '🔨' },
+  { id: 'title-sage', category: 'title', nameKey: 'Hiền triết từ vựng', descKey: 'Hiện cạnh tên bạn ở trang Home', rarity: R.epic, price: 600, emoji: '📜' },
+  { id: 'title-legend', category: 'title', nameKey: 'Huyền thoại Voca', descKey: 'Hiện cạnh tên bạn ở trang Home', rarity: R.legendary, price: 1200, emoji: '👑' },
   // ----- Nền thẻ thành tích -----
   { id: 'card-default', category: 'card', nameKey: 'Mặc định', descKey: 'Nền thẻ khi chia sẻ thành tích', rarity: R.common, price: 0, card: { from: '#DCE6FF', mid: '#EFE3FF', to: '#FFE9D6', circle: 'rgba(255,255,255,0.45)' } },
   { id: 'card-sunset', category: 'card', nameKey: 'Hoàng hôn', descKey: 'Nền thẻ tông cam hồng', rarity: R.rare, price: 250, card: { from: '#FFD9C2', mid: '#FFC2D4', to: '#E4D1FF', circle: 'rgba(255,255,255,0.4)' } },

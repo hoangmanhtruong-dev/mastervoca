@@ -141,7 +141,7 @@ describe('XP mỗi từ', () => {
 describe('sao lưu / khôi phục', () => {
   it('xuất rồi nhập lại giữ nguyên tiến độ và bộ từ tùy chỉnh', () => {
     StorageService.recordWordSuccess('w1', 0);
-    StorageService.saveCustomTopics([makeTopic('custom-1', '5.5-6.5', [makeWord('cw-1')])]);
+    StorageService.saveCustomTopics([makeTopic('custom-1', '3.5-5.0', [makeWord('cw-1')])]);
     const json = StorageService.exportJSON();
 
     localStorage.clear();

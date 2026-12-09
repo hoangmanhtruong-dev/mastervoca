@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { animate } from 'framer-motion';
 import { Zap } from 'lucide-react';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { formatInt } from '@/lib/format';
+import { formatInt } from '@/lib/core/format';
 
 /** Ví XP: số dư có hiệu ứng glow; khi đổi số thì chạy số lùi/tiến */
 export const Wallet: React.FC<{ value: number }> = ({ value }) => {

@@ -3,11 +3,11 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { ShareCardModal } from '@/components/ShareCardModal';
-import { XP_EVENT, XpFly } from '@/components/XpFly';
-import { buildShareData, CARD_H, CARD_W, drawShareCard, type ShareLabels } from '@/lib/shareCard';
+import { ShareCardModal } from '@/components/modals/ShareCardModal';
+import { XP_EVENT, XpFly } from '@/components/fx/XpFly';
+import { buildShareData, CARD_H, CARD_W, drawShareCard, type ShareLabels } from '@/lib/dashboard/shareCard';
 import { StorageService } from '@/services/storageService';
-import { addDays } from '@/lib/dates';
+import { addDays } from '@/lib/core/dates';
 import { emptyStats } from './helpers';
 
 const TODAY = '2026-03-18';

@@ -3,9 +3,9 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { SettingsModal } from '@/components/SettingsModal';
-import { BottomNav } from '@/components/BottomNav';
-import { AppShell } from '@/components/AppShell';
+import { SettingsModal } from '@/components/modals/SettingsModal';
+import { BottomNav } from '@/components/layout/BottomNav';
+import { AppShell } from '@/components/layout/AppShell';
 import { StorageService } from '@/services/storageService';
 import { emptyStats } from './helpers';
 
@@ -84,11 +84,11 @@ describe('Thanh điều hướng dưới (điện thoại)', () => {
     const onChangeView = vi.fn();
     const onOpenSettings = vi.fn();
     wrap(<BottomNav view="games" onChangeView={onChangeView} onOpenSettings={onOpenSettings} hardWordCount={7} />);
-    expect(screen.getByRole('button', { name: 'Chơi' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('button', { name: 'Luyện tập' }).getAttribute('aria-current')).toBe('page');
     expect(screen.getByRole('button', { name: 'Học' }).getAttribute('aria-current')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Học' }));
     expect(onChangeView).toHaveBeenLastCalledWith('learn');
-    fireEvent.click(screen.getByRole('button', { name: 'Tổng quan' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Home' }));
     expect(onChangeView).toHaveBeenLastCalledWith('dashboard');
     fireEvent.click(screen.getByRole('button', { name: /Sổ tay/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Cài đặt' }));
@@ -113,23 +113,21 @@ describe('Khung ứng dụng (thanh trên + đảo)', () => {
   it('điều hướng dạng pill: mục hiện tại được đánh dấu; bấm mục gọi onChangeView', () => {
     const h = shell({ view: 'learn' });
     expect(nav().getByRole('button', { name: 'Học' }).getAttribute('aria-current')).toBe('page');
-    expect(nav().getByRole('button', { name: 'Tổng quan' }).getAttribute('aria-current')).toBeNull();
-    fireEvent.click(nav().getByRole('button', { name: 'Chơi' }));
+    expect(nav().getByRole('button', { name: 'Home' }).getAttribute('aria-current')).toBeNull();
+    fireEvent.click(nav().getByRole('button', { name: 'Luyện tập' }));
     expect(h.onChangeView).toHaveBeenCalledWith('games');
-    fireEvent.click(nav().getByRole('button', { name: 'Tổng quan' }));
+    fireEvent.click(nav().getByRole('button', { name: 'Home' }));
     expect(h.onChangeView).toHaveBeenLastCalledWith('dashboard');
   });
 
-  it('Sổ tay kèm số từ khó (một nguồn hardCount); có Phòng thi và Kỹ năng, Thống kê không còn trên thanh trên; mục Sổ tay sáng khi đang ở trang đó', () => {
+  it('Sổ tay kèm số từ khó (một nguồn hardCount); không còn Phòng thi, Kỹ năng, Thống kê trên thanh trên; mục Sổ tay sáng khi đang ở trang đó', () => {
     const h = shell({ view: 'notebook', hardCount: 18 });
     const note = nav().getByRole('button', { name: 'Sổ tay từ khó (18)' });
     expect(note.getAttribute('aria-current')).toBe('page');
     expect(note.textContent).toContain('18');
     expect(nav().queryByRole('button', { name: 'Thống kê' })).toBeNull();
-    fireEvent.click(nav().getByRole('button', { name: 'Phòng thi' }));
-    expect(h.onChangeView).toHaveBeenLastCalledWith('exam');
-    fireEvent.click(nav().getByRole('button', { name: 'Kỹ năng' }));
-    expect(h.onChangeView).toHaveBeenLastCalledWith('skills');
+    expect(nav().queryByRole('button', { name: 'Phòng thi' })).toBeNull();
+    expect(nav().queryByRole('button', { name: 'Kỹ năng' })).toBeNull();
     fireEvent.click(note);
     expect(h.onChangeView).toHaveBeenLastCalledWith('notebook');
   });

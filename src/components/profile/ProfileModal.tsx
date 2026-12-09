@@ -3,8 +3,9 @@
 import React, { useState } from 'react';
 import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
-import { AGE_GROUPS, MAX_NAME, MAX_PROFILES, OWNER_ID, type AgeGroup, type Profile, type World } from '@/lib/profiles';
-import { Mascot } from '@/components/Mascot';
+import { AGE_GROUPS, MAX_NAME, MAX_PROFILES, OWNER_ID, type AgeGroup, type Profile, type World } from '@/lib/core/profiles';
+import { isAuthFeatureEnabled, isProFeatureEnabled } from '@/config/features';
+import { Mascot } from '@/components/widgets/Mascot';
 import { Check, Plus, Trash2, X } from 'lucide-react';
 
 interface ProfileModalProps {
@@ -36,10 +37,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ profiles, activeId, 
   const [name, setName] = useState('');
   const [age, setAge] = useState<AgeGroup['id']>('teen');
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const proEnabled = isProFeatureEnabled();
+  const authEnabled = isAuthFeatureEnabled();
   const world = AGE_GROUPS.find((g) => g.id === age)!.world;
   const canAdd = profiles.length < MAX_PROFILES;
   // Đã đủ hồ sơ của gói nhưng chưa chạm trần cứng: mời nâng cấp
-  const needUpgrade = canAdd && profiles.length >= maxProfiles && !!onUpgrade;
+  const needUpgrade = proEnabled && canAdd && profiles.length >= maxProfiles && !!onUpgrade;
   const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold transition active:scale-95 disabled:opacity-40';
 
   const submit = (e: React.FormEvent) => {
@@ -125,7 +128,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ profiles, activeId, 
               <div data-testid="world-note" className="rounded-[18px] bg-soft px-4 py-3">
                 <p className="text-[14px] font-bold">{t(WORLD_TEXT[world].title)}</p>
                 <p className="mt-0.5 text-[12px] font-medium text-muted">{t(WORLD_TEXT[world].desc)}</p>
-                {world !== 'warrior' && <p className="mt-1.5 text-[12px] font-medium text-muted">{t('Hồ sơ của trẻ chỉ lưu trên máy này, không đăng nhập, không bảng xếp hạng công khai.')}</p>}
+                {world !== 'warrior' && authEnabled && <p className="mt-1.5 text-[12px] font-medium text-muted">{t('Hồ sơ của trẻ chỉ lưu trên máy này, không đăng nhập, không bảng xếp hạng công khai.')}</p>}
               </div>
               <div className="flex gap-2">
                 {!welcome && profiles.length > 0 && (

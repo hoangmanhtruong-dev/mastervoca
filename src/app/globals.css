@@ -1,6 +1,7 @@
 @import "tailwindcss";
 /* Khai báo rõ thư mục cần quét: dev server (Turbopack) đôi khi bỏ sót thư mục mới tạo */
 @source "..";
+@source not "../../src-tauri";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

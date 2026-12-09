@@ -7,7 +7,7 @@ import { GoalSetupModal } from '@/components/roadmap/GoalSetupModal';
 import { RoadmapModal } from '@/components/roadmap/RoadmapModal';
 import { TodayPlanCard } from '@/components/roadmap/TodayPlanCard';
 import { StorageService } from '@/services/storageService';
-import { buildRoadmap, placementQuiz, type LearningGoal } from '@/lib/roadmap';
+import { buildRoadmap, placementQuiz, type LearningGoal } from '@/lib/learning/roadmap';
 import type { LevelBand, Topic, VocabWord } from '@/types/vocab';
 import { makeTopic, makeWord } from './helpers';
 
@@ -23,55 +23,21 @@ afterEach(() => {
 });
 const wrap = (ui: React.ReactElement) => render(<LocaleProvider>{ui}</LocaleProvider>);
 
-const BANDS: LevelBand[] = ['0-3.0', '3.5-5.0', '5.5-6.5', '7.0-8.0'];
+const BANDS: LevelBand[] = ['0-3.0', '3.5-5.0'];
 const topics: Topic[] = BANDS.flatMap((band, bi) =>
   [0, 1].map((k) =>
     makeTopic(`t${bi}${k}`, band, Array.from({ length: 10 }, (_, i) => makeWord(`t${bi}${k}-${i}`, `w${bi}${k}x${i}`, { topicId: `t${bi}${k}`, band, vietnamese: `nghĩa ${bi}${k}-${i}` })))
   )
 );
-const goal = (over: Partial<LearningGoal> = {}): LearningGoal => ({ kind: 'ielts65', start: '0-3.0', target: '5.5-6.5', minutes: 10, setAt: TODAY, ...over });
+const goal = (over: Partial<LearningGoal> = {}): LearningGoal => ({ kind: 'talk', start: '0-3.0', target: '3.5-5.0', minutes: 10, setAt: TODAY, ...over });
 
-describe('GoalSetupModal: bộ thi và chuyên ngành', () => {
-  const toTime = () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
-    fireEvent.click(screen.getByTestId('level-3.5-5.0'));
-    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
-  };
-  const open = (props: Partial<React.ComponentProps<typeof GoalSetupModal>> = {}) => {
-    const onSave = vi.fn();
-    wrap(<GoalSetupModal topics={topics} completedWordIds={[]} onSave={onSave} onClose={vi.fn()} {...props} />);
-    return onSave;
-  };
-
-  it('chọn TOEIC và điểm mục tiêu: lưu mục tiêu theo bộ, các thẻ cấp độ bỏ chọn', () => {
-    const onSave = open();
-    fireEvent.click(screen.getByTestId('goal-pack-toeic'));
-    fireEvent.click(screen.getByTestId('goal-aim-750'));
-    expect(screen.getByTestId('goal-ielts65').getAttribute('aria-checked')).toBe('false');
-    toTime();
-    expect(screen.getByTestId('goal-preview').textContent).toContain('Luyện thi TOEIC');
-    expect(screen.getByTestId('goal-preview').textContent).toContain('Mục tiêu 750');
-    fireEvent.click(screen.getByTestId('save-goal'));
-    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ pack: 'toeic', targetScore: 750, kind: 'talk' }));
-  });
-
-  it('đổi sang bộ khác thì bỏ điểm cũ; chọn lại mục tiêu theo cấp độ thì bỏ bộ', () => {
-    const onSave = open({ existing: { kind: 'talk', start: '0-3.0', target: '3.5-5.0', minutes: 10, setAt: '2026-03-01', pack: 'toeic', targetScore: 600 } });
-    expect(screen.getByTestId('goal-pack-toeic').getAttribute('aria-checked')).toBe('true');
-    expect(screen.getByTestId('goal-aim-600').getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(screen.getByTestId('goal-pack-vstep'));
-    expect(screen.getByTestId('goal-aim-4').getAttribute('aria-pressed')).toBe('false');
-    fireEvent.click(screen.getByTestId('goal-basic'));
-    expect(screen.queryByTestId('goal-aim-4')).toBeNull();
-    toTime();
-    fireEvent.click(screen.getByTestId('save-goal'));
-    expect(onSave.mock.calls[0][0]).not.toHaveProperty('pack');
-    expect(onSave.mock.calls[0][0]).not.toHaveProperty('targetScore');
-  });
-
-  it('hồ sơ trẻ không thấy bộ thi', () => {
-    open({ allowPacks: false });
+describe('GoalSetupModal: không hiển thị bộ luyện thi chứng chỉ', () => {
+  it('chỉ hiện 4 mục tiêu học từ vựng theo cấp độ, không hiện bộ TOEIC/VSTEP/IELTS', () => {
+    wrap(<GoalSetupModal topics={topics} completedWordIds={[]} onSave={vi.fn()} onClose={vi.fn()} />);
     expect(screen.queryByTestId('goal-pack-toeic')).toBeNull();
+    expect(screen.queryByTestId('goal-pack-vstep')).toBeNull();
+    expect(screen.getByTestId('goal-basic')).toBeTruthy();
+    expect(screen.getByTestId('goal-talk')).toBeTruthy();
   });
 });
 
@@ -101,10 +67,10 @@ describe('GoalSetupModal: 3 bước', () => {
     const { onSave } = open();
     fireEvent.click(screen.getByTestId('goal-basic')); // đích 0-3.0
     fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/ }));
-    fireEvent.click(screen.getByTestId('level-5.5-6.5'));
+    fireEvent.click(screen.getByTestId('level-3.5-5.0'));
     fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/ }));
     fireEvent.click(screen.getByTestId('save-goal'));
-    expect(onSave.mock.calls[0][0]).toMatchObject({ start: '5.5-6.5', target: '5.5-6.5' });
+    expect(onSave.mock.calls[0][0]).toMatchObject({ start: '3.5-5.0', target: '3.5-5.0' });
   });
 
   it('kiểm tra nhanh: trả lời đúng hết thì ước lượng cấp cao nhất và dùng kết quả để sang bước 3', () => {
@@ -112,16 +78,16 @@ describe('GoalSetupModal: 3 bước', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tiếp tục/ }));
     fireEvent.click(screen.getByTestId('start-quiz'));
     const quiz = placementQuiz(topics, (w: VocabWord) => w.vietnamese, 'placement-1');
-    expect(quiz).toHaveLength(16);
+    expect(quiz).toHaveLength(8);
     for (const q of quiz) {
       expect(screen.getByTestId('quiz-word').textContent).toBe(q.word);
       fireEvent.click(screen.getAllByTestId('quiz-option')[q.answer]);
     }
-    expect(screen.getByTestId('quiz-result').textContent).toContain('7.0 – 8.0');
+    expect(screen.getByTestId('quiz-result').textContent).toContain('Tiểu học Lớp 3–5');
     fireEvent.click(screen.getByTestId('use-result'));
     expect(screen.getByText('Bước 3/3')).toBeTruthy();
     fireEvent.click(screen.getByTestId('save-goal'));
-    expect(onSave.mock.calls[0][0]).toMatchObject({ start: '7.0-8.0', target: '7.0-8.0' });
+    expect(onSave.mock.calls[0][0]).toMatchObject({ start: '3.5-5.0', target: '3.5-5.0' });
   });
 
   it('hạn chót gấp thì xem trước báo không kịp; hạn chót là ngày đã qua thì bị bỏ', () => {
@@ -138,8 +104,8 @@ describe('GoalSetupModal: 3 bước', () => {
   });
 
   it('Esc và nút Đóng gọi onClose; đổi mục tiêu nạp sẵn lựa chọn cũ', () => {
-    const { onClose } = open(goal({ kind: 'ielts8', target: '7.0-8.0', minutes: 20 }));
-    expect(screen.getByTestId('goal-ielts8').getAttribute('aria-checked')).toBe('true');
+    const { onClose } = open(goal({ kind: 'talk', target: '3.5-5.0', minutes: 20 }));
+    expect(screen.getByTestId('goal-talk').getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
@@ -151,7 +117,7 @@ describe('RoadmapModal', () => {
     const plan = buildRoadmap(topics, g, topics[0].words.slice(0, 5).map((w) => w.id), TODAY);
     const onStudy = vi.fn();
     wrap(<RoadmapModal goal={g} plan={plan} onStudy={onStudy} onEdit={vi.fn()} onRemove={vi.fn()} onClose={vi.fn()} />);
-    expect(within(screen.getByTestId('roadmap-summary')).getByText('8%')).toBeTruthy(); // 5/60 từ (3 cấp × 2 chủ đề × 10 từ)
+    expect(within(screen.getByTestId('roadmap-summary')).getByText('13%')).toBeTruthy(); // 5/40 từ (2 cấp × 2 chủ đề × 10 từ)
     expect(screen.getByTestId('countdown').textContent).toContain('Còn 30 ngày');
     expect(screen.getByTestId('finish-date')).toBeTruthy();
     expect(screen.getAllByTestId('milestone').length).toBeGreaterThan(0);
@@ -174,7 +140,7 @@ describe('RoadmapModal', () => {
   });
 
   it('lộ trình dài: chỉ hiện 8 tuần đầu, phần còn lại gộp một dòng', () => {
-    const g = goal({ minutes: 5, target: '7.0-8.0' }); // 30 chủ đề x 60 từ = 1800 từ, 8 từ/ngày => 56 từ/tuần: hơn 8 tuần
+    const g = goal({ minutes: 5, target: '3.5-5.0' }); // 30 chủ đề x 60 từ = 1800 từ, 8 từ/ngày => 56 từ/tuần: hơn 8 tuần
     const many = Array.from({ length: 30 }, (_, i) => makeTopic(`m${i}`, '0-3.0', Array.from({ length: 60 }, (_, j) => makeWord(`m${i}-${j}`, `mw${i}x${j}`, { topicId: `m${i}`, band: '0-3.0' }))));
     const plan = buildRoadmap(many, g, [], TODAY);
     wrap(<RoadmapModal goal={g} plan={plan} onStudy={vi.fn()} onEdit={vi.fn()} onRemove={vi.fn()} onClose={vi.fn()} />);

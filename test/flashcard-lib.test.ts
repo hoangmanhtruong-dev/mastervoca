@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { isSpellingCorrect, mnemonicFor, SPELL_XP, spellHint, wordFamily } from '@/lib/flashcard';
+import { isSpellingCorrect, mnemonicFor, SPELL_XP, spellHint, wordFamily } from '@/lib/learning/flashcard';
 import { StorageService } from '@/services/storageService';
 import { makeWord } from './helpers';
 

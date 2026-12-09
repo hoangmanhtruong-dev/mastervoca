@@ -5,7 +5,7 @@ import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
 import type { UserStats } from '@/types/vocab';
 import { StorageService } from '@/services/storageService';
-import { KIDS_LIMIT_OPTIONS, kidsReport } from '@/lib/kids';
+import { KIDS_LIMIT_OPTIONS, kidsReport } from '@/lib/learning/kids';
 import { KidsPicture } from './KidsPicture';
 import { LogOut, X } from 'lucide-react';
 

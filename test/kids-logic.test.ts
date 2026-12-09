@@ -13,8 +13,8 @@ import {
   listenStars,
   memoryStars,
   MEMORY_PAIRS,
-} from '@/lib/kids';
-import { mulberry32 } from '@/lib/rng';
+} from '@/lib/learning/kids';
+import { mulberry32 } from '@/lib/core/rng';
 import { StorageService } from '@/services/storageService';
 import { emptyStats } from './helpers';
 

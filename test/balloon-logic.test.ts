@@ -16,7 +16,7 @@ import {
   wordScore,
   wordScoreWithHints,
   wrongLetters,
-} from '@/lib/balloon';
+} from '@/lib/games/balloon';
 
 describe('balloon pure logic (Cứu khinh khí cầu)', () => {
   it('hằng số cơ bản', () => {

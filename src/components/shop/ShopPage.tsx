@@ -6,6 +6,7 @@ import { MotionConfig, motion } from 'framer-motion';
 import type { UserStats } from '@/types/vocab';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { StorageService } from '@/services/storageService';
+import { isAuthFeatureEnabled, isProFeatureEnabled } from '@/config/features';
 import { BOOST_HOUR_MS, BOOST_MAX_MS, DEFAULT_ACCENT_ID, DEFAULT_CARD_ID, isEquippable, shopItem, itemsInTab, type ShopCategory, type ShopItem, type ShopTab } from '@/config/shop';
 import { RARITY, ItemCard, type ItemState } from '@/components/shop/ItemCard';
 import { ItemPreview } from '@/components/shop/ItemPreview';
@@ -54,6 +55,8 @@ const reduce = (stats: UserStats): boolean => {
 /** Trang Cửa hàng (toàn trang): danh mục, lưới vật phẩm, xem trước, xác nhận mua, hiệu ứng khi mua thành công */
 export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, isPro, onStatsUpdate, onEquipAvatar, onOpenPack }) => {
   const { t } = useLocale();
+  const proEnabled = isProFeatureEnabled();
+  const authEnabled = isAuthFeatureEnabled();
   const [tab, setTab] = useState<ShopTab>('featured');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pending, setPending] = useState<ShopItem | null>(null);
@@ -81,7 +84,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, 
 
   const stateOf = (i: ShopItem): ItemState => {
     if (i.soon) return { kind: 'soon' };
-    if (i.category === 'pack') return isPro || owned.has(i.id) ? { kind: 'unlocked', viaPro: isPro && !owned.has(i.id) } : { kind: 'buy' };
+    if (i.category === 'pack') return isPro || !proEnabled || owned.has(i.id) ? { kind: 'unlocked', viaPro: proEnabled && isPro && !owned.has(i.id) } : { kind: 'buy' };
     if (i.category === 'power') {
       if (i.power === 'freeze') return (stats.shields ?? 0) >= StorageService.maxShields(isPro) ? { kind: 'maxed' } : { kind: 'buy' };
       return boostLeft + BOOST_HOUR_MS > BOOST_MAX_MS ? { kind: 'maxed' } : { kind: 'buy' };
@@ -202,8 +205,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({ stats, avatar, profileName, 
             return (
               <section key={g.title} aria-label={t(g.title)} className="mb-7">
                 <h2 className="mb-3 text-[18px] font-extrabold tracking-[-0.02em]">{t(g.title)}</h2>
-                {tab === 'packs' && <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">{t('Mua một lần bằng XP để mở toàn bộ bộ từ, hoặc dùng gói Pro. Học ở trang Luyện thi.')}</p>}
-                {tab === 'power' && <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">{t('Bổ trợ không tính vào giải đấu tuần, nên giải đấu luôn công bằng.')}</p>}
+                {tab === 'packs' && (
+                  <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">
+                    {proEnabled
+                      ? t('Mua một lần bằng XP để mở toàn bộ bộ từ, hoặc dùng gói Pro. Học ở trang Luyện thi.')
+                      : t('Toàn bộ bộ từ chuyên ngành đã được mở miễn phí. Học ở trang Học.')}
+                  </p>
+                )}
+                {tab === 'power' && authEnabled && <p className="-mt-2 mb-3 text-[13px] font-medium text-muted">{t('Bổ trợ không tính vào giải đấu tuần, nên giải đấu luôn công bằng.')}</p>}
                 {grid(list, start)}
               </section>
             );

@@ -1,4 +1,0 @@
-# Giọng đọc Kokoro-82M (Apache-2.0) chạy trên máy. Cài: xem tools/tts/README.md
-kokoro>=0.9.4
-soundfile>=0.12
-numpy

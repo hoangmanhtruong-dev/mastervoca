@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { getThemePref, resolveDark, THEME_KEY } from '@/lib/theme';
+import { getThemePref, resolveDark, THEME_KEY } from '@/lib/core/theme';
 
 describe('chế độ giao diện', () => {
   afterEach(() => localStorage.clear());

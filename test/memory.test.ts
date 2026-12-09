@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SrsEntry } from '@/types/vocab';
-import { addDays } from '@/lib/dates';
-import { fadingWordIds, forecastRemembered, memorySnapshot, REMEMBER_AT, retention, retentionAfter, stability } from '@/lib/memory';
+import { addDays } from '@/lib/core/dates';
+import { fadingWordIds, forecastRemembered, memorySnapshot, REMEMBER_AT, retention, retentionAfter, stability } from '@/lib/learning/memory';
 
 const TODAY = '2026-11-17';
 const entry = (box: number, last: string, extra: Partial<SrsEntry> = {}): SrsEntry => ({ box, due: addDays(last, [1, 3, 7, 14, 30][box - 1]), wrong: 0, seen: 3, last, ...extra });

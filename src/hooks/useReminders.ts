@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { UserStats } from '@/types/vocab';
-import { dueReminder, type ReminderState } from '@/lib/reminders';
-import { activeStatsKey } from '@/lib/profiles';
+import { dueReminder, type ReminderState } from '@/lib/core/reminders';
+import { activeStatsKey } from '@/lib/core/profiles';
 import { sendNotification } from '@/services/notifyService';
 
 const CHECK_MS = 30_000;

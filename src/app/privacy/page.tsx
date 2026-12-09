@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LegalPage } from '@/components/LegalPage';
+import { LegalPage } from '@/components/modals/LegalPage';
 
 export const metadata: Metadata = { title: 'MasterVoca - Privacy Policy / Chính sách quyền riêng tư' };
 

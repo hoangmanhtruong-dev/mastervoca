@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BIOMES, biomeFor, landmarkFor } from '@/lib/adventureBiomes';
-import { REGION_NAMES } from '@/lib/adventureRegions';
+import { BIOMES, biomeFor, landmarkFor } from '@/lib/games/adventureBiomes';
+import { REGION_NAMES } from '@/lib/games/adventureRegions';
 import type { LevelBand } from '@/types/vocab';
 
 const BANDS = Object.keys(REGION_NAMES) as LevelBand[];
@@ -18,7 +18,6 @@ describe('Biome của bản đồ 3D', () => {
     expect(biomeFor('0-3.0', 3).fx.surf).toBe(true);
     expect(biomeFor('3.5-5.0', 4).fx.lava).toBe(true);
     expect(biomeFor('3.5-5.0', 5).fx.mist).toBe(true);
-    expect(biomeFor('5.5-6.5', 4).fx.snow).toBe(true);
   });
 
   it('mọi bảng màu là mã hex hợp lệ và bầu trời không phải đen trơn', () => {

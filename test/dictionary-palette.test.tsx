@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { DictionaryPalette } from '@/components/DictionaryPalette';
+import { DictionaryPalette } from '@/components/modals/DictionaryPalette';
 import { soundService } from '@/services/soundService';
 import { StorageService } from '@/services/storageService';
 import { emptyStats, makeWord } from './helpers';

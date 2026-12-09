@@ -7,7 +7,7 @@ import Home from '@/app/page';
 import { GAMES } from '@/games/registry';
 import { StorageService } from '@/services/storageService';
 import { FREE_DAILY_WORDS } from '@/config/pricing';
-import { addProfile } from '@/lib/profiles';
+import { addProfile } from '@/lib/core/profiles';
 
 vi.mock('@/services/soundService', () => ({ soundService: new Proxy({}, { get: () => () => {} }) }));
 
@@ -37,7 +37,7 @@ const app = () =>
     </LocaleProvider>
   );
 
-const openGames = () => fireEvent.click(screen.getAllByRole('button', { name: 'Chơi' })[0]);
+const openGames = () => fireEvent.click(screen.getAllByRole('button', { name: 'Luyện tập' })[0]);
 
 describe('luồng vào game từ trang chính', () => {
   // Chọn một game ở danh mục rồi bấm nút khởi hành ở bảng bên phải
@@ -73,13 +73,15 @@ describe('luồng vào game từ trang chính', () => {
     await pickGame(/Vườn từ vựng/);
     expect(screen.getByTestId('special-info')).toBeTruthy(); // không cần chọn chủ đề
     launch();
-    await waitFor(() => expect(screen.getByText('Vườn còn trống')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('cozy-garden')).toBeTruthy());
 
     fireEvent.click(screen.getByRole('button', { name: /Thoát/ }));
     openGames();
     await pickGame(/Đoán từ mỗi ngày/);
     launch();
-    await waitFor(() => expect(screen.getByLabelText('Bảng đoán từ')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('wordle-lobby')).toBeTruthy());
+    fireEvent.click(screen.getByTestId('wordle-daily-btn'));
+    await waitFor(() => expect(screen.getByLabelText('Bảng giải mã cổ ngữ')).toBeTruthy());
   });
 
   it('game theo chủ đề: chọn game, chọn nguồn từ ở bảng bên phải rồi bấm Bắt đầu chơi (Đúng sai tốc độ, Lật thẻ, Kiểm tra)', async () => {
@@ -126,7 +128,7 @@ describe('luồng vào game từ trang chính', () => {
   it('Practice: người dùng Free chọn trò Pro thì hiện màn mở khoá, không vào game', async () => {
     app();
     fireEvent.click(screen.getAllByRole('button', { name: 'Học' })[0]);
-    const practiceButtons = await screen.findAllByRole('button', { name: 'Luyện tập' });
+    const practiceButtons = await within(screen.getByRole('main')).findAllByRole('button', { name: 'Luyện tập' });
     fireEvent.click(practiceButtons[0]);
     const dialog = await screen.findByRole('dialog', { name: /Luyện tập/ });
     fireEvent.click(within(dialog).getByRole('button', { name: /^Đập chuột/ }));
@@ -158,7 +160,7 @@ describe('luồng vào game từ trang chính', () => {
       expect(screen.queryByRole('dialog')).toBeNull();
       expect(screen.getByRole('heading', { name: /Sổ tay từ khó cần ôn/ })).toBeTruthy();
       expect(nav().getByRole('button', { name: /Sổ tay từ khó/ }).getAttribute('aria-current')).toBe('page');
-      expect(nav().getByRole('button', { name: /Tổng quan/ }).getAttribute('aria-current')).toBeNull();
+      expect(nav().getByRole('button', { name: /Home/ }).getAttribute('aria-current')).toBeNull();
     });
 
     it('số đếm khớp ở mọi nơi: huy hiệu thanh trên, nút ở Tổng quan, huy hiệu trang và số thẻ', () => {

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { Waveform, useSpeechActivity } from '@/components/island/Waveform';
-import { formatInt } from '@/lib/format';
+import { formatInt } from '@/lib/core/format';
 import { CountUp } from '@/components/widgets/primitives';
 import { Check, Clock, Flame, Heart, Info, Sparkles, TriangleAlert, X } from 'lucide-react';
 

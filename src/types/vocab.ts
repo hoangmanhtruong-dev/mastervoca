@@ -1,9 +1,21 @@
-import type { LearningGoal } from '@/lib/roadmap';
-import type { ReminderPrefs } from '@/lib/reminders';
+import type { LearningGoal } from '@/lib/learning/roadmap';
+import type { ReminderPrefs } from '@/lib/core/reminders';
 
-export type LevelBand = '0-3.0' | '3.5-5.0' | '5.5-6.5' | '7.0-8.0';
+export type LevelBand = '0-3.0' | '3.5-5.0';
+
+export type CurriculumTag =
+  | 'sgk-1'
+  | 'sgk-2'
+  | 'sgk-3'
+  | 'sgk-4'
+  | 'sgk-5'
+  | 'starters'
+  | 'movers'
+  | 'flyers';
 
 export type TransitionSpeed = 0.5 | 2 | 4;
+
+export type GraphicsQuality = 'auto' | 'high' | 'eco';
 
 export interface VocabWord {
   id: string;
@@ -20,6 +32,8 @@ export interface VocabWord {
   topicId: string;
   topicName: string;
   hint?: string;
+  /** Nhãn phân loại mở rộng cho từ vựng (VD: SGK unit, Cambridge YLE, phonics) */
+  tags?: string[];
 }
 
 export interface Topic {
@@ -32,6 +46,8 @@ export interface Topic {
   words: VocabWord[];
   /** Chủ đề thuộc bộ luyện thi (không nằm trong lộ trình band) */
   exam?: 'toeic' | 'ielts' | 'vstep' | 'it' | 'email' | 'finance';
+  /** Nhãn chương trình SGK Lớp 1–5 hoặc Cambridge YLE mà chủ đề này phục vụ */
+  curriculum?: CurriculumTag[];
 }
 
 export interface UserStats {
@@ -56,6 +72,8 @@ export interface UserStats {
   autoSpeak?: boolean;
   /** Giảm chuyển động trong toàn app */
   reduceMotion?: boolean;
+  /** Chất lượng đồ hoạ game: Tự động / Cao / Tiết kiệm pin */
+  graphicsQuality?: GraphicsQuality;
   /** Bé học: số lần đúng/sai theo từ, số phút chơi theo ngày, giới hạn phút mỗi ngày do phụ huynh đặt */
   kidsLearn?: KidsLearn;
   /** Ôn tập ngắt quãng theo từng từ (Leitner 5 hộp) */
@@ -190,4 +208,85 @@ export interface KidsLearn {
   dailyLimit?: number;
   /** Phút được phụ huynh cho chơi thêm trong ngày (YYYY-MM-DD -> phút) */
   bonus?: Record<string, number>;
+}
+
+// ============================================================================
+// Pha 3: Schema mở rộng cho Dataset làm giàu sâu (Enrichment JSON + Root Tree)
+// ============================================================================
+
+export interface WordMnemonic {
+  /** Câu bắc cầu âm thanh Anh-Việt dễ hình dung (VD: "ambulance" -> "em biểu lăn" xe cứu thương) */
+  soundBridge: string;
+  /** Cảnh hình ảnh liên tưởng ngắn gọn */
+  visualStory: string;
+  /** Ghi chú cá nhân người dùng tự sửa (lưu localStorage) */
+  customNote?: string;
+}
+
+export type EtymologyOrigin = 'Latin' | 'Greek' | 'Old English' | 'French';
+
+export interface WordEtymology {
+  /** Gốc từ chuẩn (VD: "tele", "port", "vis/vid", "aqua", "bio", "auto") */
+  root: string;
+  origin: EtymologyOrigin;
+  /** Nghĩa gốc bằng tiếng Việt (VD: "xa", "mang/vận chuyển", "nhìn") */
+  rootMeaning: string;
+  /** Giải thích ngắn cấu tạo từ (VD: tele (xa) + phone (âm thanh) -> điện thoại) */
+  breakdown: string;
+}
+
+export interface WordWebLinks {
+  /** ID hoặc mặt chữ các từ đồng nghĩa / gần nghĩa */
+  synonyms?: string[];
+  /** Từ trái nghĩa */
+  antonyms?: string[];
+  /** Gia đình từ (noun/verb/adj/adv liên quan) */
+  wordFamily?: { word: string; pos: string; vi: string }[];
+  /** Cụm từ đi kèm (collocations) chuẩn hóa thành mảng */
+  collocations?: string[];
+  /** 3–5 wordId gần nhất cùng chủ đề trong kho */
+  relatedIds?: string[];
+}
+
+export interface WordVisualCue {
+  /** Biểu tượng / emoji đại diện rõ nghĩa nhất */
+  emoji: string;
+  /** Đường dẫn minh họa SVG/PNG cục bộ (nếu có, VD từ public/kids/) */
+  imageUrl?: string;
+  /** Nhóm màu ngữ cảnh cho Dual Coding */
+  palette?: string;
+}
+
+export interface SentenceBuilderItem {
+  /** Câu hoàn chỉnh tự nhiên, phù hợp lứa tuổi 0–10 */
+  sentence: string;
+  /** Bản dịch tiếng Việt */
+  vi: string;
+  /** Các mảnh ghép (chunks/word chips) theo đúng thứ tự chuẩn (3–9 chips) */
+  chunks: string[];
+  /** 1–2 mảnh nhiễu tùy chọn cho chế độ nâng cao */
+  distractorChunks?: string[];
+}
+
+export interface WordEnrichment {
+  wordId: string;
+  visualCue: WordVisualCue;
+  sentenceBuilder: SentenceBuilderItem;
+  wordWeb: WordWebLinks;
+  mnemonic: WordMnemonic;
+  etymology?: WordEtymology;
+}
+
+export interface RootTreeEntry {
+  /** Mã định danh gốc từ (slug) */
+  id: string;
+  /** Tên gốc từ hiển thị (VD: "tele", "vis/vid", "port") */
+  root: string;
+  origin: EtymologyOrigin;
+  /** Nghĩa gốc bằng tiếng Việt */
+  meaningVi: string;
+  /** Mô tả ngắn gọn giúp trẻ dễ hiểu cách gốc từ tạo nghĩa */
+  description: string;
+  /** Danh sách wordId thật có trong 2 Band chứa gốc từ này */
+  wordIds: string[];
 }

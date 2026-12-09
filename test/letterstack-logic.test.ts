@@ -19,7 +19,7 @@ import {
   stepStack,
   timeFor,
   type StackState,
-} from '@/lib/letterStack';
+} from '@/lib/games/letterStack';
 
 describe('Hàm thuần LetterStack logic', () => {
   describe('isStackable & timeFor', () => {

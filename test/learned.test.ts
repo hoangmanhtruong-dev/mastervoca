@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { VOCABULARY_TOPICS } from '@/data/vocabData';
-import { isSystemWordId, learnedCount } from '@/lib/learned';
-import { learnedWordCount } from '@/lib/dashboardModel';
-import { personalRecords } from '@/lib/records';
+import { isSystemWordId, learnedCount } from '@/lib/learning/learned';
+import { learnedWordCount } from '@/lib/dashboard/dashboardModel';
+import { personalRecords } from '@/lib/dashboard/records';
 import { emptyStats } from './helpers';
 
 describe('"Từ đã thuộc" có một nguồn duy nhất', () => {

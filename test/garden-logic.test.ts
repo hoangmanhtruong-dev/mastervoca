@@ -10,9 +10,9 @@ import {
   summarizeGardenSession,
   WILT_AFTER_DAYS,
   type Plant,
-} from '@/lib/garden';
+} from '@/lib/games/garden';
 import type { UserStats, VocabWord } from '@/types/vocab';
-import { addDays } from '@/lib/dates';
+import { addDays } from '@/lib/core/dates';
 import { emptyStats, makeWord } from './helpers';
 
 const TODAY = '2026-03-10';

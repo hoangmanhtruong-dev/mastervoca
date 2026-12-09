@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { Onboarding, type OnboardingResult } from '@/components/onboarding/Onboarding';
-import { answer, buildGoal, canContinue, DRAFT_KEY, onboardingSteps, placementStop, sanitizeDraft, SKIP_ANSWERS } from '@/lib/onboarding';
-import { buildRoadmap, pathTopics, placementQuiz, sanitizeGoal, type PlacementQuestion } from '@/lib/roadmap';
+import { answer, buildGoal, canContinue, DRAFT_KEY, onboardingSteps, placementStop, sanitizeDraft, SKIP_ANSWERS } from '@/lib/learning/onboarding';
+import { buildRoadmap, pathTopics, placementQuiz, sanitizeGoal, type PlacementQuestion } from '@/lib/learning/roadmap';
 import { makeTopic, makeWord } from './helpers';
 import type { Topic } from '@/types/vocab';
 
@@ -26,8 +26,6 @@ const examTopic = (id: string, exam: NonNullable<Topic['exam']>): Topic => ({ ..
 const TOPICS: Topic[] = [
   bandTopic('a', '0-3.0'),
   bandTopic('b', '3.5-5.0'),
-  bandTopic('c', '5.5-6.5'),
-  bandTopic('d', '7.0-8.0'),
   examTopic('toeic-1', 'toeic'),
   examTopic('toeic-2', 'toeic'),
   examTopic('toeic-3', 'toeic'),
@@ -50,7 +48,7 @@ describe('logic onboarding', () => {
   it('mục tiêu thi giữ bộ thi và ngày thi; kind vẫn hợp lệ với bản app cũ', () => {
     const g = buildGoal({ age: 'adult', goal: 'exam', pack: 'toeic', within: 3, level: '3.5-5.0', minutes: 20 }, TODAY)!;
     expect(g).toEqual({ kind: 'talk', start: '3.5-5.0', target: '3.5-5.0', minutes: 20, examDate: '2026-06-08', setAt: TODAY, pack: 'toeic' });
-    expect(buildGoal({ age: 'adult', goal: 'exam', pack: 'ielts', level: '7.0-8.0', minutes: 10 }, TODAY)).toMatchObject({ kind: 'ielts8', pack: 'ielts' });
+    expect(buildGoal({ age: 'adult', goal: 'exam', pack: 'ielts', level: '3.5-5.0', minutes: 10 }, TODAY)).toMatchObject({ kind: 'talk', pack: 'ielts' });
     expect(buildGoal({ age: 'kid' }, TODAY)).toBeNull();
     expect(buildGoal(SKIP_ANSWERS, TODAY)).toMatchObject({ kind: 'talk', start: '0-3.0', minutes: 10 });
     expect(buildGoal(SKIP_ANSWERS, TODAY)).not.toHaveProperty('pack');
@@ -75,7 +73,7 @@ describe('logic onboarding', () => {
     expect(placementStop(qs, [0, 0, 0])).toBeNull();
     expect(placementStop(qs, [0, 0, -1, -1])).toBe('0-3.0');
     expect(placementStop(qs, [0, 0, 0, 1])).toBeNull();
-    expect(placementStop(qs, [0, 0, 0, 0, 0, 0, 0, 0])).toBe('7.0-8.0');
+    expect(placementStop(qs, [0, 0, 0, 0, 0, 0, 0, 0])).toBe('3.5-5.0');
   });
 
   it('bản nháp: bỏ giá trị lạ, không cho nhảy qua bước chưa trả lời', () => {
@@ -99,18 +97,15 @@ describe('giao diện onboarding', () => {
   const step = () => screen.getByTestId('onboarding').dataset.step;
   const next = () => fireEvent.click(screen.getByTestId('onb-next'));
 
-  it('người lớn ôn TOEIC: đi hết các bước, thấy phần cần Pro, kết thúc với mục tiêu theo bộ TOEIC', () => {
+  it('người lớn chọn mục tiêu Giao tiếp: đi hết các bước thuần từ vựng, không có mục tiêu luyện thi', () => {
     const { onFinish } = show();
     expect((screen.getByTestId('onb-next') as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByTestId('onb-who-me'));
     next();
     fireEvent.click(screen.getByTestId('onb-age-adult'));
     next();
-    fireEvent.click(screen.getByTestId('onb-goal-exam'));
-    next();
-    expect(step()).toBe('detail');
-    fireEvent.click(screen.getByTestId('onb-detail-toeic'));
-    fireEvent.click(screen.getByRole('radio', { name: '2–3 tháng' }));
+    expect(screen.queryByTestId('onb-goal-exam')).toBeNull();
+    fireEvent.click(screen.getByTestId('onb-goal-talk'));
     next();
     fireEvent.click(screen.getByTestId('onb-level-3.5-5.0'));
     next();
@@ -119,11 +114,15 @@ describe('giao diện onboarding', () => {
     fireEvent.change(screen.getByTestId('onb-name'), { target: { value: 'Lan' } });
     next();
     expect(step()).toBe('plan');
-    expect(screen.getByTestId('onb-plan').textContent).toContain('Luyện thi TOEIC');
-    expect(screen.getByTestId('onb-plan-pro').textContent).toContain('1 chủ đề còn lại thuộc gói Pro');
-    expect(screen.getByTestId('onb-progress').textContent).toContain('8/8');
+    expect(screen.getByTestId('onb-plan').textContent).toContain('Giao tiếp');
+    expect(screen.getByTestId('onb-progress').textContent).toContain('7/7');
     next();
-    expect(onFinish).toHaveBeenCalledWith({ name: 'Lan', world: 'warrior', goal: expect.objectContaining({ pack: 'toeic', minutes: 20, examDate: '2026-06-08' }), kidsLimit: 0 });
+    expect(onFinish).toHaveBeenCalledWith({
+      name: 'Lan',
+      world: 'warrior',
+      goal: expect.objectContaining({ kind: 'talk', start: '3.5-5.0', minutes: 20 }),
+      kidsLimit: 0,
+    });
     expect(localStorage.getItem(DRAFT_KEY)).toBe('null');
   });
 
@@ -157,7 +156,7 @@ describe('giao diện onboarding', () => {
     fireEvent.click(screen.getByTestId('onb-quiz-start'));
     expect(screen.queryByTestId('onb-next')).toBeNull();
     for (let i = 0; i < 4; i++) fireEvent.click(screen.getByTestId('onb-quiz-unknown'));
-    expect(screen.getByText('Trình độ ước lượng: A1–A2')).toBeTruthy();
+    expect(screen.getByText('Trình độ ước lượng: 0–3.0')).toBeTruthy();
     expect((screen.getByTestId('onb-next') as HTMLButtonElement).disabled).toBe(false);
   });
 

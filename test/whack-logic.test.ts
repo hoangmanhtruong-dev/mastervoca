@@ -15,7 +15,7 @@ import {
   keyToHole,
   holeLabel,
   planSpawn,
-} from '@/lib/whack';
+} from '@/lib/games/whack';
 import { makeWord } from './helpers';
 
 describe('whack-logic: Pure functions & edge cases', () => {

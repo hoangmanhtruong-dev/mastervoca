@@ -1,0 +1,1751 @@
+{
+  "b35-676": {
+    "mnemonic": {
+      "soundBridge": "\"Lai-tờ-ning\" → Lóe tinh tinh",
+      "visualStory": "Đêm mưa dông, một tia chớp vàng lóe tinh tinh ngang bầu trời tối làm bé giật mình nhớ ngay từ lightning.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bolt", "flash", "thunderbolt"],
+      "antonyms": ["darkness"],
+      "wordFamily": [
+        { "word": "light", "pos": "noun", "vi": "ánh sáng" },
+        { "word": "lighten", "pos": "verb", "vi": "làm sáng lên" }
+      ],
+      "collocations": ["flash of lightning", "lightning bolt", "lightning strike"]
+    }
+  },
+  "b35-677": {
+    "mnemonic": {
+      "soundBridge": "\"Thăn-đờ\" → Thân đơ ra",
+      "visualStory": "Tiếng sấm rền vang ầm ầm trên mây khiến chú mèo con giật thót đứng thân đơ ra bên cửa sổ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["boom", "rumble", "roar"],
+      "antonyms": ["silence", "whisper"],
+      "wordFamily": [
+        { "word": "thunderous", "pos": "adjective", "vi": "ầm vang như sấm" },
+        { "word": "thunderstorm", "pos": "noun", "vi": "cơn dông có sấm" }
+      ],
+      "collocations": ["clap of thunder", "loud thunder", "roll of thunder"]
+    }
+  },
+  "b35-678": {
+    "mnemonic": {
+      "soundBridge": "\"Mun-lai\" → Mùa trăng lấp lánh",
+      "visualStory": "Đêm rằm yên tĩnh, ánh trăng bạc dịu dàng trải khắp khu vườn làm từng chiếc lá cũng lấp lánh như mạ bạc.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["moonbeam", "lunar light"],
+      "antonyms": ["sunshine", "darkness"],
+      "wordFamily": [
+        { "word": "moonlit", "pos": "adjective", "vi": "được ánh trăng chiếu sáng" }
+      ],
+      "collocations": ["pale moonlight", "bright moonlight", "in the moonlight"]
+    }
+  },
+  "b35-679": {
+    "mnemonic": {
+      "soundBridge": "\"Đờ-rít-dồ\" → Đi rỉ rả",
+      "visualStory": "Trời xuân có mưa phùn đi rỉ rả từng hạt nước li ti bay nhẹ như sương, chẳng cần che ô lớn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["light rain", "misty rain", "sprinkle"],
+      "antonyms": ["downpour", "heavy rain"],
+      "wordFamily": [
+        { "word": "drizzly", "pos": "adjective", "vi": "có mưa phùn lất phất" }
+      ],
+      "collocations": ["light drizzle", "fine drizzle", "steady drizzle"]
+    }
+  },
+  "b35-680": {
+    "mnemonic": {
+      "soundBridge": "\"Hây-ồ\" → Hây ô che đá",
+      "visualStory": "Hây, mở ô thật chắc nào! Những viên mưa đá trắng tròn đang rơi lộc cộc từ trên trời xuống mái hiên.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["ice pellets", "hailstones"],
+      "antonyms": ["sunshine"],
+      "wordFamily": [
+        { "word": "hailstone", "pos": "noun", "vi": "viên mưa đá" },
+        { "word": "hailstorm", "pos": "noun", "vi": "trận mưa đá" }
+      ],
+      "collocations": ["heavy hail", "balls of hail", "hail storm"]
+    }
+  },
+  "b35-681": {
+    "mnemonic": {
+      "soundBridge": "\"Phờ-rót\" → Phủ rát lạnh",
+      "visualStory": "Sáng mùa đông buốt giá, lớp sương giá trắng xóa phủ rát lạnh khắp bãi cỏ xanh trước sân nhà.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["ice", "rime", "chill"],
+      "antonyms": ["heat", "warmth"],
+      "wordFamily": [
+        { "word": "frosty", "pos": "adjective", "vi": "giá buốt, đầy sương giá" },
+        { "word": "defrost", "pos": "verb", "vi": "rã đông" }
+      ],
+      "collocations": ["morning frost", "white frost", "heavy frost"]
+    }
+  },
+  "b35-682": {
+    "mnemonic": {
+      "soundBridge": "\"Mít\" → Mờ tít",
+      "visualStory": "Sáng sớm bên hồ, làn sương mù nhẹ bay là là làm bờ bên kia trông mờ tít như trong truyện cổ tích.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["haze", "light fog", "vapour"],
+      "antonyms": ["clear sky"],
+      "wordFamily": [
+        { "word": "misty", "pos": "adjective", "vi": "mờ sương" }
+      ],
+      "collocations": ["morning mist", "cool mist", "mountain mist"]
+    }
+  },
+  "b35-683": {
+    "mnemonic": {
+      "soundBridge": "\"Săn-sai\" → Sân sáng soi",
+      "visualStory": "Ánh nắng mặt trời rực rỡ chiếu khắp sân sáng soi, làm đàn bướm vàng vui vẻ bay lượn quanh luống hoa.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["sunlight", "daylight", "rays"],
+      "antonyms": ["shade", "shadow"],
+      "wordFamily": [
+        { "word": "sun", "pos": "noun", "vi": "mặt trời" },
+        { "word": "sunny", "pos": "adjective", "vi": "có nắng" }
+      ],
+      "collocations": ["warm sunshine", "bright sunshine", "ray of sunshine"]
+    }
+  },
+  "b35-684": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-nâu-phờ-lếch\" → Sờ nhẹ lát tuyết",
+      "visualStory": "Bé giơ găng tay hứng một bông tuyết hình ngôi sao sáu cánh, mới sờ nhẹ lát tuyết đã tan mát lạnh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["snow crystal", "flake"],
+      "antonyms": ["raindrop"],
+      "wordFamily": [
+        { "word": "snow", "pos": "noun", "vi": "tuyết" },
+        { "word": "snowy", "pos": "adjective", "vi": "đầy tuyết" }
+      ],
+      "collocations": ["falling snowflake", "tiny snowflake", "catch a snowflake"]
+    }
+  },
+  "b35-685": {
+    "mnemonic": {
+      "soundBridge": "\"Ai-sơ-cồ\" → Ai xây cột băng",
+      "visualStory": "Nhìn dưới mái nhà mùa đông kìa, ai xây cột băng nhọn hoắt trong suốt như pha lê thế? Chính là dải nhũ băng!",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["ice spike", "frozen drop"],
+      "antonyms": ["flame"],
+      "wordFamily": [
+        { "word": "ice", "pos": "noun", "vi": "nước đá, băng" },
+        { "word": "icy", "pos": "adjective", "vi": "lạnh buốt như băng" }
+      ],
+      "collocations": ["hanging icicle", "sharp icicle", "melting icicle"]
+    }
+  },
+  "b35-686": {
+    "mnemonic": {
+      "soundBridge": "\"Điu\" → Dịu nhẹ",
+      "visualStory": "Những giọt sương sớm trong veo đậu dịu nhẹ trên đầu ngọn cỏ xanh, long lanh như hạt ngọc dưới nắng mai.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["dewdrop", "moisture"],
+      "antonyms": ["dryness"],
+      "wordFamily": [
+        { "word": "dewy", "pos": "adjective", "vi": "đẫm sương sớm" },
+        { "word": "dewdrop", "pos": "noun", "vi": "giọt sương" }
+      ],
+      "collocations": ["morning dew", "drops of dew", "fresh dew"]
+    }
+  },
+  "b35-687": {
+    "mnemonic": {
+      "soundBridge": "\"Gắt\" → Gió gắt mạnh",
+      "visualStory": "Một cơn gió giật thổi gắt mạnh bất ngờ làm chiếc mũ cói của bé bay vèo lên ngọn cây phượng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["blast", "puff", "squall"],
+      "antonyms": ["calm", "stillness"],
+      "wordFamily": [
+        { "word": "gusty", "pos": "adjective", "vi": "có gió giật mạnh" }
+      ],
+      "collocations": ["gust of wind", "sudden gust", "strong gust"]
+    }
+  },
+  "b35-688": {
+    "mnemonic": {
+      "soundBridge": "\"Đon\" → Đón nắng sớm",
+      "visualStory": "Lúc bình minh vừa hé, chú gà trống vươn cổ gáy vang để đón nắng sớm hồng rực phía chân trời.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["daybreak", "sunrise", "early morning"],
+      "antonyms": ["dusk", "sunset", "nightfall"],
+      "wordFamily": [],
+      "collocations": ["at dawn", "early dawn", "break of dawn"]
+    }
+  },
+  "b35-689": {
+    "mnemonic": {
+      "soundBridge": "\"Đắt\" → Đèn tắt nắng",
+      "visualStory": "Khi trời chạng vạng hoàng hôn, mặt trời vừa tắt nắng thì hàng đèn đường màu vàng bật sáng lung linh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["twilight", "sunset", "evening"],
+      "antonyms": ["dawn", "sunrise", "daybreak"],
+      "wordFamily": [
+        { "word": "dusky", "pos": "adjective", "vi": "nhá nhem tối" }
+      ],
+      "collocations": ["at dusk", "from dawn to dusk", "gather at dusk"]
+    }
+  },
+  "b35-690": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-trim\" → Suối trong êm",
+      "visualStory": "Dòng suối nhỏ trong êm chảy róc rách qua những viên sỏi tròn, đàn cá con bơi lội tung tăng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["brook", "creek", "rivulet"],
+      "antonyms": ["ocean", "desert"],
+      "wordFamily": [
+        { "word": "downstream", "pos": "adverb", "vi": "xuôi dòng" },
+        { "word": "upstream", "pos": "adverb", "vi": "ngược dòng" }
+      ],
+      "collocations": ["mountain stream", "clear stream", "rocky stream"]
+    }
+  },
+  "b35-691": {
+    "mnemonic": {
+      "soundBridge": "\"Rác-kịt\" → Rắc lưới vợt",
+      "visualStory": "Bé vung cây vợt lưới căng đét đánh trái bóng nảy kêu rắc một tiếng thật giòn qua lưới.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bat", "paddle"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["tennis racket", "badminton racket", "swing a racket"]
+    }
+  },
+  "b35-692": {
+    "mnemonic": {
+      "soundBridge": "\"Râu-lơ-bờ-lết\" → Rồi lăn bánh lướt",
+      "visualStory": "Xỏ đôi giày trượt patin có hàng bánh xe sáng bóng dưới đế, bé đẩy chân lăn bánh lướt êm ru trên sân công viên.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["inline skate", "roller skate"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "rollerblading", "pos": "noun", "vi": "môn trượt patin một hàng bánh" }
+      ],
+      "collocations": ["pair of rollerblades", "wear rollerblades", "blue rollerblade"]
+    }
+  },
+  "b35-693": {
+    "mnemonic": {
+      "soundBridge": "\"Quýt-sồ\" → Quít sáo còi",
+      "visualStory": "Thầy trọng tài đưa chiếc còi bạc lên miệng thổi quít một tiếng dài báo hiệu trận bóng bắt đầu.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["pipe", "signal", "call"],
+      "antonyms": ["silence"],
+      "wordFamily": [
+        { "word": "whistler", "pos": "noun", "vi": "người huýt sáo" }
+      ],
+      "collocations": ["blow a whistle", "referee whistle", "final whistle"]
+    }
+  },
+  "b35-694": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-co-bo\" → Số có bảng to",
+      "visualStory": "Cả sân vận động ngước nhìn tấm bảng tỉ số có bảng to nhấp nháy đèn xanh hiện 3–2 đầy hồi hộp.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["score display", "board", "tally board"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "score", "pos": "noun", "vi": "điểm số, tỉ số" },
+        { "word": "scorer", "pos": "noun", "vi": "người ghi bàn" }
+      ],
+      "collocations": ["check the scoreboard", "giant scoreboard", "electronic scoreboard"]
+    }
+  },
+  "b35-695": {
+    "mnemonic": {
+      "soundBridge": "\"Gôn-kíp-pờ\" → Giữ gôn kịp",
+      "visualStory": "Chú thủ môn đeo găng cam bay người chụp bóng giữ gôn kịp trong tích tắc khiến cả đội reo hò.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["goalie", "keeper"],
+      "antonyms": ["striker", "forward"],
+      "wordFamily": [
+        { "word": "goal", "pos": "noun", "vi": "khung thành, bàn thắng" },
+        { "word": "goalkeeping", "pos": "noun", "vi": "kỹ năng bắt gôn" }
+      ],
+      "collocations": ["football goalkeeper", "brave goalkeeper", "goalkeeper gloves"]
+    }
+  },
+  "b35-696": {
+    "mnemonic": {
+      "soundBridge": "\"Sắt-tồ-cóc\" → Sát lưới cóc kêu",
+      "visualStory": "Quả cầu lông trắng có chùm lông vũ bay vút qua sát lưới nghe cóc một tiếng vui tai khi chạm vợt.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["birdie", "shuttle"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["hit the shuttlecock", "feather shuttlecock", "badminton shuttlecock"]
+    }
+  },
+  "b35-697": {
+    "mnemonic": {
+      "soundBridge": "\"Sớp-bo\" → Sóng bồng bềnh ván",
+      "visualStory": "Trên tấm ván lướt sóng màu vàng dài, bạn nhỏ dang rộng hai tay giữ thăng bằng lướt trên ngọn sóng bồng bềnh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["board", "wave board"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "surf", "pos": "verb", "vi": "lướt sóng" },
+        { "word": "surfer", "pos": "noun", "vi": "người lướt sóng" }
+      ],
+      "collocations": ["ride a surfboard", "carry a surfboard", "wax a surfboard"]
+    }
+  },
+  "b35-698": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-kết-bo\" → Sân két ván trượt",
+      "visualStory": "Bốn bánh xe nhỏ dưới tấm ván trượt lăn rào rào trên sân công viên theo từng cú đẩy chân khéo léo.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["board", "deck"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "skateboarding", "pos": "noun", "vi": "môn trượt ván" },
+        { "word": "skateboarder", "pos": "noun", "vi": "người trượt ván" }
+      ],
+      "collocations": ["ride a skateboard", "skateboard park", "skateboard tricks"]
+    }
+  },
+  "b35-699": {
+    "mnemonic": {
+      "soundBridge": "\"Go-gồ\" → Gọn gàng đôi mắt",
+      "visualStory": "Đeo cặp kính bơi ôm gọn gàng đôi mắt, bé lặn xuống làn nước xanh hồ bơi nhìn rõ từng viên gạch đáy bể.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["swim glasses", "protective glasses"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["swimming goggles", "wear goggles", "ski goggles"]
+    }
+  },
+  "b35-700": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-kíp-ping rốp\" → Sắp kịp nhịp dây",
+      "visualStory": "Quay sợi dây nhảy thể dục vù vù qua đầu, bé bật nhảy nhịp nhàng để chân luôn sắp kịp nhịp dây.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["jump rope"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "skip", "pos": "verb", "vi": "nhảy dây, nhảy chân sáo" }
+      ],
+      "collocations": ["jump with a skipping rope", "turn a skipping rope", "colourful skipping rope"]
+    }
+  },
+  "b35-701": {
+    "mnemonic": {
+      "soundBridge": "\"Đăm-beo\" → Đầm tay quả chuông",
+      "visualStory": "Chiếc tạ tay có hai quả nặng tròn ở hai đầu cầm rất đầm tay, bố nâng lên hạ xuống mỗi sáng cho khỏe.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["hand weight", "free weight"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["lift a dumbbell", "pair of dumbbells", "light dumbbell"]
+    }
+  },
+  "b35-702": {
+    "mnemonic": {
+      "soundBridge": "\"Ni-pát\" → Nâng gối êm áp",
+      "visualStory": "Trước khi trượt patin, bé buộc miếng bảo vệ đầu gối mềm êm áp để có lỡ té cũng chẳng đau chút nào.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["knee guard", "knee protector"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "knee", "pos": "noun", "vi": "đầu gối" },
+        { "word": "pad", "pos": "noun", "vi": "miếng đệm" }
+      ],
+      "collocations": ["wear kneepads", "soft kneepad", "sports kneepad"]
+    }
+  },
+  "b35-703": {
+    "mnemonic": {
+      "soundBridge": "\"Giơ-di\" → Giơ áo đi đá",
+      "visualStory": "Cả đội cùng mặc chiếc áo đấu thể thao màu đỏ in số 10 sau lưng, giơ áo đi đá bóng thật oai phong.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["team shirt", "uniform top", "kit"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["team jersey", "football jersey", "wear a jersey"]
+    }
+  },
+  "b35-704": {
+    "mnemonic": {
+      "soundBridge": "\"Cai-ắc\" → Cầm mái chèo lắc",
+      "visualStory": "Ngồi trong chiếc thuyền kayak màu cam gọn nhẹ, hai bạn khua đều mái chèo lướt phăng phăng trên mặt hồ xanh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["canoe", "small boat"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "kayaking", "pos": "noun", "vi": "môn chèo thuyền kayak" }
+      ],
+      "collocations": ["paddle a kayak", "sea kayak", "orange kayak"]
+    }
+  },
+  "b35-705": {
+    "mnemonic": {
+      "soundBridge": "\"Pát-đồ\" → Bạt nước đổ",
+      "visualStory": "Cầm chiếc mái chèo bằng gỗ khua đều tay bạt nước đổ bọt trắng xóa, chiếc thuyền nhỏ lướt bon bon trên hồ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["oar", "ping-pong bat"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "paddler", "pos": "noun", "vi": "người chèo xuồng" }
+      ],
+      "collocations": ["wooden paddle", "canoe paddle", "table tennis paddle"]
+    }
+  },
+  "b35-706": {
+    "mnemonic": {
+      "soundBridge": "\"Bây-cơ-ri\" → Bánh thơm đi qua",
+      "visualStory": "Mỗi sáng đi ngang tiệm bánh mì, mùi bánh mới nướng thơm lừng bay ra khiến bé cứ muốn ghé mua bánh sừng bò.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bakehouse", "bread shop", "cake shop"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "bake", "pos": "verb", "vi": "nướng bánh" },
+        { "word": "baker", "pos": "noun", "vi": "thợ làm bánh" }
+      ],
+      "collocations": ["local bakery", "fresh from the bakery", "bakery bread"]
+    }
+  },
+  "b35-707": {
+    "mnemonic": {
+      "soundBridge": "\"Pha-mơ-xi\" → Pha thuốc đi",
+      "visualStory": "Cô dược sĩ mặc áo trắng đứng trong hiệu thuốc tây pha thuốc đi cho bé uống mau hết ho.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["chemist", "drugstore", "apothecary"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "pharmacist", "pos": "noun", "vi": "dược sĩ" }
+      ],
+      "collocations": ["nearby pharmacy", "go to the pharmacy", "local pharmacy"]
+    }
+  },
+  "b35-708": {
+    "mnemonic": {
+      "soundBridge": "\"Búc-sóp\" → Bục sách xốp",
+      "visualStory": "Trong hiệu sách ấm cúng có hàng trăm kệ gỗ chất đầy truyện tranh, sách khoa học và bút màu xinh xắn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bookstore", "bookseller"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "book", "pos": "noun", "vi": "quyển sách" },
+        { "word": "bookshelf", "pos": "noun", "vi": "kệ sách" }
+      ],
+      "collocations": ["corner bookshop", "second-hand bookshop", "visit a bookshop"]
+    }
+  },
+  "b35-709": {
+    "mnemonic": {
+      "soundBridge": "\"Phờ-lo-rít\" → Hoa nở rực",
+      "visualStory": "Bước vào tiệm bán hoa thấy trăm bông hồng, cúc, hướng dương nở rực rỡ đủ sắc màu thơm ngát.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["flower shop", "flower seller"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "floral", "pos": "adjective", "vi": "thuộc về hoa, họa tiết hoa" }
+      ],
+      "collocations": ["visit the florist", "local florist", "order from a florist"]
+    }
+  },
+  "b35-710": {
+    "mnemonic": {
+      "soundBridge": "\"Ba-bơ-sóp\" → Bác cắt tóc gọn",
+      "visualStory": "Trước tiệm cắt tóc nam có cây đèn sọc xanh đỏ trắng quay tròn, chú thợ kéo cắt tóc thật gọn gàng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["hairdresser", "hair salon"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "barber", "pos": "noun", "vi": "thợ cắt tóc nam" }
+      ],
+      "collocations": ["go to the barbershop", "local barbershop", "barbershop pole"]
+    }
+  },
+  "b35-711": {
+    "mnemonic": {
+      "soundBridge": "\"Ờ-que-ri-ầm\" → Ở quê cá bơi ầm",
+      "visualStory": "Đi qua đường hầm kính trong suốt của thủy cung, bé reo lên khi thấy cá mập và rùa biển bơi ầm ĩ trên đầu.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["oceanarium", "marine park", "fish tank"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "aquatic", "pos": "adjective", "vi": "sống dưới nước" }
+      ],
+      "collocations": ["visit an aquarium", "city aquarium", "glass aquarium"]
+    }
+  },
+  "b35-712": {
+    "mnemonic": {
+      "soundBridge": "\"Pờ-le-ni-te-ri-ầm\" → Hành tinh chiếu ầm",
+      "visualStory": "Ngả lưng trong nhà chiếu hình vũ trụ mái vòm tối om, cả bầu trời sao và hành tinh xoay tròn sống động ngay trước mắt.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["star dome", "space theatre"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "planet", "pos": "noun", "vi": "hành tinh" },
+        { "word": "planetary", "pos": "adjective", "vi": "thuộc về hành tinh" }
+      ],
+      "collocations": ["space planetarium", "planetarium dome", "planetarium show"]
+    }
+  },
+  "b35-713": {
+    "mnemonic": {
+      "soundBridge": "\"Lon-đơ-mát\" → Làm đồ mát sạch",
+      "visualStory": "Trong tiệm giặt ủi tự động có cả dãy máy giặt cửa tròn xoay tít giúp làm đồ mát sạch và thơm phức chỉ trong chốc lát.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["launderette", "wash house"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "laundry", "pos": "noun", "vi": "quần áo cần giặt" }
+      ],
+      "collocations": ["local laundromat", "go to the laundromat", "coin laundromat"]
+    }
+  },
+  "b35-714": {
+    "mnemonic": {
+      "soundBridge": "\"Pây-mần\" → Phẳng mịn lối đi",
+      "visualStory": "Bé nắm tay mẹ đi bộ trên vỉa hè lát gạch phẳng mịn hai bên phố, tránh xa lòng đường xe cộ đông đúc.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["sidewalk", "footpath", "walkway"],
+      "antonyms": ["roadway", "carriageway"],
+      "wordFamily": [
+        { "word": "pave", "pos": "verb", "vi": "lát đường, rải nhựa" }
+      ],
+      "collocations": ["walk on the pavement", "wide pavement", "crowded pavement"]
+    }
+  },
+  "b35-715": {
+    "mnemonic": {
+      "soundBridge": "\"Pốt óp-phít\" → Bưu phẩm gửi đi",
+      "visualStory": "Ở bưu điện có thùng thư màu vàng tươi, bố dán con tem xinh lên phong bì rồi gửi thư cho ông bà ở quê.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["mail office", "postal centre"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "postal", "pos": "adjective", "vi": "thuộc về bưu chính" },
+        { "word": "postman", "pos": "noun", "vi": "người đưa thư" }
+      ],
+      "collocations": ["main post office", "local post office", "go to the post office"]
+    }
+  },
+  "b35-716": {
+    "mnemonic": {
+      "soundBridge": "\"Phai-ơ sờ-tây-sần\" → Phun lửa sẵn sàng",
+      "visualStory": "Trong trạm cứu hỏa có ba chiếc xe đỏ rực cùng các chú lính cứu hỏa luôn sẵn sàng xuất phát giúp mọi người.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["firehouse", "fire hall"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "firefighter", "pos": "noun", "vi": "lính cứu hỏa" },
+        { "word": "fire engine", "pos": "noun", "vi": "xe cứu hỏa" }
+      ],
+      "collocations": ["local fire station", "visit a fire station", "near the fire station"]
+    }
+  },
+  "b35-717": {
+    "mnemonic": {
+      "soundBridge": "\"Pơ-lít sờ-tây-sần\" → Bảo vệ phố phường",
+      "visualStory": "Đồn cảnh sát sáng đèn xanh trắng nằm ngay đầu phố, nơi các chú cảnh sát thân thiện giữ bình yên cho thị trấn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["precinct", "police headquarters"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "police officer", "pos": "noun", "vi": "cảnh sát viên" }
+      ],
+      "collocations": ["nearest police station", "local police station", "report to the police station"]
+    }
+  },
+  "b35-718": {
+    "mnemonic": {
+      "soundBridge": "\"Tao ho\" → Tòa nhà trung tâm",
+      "visualStory": "Tòa thị chính cổ kính có tháp đồng hồ thật cao đứng sừng sững ngay giữa quảng trường trung tâm thị trấn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["city hall", "civic centre", "municipal building"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["old town hall", "town hall clock", "town hall meeting"]
+    }
+  },
+  "b35-719": {
+    "mnemonic": {
+      "soundBridge": "\"Ha-bờ\" → Hạ neo sát bờ",
+      "visualStory": "Chiều về, hàng chục con tàu buồm trắng lần lượt hạ neo sát bờ nghỉ ngơi trong bến cảng yên bình.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["port", "haven", "marina"],
+      "antonyms": ["open sea"],
+      "wordFamily": [],
+      "collocations": ["busy harbour", "fishing harbour", "harbour bridge"]
+    }
+  },
+  "b35-720": {
+    "mnemonic": {
+      "soundBridge": "\"Niu-sờ-ten\" → Tin mới xếp hàng",
+      "visualStory": "Sáng nào ông nội cũng ghé quầy bán báo góc phố nơi tin mới xếp hàng ngay ngắn để mua tờ báo giấy.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["kiosk", "newsagent", "paper stall"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "newspaper", "pos": "noun", "vi": "tờ báo" }
+      ],
+      "collocations": ["street newsstand", "corner newsstand", "buy at a newsstand"]
+    }
+  },
+  "b35-721": {
+    "mnemonic": {
+      "soundBridge": "\"Át-trơ-nót\" → Áo trắng lên nốt sao",
+      "visualStory": "Chú phi hành gia mặc bộ áo trắng phồng to đội mũ kính tròn bay vút lên nốt các vì sao ngoài vũ trụ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["spaceman", "cosmonaut", "space explorer"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "astronomy", "pos": "noun", "vi": "thiên văn học" }
+      ],
+      "collocations": ["space astronaut", "brave astronaut", "become an astronaut"]
+    }
+  },
+  "b35-722": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-pây-síp\" → Sân bay vũ trụ",
+      "visualStory": "Con tàu vũ trụ màu bạc có ô cửa sổ tròn phát sáng lướt êm ái qua dải ngân hà lấp lánh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["spacecraft", "starship", "shuttle"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "space", "pos": "noun", "vi": "không gian vũ trụ" }
+      ],
+      "collocations": ["build a spaceship", "silver spaceship", "fly a spaceship"]
+    }
+  },
+  "b35-723": {
+    "mnemonic": {
+      "soundBridge": "\"Róc-kịt\" → Rốc phóng vút lên",
+      "visualStory": "Đếm ngược 3–2–1! Quả tên lửa đẩy phụt đuôi lửa cam rực rỡ phóng vút thẳng lên bầu trời xanh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["booster", "space rocket", "launcher"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "rocketry", "pos": "noun", "vi": "kỹ thuật tên lửa" }
+      ],
+      "collocations": ["launch a rocket", "space rocket", "model rocket"]
+    }
+  },
+  "b35-724": {
+    "mnemonic": {
+      "soundBridge": "\"Pờ-le-nịt\" → Phía lên nét tròn",
+      "visualStory": "Tám hành tinh tròn xoe đủ màu xanh, đỏ, vàng xoay đều quanh Mặt Trời như những viên bi khổng lồ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["world", "celestial body", "globe"],
+      "antonyms": ["star"],
+      "wordFamily": [
+        { "word": "planetary", "pos": "adjective", "vi": "thuộc về hành tinh" },
+        { "word": "planetarium", "pos": "noun", "vi": "nhà chiếu hình vũ trụ" }
+      ],
+      "collocations": ["distant planet", "red planet", "save the planet"]
+    }
+  },
+  "b35-725": {
+    "mnemonic": {
+      "soundBridge": "\"Ga-lắc-xi\" → Gắn lấp lánh xì",
+      "visualStory": "Cả thiên hà như một vòng xoáy kẹo bông tím hồng gắn lấp lánh hàng tỉ ngôi sao nhỏ rực sáng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["star system", "Milky Way"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "galactic", "pos": "adjective", "vi": "thuộc về thiên hà" }
+      ],
+      "collocations": ["spiral galaxy", "distant galaxy", "across the galaxy"]
+    }
+  },
+  "b35-726": {
+    "mnemonic": {
+      "soundBridge": "\"Com-mịt\" → Có đuôi mịt sáng",
+      "visualStory": "Một ngôi sao chổi bằng băng kéo theo chiếc đuôi mịt sáng bạc dài ngoằng bay ngang bầu trời đêm.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["shooting star", "icy body"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["comet tail", "bright comet", "passing comet"]
+    }
+  },
+  "b35-727": {
+    "mnemonic": {
+      "soundBridge": "\"Át-tơ-roi\" → Đá trôi ngoài trời",
+      "visualStory": "Hàng ngàn khối đá tiểu hành tinh đủ hình thù trôi lơ lửng thành một vành đai giữa Sao Hỏa và Sao Mộc.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["space rock", "minor planet"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["asteroid belt", "rocky asteroid", "giant asteroid"]
+    }
+  },
+  "b35-728": {
+    "mnemonic": {
+      "soundBridge": "\"Mi-ti-ơ\" → Mình ước đi ơ",
+      "visualStory": "Vệt sao băng sáng lấp lánh vừa vụt ngang bầu trời đêm, bé chắp tay nhắm mắt ước một điều thật đẹp!",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["shooting star", "falling star"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "meteorite", "pos": "noun", "vi": "mảnh thiên thạch rơi xuống đất" }
+      ],
+      "collocations": ["meteor shower", "falling meteor", "bright meteor"]
+    }
+  },
+  "b35-729": {
+    "mnemonic": {
+      "soundBridge": "\"O-bịt\" → Ô tròn bít vòng",
+      "visualStory": "Mặt Trăng kiên nhẫn chạy quanh Trái Đất theo một ô tròn bít vòng đều đặn không bao giờ lạc hướng — đó là quỹ đạo.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["path", "track", "circuit"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "orbital", "pos": "adjective", "vi": "thuộc về quỹ đạo" }
+      ],
+      "collocations": ["in orbit", "circular orbit", "Earth's orbit"]
+    }
+  },
+  "b35-730": {
+    "mnemonic": {
+      "soundBridge": "\"Gờ-ra-vơ-ti\" → Giữ rập xuống đi",
+      "visualStory": "Quả táo chín rụng thẳng xuống đất chứ không bay lên trời nhờ có trọng lực vô hình giữ rập xuống đi.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["pull", "attraction", "gravitational force"],
+      "antonyms": ["weightlessness"],
+      "wordFamily": [
+        { "word": "gravitational", "pos": "adjective", "vi": "thuộc về lực hấp dẫn" }
+      ],
+      "collocations": ["zero gravity", "force of gravity", "Earth's gravity"]
+    }
+  },
+  "b35-731": {
+    "mnemonic": {
+      "soundBridge": "\"Te-lơ-sờ-cốp\" → Tới gần sao cốp",
+      "visualStory": "Nhìn qua ống kính thiên văn dài đặt trên ban công, chiếc vành đai của Sao Thổ hiện ra rõ mồn một như ngay trước mắt.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["spyglass", "lens scope"],
+      "antonyms": ["microscope"],
+      "wordFamily": [
+        { "word": "telescopic", "pos": "adjective", "vi": "nhìn qua kính thiên văn, thu gọn được" }
+      ],
+      "collocations": ["space telescope", "look through a telescope", "powerful telescope"]
+    }
+  },
+  "b35-732": {
+    "mnemonic": {
+      "soundBridge": "\"Sát-tơ-lai\" → Sát trời phát tín",
+      "visualStory": "Chiếc vệ tinh xòe đôi cánh pin mặt trời màu xanh bay sát trời giúp truyền hình ảnh thời tiết về Trái Đất.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["orbiter", "space probe", "moon"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["weather satellite", "launch a satellite", "satellite dish"]
+    }
+  },
+  "b35-733": {
+    "mnemonic": {
+      "soundBridge": "\"Cờ-rây-tờ\" → Cái hố tròn to",
+      "visualStory": "Nhìn lên Mặt Trăng qua ống kính thấy chi chít những cái hố tròn to sâu hoắm gọi là miệng hố thiên thạch.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["hollow", "pit", "basin"],
+      "antonyms": ["peak", "summit"],
+      "wordFamily": [],
+      "collocations": ["moon crater", "deep crater", "impact crater"]
+    }
+  },
+  "b35-734": {
+    "mnemonic": {
+      "soundBridge": "\"I-cờ-líp\" → Ít ánh sáng kíp",
+      "visualStory": "Giữa ban ngày bỗng dưng ít ánh sáng hẳn đi vì Mặt Trăng trượt ngang che khuất Mặt Trời trong khoảnh khắc nhật thực kỳ thú.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["blackout", "shadowing"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["solar eclipse", "lunar eclipse", "total eclipse"]
+    }
+  },
+  "b35-735": {
+    "mnemonic": {
+      "soundBridge": "\"Con-sờ-tơ-lây-sần\" → Kết nối sao lấp lánh",
+      "visualStory": "Nối các chấm sao sáng trên bầu trời đêm bằng đường tưởng tượng, bé vẽ ra hình chòm sao Sư Tử và Gấu Lớn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["star group", "star pattern"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["star constellation", "bright constellation", "spot a constellation"]
+    }
+  },
+  "b35-736": {
+    "mnemonic": {
+      "soundBridge": "\"Cát-bo\" → Cắt bìa hộp",
+      "visualStory": "Bé dùng kéo cắt bìa các-tông màu nâu từ thùng đựng hàng cũ để ghép thành một tòa lâu đài đồ chơi siêu ngầu.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["paperboard", "carton"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "card", "pos": "noun", "vi": "tấm bìa, tấm thiệp" }
+      ],
+      "collocations": ["cardboard box", "thick cardboard", "cardboard tube"]
+    }
+  },
+  "b35-737": {
+    "mnemonic": {
+      "soundBridge": "\"Gu-đần\" → Gỗ đẽo nên",
+      "visualStory": "Ông nội đẽo gọt một chú chim nhỏ bằng gỗ mộc mạc có vân nâu ấm áp để đặt trên bàn học của bé.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["timber", "made of wood"],
+      "antonyms": ["metal", "plastic"],
+      "wordFamily": [
+        { "word": "wood", "pos": "noun", "vi": "gỗ" },
+        { "word": "woodwork", "pos": "noun", "vi": "nghề mộc" }
+      ],
+      "collocations": ["wooden spoon", "wooden chair", "wooden toy"]
+    }
+  },
+  "b35-738": {
+    "mnemonic": {
+      "soundBridge": "\"Gu-lần\" → Gói len ấm",
+      "visualStory": "Ngày đông gió rét, bà đan cho bé chiếc khăn bằng len đỏ mềm mịn gói ấm quanh cổ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["knitted", "made of wool"],
+      "antonyms": ["silky", "thin"],
+      "wordFamily": [
+        { "word": "wool", "pos": "noun", "vi": "len, lông cừu" }
+      ],
+      "collocations": ["woollen sweater", "woollen scarf", "woollen socks"]
+    }
+  },
+  "b35-739": {
+    "mnemonic": {
+      "soundBridge": "\"Rắp-bờ\" → Rất bền dẻo",
+      "visualStory": "Đôi ủng màu vàng làm từ cao su rất bền dẻo, bé lội qua vũng nước mưa thoải mái mà chân vẫn khô ráo.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["elastic", "latex", "eraser"],
+      "antonyms": ["stone"],
+      "wordFamily": [
+        { "word": "rubbery", "pos": "adjective", "vi": "dai như cao su" }
+      ],
+      "collocations": ["rubber boots", "rubber ball", "rubber band"]
+    }
+  },
+  "b35-740": {
+    "mnemonic": {
+      "soundBridge": "\"Pờ-lát-tích\" → Phân loại tích cực",
+      "visualStory": "Sau khi uống hết nước, bé rửa sạch chai nhựa dẻo rồi bỏ đúng thùng tái chế thật gọn gàng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["synthetic", "polymer"],
+      "antonyms": ["natural", "wooden"],
+      "wordFamily": [],
+      "collocations": ["plastic bottle", "plastic bag", "recycle plastic"]
+    }
+  },
+  "b35-741": {
+    "mnemonic": {
+      "soundBridge": "\"Me-tồ\" → Mạnh cứng đồ",
+      "visualStory": "Chiếc chìa khóa sáng bóng làm bằng kim loại cứng cáp gõ vào nhau kêu leng keng thật vui tai.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["alloy", "iron", "steel"],
+      "antonyms": ["wood", "cloth"],
+      "wordFamily": [
+        { "word": "metallic", "pos": "adjective", "vi": "có ánh kim loại" }
+      ],
+      "collocations": ["metal key", "heavy metal", "metal gate"]
+    }
+  },
+  "b35-742": {
+    "mnemonic": {
+      "soundBridge": "\"Siu-vờ\" → Siêu vừa sáng trắng",
+      "visualStory": "Tấm huy chương bạc ánh trắng lấp lánh như ánh trăng được trao cho bạn về nhì trong cuộc thi chạy.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["shiny grey", "precious metal"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "silvery", "pos": "adjective", "vi": "óng ánh màu bạc" }
+      ],
+      "collocations": ["silver medal", "silver coin", "silver ring"]
+    }
+  },
+  "b35-743": {
+    "mnemonic": {
+      "soundBridge": "\"Gâu\" → Giàu sáng rực",
+      "visualStory": "Chiếc cúp và tấm huy chương vàng tỏa sáng lấp lánh rực rỡ nhất trên bục trao giải vô địch.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["golden metal", "treasure"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "golden", "pos": "adjective", "vi": "bằng vàng, vàng óng" }
+      ],
+      "collocations": ["gold medal", "gold coin", "gold crown"]
+    }
+  },
+  "b35-744": {
+    "mnemonic": {
+      "soundBridge": "\"Xơ-ra-mích\" → Sứ ra mịn thích",
+      "visualStory": "Chiếc cốc gốm sứ nung từ đất sét có lớp men bóng mịn thích tay, vẽ hình chú gấu trúc siêu đáng yêu.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["porcelain", "earthenware", "china"],
+      "antonyms": ["plastic"],
+      "wordFamily": [
+        { "word": "ceramics", "pos": "noun", "vi": "đồ gốm sứ" }
+      ],
+      "collocations": ["ceramic mug", "ceramic vase", "ceramic tile"]
+    }
+  },
+  "b35-745": {
+    "mnemonic": {
+      "soundBridge": "\"Kiu-bờ\" → Khối vuông bước đều",
+      "visualStory": "Viên xúc xắc và khối rubik sáu mặt vuông vức bằng nhau chính là hình lập phương quen thuộc.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["block", "die", "hexahedron"],
+      "antonyms": ["sphere"],
+      "wordFamily": [
+        { "word": "cubic", "pos": "adjective", "vi": "có hình lập phương, khối" }
+      ],
+      "collocations": ["ice cube", "sugar cube", "wooden cube"]
+    }
+  },
+  "b35-746": {
+    "mnemonic": {
+      "soundBridge": "\"Xi-lin-đờ\" → Xếp lon tròn đều",
+      "visualStory": "Chiếc lon sữa và ống đựng bút có hai đầu hình tròn, thân tròn đều thẳng đứng — đó chính là hình trụ tròn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["tube", "drum", "barrel"],
+      "antonyms": ["cube"],
+      "wordFamily": [
+        { "word": "cylindrical", "pos": "adjective", "vi": "có dạng hình trụ" }
+      ],
+      "collocations": ["tall cylinder", "metal cylinder", "glass cylinder"]
+    }
+  },
+  "b35-747": {
+    "mnemonic": {
+      "soundBridge": "\"Pi-rơ-mịt\" → Phía đỉnh nhọn mịt",
+      "visualStory": "Giữa sa mạc Ai Cập, kim tự tháp bằng đá có bốn mặt tam giác chụm lên phía đỉnh nhọn cao vút.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["monument", "triangular prism"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "pyramidal", "pos": "adjective", "vi": "có hình chóp" }
+      ],
+      "collocations": ["ancient pyramid", "stone pyramid", "food pyramid"]
+    }
+  },
+  "b35-748": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-phia\" → Sờ phía nào cũng tròn",
+      "visualStory": "Quả địa cầu và quả bóng đá lăn êm ru, sờ phía nào cũng tròn đều tăm tắp — đó là hình cầu.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["ball", "globe", "orb"],
+      "antonyms": ["cube", "flat"],
+      "wordFamily": [
+        { "word": "spherical", "pos": "adjective", "vi": "có dạng hình cầu" }
+      ],
+      "collocations": ["glass sphere", "perfect sphere", "round sphere"]
+    }
+  },
+  "b35-749": {
+    "mnemonic": {
+      "soundBridge": "\"Côn\" → Cái nón ốc quế",
+      "visualStory": "Chiếc bánh ốc quế đựng kem va-ni có đầu nhọn giống hệt chiếc nón lá đội đầu — gọi là hình nón!",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["funnel", "cornet", "taper"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "conical", "pos": "adjective", "vi": "có dạng hình nón" }
+      ],
+      "collocations": ["ice cream cone", "traffic cone", "pine cone"]
+    }
+  },
+  "b35-750": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-trai-pờt\" → Sọc trải dài",
+      "visualStory": "Chiếc áo thủy thủ kẻ sọc xanh trắng trải dài song song khiến chú ngựa vằn cũng phải khen đẹp!",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["banded", "lined", "streaked"],
+      "antonyms": ["plain", "solid"],
+      "wordFamily": [
+        { "word": "stripe", "pos": "noun", "vi": "đường sọc kẻ" }
+      ],
+      "collocations": ["striped shirt", "striped socks", "striped pattern"]
+    }
+  },
+  "b35-751": {
+    "mnemonic": {
+      "soundBridge": "\"Ten\" → Túp lều tiện",
+      "visualStory": "Giữa rừng thông xanh mát, cả nhà dựng chiếc lều cắm trại màu xanh hình mái nhà nhỏ thật ấm cúng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["shelter", "canopy", "camp tent"],
+      "antonyms": ["hotel"],
+      "wordFamily": [],
+      "collocations": ["pitch a tent", "camping tent", "sleep in a tent"]
+    }
+  },
+  "b35-752": {
+    "mnemonic": {
+      "soundBridge": "\"Kem-phai-ơ\" → Cắm trại đốt lửa",
+      "visualStory": "Tối đến, các bạn nhỏ ngồi quây quần quanh đống lửa trại tí tách cháy hồng, vừa hát vừa kể chuyện vui.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bonfire", "camp blaze"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "camp", "pos": "noun", "vi": "trại, buổi cắm trại" }
+      ],
+      "collocations": ["build a campfire", "around the campfire", "warm campfire"]
+    }
+  },
+  "b35-753": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-líp-ping bác\" → Sẵn ấm ngủ bọc",
+      "visualStory": "Chui vào chiếc túi ngủ êm ái rồi kéo khóa lại như chú sâu nhỏ trong kén ấm, bé ngủ ngon lành giữa rừng đêm.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bedroll", "camp bag"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "sleep", "pos": "verb", "vi": "ngủ" }
+      ],
+      "collocations": ["warm sleeping bag", "zip up a sleeping bag", "roll up a sleeping bag"]
+    }
+  },
+  "b35-754": {
+    "mnemonic": {
+      "soundBridge": "\"Toóc\" → Tỏa sáng dọc đường",
+      "visualStory": "Bấm nút trên chiếc đèn pin cầm tay, luồng sáng trắng tỏa dọc con đường mòn trong rừng giúp bé đi thật vững.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["flashlight", "hand lamp"],
+      "antonyms": ["darkness"],
+      "wordFamily": [],
+      "collocations": ["shine a torch", "switch on a torch", "bright torch"]
+    }
+  },
+  "b35-755": {
+    "mnemonic": {
+      "soundBridge": "\"Căm-pớt\" → Cầm biết phương",
+      "visualStory": "Đặt chiếc la bàn nhỏ trong lòng bàn tay, mũi kim đỏ xoay nhẹ rồi luôn chỉ thẳng hướng Bắc giúp nhà thám hiểm không lạc đường.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["direction finder", "magnetic needle"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["use a compass", "pocket compass", "compass needle"]
+    }
+  },
+  "b35-756": {
+    "mnemonic": {
+      "soundBridge": "\"Rắc-sắc\" → Rất chắc túi vai",
+      "visualStory": "Khoác chiếc ba lô leo núi rất chắc lên hai vai, bên trong xếp đầy nước uống, áo khoác và bản đồ khám phá.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["backpack", "knapsack", "pack"],
+      "antonyms": ["suitcase"],
+      "wordFamily": [],
+      "collocations": ["heavy rucksack", "pack a rucksack", "hiking rucksack"]
+    }
+  },
+  "b35-757": {
+    "mnemonic": {
+      "soundBridge": "\"Ken-tin\" → Kề bên bình nước",
+      "visualStory": "Đeo chiếc bi-đông đựng nước màu xanh bên hông, mỗi khi leo dốc mệt là bé mở nắp tu một ngụm nước mát rượi.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["water flask", "water bottle"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["water canteen", "fill a canteen", "metal canteen"]
+    }
+  },
+  "b35-758": {
+    "mnemonic": {
+      "soundBridge": "\"Ham-mọc\" → Hóng mát đung đưa",
+      "visualStory": "Buộc hai đầu chiếc võng vải kẻ sọc vào hai thân cây thông, bố nằm hóng mát đung đưa đọc sách thật thư giãn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["sling bed", "hanging bed"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["swing in a hammock", "hang a hammock", "relax in a hammock"]
+    }
+  },
+  "b35-759": {
+    "mnemonic": {
+      "soundBridge": "\"Kem-sai\" → Cắm trại bãi xanh",
+      "visualStory": "Khu cắm trại nằm trên bãi cỏ xanh mướt ngay cạnh dòng suối róc rách, nơi nhiều gia đình dựng lều cuối tuần.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["campground", "camping area"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "camping", "pos": "noun", "vi": "hoạt động cắm trại" },
+        { "word": "camper", "pos": "noun", "vi": "người đi cắm trại" }
+      ],
+      "collocations": ["forest campsite", "quiet campsite", "set up a campsite"]
+    }
+  },
+  "b35-760": {
+    "mnemonic": {
+      "soundBridge": "\"Bai-nóc-kiu-lơ\" → Bắt rõ hai mắt",
+      "visualStory": "Đưa chiếc ống nhòm hai mắt lên nhìn ngọn cây xa tít, chú chim gõ kiến bé xíu bỗng hiện ra rõ mồn một.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["field glasses", "opera glasses"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["pair of binoculars", "look through binoculars", "birdwatching binoculars"]
+    }
+  },
+  "b35-761": {
+    "mnemonic": {
+      "soundBridge": "\"Thơ-mớt\" → Thơm ấm mãi",
+      "visualStory": "Mở nắp chiếc bình giữ nhiệt giữa sáng rừng se lạnh, ly ca-cao nóng vẫn bốc khói thơm ấm mãi như vừa pha.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["vacuum flask", "insulated bottle"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "thermal", "pos": "adjective", "vi": "giữ nhiệt, thuộc về nhiệt" }
+      ],
+      "collocations": ["thermos flask", "hot thermos", "pour from a thermos"]
+    }
+  },
+  "b35-762": {
+    "mnemonic": {
+      "soundBridge": "\"Phai-ơ-gút\" → Phải gỗ khô đốt",
+      "visualStory": "Trước khi trời tối, cả nhóm đi nhặt những cành củi đốt lửa khô ráo xếp thành đống gọn gàng cạnh bãi trại.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["logs", "kindling", "fuel wood"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "fire", "pos": "noun", "vi": "ngọn lửa" },
+        { "word": "wood", "pos": "noun", "vi": "gỗ" }
+      ],
+      "collocations": ["gather firewood", "dry firewood", "stack of firewood"]
+    }
+  },
+  "b35-763": {
+    "mnemonic": {
+      "soundBridge": "\"Ma-sơ-me-lâu\" → Mềm ngọt nướng lâu",
+      "visualStory": "Xiên viên kẹo dẻo nướng trắng xốp lên que gỗ hơ nhẹ bên lửa trại cho vỏ ngoài vàng ruộm thơm ngọt lịm.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["sweet puff", "camp treat"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["roast marshmallows", "toasted marshmallow", "hot chocolate with marshmallows"]
+    }
+  },
+  "b35-764": {
+    "mnemonic": {
+      "soundBridge": "\"Trây-ồ\" → Trải lối mòn nhỏ",
+      "visualStory": "Con đường mòn nhỏ trải dài uốn lượn xuyên qua rừng thông xanh có gắn biển chỉ dẫn màu vàng cho người đi bộ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["path", "track", "footpath"],
+      "antonyms": ["highway"],
+      "wordFamily": [
+        { "word": "trailblazer", "pos": "noun", "vi": "người mở đường tiên phong" }
+      ],
+      "collocations": ["hiking trail", "forest trail", "follow the trail"]
+    }
+  },
+  "b35-765": {
+    "mnemonic": {
+      "soundBridge": "\"Ếch-sờ-pơ-đi-sần\" → Êm ả đi khám phá",
+      "visualStory": "Đoàn nhà thám hiểm đội mũ tai bèo mang bản đồ lên đường trong chuyến thám hiểm kỳ thú tới hòn đảo xanh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["journey", "voyage", "quest"],
+      "antonyms": ["stay"],
+      "wordFamily": [],
+      "collocations": ["go on an expedition", "jungle expedition", "scientific expedition"]
+    }
+  },
+  "b35-766": {
+    "mnemonic": {
+      "soundBridge": "\"Phờ-rai-ing pen\" → Phải rán chảo tròn",
+      "visualStory": "Mẹ đập hai quả trứng ốp la vàng ươm xèo xèo trên chiếc chảo rán chống dính thơm nức cả gian bếp.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["skillet", "frypan"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "fry", "pos": "verb", "vi": "chiên, rán" }
+      ],
+      "collocations": ["non-stick frying pan", "heat a frying pan", "hot frying pan"]
+    }
+  },
+  "b35-767": {
+    "mnemonic": {
+      "soundBridge": "\"Xo-sờ-pen\" → Xốt súp nồi tay cầm",
+      "visualStory": "Chiếc nồi có tay cầm dài đặt trên bếp đang đun nồi xốt cà chua đỏ tươi sôi lục bục thật hấp dẫn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["pot", "cooking pot", "pan"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "sauce", "pos": "noun", "vi": "nước xốt" }
+      ],
+      "collocations": ["small saucepan", "heavy saucepan", "boil in a saucepan"]
+    }
+  },
+  "b35-768": {
+    "mnemonic": {
+      "soundBridge": "\"Két-tồ\" → Kêu to lúc sôi",
+      "visualStory": "Chiếc ấm đun nước màu đỏ bốc hơi trắng và kêu reo lên báo hiệu nước đã sôi để pha tách trà ấm.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["tea kettle", "water boiler"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["boil the kettle", "electric kettle", "whistling kettle"]
+    }
+  },
+  "b35-769": {
+    "mnemonic": {
+      "soundBridge": "\"Bờ-len-đờ\" → Bấm lên đều mịn",
+      "visualStory": "Cho xoài chín và sữa tươi vào máy xay sinh tố rồi bấm nút, lưỡi dao xoay vù vù biến thành ly sinh tố mịn ngon.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["mixer", "liquidizer"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "blend", "pos": "verb", "vi": "trộn đều, xay nhuyễn" }
+      ],
+      "collocations": ["fruit blender", "kitchen blender", "use a blender"]
+    }
+  },
+  "b35-770": {
+    "mnemonic": {
+      "soundBridge": "\"Tâu-sờ-tờ\" → Tách bật bánh thơm",
+      "visualStory": "Đặt hai lát bánh mì vào máy nướng bánh mì, chỉ một phút sau bánh vàng giòn bật tách lên thơm lừng bữa sáng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["bread toaster", "toasting machine"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "toast", "pos": "noun", "vi": "bánh mì nướng giòn" }
+      ],
+      "collocations": ["bread toaster", "electric toaster", "pop out of the toaster"]
+    }
+  },
+  "b35-771": {
+    "mnemonic": {
+      "soundBridge": "\"Quýt-sờ\" → Quay tít bông kem",
+      "visualStory": "Bé cầm chiếc phới đánh trứng bằng dây inox quay tít đều tay làm bát trứng và sữa nổi bọt vàng mịn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["eggbeater", "beater"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["wire whisk", "use a whisk", "hand whisk"]
+    }
+  },
+  "b35-772": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-pa-chu-lơ\" → Sẵn bật bánh lên",
+      "visualStory": "Mẹ luồn chiếc xẻng lật thức ăn bản dẹt xuống dưới chiếc bánh kếp vàng rồi hất nhẹ lật mặt thật điêu luyện.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["turner", "flipper", "palette knife"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["wooden spatula", "rubber spatula", "flip with a spatula"]
+    }
+  },
+  "b35-773": {
+    "mnemonic": {
+      "soundBridge": "\"Lây-đồ\" → Lấy đầy bát canh",
+      "visualStory": "Dùng chiếc muôi múc canh lòng sâu múc một vá đầy nước súp nóng hổi rót gọn vào bát cho cả nhà.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["dipper", "soup spoon", "scoop"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["soup ladle", "metal ladle", "serve with a ladle"]
+    }
+  },
+  "b35-774": {
+    "mnemonic": {
+      "soundBridge": "\"Gờ-rây-tờ\" → Gọt rây thành sợi",
+      "visualStory": "Chà củ cà rốt cam lên bàn nạo rau củ nhiều lỗ nhỏ, từng sợi cà rốt mảnh rơi xuống đĩa trông thật đẹp mắt.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["shredder", "rasper"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "grate", "pos": "verb", "vi": "nạo, bào sợi" },
+        { "word": "grated", "pos": "adjective", "vi": "đã bào nhỏ" }
+      ],
+      "collocations": ["cheese grater", "metal grater", "box grater"]
+    }
+  },
+  "b35-775": {
+    "mnemonic": {
+      "soundBridge": "\"Pi-lơ\" → Bóc lớp vỏ mỏng",
+      "visualStory": "Chiếc dao gọt vỏ nhỏ xinh lướt nhẹ một đường trên củ khoai tây, tách lớp vỏ mỏng tang mà vẫn an toàn cho tay.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["parer", "skin remover"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "peel", "pos": "verb", "vi": "gọt vỏ, bóc vỏ" }
+      ],
+      "collocations": ["vegetable peeler", "potato peeler", "sharp peeler"]
+    }
+  },
+  "b35-776": {
+    "mnemonic": {
+      "soundBridge": "\"Râu-ling pin\" → Rồi lăn phẳng bột",
+      "visualStory": "Hai tay cầm hai đầu cây cán bột bằng gỗ lăn đều qua lại cho miếng bột bánh pizza phẳng tròn thật đẹp.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["dough roller", "roller"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "roll", "pos": "verb", "vi": "lăn, cán mỏng" }
+      ],
+      "collocations": ["wooden rolling pin", "use a rolling pin", "roll out with a rolling pin"]
+    }
+  },
+  "b35-777": {
+    "mnemonic": {
+      "soundBridge": "\"Chóp-ping bo\" → Chặt băm trên bảng",
+      "visualStory": "Đặt quả táo giòn lên chiếc thớt thái đồ ăn bằng gỗ sạch sẽ để cắt thành từng miếng đều tăm tắp.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["cutting board", "kitchen board"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "chop", "pos": "verb", "vi": "chặt, thái nhỏ" }
+      ],
+      "collocations": ["wooden chopping board", "clean chopping board", "slice on a chopping board"]
+    }
+  },
+  "b35-778": {
+    "mnemonic": {
+      "soundBridge": "\"Ây-pờ-rần\" → Áo phần trước che",
+      "visualStory": "Trước khi làm bánh quy, bé buộc chiếc tạp dề họa tiết dâu tây che gọn phía trước áo để khỏi dính bột mì.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["pinafore", "smock"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["kitchen apron", "wear an apron", "tie an apron"]
+    }
+  },
+  "b35-779": {
+    "mnemonic": {
+      "soundBridge": "\"Sim-mờ\" → Sôi nhẹ mơ màng",
+      "visualStory": "Vặn bếp nhỏ lửa để nồi súp rau củ ninh sôi lăn tăn nhẹ nhàng, hương thơm ngọt lan tỏa khắp nhà.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["stew", "poach", "boil gently"],
+      "antonyms": ["freeze", "chill"],
+      "wordFamily": [
+        { "word": "simmering", "pos": "adjective", "vi": "đang sôi lăn tăn" }
+      ],
+      "collocations": ["simmer gently", "simmer slowly", "bring to a simmer"]
+    }
+  },
+  "b35-780": {
+    "mnemonic": {
+      "soundBridge": "\"Nít\" → Nhào mịn tay",
+      "visualStory": "Bác thợ làm bánh dùng đôi tay ấn gập và nhào khối bột mì trắng cho thật mịn dẻo trước khi ủ nở.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["press", "work dough", "massage"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["knead the dough", "knead by hand", "knead bread"]
+    }
+  },
+  "b35-781": {
+    "mnemonic": {
+      "soundBridge": "\"Pên-bờ-rắt\" → Pha nét vẽ bật",
+      "visualStory": "Bé nhúng đầu lông mềm của cây cọ vẽ tranh vào hộp màu xanh rồi quét một đường cong tạo thành bầu trời trong.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["artist brush", "brush"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "paint", "pos": "verb", "vi": "vẽ màu, sơn" },
+        { "word": "painter", "pos": "noun", "vi": "họa sĩ" }
+      ],
+      "collocations": ["dip a paintbrush", "fine paintbrush", "wash a paintbrush"]
+    }
+  },
+  "b35-782": {
+    "mnemonic": {
+      "soundBridge": "\"I-dồ\" → Ý đặt đồ vẽ",
+      "visualStory": "Giữa công viên nắng đẹp, nữ họa sĩ dựng chiếc giá vẽ tranh ba chân bằng gỗ để đặt bức tranh phong cảnh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["art stand", "frame stand"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["wooden easel", "artist's easel", "paint at an easel"]
+    }
+  },
+  "b35-783": {
+    "mnemonic": {
+      "soundBridge": "\"Ken-vớt\" → Căng vải vẽ đẹp",
+      "visualStory": "Tấm vải toan trắng căng phẳng trên khung gỗ đang chờ họa sĩ vẽ lên một cánh đồng hoa hướng dương rực rỡ.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["painting cloth", "art board"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["blank canvas", "oil on canvas", "paint on canvas"]
+    }
+  },
+  "b35-784": {
+    "mnemonic": {
+      "soundBridge": "\"Pa-lẹt\" → Pha lát màu đẹp",
+      "visualStory": "Xỏ ngón tay cái qua chiếc bảng pha màu bằng gỗ, họa sĩ trộn màu vàng và xanh dương tạo thành màu xanh lá tươi.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["colour tray", "mixing board"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["colour palette", "artist's palette", "bright palette"]
+    }
+  },
+  "b35-785": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-két-búc\" → Sổ kẻ bút vẽ",
+      "visualStory": "Đi đâu cậu bé cũng mang theo cuốn sổ vẽ phác thảo bìa cứng để kịp vẽ lại chú cún và đám mây ngộ nghĩnh.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["drawing pad", "art notebook"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "sketch", "pos": "verb", "vi": "vẽ phác thảo" }
+      ],
+      "collocations": ["carry a sketchbook", "draw in a sketchbook", "open a sketchbook"]
+    }
+  },
+  "b35-786": {
+    "mnemonic": {
+      "soundBridge": "\"Go-tơ ca-lờ\" → Gọi nước hòa màu",
+      "visualStory": "Chấm cọ vào nước sạch rồi pha hộp màu nước, từng vệt màu hồng và xanh loang mềm mại như cầu vồng trên giấy.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["water paint", "aquarelle"],
+      "antonyms": ["oil paint"],
+      "wordFamily": [
+        { "word": "colourful", "pos": "adjective", "vi": "đầy màu sắc" }
+      ],
+      "collocations": ["watercolour painting", "watercolour set", "soft watercolour"]
+    }
+  },
+  "b35-787": {
+    "mnemonic": {
+      "soundBridge": "\"Vai-ơ-lin\" → Vai nâng đàn êm",
+      "visualStory": "Đặt cây đàn vĩ cầm bằng gỗ nâu bóng lên vai, cô bé kéo cây vĩ nhẹ nhàng tạo ra giai điệu êm ái như tiếng hát.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["fiddle", "string instrument"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "violinist", "pos": "noun", "vi": "nghệ sĩ đàn vĩ cầm" }
+      ],
+      "collocations": ["play the violin", "violin bow", "violin lesson"]
+    }
+  },
+  "b35-788": {
+    "mnemonic": {
+      "soundBridge": "\"Trăm-pịt\" → Trầm bổng kèn đồng",
+      "visualStory": "Chú nhạc công thổi vào chiếc kèn đồng trôm-pét sáng loáng, âm thanh vang dội giòn giã mở màn buổi diễu hành.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["horn", "brass horn", "bugle"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "trumpeter", "pos": "noun", "vi": "người thổi kèn trôm-pét" }
+      ],
+      "collocations": ["blow a trumpet", "gold trumpet", "play the trumpet"]
+    }
+  },
+  "b35-789": {
+    "mnemonic": {
+      "soundBridge": "\"Phờ-lút\" → Phả làn hơi vuốt",
+      "visualStory": "Cô bé đưa cây sáo thổi màu bạc lên môi phả làn hơi nhẹ, tiếng sáo trong trẻo bay bổng như chim họa mi hót.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["pipe", "woodwind", "recorder"],
+      "antonyms": [],
+      "wordFamily": [
+        { "word": "flautist", "pos": "noun", "vi": "nghệ sĩ thổi sáo" }
+      ],
+      "collocations": ["play the flute", "silver flute", "flute music"]
+    }
+  },
+  "b35-790": {
+    "mnemonic": {
+      "soundBridge": "\"Dai-lơ-phôn\" → Dài ngắn gõ vang",
+      "visualStory": "Cây đàn mộc cầm có các thanh gỗ dài ngắn sơn đủ bảy sắc cầu vồng, gõ dùi tới đâu phát tiếng tinh tang tới đó.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["marimba", "percussion bars"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["wooden xylophone", "play the xylophone", "colourful xylophone"]
+    }
+  },
+  "b35-791": {
+    "mnemonic": {
+      "soundBridge": "\"Tem-bơ-rin\" → Tay rung leng keng",
+      "visualStory": "Cầm chiếc trống lắc tay tròn xinh vỗ nhẹ và rung theo nhịp bài hát, các khoen kim loại vang lên leng keng rộn ràng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["hand drum", "jingle drum"],
+      "antonyms": [],
+      "wordFamily": [],
+      "collocations": ["shake a tambourine", "play the tambourine", "bright tambourine"]
+    }
+  },
+  "b35-792": {
+    "mnemonic": {
+      "soundBridge": "\"Mai-cờ-rơ-phôn\" → Mời ca hát vang",
+      "visualStory": "Cầm chiếc mi-crô màu bạc trên sân khấu trường, giọng hát trong trẻo của bé vang rõ tới tận hàng ghế cuối cùng.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["mic", "voice receiver"],
+      "antonyms": ["speaker"],
+      "wordFamily": [],
+      "collocations": ["hold a microphone", "speak into a microphone", "stage microphone"]
+    }
+  },
+  "b35-793": {
+    "mnemonic": {
+      "soundBridge": "\"Sờ-pót-lai\" → Soi điểm sáng rực",
+      "visualStory": "Khi bức màn nhung mở ra, luồng đèn chiếu sân khấu rực rỡ soi đúng điểm đứng của ca sĩ nhí làm cả hội trường vỗ tay.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["stage light", "beam", "limelight"],
+      "antonyms": ["shadow"],
+      "wordFamily": [],
+      "collocations": ["in the spotlight", "bright spotlight", "stage spotlight"]
+    }
+  },
+  "b35-794": {
+    "mnemonic": {
+      "soundBridge": "\"Bắc-sờ-tết\" → Bậc sau sân khấu",
+      "visualStory": "Phía sau tấm màn nhung là khu hậu trường sân khấu nhộn nhịp, nơi các diễn viên nhí chỉnh trang phục và hít thở trước giờ diễn.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["behind the scenes", "offstage", "wings"],
+      "antonyms": ["onstage", "front stage"],
+      "wordFamily": [],
+      "collocations": ["go backstage", "backstage pass", "wait backstage"]
+    }
+  },
+  "b35-795": {
+    "mnemonic": {
+      "soundBridge": "\"O-kết-trơ\" → Ôn hòa kết nhạc",
+      "visualStory": "Trước hàng chục nhạc công kéo vĩ cầm, thổi sáo và đánh trống, bác nhạc trưởng vung đũa chỉ huy dàn nhạc giao hưởng hòa âm tuyệt đẹp.",
+      "curated": true
+    },
+    "wordWeb": {
+      "synonyms": ["symphony", "ensemble", "concert band"],
+      "antonyms": ["soloist"],
+      "wordFamily": [
+        { "word": "orchestral", "pos": "adjective", "vi": "thuộc về dàn nhạc giao hưởng" }
+      ],
+      "collocations": ["school orchestra", "symphony orchestra", "conduct an orchestra"]
+    }
+  }
+}

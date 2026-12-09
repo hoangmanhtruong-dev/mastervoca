@@ -3,30 +3,71 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { LearnWorkspace } from '@/components/LearnWorkspace';
+import { DEFAULT_LEARN_STATE, LearnWorkspace, type LearnViewState } from '@/components/learn/LearnWorkspace';
 import { GAMES } from '@/games/registry';
-import { defaultTopic, filterTopics, statusCounts, topicProgress } from '@/lib/learn';
+import {
+  defaultTopic,
+  filterTopics,
+  groupTopicsByChapter,
+  pickFeaturedTopic,
+  searchTopicLibrary,
+  statusCounts,
+  topicProgress,
+} from '@/lib/learning/learn';
 import { soundService } from '@/services/soundService';
 import { makeTopic, makeWord } from './helpers';
 import type { LevelBand, Topic } from '@/types/vocab';
 
-vi.mock('@/services/soundService', () => ({ soundService: { setSoundEnabled: vi.fn(), speakWord: vi.fn() } }));
+vi.mock('@/services/soundService', () => ({
+  soundService: { setSoundEnabled: vi.fn(), speakWord: vi.fn() },
+}));
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
+});
 afterEach(() => cleanup());
 
 const NAMES = ['river', 'stone', 'cloud', 'bridge', 'garden', 'window'];
 const topic = (id: string, band: LevelBand, title: string, extra: Partial<Topic> = {}): Topic => ({
-  ...makeTopic(id, band, NAMES.map((w, i) => makeWord(`${id}-${i}`, w, { topicId: id, band, collocation: `big ${w}`, example: `I see the ${w}.` }))),
+  ...makeTopic(
+    id,
+    band,
+    NAMES.map((w, i) =>
+      makeWord(`${id}-${i}`, w, { topicId: id, band, collocation: `big ${w}`, example: `I see the ${w}.` })
+    )
+  ),
   title,
   titleVi: `VI ${title}`,
   description: `Mô tả ${title}`,
   ...extra,
 });
-const A = topic('a', '0-3.0', 'Family');
-const B = topic('b', '0-3.0', 'Food');
-const C = topic('c', '0-3.0', 'Travel');
-const D = topic('d', '3.5-5.0', 'Business');
+
+// Dùng ID thật thuộc các chương khác nhau của band 0-3.0 để kiểm tra Accordion nhiều chương
+const A = topic('band-0-greetings', '0-3.0', 'Greetings & Introductions', { titleVi: 'Chào hỏi & Làm quen' });
+const B = topic('band-0-family-basic', '0-3.0', 'Family Members', {
+  titleVi: 'Các thành viên trong gia đình',
+  words: [
+    makeWord('b-0', 'mother', { topicId: 'band-0-family-basic', vietnamese: 'mẹ', collocation: 'kind mother', example: 'My mother is kind.' }),
+    makeWord('b-1', 'father', { topicId: 'band-0-family-basic', vietnamese: 'bố', collocation: 'tall father', example: 'My father is tall.' }),
+    makeWord('b-2', 'sister', { topicId: 'band-0-family-basic', vietnamese: 'chị em gái', collocation: 'older sister', example: 'My sister is nice.' }),
+    makeWord('b-3', 'brother', { topicId: 'band-0-family-basic', vietnamese: 'anh em trai', collocation: 'younger brother', example: 'My brother plays.' }),
+    makeWord('b-4', 'uncle', { topicId: 'band-0-family-basic', vietnamese: 'chú bác', collocation: 'kind uncle', example: 'My uncle visits.' }),
+    makeWord('b-5', 'aunt', { topicId: 'band-0-family-basic', vietnamese: 'cô dì', collocation: 'sweet aunt', example: 'My aunt cooks.' }),
+  ],
+});
+const C = topic('band-0-fruits', '0-3.0', 'Fruits', {
+  titleVi: 'Trái cây',
+  words: [
+    makeWord('c-0', 'apple', { topicId: 'band-0-fruits', vietnamese: 'quả táo' }),
+    makeWord('c-1', 'banana', { topicId: 'band-0-fruits', vietnamese: 'quả chuối' }),
+    makeWord('c-2', 'orange', { topicId: 'band-0-fruits', vietnamese: 'quả cam' }),
+    makeWord('c-3', 'mango', { topicId: 'band-0-fruits', vietnamese: 'quả xoài' }),
+    makeWord('c-4', 'grape', { topicId: 'band-0-fruits', vietnamese: 'quả nho' }),
+    makeWord('c-5', 'apple pie', { topicId: 'band-0-fruits', vietnamese: 'bánh táo' }),
+  ],
+});
+const D = topic('band-35-business', '3.5-5.0', 'Business & Commerce', { titleVi: 'Kinh doanh & Khởi nghiệp' });
 const ALL = [A, B, C, D];
 const ids = (t: Topic, n = 6) => t.words.slice(0, n).map((w) => w.id);
 
@@ -37,38 +78,101 @@ describe('lib/learn', () => {
     expect(topicProgress(A, done)).toEqual({ done: 6, total: 6, pct: 100, status: 'done' });
     expect(topicProgress(B, done)).toEqual({ done: 2, total: 6, pct: 33, status: 'learning' });
     expect(topicProgress(C, done)).toEqual({ done: 0, total: 6, pct: 0, status: 'new' });
-    expect(topicProgress({ ...C, words: [] }, done).status).toBe('new'); // chủ đề rỗng không bao giờ là hoàn thành
+    expect(topicProgress({ ...C, words: [] }, done).status).toBe('new');
   });
 
-  it('statusCounts và filterTopics theo trạng thái', () => {
+  it('statusCounts, filterTopics và defaultTopic hoạt động ổn định', () => {
     expect(statusCounts([A, B, C], done)).toEqual({ all: 3, done: 1, learning: 1, new: 1 });
-    expect(filterTopics([A, B, C], done, 'learning', '').map((t) => t.id)).toEqual(['b']);
-    expect(filterTopics([A, B, C], done, 'new', '').map((t) => t.id)).toEqual(['c']);
-    expect(filterTopics([A, B, C], done, 'all', '')).toHaveLength(3);
-  });
-
-  it('lọc theo ô tìm: tên Anh/Việt của chủ đề hoặc bất kỳ từ nào, không phân biệt dấu', () => {
-    const t1 = topic('x', '0-3.0', 'Weather', { titleVi: 'Thời tiết' });
-    const t2 = { ...topic('y', '0-3.0', 'Home'), words: [makeWord('y-0', 'balcony', { vietnamese: 'ban công' })] };
-    expect(filterTopics([t1, t2], new Set(), 'all', 'thoi tiet').map((t) => t.id)).toEqual(['x']);
-    expect(filterTopics([t1, t2], new Set(), 'all', 'ban cong').map((t) => t.id)).toEqual(['y']);
-    expect(filterTopics([t1, t2], new Set(), 'all', 'BALCON').map((t) => t.id)).toEqual(['y']);
-    expect(filterTopics([t1, t2], new Set(), 'all', 'zzz')).toEqual([]);
-    expect(filterTopics([t1, t2], new Set(), 'new', 'weather').map((t) => t.id)).toEqual(['x']); // kết hợp với trạng thái
-  });
-
-  it('defaultTopic: chủ đề đang học nhiều nhất, không thì chủ đề đầu tiên', () => {
-    expect(defaultTopic([A, B, C], done)?.id).toBe('b'); // A đã xong, B đang học
-    expect(defaultTopic([A, B, C], new Set())?.id).toBe('a');
+    expect(filterTopics([A, B, C], done, 'learning', '').map((t) => t.id)).toEqual([B.id]);
+    expect(filterTopics([A, B, C], done, 'all', 'gia dinh').map((t) => t.id)).toEqual([B.id]);
+    expect(defaultTopic([A, B, C], done)?.id).toBe(B.id);
+    expect(defaultTopic([A, B, C], new Set())?.id).toBe(A.id);
     expect(defaultTopic([], done)).toBeUndefined();
-    const more = new Set([...ids(B, 2), ...ids(C, 5)]);
-    expect(defaultTopic([A, B, C], more)?.id).toBe('c'); // 5/6 hơn 2/6
+  });
+
+  it('groupTopicsByChapter: gom theo chương, tính tiến độ và đánh dấu chương chứa bài đang học là hiện tại', () => {
+    const groups = groupTopicsByChapter(ALL, '0-3.0', done);
+    expect(groups).toHaveLength(3);
+    expect(groups[0].title).toBe('Chào hỏi & Giao tiếp cơ bản');
+    expect(groups[0].doneTopics).toBe(1);
+    expect(groups[1].title).toBe('Gia đình & Con người');
+    expect(groups[1].isCurrent).toBe(true); // B đang học 2/6
+    expect(groups[0].isCurrent).toBe(false);
+  });
+
+  it('searchTopicLibrary: tìm không phân biệt dấu, ưu tiên EN -> VI -> từ trong bài kèm matchReason, không trùng chủ đề', () => {
+    const tWord = topic('x-word', '0-3.0', 'Kitchen', {
+      titleVi: 'Nhà bếp',
+      words: [
+        makeWord('kw-1', 'family dinner', { vietnamese: 'bữa tối gia đình' }),
+        makeWord('kw-2', 'family meal', { vietnamese: 'bữa cơm gia đình' }),
+      ],
+    });
+    const tVi = topic('x-vi', '0-3.0', 'Relatives', { titleVi: 'Gia đình lớn' });
+    const tEn = topic('x-en', '0-3.0', 'Family Life', { titleVi: 'Đời sống nhà cửa' });
+
+    const resEn = searchTopicLibrary([tWord, tVi, tEn], {
+      band: '0-3.0',
+      status: 'all',
+      query: 'family',
+      done: new Set(),
+    });
+    expect(resEn.map((r) => r.topic.id)).toEqual(['x-en', 'x-word']);
+    expect(resEn[0].matchKind).toBe('en-title');
+    expect(resEn[1].matchKind).toBe('word');
+    expect(resEn[1].matchReason?.word).toBe('family dinner');
+
+    const resVi = searchTopicLibrary([tWord, tVi, tEn], {
+      band: '0-3.0',
+      status: 'all',
+      query: 'gia dinh',
+      done: new Set(),
+    });
+    expect(resVi.map((r) => r.topic.id)).toEqual(['x-vi', 'x-word']);
+    expect(resVi[0].matchKind).toBe('vi-title');
+    expect(resVi[1].matchKind).toBe('word');
+
+    // Khớp 2 từ trong cùng bài Fruits ("apple" và "apple pie") -> chỉ trả về 1 kết quả
+    const resFruit = searchTopicLibrary([A, B, C], {
+      band: '0-3.0',
+      status: 'all',
+      query: 'apple',
+      done: new Set(),
+    });
+    expect(resFruit).toHaveLength(1);
+    expect(resFruit[0].topic.id).toBe(C.id);
+    expect(resFruit[0].matchReason).toEqual({ word: 'apple', meaning: 'quả táo' });
+  });
+
+  it('pickFeaturedTopic: ưu tiên bài đang học dở, rồi bài mới đầu tiên, rồi trạng thái hoàn thành cấp độ', () => {
+    const f1 = pickFeaturedTopic(ALL, '0-3.0', done);
+    expect(f1?.kind).toBe('continue');
+    if (f1?.kind === 'continue') {
+      expect(f1.topic.id).toBe(B.id);
+      expect(f1.done).toBe(2);
+    }
+
+    const f2 = pickFeaturedTopic(ALL, '0-3.0', new Set());
+    expect(f2?.kind).toBe('start');
+    if (f2?.kind === 'start') expect(f2.topic.id).toBe(A.id);
+
+    const allDone0 = new Set([...ids(A), ...ids(B), ...ids(C)]);
+    const f3 = pickFeaturedTopic(ALL, '0-3.0', allDone0);
+    expect(f3?.kind).toBe('completed-band');
+    if (f3?.kind === 'completed-band') expect(f3.nextBand).toBe('3.5-5.0');
   });
 });
 
 describe('Trang Học (LearnWorkspace)', () => {
   const setup = (over: Partial<React.ComponentProps<typeof LearnWorkspace>> = {}) => {
-    const h = { onSelectBand: vi.fn(), onStartStudy: vi.fn(), onPractice: vi.fn(), onLockedClick: vi.fn(), onClearPreferred: vi.fn() };
+    const h = {
+      onSelectBand: vi.fn(),
+      onStartStudy: vi.fn(),
+      onPractice: vi.fn(),
+      onLockedClick: vi.fn(),
+      onClearPreferred: vi.fn(),
+      onStateChange: vi.fn(),
+    };
     const props: React.ComponentProps<typeof LearnWorkspace> = {
       band: '0-3.0',
       topics: ALL,
@@ -84,164 +188,161 @@ describe('Trang Học (LearnWorkspace)', () => {
     );
     return h;
   };
-  const cards = () => screen.getAllByTestId('topic-card');
-  const cardOf = (title: string) => cards().find((c) => c.textContent!.includes(title))!;
-  const drawer = () => within(screen.getByRole('dialog', { name: 'Chi tiết chủ đề' }));
-  const openTopic = (title: string) => {
-    fireEvent.click(within(cardOf(title)).getByRole('button', { name: new RegExp(title) }));
-    return drawer();
-  };
 
-  it('4 widget cấp độ chọn được; đang chọn thì tô màu cấp độ và có aria-selected; bấm đổi cấp độ', () => {
+  const drawer = () => within(screen.getByRole('dialog', { name: 'Chi tiết chủ đề' }));
+
+  it('hiển thị tiêu đề Lộ trình từ vựng, bộ chuyển Lộ trình | Thư viện chủ đề và bộ chọn 4 cấp độ gọn', () => {
     const h = setup();
-    const tabs = screen.getAllByRole('tab', { name: /Band/ });
-    expect(tabs).toHaveLength(4);
+    expect(screen.getByRole('heading', { name: 'Lộ trình từ vựng' })).toBeTruthy();
+    expect(screen.getByTestId('mode-roadmap').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByTestId('mode-library').getAttribute('aria-pressed')).toBe('false');
+
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs).toHaveLength(2);
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
-    expect(tabs[0].getAttribute('style')).toContain('--band-1'); // nền màu cấp độ
-    expect(tabs[1].getAttribute('style')).not.toContain('--band-2'); // chưa chọn thì không tô
-    expect(tabs[0].textContent).toContain('8/18 từ'); // 6 + 2 trên tổng 18 từ của cấp 0-3.0 (3 chủ đề x 6)
-    expect(tabs[0].textContent).toContain('3 chủ đề');
-    expect(tabs[0].textContent).toContain('44%');
+    expect(tabs[0].textContent).toContain('Mẫu giáo & Lớp 1–2');
     fireEvent.click(tabs[1]);
     expect(h.onSelectBand).toHaveBeenCalledWith('3.5-5.0');
   });
 
-  it('lưới chủ đề: chủ đề đang học dở lên đầu và to hơn (2×1); mỗi thẻ có vòng X/Y và trạng thái đúng', () => {
-    setup();
-    expect(cards()).toHaveLength(3);
-    expect(cards().map((c) => c.getAttribute('data-status'))).toEqual(['learning', 'done', 'new']);
-    expect(cards()[0].textContent).toContain('Food');
-    expect(cards()[0].closest('li')!.className).toContain('c2');
-    expect(cards()[1].closest('li')!.className).not.toContain('c2');
-    const ring = (i: number) => within(cards()[i]).getByRole('img', { name: /Đã thuộc/ });
-    expect(ring(0).getAttribute('aria-label')).toBe('Đã thuộc 2/6 từ');
-    expect(within(cards()[0]).getByTestId('status-badge').textContent).toBe('2/6');
-    expect(within(cards()[1]).getByTestId('status-badge').textContent).toBe('6/6');
-    expect(within(cards()[2]).getByTestId('status-badge').textContent).toBe('0/6');
-    expect(cards()[0].textContent).toContain('Còn 4 từ để thuộc hết chủ đề');
-  });
-
-  it('lọc theo trạng thái có số đếm; ô tìm lọc chủ đề; không khớp thì báo rõ', () => {
-    setup();
-    expect(screen.getByRole('button', { name: 'Tất cả (3)' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Đang học (1)' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Hoàn thành (1)' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Chưa học (1)' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Chưa học (1)' }));
-    expect(cards()).toHaveLength(1);
-    expect(cards()[0].textContent).toContain('Travel');
-    fireEvent.click(screen.getByRole('button', { name: 'Tất cả (3)' }));
-    fireEvent.change(screen.getByPlaceholderText('Lọc chủ đề hoặc từ vựng...'), { target: { value: 'food' } });
-    expect(cards()).toHaveLength(1);
-    fireEvent.change(screen.getByPlaceholderText('Lọc chủ đề hoặc từ vựng...'), { target: { value: 'zzzz' } });
-    expect(screen.getByRole('status').textContent).toBe('Không có chủ đề nào khớp.');
-  });
-
-  it('bấm thẻ chủ đề mở bảng chi tiết trượt từ phải (không chiếm cột cố định), chưa mở flashcard', () => {
+  it('Lộ trình: Thẻ Bài học nổi bật + Accordion mở sẵn chương hiện tại, lối tắt Tiếp tục chỉ có ở hàng đang học', () => {
     const h = setup();
-    expect(screen.queryByRole('dialog')).toBeNull();
-    const d = openTopic('Travel');
-    expect(d.getByRole('heading', { name: 'Travel' })).toBeTruthy();
-    expect(d.getByText('Mô tả Travel')).toBeTruthy();
-    expect(d.getByTestId('inspector-progress').textContent).toBe('Đã thuộc 0/6 từ');
-    const total = GAMES.filter((g) => g.source === 'topic').length;
-    expect(d.getByTestId('playable-badge').textContent).toBe(`${total} chế độ luyện tập khả dụng`);
-    expect(document.querySelector('.drawer-panel')).toBeTruthy();
-    expect(h.onStartStudy).not.toHaveBeenCalled();
+    const featured = screen.getByTestId('featured-lesson');
+    expect(featured.textContent).toContain('Family Members');
+    expect(featured.textContent).toContain('Đã thuộc 2/6 từ trong bài');
+
+    // Chương hiện tại (Gia đình & Con người) mở sẵn, các chương khác thu gọn
+    const accordions = screen.getAllByTestId('chapter-accordion');
+    expect(accordions).toHaveLength(3);
+    expect(within(accordions[1]).getByRole('button', { expanded: true })).toBeTruthy();
+    expect(within(accordions[0]).getByRole('button', { expanded: false })).toBeTruthy();
+
+    // Hàng đang học có nút Tiếp tục
+    const rows = screen.getAllByTestId('topic-row');
+    expect(rows).toHaveLength(1);
+    const continueBtn = within(rows[0]).getByRole('button', { name: 'Tiếp tục' });
+    fireEvent.click(continueBtn);
+    expect(h.onStartStudy).toHaveBeenLastCalledWith(B);
+
+    // Mở chương 3 (Fruits - chưa học) -> không có nút Tiếp tục
+    fireEvent.click(within(accordions[2]).getByRole('button', { expanded: false }));
+    const fruitRows = within(accordions[2]).getAllByTestId('topic-row');
+    expect(within(fruitRows[0]).queryByRole('button', { name: 'Tiếp tục' })).toBeNull();
   });
 
-  it('Esc, nút Đóng và nền mờ đều đóng bảng chi tiết', () => {
-    setup();
-    openTopic('Food');
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByRole('dialog')).toBeNull();
-    openTopic('Food');
-    fireEvent.click(screen.getByRole('button', { name: 'Đóng' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
-    openTopic('Food');
-    fireEvent.click(document.querySelector('.drawer-scrim')!);
-    expect(screen.queryByRole('dialog')).toBeNull();
-  });
-
-  it('trong bảng: một nút chính Học Flashcard và nút phụ Luyện tập, gọi đúng chủ đề rồi đóng bảng', () => {
+  it('Panel Chi tiết chủ đề: mở từ hàng bài, có danh sách từ + phát âm + 2 chế độ rõ tên, Esc đóng', () => {
     const h = setup();
-    let d = openTopic('Food');
-    fireEvent.click(d.getByRole('button', { name: 'Học Flashcard' }));
+    const rowBtn = within(screen.getAllByTestId('topic-row')[0]).getByRole('button', { name: /Family Members/ });
+    fireEvent.click(rowBtn);
+
+    const d = drawer();
+    expect(d.getByRole('heading', { name: 'Family Members' })).toBeTruthy();
+    expect(d.getByTestId('inspector-progress').textContent).toBe('Đã thuộc 2/6 từ');
+    const totalGames = GAMES.filter((g) => g.source === 'topic').length;
+    expect(d.getByTestId('playable-badge').textContent).toBe(`${totalGames} chế độ luyện tập khả dụng`);
+
+    const wordRows = d.getAllByTestId('word-row');
+    expect(wordRows).toHaveLength(6);
+    fireEvent.click(within(wordRows[0]).getByRole('button', { name: 'Nghe phát âm mother' }));
+    expect(soundService.speakWord).toHaveBeenCalledWith('mother');
+
+    // Hai chế độ học rõ ràng trong footer
+    fireEvent.click(d.getByRole('button', { name: /Học & Tự kiểm tra/ }));
     expect(h.onStartStudy).toHaveBeenLastCalledWith(B);
     expect(screen.queryByRole('dialog')).toBeNull();
-    d = openTopic('Food');
-    fireEvent.click(d.getByRole('button', { name: 'Luyện tập (Game)' }));
+
+    fireEvent.click(rowBtn);
+    fireEvent.click(drawer().getByRole('button', { name: /Luyện phản xạ \(Trò chơi\)/ }));
     expect(h.onPractice).toHaveBeenLastCalledWith(B);
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.queryByRole('button', { name: /Practice/ })).toBeNull(); // không còn nhãn tiếng Anh lẫn lộn
+
+    // Esc đóng và trả focus
+    fireEvent.click(rowBtn);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('nút Học nhanh / Luyện tập trên thẻ luôn hiện (mờ), rõ lên khi rê chuột; không bao giờ ẩn hẳn', () => {
-    const h = setup();
-    const row = within(cards()[2]).getByRole('button', { name: 'Học nhanh' }).parentElement!;
-    expect(row.className).toContain('opacity-60');
-    expect(row.className).toContain('group-hover:opacity-100');
-    expect(row.className).toContain('focus-within:opacity-100');
-    expect(row.className).not.toMatch(/(^|\s)(opacity-0|hidden|invisible)(\s|$)/);
-    fireEvent.click(within(cards()[2]).getByRole('button', { name: 'Học nhanh' }));
-    expect(h.onStartStudy).toHaveBeenLastCalledWith(C);
-    fireEvent.click(within(cards()[1]).getByRole('button', { name: 'Luyện tập' }));
-    expect(h.onPractice).toHaveBeenLastCalledWith(A);
-  });
+  it('Panel Chi tiết chủ đề: xử lý lỗi phát âm tại chỗ và xử lý chủ đề PRO bị khóa', () => {
+    vi.mocked(soundService.speakWord).mockImplementationOnce(() => {
+      throw new Error('speech fail');
+    });
+    const h = setup({ lockedTopicIds: new Set([C.id]) });
 
-  it('danh sách từ trong bảng: nhãn trạng thái Đã thuộc / Chưa học (không phải nút), nghĩa tiếng Việt, nút loa phát âm', () => {
-    setup();
-    const d = openTopic('Food');
-    const rows = d.getAllByTestId('word-row');
-    expect(rows).toHaveLength(6);
-    expect(rows.filter((r) => r.getAttribute('data-known') === 'true')).toHaveLength(2);
-    expect(rows[0].textContent).toContain('Đã thuộc');
-    expect(rows[5].textContent).toContain('Chưa học');
-    // "Đã thuộc" ở đây là nhãn, không phải nút hành động; nút hành động ở nơi khác ghi "Đánh dấu đã thuộc"
-    expect(d.queryByRole('button', { name: /Đã thuộc|Đánh dấu đã thuộc/ })).toBeNull();
-    expect(within(rows[0]).getByText('nghĩa river').className).toContain('--meaning'); // nghĩa tiếng Việt dùng màu vàng quy định
-    fireEvent.click(within(rows[0]).getByRole('button', { name: 'Nghe phát âm river' }));
-    expect(soundService.speakWord).toHaveBeenCalledWith('river');
-  });
+    // Test lỗi phát âm trên bài mở
+    fireEvent.click(within(screen.getAllByTestId('topic-row')[0]).getByRole('button', { name: /Family Members/ }));
+    fireEvent.click(drawer().getByRole('button', { name: 'Nghe phát âm mother' }));
+    expect(drawer().getByRole('alert').textContent).toContain('Chưa phát được âm thanh');
+    fireEvent.click(drawer().getByRole('button', { name: 'Đóng' }));
 
-  it('chủ đề bị khoá: thẻ có PRO, không có vòng tiến độ; bảng chỉ có nút Mở khoá Pro và đóng lại khi bấm', () => {
-    const h = setup({ lockedTopicIds: new Set(['b']) });
-    expect(within(cardOf('Food')).getByText('PRO')).toBeTruthy();
-    expect(within(cardOf('Food')).queryByTestId('status-badge')).toBeNull();
-    const d = openTopic('Food');
-    expect(d.queryByRole('button', { name: 'Học Flashcard' })).toBeNull();
-    fireEvent.click(d.getByRole('button', { name: 'Mở khoá Pro' }));
+    // Mở chương Fruits (chủ đề bị khóa PRO)
+    const accordions = screen.getAllByTestId('chapter-accordion');
+    fireEvent.click(within(accordions[2]).getByRole('button', { expanded: false }));
+    const lockedRow = within(accordions[2]).getAllByTestId('topic-row')[0];
+    expect(lockedRow.textContent).toContain('PRO');
+    fireEvent.click(within(lockedRow).getByRole('button', { name: /Fruits/ }));
+    expect(drawer().queryByRole('button', { name: /Học & Tự kiểm tra/ })).toBeNull();
+    fireEvent.click(drawer().getByRole('button', { name: 'Mở khoá Pro' }));
     expect(h.onLockedClick).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('dialog')).toBeNull(); // đóng bảng để màn mở khoá hiện lên trên
-    fireEvent.click(within(cardOf('Food')).getByRole('button', { name: 'Học nhanh' }));
-    expect(h.onLockedClick).toHaveBeenCalledTimes(2);
-    expect(h.onStartStudy).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('nút Học tiếp ở đầu trang: tên chủ đề đang học dở kèm tiến độ; bấm sẽ chọn cấp đó và mở flashcard', () => {
-    const h = setup({ band: '3.5-5.0' });
-    fireEvent.click(screen.getByRole('button', { name: /Học tiếp: Food \(2\/6\)/ }));
-    expect(h.onSelectBand).toHaveBeenCalledWith('0-3.0');
-    expect(h.onStartStudy).toHaveBeenCalledWith(B);
-  });
-
-  it('chưa học gì thì nút gợi ý là Bắt đầu chủ đề đầu tiên; học xong hết thì không có nút', () => {
+  it('Thư viện chủ đề: tìm "gia dinh", "family", từ bên trong bài (matchReason), lọc và 2 trạng thái rỗng riêng biệt', () => {
     setup({ completedWordIds: [] });
-    expect(screen.getByRole('button', { name: /Bắt đầu: Family/ })).toBeTruthy();
-    cleanup();
-    setup({ completedWordIds: ALL.flatMap((t) => ids(t)) });
-    expect(screen.queryByRole('button', { name: /Học tiếp|Bắt đầu:/ })).toBeNull();
+    fireEvent.click(screen.getByTestId('mode-library'));
+
+    // Lọc Đang học khi chưa học bài nào -> trạng thái rỗng riêng biệt
+    fireEvent.click(screen.getByRole('button', { name: 'Đang học' }));
+    expect(screen.getByTestId('library-empty').textContent).toContain('Bạn chưa bắt đầu chủ đề nào ở cấp này');
+    fireEvent.click(screen.getByRole('button', { name: 'Xem các chủ đề' }));
+    expect(screen.getAllByTestId('library-row')).toHaveLength(3);
+
+    // Tìm "gia dinh" (không dấu)
+    const search = screen.getByTestId('library-search');
+    fireEvent.change(search, { target: { value: 'gia dinh' } });
+    expect(screen.getAllByTestId('library-row')).toHaveLength(1);
+    expect(screen.getAllByTestId('library-row')[0].textContent).toContain('Family Members');
+
+    // Tìm "family"
+    fireEvent.change(search, { target: { value: 'family' } });
+    expect(screen.getAllByTestId('library-row')[0].textContent).toContain('Family Members');
+
+    // Tìm từ bên trong bài ("apple") -> hiện matchReason
+    fireEvent.change(search, { target: { value: 'apple' } });
+    expect(screen.getAllByTestId('library-row')).toHaveLength(1);
+    expect(screen.getByTestId('match-reason').textContent).toContain("Có từ 'apple' trong bài");
+
+    // Tìm không có kết quả -> trạng thái rỗng tìm kiếm + nút Tìm ở mọi cấp độ
+    fireEvent.change(search, { target: { value: 'business' } });
+    expect(screen.getByTestId('library-empty').textContent).toContain("Chưa tìm thấy chủ đề khớp với 'business'");
+    fireEvent.click(screen.getByRole('button', { name: 'Tìm ở mọi cấp độ' }));
+    expect(screen.getAllByTestId('library-row')).toHaveLength(1);
+    expect(screen.getAllByTestId('library-row')[0].textContent).toContain('Business & Commerce');
   });
 
-  it('banner game đã chọn trước có nút bỏ chọn', () => {
-    const h = setup({ preferredGameName: 'Xây cầu' });
+  it('Thư viện chủ đề: phân trang Xem thêm mỗi đợt 20 bài và khôi phục trạng thái qua savedState', () => {
+    const many: Topic[] = Array.from({ length: 25 }, (_, i) =>
+      topic(`custom-t-${i}`, '0-3.0', `Topic ${i + 1}`, { titleVi: `Chủ đề ${i + 1}` })
+    );
+    const saved: LearnViewState = {
+      ...DEFAULT_LEARN_STATE,
+      mode: 'library',
+      query: 'Topic',
+      page: 1,
+    };
+    const h = setup({ topics: many, completedWordIds: [], savedState: saved });
+    expect(screen.getAllByTestId('library-row')).toHaveLength(20);
+    expect(screen.getByTestId('library-load-more').textContent).toContain('Xem thêm (5)');
+
+    fireEvent.click(screen.getByTestId('library-load-more'));
+    expect(screen.getAllByTestId('library-row')).toHaveLength(25);
+    expect(h.onStateChange).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'library', page: 2, query: 'Topic' }));
+  });
+
+  it('banner game đã chọn trước có nút bỏ chọn và cấp độ trống báo rõ không lỗi', () => {
+    const h = setup({ band: '3.5-5.0', topics: [A, B, C], preferredGameName: 'Xây cầu' });
     expect(screen.getByText('Bạn đã chọn game Xây cầu. Bấm Luyện tập ở một chủ đề để chơi.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Bỏ chọn' }));
     expect(h.onClearPreferred).toHaveBeenCalled();
-  });
-
-  it('cấp độ không có chủ đề thì báo rõ, không lỗi', () => {
-    setup({ band: '7.0-8.0' });
     expect(screen.getByText('Chưa có chủ đề nào trong cấp độ này.')).toBeTruthy();
   });
 });

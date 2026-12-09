@@ -55,7 +55,6 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(7000); // đợi đảo động thu gọn sau thông báo "từ sắp quên"
 
   const shot = async (n, name) => { await wait(900); await page.screenshot({ path: path.join(OUT, `${LANG}-${String(n).padStart(2, '0')}-${name}.png`) }); console.log('ok', n, name); };
-  const clickText = (text, sel = 'button') => page.evaluate((t, s) => { const e = [...document.querySelectorAll(s)].find((x) => x.offsetParent && (x.getAttribute('aria-label') || x.textContent).trim().includes(t)); e?.click(); return !!e; }, text, sel);
   const navLabels = LANG === 'vi' ? { learn: 'Học', exam: 'Luyện thi', games: 'Chơi', notebook: 'Sổ tay', stats: 'Thống kê', home: 'Tổng quan' } : { learn: 'Learn', exam: 'Exam prep', games: 'Play', notebook: 'Notebook', stats: 'Stats', home: 'Overview' };
   const nav = async (k) => { await page.evaluate((t) => [...document.querySelectorAll('nav button')].find((b) => b.textContent.trim() === t)?.click(), navLabels[k]); await wait(900); };
 

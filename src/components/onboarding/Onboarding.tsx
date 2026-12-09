@@ -2,19 +2,16 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import type { LevelBand, Topic } from '@/types/vocab';
-import type { World } from '@/lib/profiles';
+import type { World } from '@/lib/core/profiles';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { BAND_COLOR } from '@/config/bandColors';
 import { FREE_EXAM_TOPICS_PER_EXAM } from '@/config/pricing';
-import { Mascot } from '@/components/Mascot';
+import { Mascot } from '@/components/widgets/Mascot';
 import { IslandDock, IslandShell } from '@/components/island/IslandShell';
 import { PACK_TITLE } from '@/components/roadmap/GoalSetupModal';
-import { localDateString } from '@/lib/dates';
-import { PlacementInvite } from '@/components/onboarding/PlacementInvite';
-import type { ExamStart } from '@/components/examroom/ExamRoom';
-import { examOfGoal, targetText } from '@/lib/exam/target';
-import { readJson, writeJson } from '@/lib/store';
-import { BAND_ORDER, buildRoadmap, GOAL_MINUTES, placementQuiz, WORDS_PER_DAY, type GoalMinutes, type GoalPack, type LearningGoal } from '@/lib/roadmap';
+import { localDateString } from '@/lib/core/dates';
+import { readJson, writeJson } from '@/lib/core/store';
+import { BAND_ORDER, buildRoadmap, GOAL_MINUTES, placementQuiz, WORDS_PER_DAY, type GoalMinutes, type GoalPack, type LearningGoal } from '@/lib/learning/roadmap';
 import {
   agesFor,
   AGE_WORLD,
@@ -35,7 +32,7 @@ import {
   type OnboardingAnswers,
   type StepId,
   type Who,
-} from '@/lib/onboarding';
+} from '@/lib/learning/onboarding';
 import {
   ArrowLeft,
   ArrowRight,
@@ -66,8 +63,6 @@ export interface OnboardingResult {
   goal: LearningGoal | null;
   /** Bé học: phút mỗi ngày, 0 = không giới hạn */
   kidsLimit: number;
-  /** Người ôn thi chọn làm đề ngắn ngay thay vì học bài đầu tiên */
-  placementTest?: ExamStart;
 }
 
 interface OnboardingProps {
@@ -89,23 +84,21 @@ interface Option {
   pick: () => void;
 }
 
-export const CEFR_LABEL: Record<LevelBand, string> = { '0-3.0': 'A1–A2', '3.5-5.0': 'B1', '5.5-6.5': 'B2', '7.0-8.0': 'C1+' };
+export const CEFR_LABEL: Record<LevelBand, string> = { '0-3.0': '0–3.0', '3.5-5.0': '3.5–4.5' };
 const LEVEL_DESC: Record<LevelBand, string> = {
-  '0-3.0': 'Mình biết rất ít từ',
-  '3.5-5.0': 'Hiểu các chủ đề quen thuộc',
-  '5.5-6.5': 'Đọc được bài khá dài',
-  '7.0-8.0': 'Muốn học từ nâng cao',
+  '0-3.0': 'Mẫu giáo & Lớp 1–2 (mới làm quen)',
+  '3.5-5.0': 'Tiểu học Lớp 3–5 (biết từ cơ bản)',
 };
 const AGE_VIEW: Record<AgeId, { label: string; desc: string; Icon: Icon }> = {
   kid: { label: '2–6', desc: 'Chạm hình để nghe, không gõ phím', Icon: Puzzle },
   arena: { label: '7–14', desc: 'Trò chơi và nhiệm vụ mỗi ngày', Icon: Rocket },
-  teen: { label: '15–17', desc: 'Học trên lớp và luyện thi', Icon: Backpack },
-  adult: { label: '18+', desc: 'Thi, công việc, giao tiếp', Icon: Briefcase },
+  teen: { label: '15–17', desc: 'Học trên lớp và mở rộng vốn từ', Icon: Backpack },
+  adult: { label: '18+', desc: 'Công việc, giao tiếp, đọc hiểu', Icon: Briefcase },
 };
 const GOAL_VIEW: Record<GoalId, { title: string; desc: string; Icon: Icon; tint: string }> = {
   basic: { title: 'Lấy lại gốc', desc: 'Từ nền tảng cho người mới', Icon: Sprout, tint: '#30D158' },
   talk: { title: 'Giao tiếp', desc: 'Đời sống, du lịch, trường lớp', Icon: MessageCircle, tint: '#5AA2FF' },
-  exam: { title: 'Luyện thi', desc: 'TOEIC, IELTS, VSTEP', Icon: Target, tint: '#FF9F0A' },
+  exam: { title: 'Nâng cao', desc: 'Từ vựng chuyên sâu B2–C1', Icon: Target, tint: '#FF9F0A' },
   work: { title: 'Công việc', desc: 'IT, email, tài chính', Icon: Laptop, tint: '#C98BFF' },
 };
 const PACK_VIEW: Record<GoalPack, { title: string; Icon: Icon }> = {
@@ -155,11 +148,11 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
   }, [topics]);
   const quiz = useMemo(() => placementQuiz(topics, meaning, `onboarding-${attempt}`), [topics, meaning, attempt]);
 
-  const finish = (placementTest?: ExamStart) => {
+  const finish = () => {
     writeJson(DRAFT_KEY, null);
     const world = AGE_WORLD[a.age ?? 'adult'];
     const name = a.name?.trim() || (world === 'kid' ? t('Bé') : t('Tôi'));
-    onFinish({ name, world, goal, kidsLimit: a.kidsLimit ?? 0, ...(placementTest ? { placementTest } : {}) });
+    onFinish({ name, world, goal, kidsLimit: a.kidsLimit ?? 0 });
   };
   const next = () => {
     if (!ready) return;
@@ -432,7 +425,6 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
         </>
       );
     const free = plan ? plan.weeks.flatMap((w) => w.topics).filter((x) => !x.locked).length : 0;
-    const exam = goal ? examOfGoal(goal) : null;
     return (
       <>
         {head(t('Kế hoạch của bạn'), t('{name}, mọi thứ đã sẵn sàng.', { name: a.name?.trim() || t('Bạn') }), t('Học thử bài đầu tiên ngay, tài khoản để sau.'))}
@@ -452,7 +444,6 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
               <p className="mt-1 text-[22px] font-extrabold leading-tight">{goal.pack ? t(PACK_TITLE[goal.pack]) : t(GOAL_VIEW[a.goal ?? 'talk'].title)}</p>
               <p className="mt-1 text-[13px] font-semibold opacity-70">
                 {goal.pack ? t('{n} mục từ', { n: packWords[goal.pack] ?? 0 }) : t('Bắt đầu từ {level}', { level: CEFR_LABEL[goal.start] })}
-                {targetText(goal, t) ? ` · ${t('Mục tiêu {v}', { v: targetText(goal, t)! })}` : ''}
               </p>
             </div>
             <div className="rounded-[28px] bg-surface p-6">
@@ -466,7 +457,6 @@ export const Onboarding: React.FC<OnboardingProps> = ({ topics, lockedTopicIds, 
             )}
           </div>
         )}
-        {exam && <PlacementInvite exam={exam} onTake={finish} />}
       </>
     );
   };

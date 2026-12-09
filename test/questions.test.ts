@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildOptions, buildQuizQuestions, prioritizeWords } from '@/lib/questions';
-import { seededRng } from '@/lib/rng';
+import { buildOptions, buildQuizQuestions, prioritizeWords } from '@/lib/learning/questions';
+import { seededRng } from '@/lib/core/rng';
 import { emptyStats, makeWord } from './helpers';
 
 const pool = Array.from({ length: 12 }, (_, i) => makeWord(`w${i}`, `word${i}`));

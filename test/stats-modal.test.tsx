@@ -3,7 +3,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { StatsModal } from '@/components/StatsModal';
+import { StatsModal } from '@/components/modals/StatsModal';
 import { emptyStats, makeTopic, makeWord } from './helpers';
 
 const TODAY = '2026-03-10';

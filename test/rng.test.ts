@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hashString, mulberry32, pickDaily, seededRng, shuffle } from '@/lib/rng';
+import { hashString, mulberry32, pickDaily, seededRng, shuffle } from '@/lib/core/rng';
 
 describe('rng', () => {
   it('cùng seed cho cùng dãy số', () => {

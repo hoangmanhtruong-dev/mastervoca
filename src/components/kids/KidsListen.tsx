@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { soundService } from '@/services/soundService';
 import { useLocale } from '@/i18n/LocaleProvider';
 import type { KidsTopic } from '@/data/kidsData';
-import { buildListenRounds, listenStars } from '@/lib/kids';
+import { buildListenRounds, listenStars } from '@/lib/learning/kids';
 import { KidsPicture } from './KidsPicture';
 import { speakKids } from './KidsCards';
 import { Volume2 } from 'lucide-react';

@@ -18,7 +18,7 @@ import {
   setActiveProfile,
   statsKeyFor,
   worldDefaults,
-} from '@/lib/profiles';
+} from '@/lib/core/profiles';
 
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);

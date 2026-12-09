@@ -8,7 +8,7 @@ import {
   pickAudioFocus,
   shouldRepeatAudio,
   wpm,
-} from '@/lib/falling';
+} from '@/lib/games/falling';
 
 describe('falling-logic (src/lib/falling.ts)', () => {
   describe('wpm', () => {

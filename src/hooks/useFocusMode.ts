@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { getFocus, setFocus, subscribeFocus } from '@/lib/focusMode';
+import { getFocus, setFocus, subscribeFocus } from '@/lib/core/focusMode';
 
 /** Bật/tắt chế độ Focus; phím tắt Ctrl+Shift+F. Trạng thái nhớ lại ở lần mở sau */
 export function useFocusMode(): [boolean, () => void] {

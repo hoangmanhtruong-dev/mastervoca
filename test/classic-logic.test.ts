@@ -11,7 +11,7 @@ import {
   calculateWordScore,
   livesLevel,
   shouldAutoHintFirstLetter,
-} from '@/lib/classic';
+} from '@/lib/games/classic';
 
 describe('Logic thuần trò chơi Chính tả (classic.ts)', () => {
   describe('wpm', () => {

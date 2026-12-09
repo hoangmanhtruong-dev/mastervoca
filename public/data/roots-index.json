@@ -1,0 +1,670 @@
+[
+  {
+    "id": "co-com-con",
+    "root": "co / com / con",
+    "origin": "Latin",
+    "meaningVi": "cùng nhau, kết hợp",
+    "description": "Tiền tố Latinh \"co-/com-/con-\" (cùng nhau) xuất hiện dày đặc trong các từ về cộng đồng, hợp tác và kết nối.",
+    "wordIds": [
+      "b35-006",
+      "b35-048",
+      "b35-082",
+      "b35-089",
+      "b35-100",
+      "b35-108",
+      "band-35-opinion-x04",
+      "b35-125",
+      "b35-129",
+      "b35-130",
+      "b35-144",
+      "b35-150",
+      "band-35-psychology-x03",
+      "b35-202",
+      "b35-221",
+      "b35-223",
+      "b35-224",
+      "b35-227",
+      "b35-231",
+      "b35-296",
+      "b35-334",
+      "b35-367"
+    ]
+  },
+  {
+    "id": "ex-",
+    "root": "ex-",
+    "origin": "Latin",
+    "meaningVi": "ra ngoài, vượt khỏi",
+    "description": "Tiền tố Latinh \"ex-\" (ra ngoài) giúp trẻ hiểu nhanh lối thoát hiểm, chuyến đi chơi xa, triển lãm và mở rộng.",
+    "wordIds": [
+      "b0-102",
+      "b35-007",
+      "b35-041",
+      "b35-059",
+      "b35-099",
+      "b35-147",
+      "b35-253",
+      "b35-272",
+      "b35-288",
+      "band-35-emergency-x02",
+      "band-35-emergency-x03",
+      "band-35-inventions-x02",
+      "b35-331",
+      "band-35-verbs-change-x02"
+    ]
+  },
+  {
+    "id": "re-",
+    "root": "re-",
+    "origin": "Latin",
+    "meaningVi": "lại, quay lại",
+    "description": "Tiền tố Latinh \"re-\" rất phổ biến, nghĩa là làm lại một lần nữa hoặc quay trở về trạng thái ban đầu.",
+    "wordIds": [
+      "b0-105",
+      "b35-027",
+      "b35-063",
+      "b35-075",
+      "b35-228",
+      "b35-257",
+      "band-35-verbs-communication-x01",
+      "band-35-verbs-change-x03",
+      "b35-365",
+      "b35-366",
+      "band-35-verbs-practical-x05",
+      "b35-662"
+    ]
+  },
+  {
+    "id": "sta-st",
+    "root": "sta / st",
+    "origin": "Latin",
+    "meaningVi": "đứng vững, bền bỉ",
+    "description": "Gốc Latinh \"stare\" (đứng) tạo ra nhóm từ về sức bền, sân vận động, trạm dừng và điểm đến.",
+    "wordIds": [
+      "b0-079",
+      "b0-084",
+      "b35-001",
+      "b35-025",
+      "band-35-business-x01",
+      "b35-164",
+      "b35-237",
+      "b35-364",
+      "b35-716",
+      "b35-717"
+    ]
+  },
+  {
+    "id": "pos-pon",
+    "root": "pos / pon",
+    "origin": "Latin",
+    "meaningVi": "đặt, để vào vị trí",
+    "description": "Gốc Latinh \"ponere\" (đặt, xếp) xuất hiện trong sáng tác nhạc, đặt cọc, tư thế và đối thủ.",
+    "wordIds": [
+      "b35-064",
+      "b35-103",
+      "b35-120",
+      "b35-158",
+      "b35-256",
+      "band-35-health-lifestyle-x02",
+      "b35-352",
+      "b35-665"
+    ]
+  },
+  {
+    "id": "dis-",
+    "root": "dis-",
+    "origin": "Latin",
+    "meaningVi": "không, tách rời, ngược lại",
+    "description": "Tiền tố Latinh \"dis-\" thường đảo ngược nghĩa hoặc diễn tả sự tách mở, khám phá điều ẩn giấu.",
+    "wordIds": [
+      "b0-107",
+      "b35-040",
+      "b35-067",
+      "b35-101",
+      "band-35-opinion-x02",
+      "b35-309",
+      "band-35-verbs-communication-x02"
+    ]
+  },
+  {
+    "id": "fac-fic",
+    "root": "fac / fic",
+    "origin": "Latin",
+    "meaningVi": "làm ra, tạo nên",
+    "description": "Gốc Latinh \"facere\" (làm, chế tạo) tạo nên các từ về nhân tạo, hiệu quả và bằng cấp chuyên môn.",
+    "wordIds": [
+      "b35-014",
+      "b35-021",
+      "b35-163",
+      "b35-308",
+      "b35-315",
+      "b35-317"
+    ]
+  },
+  {
+    "id": "inter-",
+    "root": "inter-",
+    "origin": "Latin",
+    "meaningVi": "giữa, lẫn nhau",
+    "description": "Tiền tố Latinh \"inter-\" (ở giữa) dùng cho sự tương tác hai chiều như phỏng vấn, thực tập, kết nối.",
+    "wordIds": [
+      "b35-019",
+      "b35-090",
+      "b35-139",
+      "b35-246",
+      "b35-630",
+      "b35-651"
+    ]
+  },
+  {
+    "id": "chron-temp",
+    "root": "temp / time",
+    "origin": "Latin",
+    "meaningVi": "thời gian, nhịp độ",
+    "description": "Gốc Latinh \"tempus\" (thời gian/thời tiết) liên kết nhiệt độ, thời khóa biểu và các từ về thời gian.",
+    "wordIds": [
+      "b35-095",
+      "band-35-work-x04",
+      "band-35-transport-adv-x01",
+      "band-35-weather-climate-x02",
+      "b35-307"
+    ]
+  },
+  {
+    "id": "form",
+    "root": "form",
+    "origin": "Latin",
+    "meaningVi": "hình dạng, khuôn mẫu",
+    "description": "Gốc Latinh \"forma\" (hình dáng) giúp hiểu nhanh các từ về nền tảng, biểu diễn và biến đổi hình dạng.",
+    "wordIds": [
+      "b0-036",
+      "b35-046",
+      "b35-057",
+      "b35-255",
+      "band-35-verbs-change-x05"
+    ]
+  },
+  {
+    "id": "mov-mot",
+    "root": "mov / mot",
+    "origin": "Latin",
+    "meaningVi": "di chuyển, thúc đẩy",
+    "description": "Gốc Latinh \"movere\" (chuyển động) tạo nên các từ về động lực, thăng tiến và làm việc từ xa.",
+    "wordIds": [
+      "b0-277",
+      "b35-092",
+      "b35-186",
+      "b35-300",
+      "band-35-workplace-x04"
+    ]
+  },
+  {
+    "id": "port",
+    "root": "port",
+    "origin": "Latin",
+    "meaningVi": "mang, chuyên chở",
+    "description": "Gốc Latinh \"portare\" (mang, chở) xuất hiện trong các từ về giao thông, sân bay và đưa tin.",
+    "wordIds": [
+      "b0-078",
+      "b35-142",
+      "band-35-transport-adv-x04",
+      "band-35-culinary-x04",
+      "b35-646"
+    ]
+  },
+  {
+    "id": "cycle",
+    "root": "cycle",
+    "origin": "Greek",
+    "meaningVi": "vòng tròn, chu kỳ",
+    "description": "Gốc Hy Lạp \"kyklos\" (bánh xe, vòng tròn) xuất hiện trong các từ về vòng tuần hoàn và xe đạp.",
+    "wordIds": [
+      "b0-080",
+      "b0-426",
+      "b35-037",
+      "b35-571"
+    ]
+  },
+  {
+    "id": "gen",
+    "root": "gen",
+    "origin": "Latin",
+    "meaningVi": "sinh ra, thế hệ, giống loài",
+    "description": "Gốc Latinh/Hy Lạp \"gen\" (sinh ra, nguồn gốc) tạo nên từ thế hệ và lòng hào phóng.",
+    "wordIds": [
+      "b35-084",
+      "b35-183",
+      "b35-644",
+      "b35-670"
+    ]
+  },
+  {
+    "id": "sub-",
+    "root": "sub-",
+    "origin": "Latin",
+    "meaningVi": "dưới, phụ, ngoại ô",
+    "description": "Tiền tố Latinh \"sub-\" (bên dưới, gần kề) xuất hiện trong phụ đề phim và vùng ngoại ô.",
+    "wordIds": [
+      "b0-059",
+      "b0-081",
+      "b35-114",
+      "band-35-entertainment-x04"
+    ]
+  },
+  {
+    "id": "aud",
+    "root": "aud",
+    "origin": "Latin",
+    "meaningVi": "nghe, lắng nghe",
+    "description": "Gốc Latinh \"audire\" (nghe) dùng cho khán giả lắng nghe buổi diễn và các thiết bị âm thanh.",
+    "wordIds": [
+      "b35-061",
+      "b35-254",
+      "b35-263"
+    ]
+  },
+  {
+    "id": "bio-viv",
+    "root": "bio / viv",
+    "origin": "Greek",
+    "meaningVi": "sự sống, tồn tại",
+    "description": "Gốc Hy Lạp \"bio\" và Latinh \"viv/vit\" đều mang nghĩa sự sống, sinh vật và khả năng sinh tồn.",
+    "wordIds": [
+      "b35-297",
+      "b35-531",
+      "b35-613"
+    ]
+  },
+  {
+    "id": "fer",
+    "root": "fer",
+    "origin": "Latin",
+    "meaningVi": "mang, đưa tới",
+    "description": "Gốc Latinh \"ferre\" (mang theo) tạo ra từ yêu thích hơn (đưa lên trước) và trọng tài.",
+    "wordIds": [
+      "b35-110",
+      "b35-156",
+      "b35-356"
+    ]
+  },
+  {
+    "id": "ful",
+    "root": "-ful",
+    "origin": "Old English",
+    "meaningVi": "đầy, tràn ngập",
+    "description": "Hậu tố Old English \"-ful\" (đầy ắp) biến danh từ thành tính từ miêu tả tính chất nổi bật.",
+    "wordIds": [
+      "b0-039",
+      "band-35-psychology-x01",
+      "b35-596"
+    ]
+  },
+  {
+    "id": "jur-jus",
+    "root": "jur / jus",
+    "origin": "Latin",
+    "meaningVi": "luật pháp, công bằng",
+    "description": "Gốc Latinh \"jus/juris\" (luật lệ, lẽ phải) tạo nên từ công lý và sự tổn thương (trái lẽ).",
+    "wordIds": [
+      "band-35-health-x02",
+      "b35-197",
+      "band-35-emergency-x01"
+    ]
+  },
+  {
+    "id": "phon",
+    "root": "phon",
+    "origin": "Greek",
+    "meaningVi": "âm thanh, giọng nói",
+    "description": "Gốc Hy Lạp \"phone\" (âm thanh) tạo ra nhóm từ về điện thoại, tai nghe và nhạc cụ.",
+    "wordIds": [
+      "b35-045",
+      "b35-790",
+      "b35-792"
+    ]
+  },
+  {
+    "id": "pre-",
+    "root": "pre-",
+    "origin": "Latin",
+    "meaningVi": "trước, sẵn trước",
+    "description": "Tiền tố Latinh \"pre-\" (trước) giúp nhận biết các hành động chuẩn bị, phòng ngừa hoặc ưu tiên trước.",
+    "wordIds": [
+      "b35-258",
+      "b35-295",
+      "b35-348"
+    ]
+  },
+  {
+    "id": "serv",
+    "root": "serv",
+    "origin": "Latin",
+    "meaningVi": "giữ gìn, bảo vệ",
+    "description": "Gốc Latinh \"servare\" (giữ lại, bảo vệ) dùng trong bảo tồn thiên nhiên và đặt giữ chỗ trước.",
+    "wordIds": [
+      "b35-011",
+      "b35-042",
+      "b35-675"
+    ]
+  },
+  {
+    "id": "sign",
+    "root": "sign",
+    "origin": "Latin",
+    "meaningVi": "dấu hiệu, ký tên",
+    "description": "Gốc Latinh \"signum\" (dấu hiệu) tạo ra bài tập được giao, nhà thiết kế và đơn xin nghỉ.",
+    "wordIds": [
+      "b35-013",
+      "band-35-fashion-x03",
+      "b35-306"
+    ]
+  },
+  {
+    "id": "spect",
+    "root": "spect",
+    "origin": "Latin",
+    "meaningVi": "nhìn, xem xét",
+    "description": "Gốc Latinh \"specere\" (nhìn kỹ) tạo ra các từ về góc nhìn, khán giả và sự mong đợi.",
+    "wordIds": [
+      "b35-105",
+      "b35-160",
+      "b35-354"
+    ]
+  },
+  {
+    "id": "un-in-im",
+    "root": "un / in / im / il",
+    "origin": "Old English",
+    "meaningVi": "không, phủ định",
+    "description": "Các tiền tố phủ định phổ biến trong tiếng Anh giúp tạo từ trái nghĩa chỉ trong tích tắc.",
+    "wordIds": [
+      "b35-193",
+      "b35-267",
+      "b35-373"
+    ]
+  },
+  {
+    "id": "ven-vent",
+    "root": "ven / vent",
+    "origin": "Latin",
+    "meaningVi": "đi đến, tìm ra",
+    "description": "Gốc Latinh \"venire\" (đến) tạo ra nhà phát minh (người tìm đến cái mới) và kết quả cuối cùng.",
+    "wordIds": [
+      "b35-128",
+      "band-35-inventions-x01",
+      "b35-378"
+    ]
+  },
+  {
+    "id": "grad",
+    "root": "grad",
+    "origin": "Latin",
+    "meaningVi": "bước đi, cấp bậc",
+    "description": "Gốc Latinh \"gradus\" (bước, bậc thang) dùng cho tốt nghiệp (lên bậc mới) và tiến triển từng bước.",
+    "wordIds": [
+      "b35-016",
+      "band-35-adverbs-x03"
+    ]
+  },
+  {
+    "id": "hydro-aqua",
+    "root": "hydro / aqua",
+    "origin": "Greek",
+    "meaningVi": "nước, chất lỏng",
+    "description": "Gốc Hy Lạp \"hydro\" và Latinh \"aqua\" đều có nghĩa là nước, xuất hiện nhiều trong khoa học và sức khỏe.",
+    "wordIds": [
+      "b35-269",
+      "b35-711"
+    ]
+  },
+  {
+    "id": "man-manu",
+    "root": "man",
+    "origin": "Latin",
+    "meaningVi": "bàn tay, điều khiển",
+    "description": "Gốc Latinh \"manus\" (bàn tay) mở rộng sang hành động quản lý, điều hành công việc.",
+    "wordIds": [
+      "b35-096",
+      "b35-346"
+    ]
+  },
+  {
+    "id": "meter-meas",
+    "root": "meter / meas",
+    "origin": "Greek",
+    "meaningVi": "đo lường",
+    "description": "Gốc Hy Lạp \"metron\" / Latinh \"mensura\" (đo đạc) dùng cho việc đo kích thước, thời gian và nhiệt độ.",
+    "wordIds": [
+      "b35-369",
+      "b35-608"
+    ]
+  },
+  {
+    "id": "path",
+    "root": "path",
+    "origin": "Greek",
+    "meaningVi": "cảm xúc, cảm nhận",
+    "description": "Gốc Hy Lạp \"pathos\" (cảm xúc, nỗi niềm) tạo ra các từ về sự đồng cảm và thấu hiểu người khác.",
+    "wordIds": [
+      "b35-178",
+      "b35-225"
+    ]
+  },
+  {
+    "id": "ped",
+    "root": "ped",
+    "origin": "Latin",
+    "meaningVi": "bàn chân, đi bộ",
+    "description": "Gốc Latinh \"pes/pedis\" (bàn chân) giúp nhận ra ngay từ người đi bộ trên đường.",
+    "wordIds": [
+      "b35-149",
+      "b35-765"
+    ]
+  },
+  {
+    "id": "photo",
+    "root": "photo",
+    "origin": "Greek",
+    "meaningVi": "ánh sáng",
+    "description": "Gốc Hy Lạp \"phos/photo\" (ánh sáng) dùng trong nhiếp ảnh và khoa học về ánh sáng.",
+    "wordIds": [
+      "b35-199",
+      "b35-629"
+    ]
+  },
+  {
+    "id": "psych-mind",
+    "root": "mind / psych",
+    "origin": "Old English",
+    "meaningVi": "tâm trí, suy nghĩ",
+    "description": "Nhóm gốc về tâm trí giúp trẻ liên kết các từ nói về sự tỉnh thức, ghi nhớ và suy ngẫm.",
+    "wordIds": [
+      "b35-265",
+      "band-35-verbs-communication-x04"
+    ]
+  },
+  {
+    "id": "scrib-script",
+    "root": "scrib / script",
+    "origin": "Latin",
+    "meaningVi": "viết, kê đơn, mô tả",
+    "description": "Gốc Latinh \"scribere\" (viết) tạo ra từ mô tả bằng lời và đơn thuốc bác sĩ viết.",
+    "wordIds": [
+      "b35-033",
+      "b35-332"
+    ]
+  },
+  {
+    "id": "tract",
+    "root": "tract",
+    "origin": "Latin",
+    "meaningVi": "kéo, thu hút",
+    "description": "Gốc Latinh \"trahere\" (kéo lại) tạo ra từ điểm thu hút khách và hợp đồng kéo hai bên lại với nhau.",
+    "wordIds": [
+      "band-35-travel-x03",
+      "b35-091"
+    ]
+  },
+  {
+    "id": "vers-vert",
+    "root": "vers / vert",
+    "origin": "Latin",
+    "meaningVi": "xoay chuyển, đa dạng",
+    "description": "Gốc Latinh \"vertere\" (xoay hướng) tạo nên sự đa dạng và quảng cáo (hướng sự chú ý tới).",
+    "wordIds": [
+      "b35-088",
+      "b35-124"
+    ]
+  },
+  {
+    "id": "vis-vid",
+    "root": "vis / vid",
+    "origin": "Latin",
+    "meaningVi": "nhìn, quan sát",
+    "description": "Gốc Latinh \"videre\" (nhìn thấy) tạo nên gia đình từ về tầm nhìn, giám sát và chuẩn bị trước.",
+    "wordIds": [
+      "b35-299",
+      "b35-370"
+    ]
+  },
+  {
+    "id": "auto",
+    "root": "auto",
+    "origin": "Greek",
+    "meaningVi": "tự động, chính mình",
+    "description": "Gốc Hy Lạp \"autos\" (tự mình) dùng cho máy móc hoặc hành động tự vận hành không cần điều khiển tay.",
+    "wordIds": [
+      "b35-312"
+    ]
+  },
+  {
+    "id": "duc-duct",
+    "root": "duc / duct",
+    "origin": "Latin",
+    "meaningVi": "dẫn dắt, đưa đi",
+    "description": "Gốc Latinh \"ducere\" (dẫn dắt) nằm trong giáo dục (dẫn mở trí tuệ) và cắt giảm (đưa xuống).",
+    "wordIds": [
+      "b35-343"
+    ]
+  },
+  {
+    "id": "eco",
+    "root": "eco",
+    "origin": "Greek",
+    "meaningVi": "ngôi nhà, môi trường sống",
+    "description": "Gốc Hy Lạp \"oikos\" (ngôi nhà) mở rộng thành môi trường thiên nhiên và hệ sinh thái.",
+    "wordIds": [
+      "b35-039"
+    ]
+  },
+  {
+    "id": "geo",
+    "root": "geo",
+    "origin": "Greek",
+    "meaningVi": "Trái Đất, địa lý",
+    "description": "Gốc Hy Lạp \"ge/geo\" (đất, Trái Đất) tạo nên các từ về địa lý, bản đồ và cấu trúc bề mặt Trái Đất.",
+    "wordIds": [
+      "b35-529"
+    ]
+  },
+  {
+    "id": "hemi-semi",
+    "root": "hemi / semi",
+    "origin": "Greek",
+    "meaningVi": "một nửa",
+    "description": "Tiền tố Hy Lạp \"hemi-\" và Latinh \"semi-\" đều có nghĩa là một nửa (nửa hình cầu, nửa năm...).",
+    "wordIds": [
+      "b35-213"
+    ]
+  },
+  {
+    "id": "less",
+    "root": "-less",
+    "origin": "Old English",
+    "meaningVi": "không có, thiếu",
+    "description": "Hậu tố Old English \"-less\" (không có) trái nghĩa trực tiếp với \"-ful\" (ví dụ: wireless = không dây).",
+    "wordIds": [
+      "b35-052"
+    ]
+  },
+  {
+    "id": "loc",
+    "root": "loc",
+    "origin": "Latin",
+    "meaningVi": "nơi chốn, địa điểm",
+    "description": "Gốc Latinh \"locus\" (vị trí) tạo ra từ thuộc về địa phương và vị trí địa lý.",
+    "wordIds": [
+      "band-35-society-x04"
+    ]
+  },
+  {
+    "id": "mis-",
+    "root": "mis-",
+    "origin": "Old English",
+    "meaningVi": "sai, nhầm lẫn",
+    "description": "Tiền tố Old English \"mis-\" (sai lệch) đặt trước động từ để chỉ hành động làm nhầm hoặc hiểu lầm.",
+    "wordIds": [
+      "b35-229"
+    ]
+  },
+  {
+    "id": "nov",
+    "root": "nov",
+    "origin": "Latin",
+    "meaningVi": "mới mẻ",
+    "description": "Gốc Latinh \"novus\" (mới) tạo ra động từ cải tạo làm mới ngôi nhà hoặc đổi mới sáng tạo.",
+    "wordIds": [
+      "b35-115"
+    ]
+  },
+  {
+    "id": "rupt",
+    "root": "rupt",
+    "origin": "Latin",
+    "meaningVi": "vỡ, đứt gãy",
+    "description": "Gốc Latinh \"rumpere\" (làm vỡ) xuất hiện trong phá sản (bàn ngân hàng bị vỡ) và gián đoạn.",
+    "wordIds": [
+      "b35-251"
+    ]
+  },
+  {
+    "id": "struct",
+    "root": "struct",
+    "origin": "Latin",
+    "meaningVi": "xây dựng, cấu trúc",
+    "description": "Gốc Latinh \"struere\" (xây dựng) xuất hiện trong các từ về hạ tầng, kiến trúc và hướng dẫn.",
+    "wordIds": [
+      "b35-148"
+    ]
+  },
+  {
+    "id": "tele",
+    "root": "tele",
+    "origin": "Greek",
+    "meaningVi": "xa, từ xa",
+    "description": "Gốc Hy Lạp \"tele\" (xa) tạo ra các từ chỉ thiết bị hoặc hoạt động truyền tải qua khoảng cách xa.",
+    "wordIds": [
+      "b35-731"
+    ]
+  },
+  {
+    "id": "ten-tain",
+    "root": "ten / tain",
+    "origin": "Latin",
+    "meaningVi": "nắm giữ, duy trì",
+    "description": "Gốc Latinh \"tenere\" (giữ lấy) tạo ra người thuê nhà, giải trí và sự phát triển bền vững.",
+    "wordIds": [
+      "b35-112"
+    ]
+  },
+  {
+    "id": "trans-",
+    "root": "trans-",
+    "origin": "Latin",
+    "meaningVi": "xuyên qua, chuyển đổi",
+    "description": "Tiền tố Latinh \"trans-\" (vượt qua) tạo ra các từ về giao dịch, biến hóa và vận tải.",
+    "wordIds": [
+      "b35-243"
+    ]
+  }
+]

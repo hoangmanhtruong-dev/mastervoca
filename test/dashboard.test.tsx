@@ -3,12 +3,15 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
-import { Dashboard } from '@/components/Dashboard';
-import { PracticeModal } from '@/components/PracticeModal';
+import { Dashboard } from '@/components/dashboard/Dashboard';
+import { PracticeModal } from '@/components/modals/PracticeModal';
 import { GAMES } from '@/games/registry';
-import { topicGameSupport } from '@/lib/gameSupport';
+import { topicGameSupport } from '@/lib/games/gameSupport';
 import { soundService } from '@/services/soundService';
 import { StorageService } from '@/services/storageService';
+import { recordArenaRun } from '@/lib/games/pixelArenaMeta';
+import { bossForWeek } from '@/lib/games/weeklyBossMeta';
+import { isoWeekKey } from '@/lib/core/dates';
 import { emptyStats, makeTopic, makeWord } from './helpers';
 import type { UserStats, Topic } from '@/types/vocab';
 
@@ -138,37 +141,41 @@ describe('Dashboard (lưới widget)', () => {
   const w = (id: string) => within(screen.getByTestId(id));
   const h = (words: number, keys = 0, correct = 0) => ({ words, keys, correct, xp: 0, ms: 0 });
 
-  it('có đủ 13 widget theo bố cục: 1 chính, 4 chỉ số, 2 cỡ 2×1, nhiệm vụ, chơi nhanh, 4 cấp độ', () => {
+  it('người mới: hiện thẻ chính, mục tiêu ngày, chuỗi ngày, Buổi học hôm nay, Chơi nhanh, cấp độ hiện tại; ẩn các khối thống kê chưa có dữ liệu', () => {
     wrap(<Dashboard {...props(emptyStats())} />);
-    for (const id of ['w-continue', 'w-streak', 'w-today', 'w-accuracy', 'w-learned', 'w-memory', 'w-hard', 'w-week', 'w-quests', 'w-quick']) expect(screen.getByTestId(id)).toBeTruthy();
-    expect(screen.getAllByTestId('w-band')).toHaveLength(4);
-    expect(screen.getByTestId('w-continue').className).toContain('c2');
-    expect(screen.getByTestId('w-continue').className).toContain('r2');
-    expect(screen.getByTestId('w-hard').className).toContain('c2');
-    expect(screen.getByTestId('w-quick').className).toContain('c4');
+    for (const id of ['w-continue', 'w-streak', 'w-today', 'w-session', 'w-hard', 'w-quick', 'w-current-band']) expect(screen.getByTestId(id)).toBeTruthy();
+    expect(screen.queryByTestId('w-accuracy')).toBeNull();
+    expect(screen.queryByTestId('w-learned')).toBeNull();
+    expect(screen.queryByTestId('w-week')).toBeNull();
+    expect(screen.queryByTestId('w-memory')).toBeNull();
+    expect(screen.queryAllByTestId('w-band')).toHaveLength(0);
   });
 
-  it('tiêu đề lớn sinh từ dữ liệu: còn bao nhiêu từ, rồi đến từ đến hạn, rồi lời khen', () => {
+  it('ẩn dòng tiêu đề đếm ngược "Còn X từ nữa là xong hôm nay." và vẫn hiển thị badge đạt/vượt mục tiêu', () => {
     const daily = (kills: number, claimed: boolean) => ({ date: TODAY, kills, goal: 20, claimed });
     const { unmount } = wrap(<Dashboard {...props(emptyStats({ daily: daily(17, false) }))} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Còn 3 từ nữa là xong hôm nay.');
+    expect(screen.queryByText(/Còn \d+ từ nữa là xong hôm nay/i)).toBeNull();
     unmount();
     const u2 = wrap(<Dashboard {...props(emptyStats({ daily: daily(20, true) }), { dueCount: 4 })} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('4 từ đến hạn ôn đang chờ bạn.');
+    expect(screen.getByTestId('goal-reached-badge').textContent).toContain('20/20');
     u2.unmount();
-    wrap(<Dashboard {...props(emptyStats({ daily: daily(20, true) }))} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Mục tiêu hôm nay đã xong. Giỏi lắm!');
+    wrap(<Dashboard {...props(emptyStats({ daily: daily(25, true) }))} />);
+    expect(screen.getByTestId('goal-exceeded').textContent).toContain('+5');
   });
 
-  it('widget Trí nhớ: số từ đang thực sự nhớ, số từ sắp quên, nút Ôn 3 phút gọi đúng hành động', () => {
+  it('widget Trí nhớ: chỉ hiện khi đã có dữ liệu SRS; hiện số từ sắp quên và nút Ôn 3 phút', () => {
+    const r = wrap(<Dashboard {...props(emptyStats())} />);
+    expect(screen.queryByTestId('w-memory')).toBeNull();
+    r.unmount();
+
     const srs = {
-      a: { box: 3, due: '2026-03-17', wrong: 0, seen: 3, last: TODAY }, // vừa ôn: nhớ
-      b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' }, // t = 3 ngày: sắp quên
-      c: { box: 1, due: '2026-01-02', wrong: 1, seen: 2, last: '2026-01-01' }, // đã quên
+      a: { box: 3, due: '2026-03-17', wrong: 0, seen: 3, last: TODAY },
+      b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' },
+      c: { box: 1, due: '2026-01-02', wrong: 1, seen: 2, last: '2026-01-01' },
     };
     const onRescue = vi.fn();
     const a = props(emptyStats({ srs }), { onRescue });
-    wrap(<Dashboard {...a} />);
+    const u1 = wrap(<Dashboard {...a} />);
     const mem = w('w-memory');
     expect(mem.getByText('Bạn đang thực sự nhớ')).toBeTruthy();
     expect(screen.getByTestId('memory-sub').textContent).toBe('Đã học 3 từ · 2 từ sắp quên');
@@ -177,59 +184,50 @@ describe('Dashboard (lưới widget)', () => {
     fireEvent.click(btn);
     expect(onRescue).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('memory-forecast').textContent).toBe('Miễn phí: 1 lượt ôn mỗi ngày');
-  });
+    u1.unmount();
 
-  it('widget Trí nhớ: chưa học từ nào thì nút Ôn bị tắt; hết lượt miễn phí thì báo; Pro thấy dự báo nghỉ 7 ngày', () => {
-    const r = wrap(<Dashboard {...props(emptyStats())} />);
-    expect((screen.getByTestId('rescue') as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByTestId('memory-sub').textContent).toBe('Học vài từ để bắt đầu theo dõi độ nhớ.');
-    r.unmount();
-    const srs = { b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' } };
-    const used = wrap(<Dashboard {...props(emptyStats({ srs, rescue: { date: TODAY, n: 1 } }), { onRescue: vi.fn() })} />);
+    const srs2 = { b: { box: 1, due: '2026-03-08', wrong: 0, seen: 2, last: '2026-03-07' } };
+    const used = wrap(<Dashboard {...props(emptyStats({ srs: srs2, rescue: { date: TODAY, n: 1 } }), { onRescue: vi.fn() })} />);
     expect(screen.getByTestId('memory-forecast').textContent).toBe('Hôm nay bạn đã dùng lượt ôn miễn phí');
     used.unmount();
-    wrap(<Dashboard {...props(emptyStats({ srs, rescue: { date: TODAY, n: 1 } }), { onRescue: vi.fn(), isPro: true })} />);
+    wrap(<Dashboard {...props(emptyStats({ srs: srs2, rescue: { date: TODAY, n: 1 } }), { onRescue: vi.fn(), isPro: true })} />);
     expect(screen.getByTestId('memory-forecast').textContent).toContain('Nếu nghỉ 7 ngày');
   });
 
-  it('"Từ đã thuộc" tính từ một nguồn: chỉ từ của chủ đề hệ thống, bỏ qua chủ đề tự nạp', () => {
+  it('"Từ đã thuộc" tính từ một nguồn: chỉ từ của chủ đề hệ thống, bỏ qua chủ đề tự nạp (không còn thẻ w-learned trùng lặp)', () => {
     const doneIds = [...topics[0].words.map((x) => x.id), 'b-0', 'b-1'];
     const custom = makeTopic('custom-1', '0-3.0', [makeWord('custom-1-0', 'zzz', { topicId: 'custom-1' })]);
     wrap(<Dashboard {...props(emptyStats({ completedWordIds: [...doneIds, 'custom-1-0'] }), { topics: [...topics, custom] })} />);
-    expect(w('w-learned').getByText('8')).toBeTruthy();
-    expect(w('w-learned').getByText('/18')).toBeTruthy(); // 18 từ hệ thống, từ tự nạp không tính
-    const [b0, b1] = screen.getAllByTestId('w-band');
-    expect(b0.textContent).toContain('8/12');
-    expect(b0.textContent).toContain('2 chủ đề');
-    expect(b0.textContent).toContain('67%');
-    expect(b1.textContent).toContain('0/6');
-    expect(b1.textContent).toContain('1 chủ đề');
+    expect(screen.queryByTestId('w-learned')).toBeNull();
+    expect(w('w-current-band').getByText(/8\/12/)).toBeTruthy();
+    expect(w('w-current-band').getByText(/67%/)).toBeTruthy();
   });
 
-  it('widget chính theo gợi ý: ôn tập, tiếp tục (kèm vòng X/Y), bắt đầu, hết chủ đề; mỗi nút gọi đúng hành động', () => {
+  it('thẻ chính chỉ có 1 nút nổi bật với nhãn đúng thao tác; Game hôm nay chuyển về Chơi nhanh', () => {
     const topic = topics[0];
     const flip = GAMES.find((g) => g.id === 'flip-match')!;
-    const a = props(emptyStats(), { suggestion: { kind: 'review', count: 12 } });
+    const a = props(emptyStats(), { suggestion: { kind: 'review', count: 12 }, dueCount: 12 });
     const r = wrap(<Dashboard {...a} />);
     expect(w('w-continue').getByText('12 từ đến hạn ôn hôm nay')).toBeTruthy();
-    fireEvent.click(w('w-continue').getByRole('button', { name: /Ôn ngay/ }));
+    fireEvent.click(w('w-continue').getByRole('button', { name: /Ôn 12 từ đến hạn/ }));
     expect(a.onReview).toHaveBeenCalled();
-    expect(screen.getAllByRole('button', { name: /Ôn ngay/ })).toHaveLength(1);
     r.unmount();
 
-    const b = props(emptyStats(), { suggestion: { kind: 'continue', topic, done: 1, total: 6 }, gameOfDay: flip });
+    const b = props(emptyStats({ completedWordIds: ['a-0'] }), { suggestion: { kind: 'continue', topic, done: 1, total: 6 }, gameOfDay: flip });
     const r2 = wrap(<Dashboard {...b} />);
-    expect(w('w-continue').getByRole('heading', { name: 'a' })).toBeTruthy(); // tên chủ đề cỡ lớn
-    expect(w('w-continue').getByRole('img', { name: 'Đã thuộc 1/6 từ' })).toBeTruthy();
-    fireEvent.click(w('w-continue').getByRole('button', { name: /Học tiếp/ }));
+    expect(w('w-continue').getByRole('heading', { name: 'a' })).toBeTruthy();
+    expect(w('w-continue').getByTestId('lesson-progress').textContent).toContain('1/6');
+    expect(w('w-continue').getAllByRole('button')).toHaveLength(1);
+    fireEvent.click(w('w-continue').getByRole('button', { name: /Tiếp tục bài đang học/ }));
     expect(b.onStudySuggestion).toHaveBeenCalled();
-    fireEvent.click(w('w-continue').getByRole('button', { name: /Game hôm nay: Lật thẻ ghép cặp/ }));
+    // Gợi ý hôm nay nằm trong Luyện nhanh
+    fireEvent.click(w('w-quick').getByRole('button', { name: /Gợi ý hôm nay: Lật thẻ ghép cặp/ }));
     expect(b.onPlayGameOfDay).toHaveBeenCalled();
     r2.unmount();
 
     const c = props(emptyStats(), { suggestion: { kind: 'start', topic, total: 6 } });
     const r3 = wrap(<Dashboard {...c} />);
-    fireEvent.click(w('w-continue').getByRole('button', { name: /Bắt đầu học/ }));
+    fireEvent.click(w('w-continue').getByRole('button', { name: /Học 6 từ đầu tiên/ }));
     expect(c.onStudySuggestion).toHaveBeenCalled();
     r3.unmount();
 
@@ -240,14 +238,15 @@ describe('Dashboard (lưới widget)', () => {
     expect(d.onBrowseLevels).toHaveBeenCalled();
   });
 
-  it('widget cấp độ, chơi nhanh, Sổ tay, nâng cấp, tất cả chế độ gọi đúng hành động', () => {
-    const p = props(emptyStats({ mistypedWordIds: ['a-0', 'a-1', 'nope'] }));
+  it('cấp độ hiện tại, chơi nhanh, Sổ tay, nâng cấp, tất cả chế độ gọi đúng hành động', () => {
+    const p = props(emptyStats({ mistypedWordIds: ['a-0', 'a-1', 'nope'] }), { selectedBand: '3.5-5.0' });
     wrap(<Dashboard {...p} />);
-    fireEvent.click(screen.getAllByTestId('w-band')[1]);
+    fireEvent.click(screen.getByTestId('open-current-band'));
     expect(p.onOpenBand).toHaveBeenCalledWith('3.5-5.0');
+    fireEvent.click(screen.getByTestId('browse-levels'));
+    expect(p.onBrowseLevels).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: /Bản đồ phiêu lưu/ }));
     expect((p.onOpenGame as ReturnType<typeof vi.fn>).mock.calls[0][0].id).toBe('adventure');
-    // 'nope' không tồn tại trong dữ liệu nên không được đếm: số đếm khớp danh sách thật (2), không phải 3
     fireEvent.click(screen.getByRole('button', { name: /Mở Sổ tay \(2\)/ }));
     expect(p.onOpenNotebook).toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Nâng cấp' }));
@@ -257,14 +256,13 @@ describe('Dashboard (lưới widget)', () => {
     expect(screen.getByTestId('all-modes').textContent).toContain(`Tất cả ${GAMES.length} chế độ`);
   });
 
-  it('Pro không thấy lời mời nâng cấp; chưa có từ khó thì báo rõ', () => {
+  it('Pro không thấy lời mời nâng cấp; chưa có từ khó thì thu gọn thành dòng Sổ tay', () => {
     wrap(<Dashboard {...props(emptyStats(), { isPro: true })} />);
     expect(screen.queryByRole('button', { name: 'Nâng cấp' })).toBeNull();
-    expect(screen.getByText('Chưa có từ khó nào. Những từ bạn gõ sai sẽ xuất hiện ở đây.')).toBeTruthy();
+    expect(screen.getByText(/Chưa có từ hay sai/)).toBeTruthy();
   });
 
   it('chuỗi ngày: số ngày thật to và 7 chấm T2-CN đánh đúng các ngày đã học trong tuần', () => {
-    // 2026-03-10 là thứ Ba: tuần bắt đầu 2026-03-09. Học thứ Hai (09) và thứ Ba (10); ngày 08 thuộc tuần trước
     wrap(<Dashboard {...props(emptyStats({ streak: 5, history: { '2026-03-09': h(3), '2026-03-10': h(1), '2026-03-08': h(5) } }))} />);
     expect(w('w-streak').getByText('5')).toBeTruthy();
     expect(screen.getAllByTestId('week-dot').map((d) => d.getAttribute('data-active'))).toEqual(['true', 'true', 'false', 'false', 'false', 'false', 'false']);
@@ -272,29 +270,28 @@ describe('Dashboard (lưới widget)', () => {
     expect(screen.getByTestId('w-streak').className).toContain('widget--yellow');
   });
 
-  it('độ chính xác 7 ngày kèm số hôm nay; chưa có dữ liệu thì báo rõ', () => {
+  it('độ chính xác gộp gọn vào Buổi học hôm nay (không còn thẻ w-accuracy trùng lặp)', () => {
     const { unmount } = wrap(<Dashboard {...props(emptyStats())} />);
-    expect(w('w-accuracy').getByText('—')).toBeTruthy();
-    expect(w('w-accuracy').getByText('Chưa có dữ liệu')).toBeTruthy();
+    expect(screen.queryByTestId('w-accuracy')).toBeNull();
+    expect(screen.queryByTestId('session-learn')).toBeNull();
+    expect(w('session-accuracy').getByText(/Cần ít nhất/)).toBeTruthy();
     unmount();
     wrap(<Dashboard {...props(emptyStats({ highestCombo: 22, history: { '2026-03-10': h(0, 40, 30), '2026-03-05': h(0, 10, 10), '2026-02-20': h(0, 100, 0) } }))} />);
-    expect(w('w-accuracy').getByText('80%')).toBeTruthy(); // 40/50, ngày ngoài 7 ngày không tính
-    expect(w('w-accuracy').getByText('7 ngày qua · hôm nay 75%')).toBeTruthy();
-    expect(w('w-accuracy').getByText('7 ngày qua · hôm nay 75%').getAttribute('title')).toContain('Combo kỷ lục x22');
+    expect(screen.queryByTestId('w-accuracy')).toBeNull();
+    expect(w('session-accuracy').getByText(/75%/)).toBeTruthy();
   });
 
-  it('từ đã thuộc kèm số từ đang ôn (tách khỏi "đã hạ")', () => {
+  it('biểu đồ SRS hiển thị nhóm đang ôn; mục tiêu ngày dùng 1 cách thể hiện rõ', () => {
     const e = (box: number) => ({ box, due: '', wrong: 0, seen: 1 });
-    wrap(<Dashboard {...props(emptyStats({ completedWordIds: ['a-0', 'a-1'], srs: { a: e(1), b: e(3), c: e(4), d: e(5), e: e(0) } }))} />);
-    expect(w('w-learned').getByText('Đang ôn: 2 từ')).toBeTruthy();
-    expect(w('w-today').getByText('từ đã hạ')).toBeTruthy();
+    wrap(<Dashboard {...props(emptyStats({ completedWordIds: ['a-0', 'a-1'], srs: { 'a-0': e(2), 'a-1': e(3), 'a-2': e(4), 'a-3': e(5), 'a-4': e(1) } }))} />);
+    expect(within(screen.getByTestId('srs-bucket-learning')).getByText('2')).toBeTruthy();
+    expect(w('w-today').getByTestId('daily-goal-text').textContent).toBe('Đã học 0/20 từ');
   });
 
-  it('hôm nay: vòng mục tiêu, số đã hạ và phần thưởng (chưa nhận, đã nhận, hoàn thành cả 3 nhiệm vụ)', () => {
+  it('mục tiêu ngày: hiển thị số từ và phần thưởng (chưa nhận, đã nhận, hoàn thành hết)', () => {
     const daily = (claimed: boolean, kills = claimed ? 20 : 3) => ({ date: TODAY, kills, goal: 20, claimed });
     const r1 = wrap(<Dashboard {...props(emptyStats({ daily: daily(false) }), { dueCount: 2 })} />);
-    expect(w('w-today').getByText('3')).toBeTruthy();
-    expect(w('w-today').getByRole('img', { name: 'Mục tiêu hôm nay' })).toBeTruthy();
+    expect(w('w-today').getByTestId('daily-goal-text').textContent).toBe('Đã học 3/20 từ');
     expect(screen.getByTestId('reward').getAttribute('data-state')).toBe('pending');
     expect(screen.getByTestId('reward').textContent).toBe('+50 XP khi đủ 20 từ');
     r1.unmount();
@@ -311,26 +308,37 @@ describe('Dashboard (lưới widget)', () => {
     wrap(<Dashboard {...props(emptyStats({ daily: { date: TODAY, kills: 0, goal: 20, claimed: false }, history }))} />);
     const bars = screen.getAllByTestId('week-bar');
     expect(bars.map((b) => b.getAttribute('data-words'))).toEqual(['0', '0', '0', '0', '4', '0', '8']);
-    expect(w('w-week').getByText('12')).toBeTruthy(); // 8 + 4, không tính ngày ngoài tuần
+    expect(w('w-week').getByText('12')).toBeTruthy();
     expect(w('w-week').getByText('04')).toBeTruthy();
     expect(w('w-week').getByText('10')).toBeTruthy();
-    expect(screen.getByTestId('goal-line').style.bottom).toBe(`${(20 / 20) * 100}%`); // mục tiêu 20 = cột cao nhất
+    expect(screen.getByTestId('goal-line').style.bottom).toBe(`${(20 / 20) * 100}%`);
     expect(w('w-week').getByText('Mục tiêu 20')).toBeTruthy();
   });
 
   it('đường mục tiêu ở đúng độ cao khi có ngày vượt mục tiêu', () => {
     wrap(<Dashboard {...props(emptyStats({ daily: { date: TODAY, kills: 0, goal: 20, claimed: false }, history: { '2026-03-10': h(40) } }))} />);
-    expect(screen.getByTestId('goal-line').style.bottom).toBe('50%'); // 20/40
+    expect(screen.getByTestId('goal-line').style.bottom).toBe('50%');
   });
 
-  it('có 3 nhiệm vụ trong ngày với trạng thái đúng', () => {
-    const history = { '2026-03-10': h(20, 20, 19) };
-    wrap(<Dashboard {...props(emptyStats({ history, daily: { date: TODAY, kills: 20, goal: 20, claimed: false } }), { dueCount: 4 })} />);
-    const quests = screen.getAllByTestId('quest');
-    expect(quests.map((q) => q.getAttribute('data-done'))).toEqual(['true', 'false', 'true']); // hạ đủ từ, còn 4 từ đến hạn, chính xác 95%
-    expect(quests[0].textContent).toContain('20/20');
-    expect(quests[1].textContent).toContain('Còn 4 từ');
-    expect(quests[2].textContent).toContain('95%');
+  it('Buổi học hôm nay: phân biệt rõ "Chưa có từ đến hạn", "Còn từ đến hạn", và "Đã ôn hết hôm nay"', () => {
+    // 1. Chưa có từ đến hạn (empty -> không có dấu tích hoàn thành)
+    const r1 = wrap(<Dashboard {...props(emptyStats(), { dueCount: 0 })} />);
+    expect(screen.getByTestId('session-review').getAttribute('data-state')).toBe('empty');
+    expect(screen.getByTestId('session-review-status').textContent).toBe('Chưa có từ đến hạn');
+    r1.unmount();
+
+    // 2. Có từ đến hạn (due)
+    const r2 = wrap(<Dashboard {...props(emptyStats(), { dueCount: 4 })} />);
+    expect(screen.getByTestId('session-review').getAttribute('data-state')).toBe('due');
+    expect(screen.getByTestId('session-review-status').textContent).toBe('4 từ đến hạn ôn hôm nay');
+    r2.unmount();
+
+    // 3. Đã ôn hết hôm nay (done -> có dữ liệu SRS xác nhận đã ôn hôm nay)
+    const reviewedSrs = { 'a-0': { box: 2, due: '2026-03-13', wrong: 0, seen: 2, last: TODAY } };
+    wrap(<Dashboard {...props(emptyStats({ srs: reviewedSrs, history: { '2026-03-10': h(20, 20, 19) } }), { dueCount: 0 })} />);
+    expect(screen.getByTestId('session-review').getAttribute('data-state')).toBe('done');
+    expect(screen.getByTestId('session-review-status').textContent).toBe('Đã ôn hết hôm nay (1 từ)');
+    expect(screen.getByTestId('session-accuracy').getAttribute('data-done')).toBe('true');
   });
 
   it('từ khó là một thẻ: từ, IPA, loại từ, nghĩa, câu ví dụ, số lần sai; nghe, đánh dấu đã thuộc, từ tiếp theo', () => {
@@ -382,5 +390,26 @@ describe('Dashboard (lưới widget)', () => {
     cleanup();
     wrap(<Dashboard {...props(emptyStats(), { isPro: true })} />);
     expect(screen.queryAllByTestId('pro-badge')).toHaveLength(0);
+  });
+
+  it('hiển thị đúng Trùm tuần ISO, 3 Flagship Pixel Arenas + Bản đồ phiêu lưu 3D kèm kỷ lục và nút Thống kê chi tiết', () => {
+    recordArenaRun({ arenaId: 'lane-runner', score: 1250, metricValue: 420 });
+    const p = props(emptyStats(), { isPro: true });
+    wrap(<Dashboard {...p} />);
+
+    const expectedBoss = bossForWeek(isoWeekKey(TODAY));
+    const banner = screen.getByTestId('weekly-boss-banner');
+    expect(banner.getAttribute('data-boss-id')).toBe(expectedBoss.id);
+    expect(banner.textContent).toContain(expectedBoss.name);
+    expect(banner.textContent).toContain(expectedBoss.zone);
+
+    expect(screen.getByTestId('demo-card-endless')).toBeTruthy();
+    expect(screen.getByTestId('demo-card-lane-runner')).toBeTruthy();
+    expect(screen.getByTestId('demo-card-wordle')).toBeTruthy();
+    expect(screen.getByTestId('demo-card-adventure')).toBeTruthy();
+    expect(screen.getByTestId('arena-record-lane-runner').textContent).toContain('1.250');
+
+    fireEvent.click(screen.getByTestId('open-stats'));
+    expect(p.onOpenStats).toHaveBeenCalledTimes(1);
   });
 });

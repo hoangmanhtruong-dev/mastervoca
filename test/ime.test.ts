@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isImeKey } from '@/lib/ime';
+import { isImeKey } from '@/lib/core/ime';
 
 const ev = (over: Partial<KeyboardEvent>) => ({ isComposing: false, key: 'a', keyCode: 65, ...over }) as KeyboardEvent;
 

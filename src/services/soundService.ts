@@ -1,8 +1,14 @@
 // Web Audio API Synthesizer & Web Speech API Engine with Dynamic Musical Progression
-import { beatSpeech, beginSpeech, endSpeech } from '@/lib/speechActivity';
+import { beatSpeech, beginSpeech, endSpeech } from '@/lib/core/speechActivity';
 
 export type KeySoundKind = 'off' | 'soft' | 'clicky';
 export type AmbientKind = 'rain' | 'lofi';
+
+export interface SpeakCallbacks {
+  onStart?: () => void;
+  onEnd?: () => void;
+  onError?: (reason: string) => void;
+}
 
 class SoundService {
   private audioCtx: AudioContext | null = null;
@@ -116,6 +122,138 @@ class SoundService {
       osc2.stop(now + 0.2);
     } catch (e) {
       console.warn('Hit sound error', e);
+    }
+  }
+
+  /** Âm thanh trả lời đúng kiểu RPG Đấu trường: hợp âm 2 nốt ấm leo tông theo chuỗi + tiếng chạm giáp nhẹ */
+  public playBossCorrectSound(streak: number = 1) {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const idx = Math.max(0, Math.min(streak - 1, this.musicalScale.length - 3));
+      const root = this.musicalScale[idx];
+      const third = this.musicalScale[Math.min(idx + 2, this.musicalScale.length - 1)];
+
+      // 1. Tiếng chạm giáp rồng ấm (low-mid thump)
+      const thump = ctx.createOscillator();
+      const thumpGain = ctx.createGain();
+      thump.type = 'triangle';
+      thump.frequency.setValueAtTime(165, now);
+      thump.frequency.exponentialRampToValueAtTime(72, now + 0.09);
+      thumpGain.gain.setValueAtTime(0.22, now);
+      thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      thump.connect(thumpGain);
+      thumpGain.connect(ctx.destination);
+      thump.start(now);
+      thump.stop(now + 0.12);
+
+      // 2. Hợp âm 2 nốt ấm (root + third)
+      [
+        { freq: root, delay: 0.02, dur: 0.26, vol: 0.2 },
+        { freq: third, delay: 0.075, dur: 0.3, vol: 0.18 },
+      ].forEach(({ freq, delay, dur, vol }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + delay);
+        gain.gain.setValueAtTime(0.001, now + delay);
+        gain.gain.linearRampToValueAtTime(vol, now + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur + 0.02);
+      });
+    } catch (e) {
+      console.warn('Boss correct sound error', e);
+    }
+  }
+
+  /** Fanfare ngắn khi chạm mốc chuỗi đúng x3, x5, x8 trong Trùm cuối tuần */
+  public playBossStreakFanfare(streak: number = 3) {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const notes =
+        streak >= 8
+          ? [523.25, 659.25, 783.99, 1046.5, 1318.51] // C5 E5 G5 C6 E6
+          : streak >= 5
+          ? [587.33, 739.99, 880.0, 1174.66] // D5 F#5 A5 D6
+          : [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+
+      notes.forEach((freq, i) => {
+        const t = now + 0.06 + i * 0.065;
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        overtone.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        overtone.frequency.setValueAtTime(freq * 2, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.16, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        overtone.start(t);
+        osc.stop(t + 0.36);
+        overtone.stop(t + 0.36);
+      });
+    } catch (e) {
+      console.warn('Boss streak fanfare error', e);
+    }
+  }
+
+  /** Âm thanh trả lời sai êm tai (tiếng gõ khiên/gỗ trầm + nhịp rồng phản đòn nhẹ, không chói) */
+  public playBossWrongSound(isArenaMode: boolean = true) {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      // Double low muted thud (gõ khiên trầm xuống 2 bậc, không dùng sawtooth chói)
+      [
+        { startFreq: 196, endFreq: 146.83, delay: 0, dur: 0.14, vol: 0.18 },
+        { startFreq: 146.83, endFreq: 110, delay: 0.11, dur: 0.2, vol: 0.16 },
+      ].forEach(({ startFreq, endFreq, delay, dur, vol }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(startFreq, now + delay);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + delay + dur);
+        gain.gain.setValueAtTime(vol, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur + 0.02);
+      });
+
+      // Nhịp rồng phản đòn trầm nhẹ ở chế độ Đấu trường
+      if (isArenaMode) {
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(92, now + 0.04);
+        sub.frequency.exponentialRampToValueAtTime(58, now + 0.28);
+        subGain.gain.setValueAtTime(0.14, now + 0.04);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+        sub.start(now + 0.04);
+        sub.stop(now + 0.32);
+      }
+    } catch (e) {
+      console.warn('Boss wrong sound error', e);
     }
   }
 
@@ -368,15 +506,35 @@ class SoundService {
     this.speechRate = rate;
   }
 
+  // Lượt phát Web Speech hiện tại để UI nhận biết đang phát / bị dừng bởi lượt khác
+  private activeSpeakToken: number | null = null;
+  private activeSpeakCallbacks: SpeakCallbacks | null = null;
+
+  private finishActiveSpeak(notifyEnd = true) {
+    const cb = this.activeSpeakCallbacks;
+    this.activeSpeakToken = null;
+    this.activeSpeakCallbacks = null;
+    if (notifyEnd) cb?.onEnd?.();
+  }
+
   // Phát âm từ vựng tiếng Anh qua Web Speech API
-  public speakWord(text: string, accentArg?: 'en-US' | 'en-GB', rateArg?: number) {
+  public speakWord(
+    text: string,
+    accentArg?: 'en-US' | 'en-GB',
+    rateArg?: number,
+    callbacks?: SpeakCallbacks
+  ): void {
     const accent = accentArg ?? this.voiceAccent;
     const rate = rateArg ?? this.speechRate;
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+
+    // Dừng lượt phát cũ (chỉ 1 luồng âm thanh tại một thời điểm)
+    this.stopClip();
+    this.finishActiveSpeak(true);
+
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      callbacks?.onError?.('unsupported');
       return;
     }
-
-    this.stopClip();
 
     try {
       window.speechSynthesis.cancel();
@@ -406,13 +564,44 @@ class SoundService {
 
       // Báo cho sóng âm trên đảo
       const token = beginSpeech(text);
-      utterance.onboundary = () => beatSpeech(token);
-      utterance.onend = () => endSpeech(token);
-      utterance.onerror = () => endSpeech(token);
+      this.activeSpeakToken = token;
+      this.activeSpeakCallbacks = callbacks ?? null;
 
+      let started = false;
+      const fireStart = () => {
+        if (started || this.activeSpeakToken !== token) return;
+        started = true;
+        callbacks?.onStart?.();
+      };
+
+      utterance.onstart = fireStart;
+      utterance.onboundary = () => beatSpeech(token);
+      utterance.onend = () => {
+        endSpeech(token);
+        if (this.activeSpeakToken === token) {
+          this.finishActiveSpeak(true);
+        }
+      };
+      utterance.onerror = (ev) => {
+        endSpeech(token);
+        if (this.activeSpeakToken !== token) return;
+        const reason = (ev as SpeechSynthesisErrorEvent | undefined)?.error ?? 'speech-error';
+        this.activeSpeakToken = null;
+        this.activeSpeakCallbacks = null;
+        if (reason === 'canceled' || reason === 'interrupted') {
+          callbacks?.onEnd?.();
+        } else {
+          callbacks?.onError?.(reason);
+        }
+      };
+
+      fireStart();
       window.speechSynthesis.speak(utterance);
     } catch (e) {
       endSpeech();
+      this.activeSpeakToken = null;
+      this.activeSpeakCallbacks = null;
+      callbacks?.onError?.(e instanceof Error ? e.message : 'speech-error');
       console.warn('Speech synthesis error', e);
     }
   }
@@ -429,6 +618,7 @@ class SoundService {
   /** Phát một tệp giọng đọc tạo sẵn; không phát được thì gọi `onFail` (thường là đọc bằng giọng của máy) */
   public playClip(url: string, text: string, rate = 1, onFail?: () => void) {
     if (typeof window === 'undefined' || typeof Audio === 'undefined') return onFail?.();
+    this.finishActiveSpeak(true);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     this.stopClip();
     const a = new Audio(url);
@@ -452,10 +642,155 @@ class SoundService {
     }
   }
 
-  /** Dừng đọc ngay (nút trên đảo) */
+  /** Bộ SFX Game Kit — tổng hợp hoàn toàn bằng WebAudio (0 KB tài nguyên) */
+  public playCountdownTick(step: 3 | 2 | 1 | 0) {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const freqs = step === 0 ? [523.25, 659.25, 783.99, 1046.5] : [step === 3 ? 440 : step === 2 ? 523.25 : 659.25];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = step === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.03);
+        const dur = step === 0 ? 0.28 : 0.14;
+        gain.gain.setValueAtTime(step === 0 ? 0.16 : 0.2, now + idx * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.03 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.03);
+        osc.stop(now + idx * 0.03 + dur + 0.01);
+      });
+    } catch {
+      // ignore
+    }
+  }
+
+  public playMeteorExplode() {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    } catch {
+      // ignore
+    }
+  }
+
+  public playCardFlip() {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    } catch {
+      // ignore
+    }
+  }
+
+  public playSliceWhoosh() {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const len = Math.floor(ctx.sampleRate * 0.12);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1800, now);
+      filter.frequency.exponentialRampToValueAtTime(600, now + 0.12);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+    } catch {
+      // ignore
+    }
+  }
+
+  public playPopSound() {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.07);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    } catch {
+      // ignore
+    }
+  }
+
+  public playStarReveal(index: number = 0) {
+    if (!this.soundEnabled) return;
+    const ctx = this.initAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const notes = [587.33, 739.99, 880.0];
+      const f = notes[Math.min(2, Math.max(0, index))];
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      osc.frequency.exponentialRampToValueAtTime(f * 1.5, now + 0.16);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } catch {
+      // ignore
+    }
+  }
+
+  /** Dừng đọc ngay (nút trên đảo hoặc bấm lại nút loa) */
   public stopSpeaking() {
     this.stopClip();
     if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
+    this.finishActiveSpeak(true);
     endSpeech();
   }
 }

@@ -14,7 +14,7 @@ import {
   accuracyPct,
   streakLevelFor,
   summarizeBossBattle,
-} from '@/lib/boss';
+} from '@/lib/games/boss';
 import { makeWord } from './helpers';
 
 describe('Khẳng định các hằng số và công thức xếp hạng đánh trùm không đổi', () => {

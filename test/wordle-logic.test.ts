@@ -11,7 +11,7 @@ import {
   applyResult,
   emptyWordleStats,
   MAX_GUESSES,
-} from '@/lib/wordle';
+} from '@/lib/games/wordle';
 
 describe('Logic Wordle (wordle.ts)', () => {
   describe('calcWinRate', () => {

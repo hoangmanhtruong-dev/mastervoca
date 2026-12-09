@@ -5,12 +5,11 @@ import type { LevelBand, Topic } from '@/types/vocab';
 import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { BAND_COLOR, BAND_LABEL } from '@/config/bandColors';
-import { addDays, localDateString } from '@/lib/dates';
+import { addDays, localDateString } from '@/lib/core/dates';
 import {
   BAND_ORDER,
   GOAL_MINUTES,
   GOAL_OPTIONS,
-  GOAL_PACKS,
   WORDS_PER_DAY,
   buildRoadmap,
   clampTarget,
@@ -20,10 +19,7 @@ import {
   type GoalPack,
   type GoalMinutes,
   type LearningGoal,
-} from '@/lib/roadmap';
-import { packKind, TARGETS } from '@/lib/onboarding';
-import { targetText } from '@/lib/exam/target';
-import { FREE_EXAM_TOPICS_PER_EXAM } from '@/config/pricing';
+} from '@/lib/learning/roadmap';
 import { ArrowLeft, ArrowRight, Check, Target, X } from 'lucide-react';
 
 interface GoalSetupModalProps {
@@ -40,38 +36,42 @@ interface GoalSetupModalProps {
   onClose: () => void;
 }
 
-/** Nhãn và mô tả từng mục tiêu */
+/** Nhãn và mô tả từng mục tiêu học từ vựng */
 export const GOAL_TEXT: Record<GoalKind, { title: string; desc: string }> = {
-  basic: { title: 'Nền tảng vững', desc: 'Từ vựng nhập môn cho người mới bắt đầu (A1–A2)' },
-  talk: { title: 'Giao tiếp tự tin', desc: 'Du lịch, công việc, đời sống hằng ngày (B1)' },
-  ielts65: { title: 'IELTS 5.5 – 6.5', desc: 'Từ vựng học thuật cho Writing và Speaking (B2)' },
-  ielts8: { title: 'IELTS 7.0+', desc: 'Từ vựng chuyên sâu cấp cao (C1–C2)' },
+  basic: { title: 'Nền tảng vững', desc: 'Từ vựng nhập môn cho người mới bắt đầu (A1)' },
+  talk: { title: 'Giao tiếp tự tin', desc: 'Du lịch, công việc, đời sống hằng ngày (A2–B1)' },
+  ielts65: { title: 'Từ vựng nâng cao B2', desc: 'Mở rộng vốn từ đọc hiểu và diễn đạt tự nhiên (B2)' },
+  ielts8: { title: 'Chuyên sâu C1', desc: 'Từ vựng học thuật và chuyên sâu cấp cao (C1)' },
 };
 
-/** Tên mục tiêu để hiển thị: mục tiêu theo bộ thi/chuyên ngành thì là tên bộ đó */
-export const PACK_TITLE: Record<GoalPack, string> = { toeic: 'Luyện thi TOEIC', ielts: 'Luyện thi IELTS', vstep: 'Luyện thi VSTEP', it: 'Tiếng Anh ngành IT', email: 'Email công việc', finance: 'Tiếng Anh tài chính' };
-export const goalTitleKey = (goal: Pick<LearningGoal, 'kind' | 'pack'>): string => (goal.pack ? PACK_TITLE[goal.pack] : GOAL_TEXT[goal.kind].title);
+/** Giữ tương thích hiển thị với dữ liệu mục tiêu cũ */
+export const PACK_TITLE: Record<GoalPack, string> = {
+  toeic: 'Từ vựng công việc',
+  ielts: 'Từ vựng nâng cao',
+  vstep: 'Giao tiếp & đọc hiểu',
+  it: 'Tiếng Anh ngành IT',
+  email: 'Email công việc',
+  finance: 'Tiếng Anh tài chính',
+};
+export const goalTitleKey = (goal: Pick<LearningGoal, 'kind' | 'pack'>): string =>
+  goal.pack ? PACK_TITLE[goal.pack] : GOAL_TEXT[goal.kind].title;
 
 const BAND_DESC: Record<LevelBand, string> = {
-  '0-3.0': 'Mình mới bắt đầu',
-  '3.5-5.0': 'Mình giao tiếp được các chủ đề quen thuộc',
-  '5.5-6.5': 'Mình đọc được văn bản học thuật',
-  '7.0-8.0': 'Mình đã khá vững, muốn học từ nâng cao',
+  '0-3.0': 'Mẫu giáo & Lớp 1–2 (mới bắt đầu)',
+  '3.5-5.0': 'Tiểu học Lớp 3–5 (biết các chủ đề quen thuộc)',
 };
 
 type Step = 'goal' | 'level' | 'time';
 type LevelPhase = 'choose' | 'quiz' | 'result';
 
 /** Thiết lập mục tiêu 3 bước (mục tiêu → trình độ hiện tại → thời gian) để tạo lộ trình */
-export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, completedWordIds, existing, initialKind, initialMinutes, allowPacks = true, onSave, onClose }) => {
+export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, completedWordIds, existing, initialKind, initialMinutes, onSave, onClose }) => {
   const { t, meaning } = useLocale();
   const dialogRef = useDialog(onClose);
   const today = localDateString();
 
   const [step, setStep] = useState<Step>('goal');
-  const [chosenKind, setKind] = useState<GoalKind>(existing?.kind ?? initialKind ?? 'ielts65');
-  const [pack, setPack] = useState<GoalPack | null>(existing?.pack ?? null);
-  const [aim, setAim] = useState<number | null>(existing?.targetScore ?? existing?.targetLevel ?? null);
+  const [chosenKind, setKind] = useState<GoalKind>(existing?.kind ?? initialKind ?? 'talk');
   const [start, setStart] = useState<LevelBand>(existing?.start ?? '0-3.0');
   const [minutes, setMinutes] = useState<GoalMinutes>(existing?.minutes ?? initialMinutes ?? 10);
   const [examDate, setExamDate] = useState(existing?.examDate ?? '');
@@ -81,7 +81,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
   const [answers, setAnswers] = useState<number[]>([]);
   const quiz = useMemo(() => placementQuiz(topics, meaning, `placement-${attempt}`), [topics, meaning, attempt]);
 
-  const kind = pack ? packKind(pack, start) : chosenKind;
+  const kind = chosenKind;
   const target = clampTarget(start, GOAL_OPTIONS.find((o) => o.kind === kind)!.target);
   const setAt = existing?.setAt ?? today;
   const goal = useMemo<LearningGoal>(
@@ -92,11 +92,8 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
       minutes,
       ...(examDate > today ? { examDate } : {}),
       setAt,
-      ...(pack ? { pack } : {}),
-      ...(pack === 'toeic' && aim && TARGETS.toeic!.includes(aim) ? { targetScore: aim } : {}),
-      ...(pack === 'vstep' && aim && TARGETS.vstep!.includes(aim) ? { targetLevel: aim as 3 | 4 | 5 } : {}),
     }),
-    [kind, start, target, minutes, examDate, today, setAt, pack, aim]
+    [kind, start, target, minutes, examDate, today, setAt]
   );
   const preview = useMemo(() => buildRoadmap(topics, goal, completedWordIds, today), [topics, goal, completedWordIds, today]);
 
@@ -145,14 +142,10 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
                     key={o.kind}
                     type="button"
                     role="radio"
-                    aria-checked={!pack && kind === o.kind}
+                    aria-checked={kind === o.kind}
                     data-testid={`goal-${o.kind}`}
-                    onClick={() => {
-                      setKind(o.kind);
-                      setPack(null);
-                      setAim(null);
-                    }}
-                    className={`rounded-[24px] p-5 text-left transition active:scale-[0.98] ${!pack && kind === o.kind ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-surface hover:bg-soft'}`}
+                    onClick={() => setKind(o.kind)}
+                    className={`rounded-[24px] p-5 text-left transition active:scale-[0.98] ${kind === o.kind ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-surface hover:bg-soft'}`}
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="text-[18px] font-extrabold tracking-[-0.02em]">{t(GOAL_TEXT[o.kind].title)}</span>
@@ -160,54 +153,10 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
                         {BAND_LABEL[o.target]}
                       </span>
                     </span>
-                    <span className={`mt-1.5 block text-[13px] font-medium ${!pack && kind === o.kind ? 'opacity-80' : 'text-muted'}`}>{t(GOAL_TEXT[o.kind].desc)}</span>
+                    <span className={`mt-1.5 block text-[13px] font-medium ${kind === o.kind ? 'opacity-80' : 'text-muted'}`}>{t(GOAL_TEXT[o.kind].desc)}</span>
                   </button>
                 ))}
               </div>
-
-              {allowPacks && (
-                <div className="mt-5">
-                  <p className="mb-2 text-[13px] font-semibold text-muted">{t('Hoặc học theo bộ thi, chuyên ngành:')}</p>
-                  <div role="radiogroup" aria-label={t('Bộ thi và chuyên ngành')} className="flex flex-wrap gap-2">
-                    {GOAL_PACKS.map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        role="radio"
-                        aria-checked={pack === p}
-                        data-testid={`goal-pack-${p}`}
-                        onClick={() => {
-                          if (pack !== p) setAim(null);
-                          setPack(p);
-                        }}
-                        className={`h-11 rounded-full px-4 text-[14px] font-bold transition active:scale-95 ${pack === p ? 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]' : 'bg-surface hover:bg-soft'}`}
-                      >
-                        {t(PACK_TITLE[p])}
-                      </button>
-                    ))}
-                  </div>
-                  {pack && TARGETS[pack] && (
-                    <>
-                      <p className="mb-2 mt-4 text-[13px] font-semibold text-muted">{t('Mục tiêu của bạn (không bắt buộc)')}</p>
-                      <div role="group" aria-label={t('Mục tiêu của bạn (không bắt buộc)')} className="flex flex-wrap gap-2">
-                        {TARGETS[pack]!.map((v) => (
-                          <button
-                            key={v}
-                            type="button"
-                            aria-pressed={aim === v}
-                            data-testid={`goal-aim-${v}`}
-                            onClick={() => setAim(aim === v ? null : v)}
-                            className={`h-10 rounded-full px-4 text-[13px] font-bold tabular-nums transition active:scale-95 ${aim === v ? 'bg-[#2B5CFF] text-white' : 'bg-surface hover:bg-soft'}`}
-                          >
-                            {pack === 'vstep' ? t('Bậc {n}', { n: v }) : v === 900 ? '900+' : v}
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  {pack && <p className="mt-3 text-[13px] font-medium text-muted">{t('Gói miễn phí học được {n} chủ đề đầu của mỗi bộ. Các chủ đề còn lại thuộc gói Pro.', { n: FREE_EXAM_TOPICS_PER_EXAM })}</p>}
-                </div>
-              )}
               <div className="mt-6 flex justify-end">
                 <button type="button" onClick={() => setStep('level')} className={`${btn} bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]`}>
                   {t('Tiếp tục')}
@@ -324,7 +273,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
               </div>
 
               <label className="mt-5 block">
-                <span className="text-[13px] font-semibold text-muted">{t('Ngày thi / hạn chót (không bắt buộc)')}</span>
+                <span className="text-[13px] font-semibold text-muted">{t('Ngày mục tiêu hoàn thành (không bắt buộc)')}</span>
                 <input
                   type="date"
                   data-testid="exam-date"
@@ -339,7 +288,7 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({ topics, complete
                 <p className="text-[13px] font-semibold text-muted">{t('Lộ trình của bạn')}</p>
                 <p className="mt-1 text-[18px] font-extrabold tracking-[-0.02em]">
                   {t(goalTitleKey(goal))}
-                  {pack ? (targetText(goal, t) ? ` · ${t('Mục tiêu {v}', { v: targetText(goal, t)! })}` : '') : ` · ${BAND_LABEL[start]} → ${BAND_LABEL[target]}`}
+                  {` · ${BAND_LABEL[start]} → ${BAND_LABEL[target]}`}
                 </p>
                 <p className="mt-1 text-[14px] font-medium text-muted">
                   {preview.remaining === 0

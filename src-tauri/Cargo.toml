@@ -1,7 +1,7 @@
 [package]
 name = "wordshooter"
-version = "2.6.0"
-description = "MasterVoca - English vocabulary trainer"
+version = "3.0.6"
+description = "MasterVoca - Free offline English vocabulary and pixel arena games for kids ages 0-10"
 authors = ["MTD Studio"]
 license = ""
 repository = ""
