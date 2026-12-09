@@ -27,10 +27,45 @@ export const FAMILY_MAX_PROFILES = 5;
 
 export type PaidPlan = 'monthly' | 'yearly' | 'lifetime' | 'family';
 
-/** Giá hiển thị (VND), khớp mức giá đã chọn ở Partner Center (2026-11-17). Lifetime ~ 1,75 năm thuê bao năm. Hãy chỉnh theo giá bạn đặt ở Store. */
+/** Giá hiển thị (VND) - khớp bảng giá Pro 2026-12: 49.000đ/tháng · 349.000đ/năm · 699.000đ trọn đời. Giá thật khi mua qua Store do Partner Center quyết định. */
 export const PRICES_VND: Record<PaidPlan, number> = {
-  monthly: 47900,
-  yearly: 399900,
-  lifetime: 699900,
-  family: 599900,
+  monthly: 49000,
+  yearly: 349000,
+  lifetime: 699000,
+  family: 599000,
 };
+
+export interface PlanMeta {
+  id: PaidPlan;
+  name: string;
+  priceVnd: number;
+  /** Đơn vị hiển thị sau giá */
+  period: string;
+  /** Số hồ sơ bé tối đa của gói */
+  profiles: number;
+  recommended?: boolean;
+  anchor?: boolean;
+  note?: string;
+}
+
+/** Metadata hiển thị 3 gói chính (+ Gia đình) cho Paywall và trang /nang-cap */
+export const PLAN_META: Record<PaidPlan, PlanMeta> = {
+  monthly: { id: 'monthly', name: 'Pro Tháng', priceVnd: 49000, period: '/ tháng', profiles: PRO_MAX_PROFILES },
+  yearly: {
+    id: 'yearly',
+    name: 'Pro Năm',
+    priceVnd: 349000,
+    period: '/ năm',
+    profiles: PRO_MAX_PROFILES,
+    recommended: true,
+    note: 'Tiết kiệm 41% · chỉ ~29.000đ/tháng',
+  },
+  lifetime: { id: 'lifetime', name: 'Trọn đời', priceVnd: 699000, period: 'mua 1 lần', profiles: FAMILY_MAX_PROFILES, anchor: true, note: 'Không thuê bao' },
+  family: { id: 'family', name: 'Gia đình', priceVnd: 599000, period: '/ năm', profiles: FAMILY_MAX_PROFILES },
+};
+
+/** Gói mặc định được đề xuất */
+export const RECOMMENDED_PLAN: PaidPlan = 'yearly';
+
+/** Định dạng tiền VND kiểu Việt: 349.000đ */
+export const formatVnd = (n: number): string => `${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}đ`;

@@ -11,6 +11,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Gia đình & Mối quan hệ',
     description: 'Từ vựng căn bản về thành viên, người thân, họ hàng và các mối quan hệ xã hội gần gũi.',
     icon: 'Users',
+    curriculum: ['sgk-1', 'sgk-2', 'starters'],
     words: [
       {
         id: 'b0-001',
@@ -179,6 +180,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Đời sống & Sinh hoạt gia đình',
     description: 'Đồ dùng trong nhà, thiết bị tiện nghi, lịch trình và hoạt động thường nhật.',
     icon: 'Home',
+    curriculum: ['sgk-2'],
     words: [
       {
         id: 'b0-012',
@@ -347,6 +349,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Ẩm thực & Dinh dưỡng căn bản',
     description: 'Thực phẩm, rau củ, bữa ăn lành mạnh và các chất dinh dưỡng thiết yếu.',
     icon: 'Sparkles',
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: 'b0-023',
@@ -515,6 +518,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Trang phục & Ngoại hình',
     description: 'Quần áo, phụ kiện, chất liệu vải và các từ mô tả vẻ bề ngoài của con người.',
     icon: 'Shirt',
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: 'b0-034',
@@ -683,6 +687,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Cơ thể & Sức khỏe thường thức',
     description: 'Các bộ phận cơ thể, triệu chứng ốm vặt, thói quen thể dục và chăm sóc y tế.',
     icon: 'HeartPulse',
+    curriculum: ['sgk-2'],
     words: [
       {
         id: 'b0-045',
@@ -851,6 +856,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Trường học & Học tập căn bản',
     description: 'Lớp học, dụng cụ học tập, môn học, bài thi và môi trường giáo dục phổ thông.',
     icon: 'GraduationCap',
+    curriculum: ['sgk-1', 'sgk-2'],
     words: [
       {
         id: 'b0-056',
@@ -1019,6 +1025,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Nghề nghiệp & Nơi làm việc',
     description: 'Các ngành nghề thông dụng, nơi làm việc và công việc lao động trong xã hội.',
     icon: 'Briefcase',
+    curriculum: ['sgk-2'],
     words: [
       {
         id: 'b0-067',
@@ -1187,6 +1194,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Địa điểm & Cuộc sống đô thị',
     description: 'Địa điểm công cộng, phương tiện giao thông và các công trình cơ sở hạ tầng.',
     icon: 'MapPin',
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: 'b0-078',
@@ -1355,6 +1363,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Thời tiết & Thiên nhiên bốn mùa',
     description: 'Hiện tượng khí hậu, bốn mùa trong năm, cây cỏ và cảnh quan thiên nhiên.',
     icon: 'CloudSun',
+    curriculum: ['sgk-2'],
     words: [
       {
         id: 'b0-089',
@@ -1523,6 +1532,7 @@ export const BAND_0_TOPICS: Topic[] = [
     titleVi: 'Hành động & Cảm xúc thường nhật',
     description: 'Các động từ hành động quen thuộc và những tính từ bộc lộ trạng thái cảm xúc tích cực.',
     icon: 'Smile',
+    curriculum: ['sgk-1', 'sgk-2'],
     words: [
       {
         id: 'b0-100',

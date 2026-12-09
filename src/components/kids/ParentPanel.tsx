@@ -7,7 +7,9 @@ import type { UserStats } from '@/types/vocab';
 import { StorageService } from '@/services/storageService';
 import { KIDS_LIMIT_OPTIONS, kidsReport } from '@/lib/learning/kids';
 import { KidsPicture } from './KidsPicture';
-import { LogOut, X } from 'lucide-react';
+import { LogOut, Printer, X } from 'lucide-react';
+
+const PRINT_CSS = `@media print{body *{visibility:hidden!important}[data-print-parent],[data-print-parent] *{visibility:visible!important}[data-print-parent]{position:absolute!important;inset:0!important;background:#fff!important;max-height:none!important;overflow:visible!important}[data-no-print]{display:none!important}}`;
 
 interface ParentPanelProps {
   stats: UserStats;
@@ -36,7 +38,8 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({ stats, onStatsUpdate, 
     `h-10 rounded-full px-4 text-sm font-bold transition active:scale-95 ${active ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'}`;
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Góc phụ huynh')} tabIndex={-1} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-3 outline-none backdrop-blur-sm">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Góc phụ huynh')} tabIndex={-1} data-print-parent className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-3 outline-none backdrop-blur-sm">
+      <style>{PRINT_CSS}</style>
       <div className="relative flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-slate-50 text-slate-800 shadow-2xl">
         <div className="flex items-center justify-between px-6 pb-2 pt-5">
           <h2 className="text-xl font-extrabold">{t('Góc phụ huynh')}</h2>
@@ -46,6 +49,12 @@ export const ParentPanel: React.FC<ParentPanelProps> = ({ stats, onStatsUpdate, 
         </div>
 
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-6 pb-6">
+          <div data-testid="parent-summary-strip" className="flex items-center justify-between gap-3 rounded-2xl bg-sky-50 px-4 py-3 text-[13px] font-bold text-sky-900 ring-1 ring-sky-100">
+            <span>⭐ {report.totalStars} · {report.known.length} từ đã biết · {report.minutesToday} phút hôm nay</span>
+            <button type="button" data-no-print data-testid="parent-print" onClick={() => { try { window.print(); } catch { /* bỏ qua */ } }} aria-label="In báo cáo" className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-sky-700 transition active:scale-95">
+              <Printer aria-hidden className="h-4 w-4" />
+            </button>
+          </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-2xl bg-white p-4 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{t('Sao')}</p>

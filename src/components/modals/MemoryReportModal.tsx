@@ -6,7 +6,10 @@ import { useDialog } from '@/hooks/useDialog';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { buildWeeklyReport } from '@/lib/learning/memoryReport';
 import { todayLocal } from '@/lib/dashboard/reportDate';
-import { ArrowDown, ArrowUp, Minus, Play, X } from 'lucide-react';
+import { kidsReport } from '@/lib/learning/kids';
+import { Download, Printer, ArrowDown, ArrowUp, Minus, Play, X } from 'lucide-react';
+
+const PRINT_CSS = `@media print{body *{visibility:hidden!important}[data-print-report],[data-print-report] *{visibility:visible!important}[data-print-report]{position:absolute!important;inset:0!important;background:#fff!important;color:#000!important;max-height:none!important;overflow:visible!important}[data-no-print]{display:none!important}}`;
 
 interface MemoryReportModalProps {
   stats: UserStats;
@@ -39,9 +42,80 @@ export const MemoryReportModal: React.FC<MemoryReportModalProps> = ({ stats, wor
   const byId = useMemo(() => new Map(words.map((w) => [w.id, w])), [words]);
   const max = Math.max(1, ...r.series.map((s) => s.remembered));
   const card = 'rounded-[22px] bg-surface p-4';
+  const kids = useMemo(() => {
+    try {
+      const k = kidsReport(stats, todayLocal());
+      return k.totalStars > 0 || k.known.length > 0 ? k : null;
+    } catch {
+      return null;
+    }
+  }, [stats]);
+
+  const exportPng = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 900, 520);
+      ctx.fillStyle = '#0A84FF';
+      ctx.fillRect(0, 0, 900, 96);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('MasterVoca · Báo cáo tuần', 40, 62);
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 84px sans-serif';
+      ctx.fillText(String(r.rememberedNow), 40, 210);
+      ctx.font = '600 26px sans-serif';
+      ctx.fillStyle = '#6B7280';
+      ctx.fillText(`từ đang nhớ (${r.delta >= 0 ? '+' : '−'}${Math.abs(r.delta)} so với tuần trước)`, 40, 250);
+      const rows: [string, string][] = [
+        ['Từ đã học', String(r.wordsStudied)],
+        ['Phút học', String(r.minutes)],
+        ['Ngày có học', `${r.activeDays}/7`],
+        ['Độ chính xác', r.accuracy === null ? '—' : `${r.accuracy}%`],
+      ];
+      rows.forEach(([label, val], i) => {
+        const x = 40 + i * 210;
+        ctx.fillStyle = '#F3F4F6';
+        ctx.fillRect(x, 290, 190, 100);
+        ctx.fillStyle = '#6B7280';
+        ctx.font = '600 20px sans-serif';
+        ctx.fillText(label, x + 14, 322);
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 38px sans-serif';
+        ctx.fillText(val, x + 14, 370);
+      });
+      const weak = r.hardest.slice(0, 5).map((h) => byId.get(h.id)?.word ?? h.id).join(', ');
+      ctx.fillStyle = '#111827';
+      ctx.font = '600 22px sans-serif';
+      ctx.fillText(`Từ cần ôn: ${weak || 'không có'}`, 40, 430);
+      ctx.fillStyle = '#9CA3AF';
+      ctx.font = '18px sans-serif';
+      ctx.fillText(`Cần ôn: ${r.needReview} từ · ${todayLocal()}`, 40, 480);
+      const url = canvas.toDataURL('image/png');
+      if (!url || url === 'data:,') return;
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mastervoca-bao-cao-tuan.png';
+      a.click();
+    } catch {
+      // jsdom / không có canvas: bỏ qua
+    }
+  };
+  const printPdf = () => {
+    try {
+      window.print();
+    } catch {
+      // bỏ qua
+    }
+  };
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Báo cáo trí nhớ tuần')} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm outline-none sm:items-center sm:p-4">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('Báo cáo trí nhớ tuần')} tabIndex={-1} data-print-report className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm outline-none sm:items-center sm:p-4">
+      <style>{PRINT_CSS}</style>
       <div className="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[36px] bg-bg text-ink shadow-2xl sm:rounded-[36px]">
         <div className="flex items-start justify-between gap-3 px-6 pb-3 pt-6 sm:px-8 sm:pt-8">
           <div className="min-w-0">
@@ -54,6 +128,16 @@ export const MemoryReportModal: React.FC<MemoryReportModalProps> = ({ stats, wor
         </div>
 
         <div className="space-y-3 overflow-y-auto px-6 pb-6 pt-2 sm:px-8 sm:pb-8">
+          <div data-no-print className="flex flex-wrap gap-2">
+            <button type="button" data-testid="report-export-png" onClick={exportPng} className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--pill-on-bg)] px-4 text-[13px] font-bold text-[var(--pill-on-fg)] transition active:scale-95">
+              <Download aria-hidden className="h-4 w-4" />
+              Tải ảnh gửi Zalo (PNG)
+            </button>
+            <button type="button" data-testid="report-print-pdf" onClick={printPdf} className="inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-[13px] font-bold transition hover:bg-soft active:scale-95">
+              <Printer aria-hidden className="h-4 w-4" />
+              In báo cáo (PDF)
+            </button>
+          </div>
           <div className="rounded-[26px] bg-surface p-5" data-testid="report-remember">
             <p className="text-[13px] font-semibold text-muted">{t('Bạn đang thực sự nhớ')}</p>
             <p className="mt-1 flex items-baseline gap-3">
@@ -102,6 +186,22 @@ export const MemoryReportModal: React.FC<MemoryReportModalProps> = ({ stats, wor
             <p className="rounded-[22px] bg-surface px-4 py-3 text-[13px] font-medium text-muted" data-testid="report-best">
               {t('Ngày học nhiều nhất: {d} ({n} từ)', { d: `${DAY[new Date(`${r.bestDay.date}T12:00:00`).getDay()]} ${r.bestDay.date.slice(8)}/${r.bestDay.date.slice(5, 7)}`, n: r.bestDay.words })}
             </p>
+          )}
+
+          <div className={card} data-testid="report-srs">
+            <p className="text-[14px] font-extrabold">SRS</p>
+            <p className="mt-1 text-[13px] font-medium text-muted">
+              Đang nhớ: <b className="text-ink">{r.rememberedNow}</b> · Cần ôn: <b className="text-ink">{r.needReview}</b>
+            </p>
+          </div>
+
+          {kids && (
+            <div className={card} data-testid="report-kids">
+              <p className="text-[14px] font-extrabold">Bé Học</p>
+              <p className="mt-1 text-[13px] font-medium text-muted">
+                ⭐ {kids.totalStars} · {kids.known.length} từ đã biết · {kids.minutesToday} phút hôm nay
+              </p>
+            </div>
           )}
 
           <div className={card} data-testid="report-hardest">

@@ -13,6 +13,7 @@ import { FREE_RESCUE_PER_DAY, SHIELD_COST_XP } from '@/config/pricing';
 import { TIER_NAMES, type LeagueData, zoneOf } from '@/services/leagueService';
 import { TierBadge } from '@/components/modals/LeagueModal';
 import { Mascot } from '@/components/widgets/Mascot';
+import { GuidedDailyModal } from '@/components/dashboard/GuidedDailyModal';
 import { fadingWordIds, memorySnapshot, rescueMinutes } from '@/lib/learning/memory';
 import { buildRoadmap } from '@/lib/learning/roadmap';
 import { EntitlementService } from '@/services/entitlementService';
@@ -171,6 +172,7 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
   const authEnabled = isAuthFeatureEnabled();
   const m = buildDashboardModel(stats, topics, dueCount);
   const [hardIdx, setHardIdx] = useState(0);
+  const [guidedOpen, setGuidedOpen] = useState(false);
   const { isWindowsWeb } = useInstallPrompt();
   const [storeBannerDismissed, setStoreBannerDismissed] = useState<boolean>(() => isWebStoreBannerDismissed());
   const showWindowsStoreBanner = isWindowsWeb && !storeBannerDismissed;
@@ -795,6 +797,15 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
               <Map aria-hidden className="h-3.5 w-3.5 text-accent" />
               <span>{locale === 'en' ? 'Roadmap' : 'Lộ trình'}</span>
             </button>
+            <button
+              type="button"
+              data-testid="guided-daily-btn"
+              onClick={() => setGuidedOpen(true)}
+              className={`${compactPill} bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:brightness-110`}
+            >
+              <Play aria-hidden className="h-3.5 w-3.5" />
+              <span>{locale === 'en' ? '10-min path' : 'Lộ trình 10 phút'}</span>
+            </button>
             {onOpenKids && (
               <button
                 type="button"
@@ -862,6 +873,31 @@ export const Dashboard: React.FC<DashboardProps> = (props) => {
             </div>
           )}
         </Widget>
+      )}
+      {guidedOpen && (
+        <GuidedDailyModal
+          topicName={nextTopic ? nextTopic.topic.titleVi || nextTopic.topic.title : undefined}
+          topicDone={nextTopic?.done}
+          topicTotal={nextTopic?.total}
+          dueCount={Math.max(dueCount, rescueCount)}
+          wordsToday={m.kills}
+          dailyGoal={m.goal}
+          onStudy={() => {
+            setGuidedOpen(false);
+            if (nextTopic && onStudyTopic) onStudyTopic(nextTopic.topic);
+            else onStudySuggestion();
+          }}
+          onReview={() => {
+            setGuidedOpen(false);
+            if (rescueCount > 0 && onRescue) onRescue();
+            else onOpenNotebook();
+          }}
+          onPlay={() => {
+            setGuidedOpen(false);
+            onOpenGames();
+          }}
+          onClose={() => setGuidedOpen(false)}
+        />
       )}
     </div>
   );

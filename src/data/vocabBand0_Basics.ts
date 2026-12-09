@@ -8,6 +8,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Chào hỏi & Làm quen",
     description: "Những câu và từ đầu tiên để chào, xin lỗi và làm quen với người khác.",
     icon: "Smile",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-111",
@@ -158,6 +159,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Màu sắc",
     description: "Các màu cơ bản để mô tả đồ vật, quần áo và thiên nhiên.",
     icon: "Palette",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-121",
@@ -308,6 +310,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Thú cưng & Vật nuôi",
     description: "Những con vật quen thuộc trong nhà và ở nông trại.",
     icon: "Heart",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-131",
@@ -458,6 +461,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Số đếm từ 1 đến 10",
     description: "Mười con số đầu tiên dùng để đếm đồ vật, tuổi và giá tiền.",
     icon: "Hash",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-141",
@@ -608,6 +612,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Động vật hoang dã",
     description: "Những con vật sống ngoài thiên nhiên và trong sở thú.",
     icon: "Trees",
+    curriculum: ['sgk-1', 'sgk-2', 'starters'],
     words: [
       {
         id: "b0-151",
@@ -758,6 +763,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Trái cây",
     description: "Các loại quả quen thuộc trong bữa ăn hằng ngày.",
     icon: "Utensils",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-161",
@@ -908,6 +914,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Đồ ăn & Thức uống",
     description: "Những món ăn và thức uống cơ bản nhất mỗi ngày.",
     icon: "Utensils",
+    curriculum: ['sgk-1', 'sgk-2', 'starters'],
     words: [
       {
         id: "b0-171",
@@ -1058,6 +1065,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Các bộ phận cơ thể",
     description: "Tên các bộ phận cơ thể mà ta dùng mỗi ngày.",
     icon: "Activity",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-181",
@@ -1208,6 +1216,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Các thành viên trong gia đình",
     description: "Cách gọi những người thân thiết nhất trong gia đình.",
     icon: "Users",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-191",
@@ -1358,6 +1367,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Cảm xúc & Trạng thái",
     description: "Từ diễn tả bạn đang cảm thấy thế nào.",
     icon: "Smile",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-201",
@@ -1508,6 +1518,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Quần áo & Đồ mặc",
     description: "Những món đồ mặc hằng ngày.",
     icon: "Shirt",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-211",
@@ -1658,6 +1669,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Ngôi nhà của tôi",
     description: "Các phòng và bộ phận chính trong một ngôi nhà.",
     icon: "Home",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-221",
@@ -1808,6 +1820,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Đồ dùng học tập",
     description: "Những thứ có trong cặp sách và lớp học.",
     icon: "GraduationCap",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-231",
@@ -1958,6 +1971,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Thời gian & Lịch",
     description: "Từ chỉ thời gian: ngày, tuần, tháng, hôm nay và ngày mai.",
     icon: "Clock",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-241",
@@ -2108,6 +2122,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Số lượng & Thứ tự",
     description: "Từ chỉ số lượng lớn, thứ tự và mức độ nhiều ít.",
     icon: "Hash",
+    curriculum: ['sgk-1', 'sgk-2'],
     words: [
       {
         id: "b0-251",
@@ -2258,6 +2273,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Kích cỡ & Hình dạng",
     description: "Từ mô tả to nhỏ, dài ngắn, nặng nhẹ và hình dạng đồ vật.",
     icon: "Compass",
+    curriculum: ['sgk-1', 'starters'],
     words: [
       {
         id: "b0-261",
@@ -2408,6 +2424,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Phương tiện & Đi lại",
     description: "Các phương tiện và từ cần dùng khi đi lại hằng ngày.",
     icon: "Plane",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-271",
@@ -2558,6 +2575,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Nơi chốn trong thành phố",
     description: "Những địa điểm quen thuộc trong thị trấn và thành phố.",
     icon: "MapPin",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-281",
@@ -2708,6 +2726,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Động từ thường ngày",
     description: "Những việc bạn làm từ sáng đến tối: ăn, uống, ngủ, rửa, nấu.",
     icon: "Activity",
+    curriculum: ['sgk-1', 'sgk-2', 'starters'],
     words: [
       {
         id: "b0-291",
@@ -2858,6 +2877,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Động từ chuyển động",
     description: "Các động từ diễn tả đi lại, chạy nhảy và bay.",
     icon: "Footprints",
+    curriculum: ['sgk-1', 'sgk-2', 'starters'],
     words: [
       {
         id: "b0-301",
@@ -3008,6 +3028,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Động từ học tập",
     description: "Các động từ dùng khi học: đọc, viết, nghe, nói và suy nghĩ.",
     icon: "Brain",
+    curriculum: ['sgk-1', 'sgk-2'],
     words: [
       {
         id: "b0-311",
@@ -3158,6 +3179,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Động từ giao tiếp & kết bạn",
     description: "Động từ dùng khi nói chuyện, giúp đỡ và gặp gỡ mọi người.",
     icon: "MessageCircle",
+    curriculum: ['sgk-2'],
     words: [
       {
         id: "b0-321",
@@ -3308,6 +3330,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Động từ dùng đôi tay",
     description: "Những việc ta làm bằng tay: cầm, đưa, mang, ném, bắt.",
     icon: "Hand",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-331",
@@ -3458,6 +3481,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Muốn, cần, có & dùng",
     description: "Các động từ chỉ mong muốn, sở hữu và việc mua bán.",
     icon: "Heart",
+    curriculum: ['sgk-2'],
     words: [
       {
         id: "b0-341",
@@ -3608,6 +3632,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Từ trái nghĩa cơ bản",
     description: "Những cặp tính từ trái nghĩa dùng nhiều nhất.",
     icon: "Scale",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-351",
@@ -3758,6 +3783,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Tính từ miêu tả",
     description: "Tính từ miêu tả tính cách và tình trạng của người và vật.",
     icon: "Sparkles",
+    curriculum: ['sgk-2', 'starters'],
     words: [
       {
         id: "b0-361",
@@ -3908,6 +3934,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Trạng từ tần suất & cách thức",
     description: "Trạng từ cho biết bao lâu một lần và hành động diễn ra thế nào.",
     icon: "Zap",
+    curriculum: ['sgk-2'],
     words: [
       {
         id: "b0-371",
@@ -4058,6 +4085,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Trạng từ nơi chốn & thời gian",
     description: "Từ chỉ nơi chốn và thời điểm: ở đây, bây giờ, sớm, cùng nhau.",
     icon: "Compass",
+    curriculum: ['sgk-2'],
     words: [
       {
         id: "b0-381",
@@ -4208,6 +4236,7 @@ export const BAND_0_BASIC_TOPICS: Topic[] = [
     titleVi: "Giới từ chỉ vị trí",
     description: "Các giới từ cho biết đồ vật nằm ở đâu.",
     icon: "MapPin",
+    curriculum: ['sgk-1', 'sgk-2', 'starters'],
     words: [
       {
         id: "b0-391",
