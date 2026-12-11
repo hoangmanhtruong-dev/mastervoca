@@ -51,6 +51,12 @@ tools/license-private.jwk
 # Bản chụp + báo cáo của tools/agy-run.ps1
 .agy-runs/
 
+# Assessment runtime and generated reports
+/.github/modernize/.memory/
+/.github/modernize/.runtime/
+/.github/modernize/assessment/reports/
+/.github/modernize/reports/
+
 # dữ liệu nguồn tải về (giai đoạn A, không commit)
 /data-raw/
 

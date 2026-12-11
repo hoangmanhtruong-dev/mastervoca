@@ -2,6 +2,11 @@
 
 Ghi lại các thay đổi đáng chú ý theo từng phiên bản. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo [Semantic Versioning](https://semver.org/).
 
+## [3.2.3] - 2026-12-09
+
+### Thêm
+- Bổ sung hàng Bento thứ tư trên trang chủ với lộ trình 10 phút, 3 trò chơi nổi bật và góc phụ huynh.
+
 ## [3.0.6] - 2026-12-09
 
 ### Thay đổi

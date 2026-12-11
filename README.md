@@ -7,7 +7,7 @@
 **Học từ vựng tiếng Anh offline qua Flashcard thông minh, SRS, bản đồ gốc từ và 19 trò chơi phản xạ.**
 Ứng dụng desktop cho Windows (Microsoft Store) kèm bản web, chạy offline, dữ liệu lưu ngay trên máy.
 
-[![Version](https://img.shields.io/badge/version-3.0.6-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.2.3-2563eb)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Web-0ea5e9)](#cài-đặt-và-chạy)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=000)](https://react.dev/)
